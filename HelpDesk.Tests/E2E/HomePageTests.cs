@@ -1,25 +1,11 @@
 ﻿using System.Text.RegularExpressions;
-using Microsoft.Playwright;
-using Microsoft.Playwright.NUnit;
 using NUnit.Framework;
 
 namespace HelpDesk.Tests.E2E;
 
-[Parallelizable(ParallelScope.Self)]
 [TestFixture]
-public class HomePageTests : PageTest
+public class HomePageTests : E2ETestBase
 {
-    // Replace the port with the one from HelpDesk > Properties > launchSettings.json
-    private const string BaseUrl = "https://localhost:7297";
-
-    public override BrowserNewContextOptions ContextOptions()
-    {
-        return new BrowserNewContextOptions
-        {
-            IgnoreHTTPSErrors = true
-        };
-    }
-
     [Test]
     public async Task HomePage_ShowsWelcomeMessage()
     {

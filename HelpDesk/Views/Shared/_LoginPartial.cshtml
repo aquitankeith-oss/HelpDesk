@@ -1,0 +1,40 @@
+﻿@using HelpDesk.Models
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item d-flex align-items-center">
+            <span class="navbar-text me-3">
+                @User.Identity?.Name
+                @if (User.IsInRole(RoleNames.Administrator))
+                {
+                    <span class="badge text-bg-danger">Administrator</span>
+                }
+                else if (User.IsInRole(RoleNames.Technician))
+                {
+                    <span class="badge text-bg-primary">Technician</span>
+                }
+                else
+                {
+                    <span class="badge text-bg-secondary">Employee</span>
+                }
+            </span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="nav-link btn btn-link">Log out</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,66 @@
+﻿@model TicketListViewModel
+
+@{
+    ViewData["Title"] = "My tickets";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My tickets</h1>
+    <a asp-action="Create" class="btn btn-primary">New ticket</a>
+</div>
+
+<form id="ticket-filter-form" asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-lg-4">
+            <label for="Search" class="form-label">Search</label>
+            <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
+                   class="form-control" placeholder="Title, description, or HD-000123" />
+        </div>
+
+        <div class="col-6 col-lg-2">
+            <label for="StatusId" class="form-label">Status</label>
+            <select id="StatusId" name="StatusId" class="form-select">
+                <option value="">All</option>
+                @foreach (var s in Model.Statuses)
+                {
+                    <option value="@s.Value" selected="@(s.Value == Model.Filter.StatusId?.ToString())">@s.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-6 col-lg-2">
+            <label for="CategoryId" class="form-label">Category</label>
+            <select id="CategoryId" name="CategoryId" class="form-select">
+                <option value="">All</option>
+                @foreach (var c in Model.Categories)
+                {
+                    <option value="@c.Value" selected="@(c.Value == Model.Filter.CategoryId?.ToString())">@c.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-6 col-lg-2">
+            <label for="PriorityId" class="form-label">Priority</label>
+            <select id="PriorityId" name="PriorityId" class="form-select">
+                <option value="">All</option>
+                @foreach (var p in Model.Priorities)
+                {
+                    <option value="@p.Value" selected="@(p.Value == Model.Filter.PriorityId?.ToString())">@p.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-6 col-lg-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Search</button>
+            <button type="button" id="clear-filters" class="btn btn-outline-secondary">Clear</button>
+        </div>
+    </div>
+</form>
+
+<div id="ticket-list">
+    <partial name="_TicketList" model="Model" />
+</div>
+
+@section Scripts {
+    <script src="~/js/tickets-index.js" asp-append-version="true"></script>
+}

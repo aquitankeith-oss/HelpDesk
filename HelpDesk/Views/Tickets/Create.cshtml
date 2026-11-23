@@ -1,0 +1,26 @@
+﻿@model CreateTicketViewModel
+
+@{
+    ViewData["Title"] = "New ticket";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Submit a new ticket</h1>
+
+                <form asp-action="Create" method="post">
+                    <partial name="_TicketFormFields" model="Model" />
+
+                    <button type="submit" class="btn btn-primary">Submit ticket</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to my tickets</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

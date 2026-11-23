@@ -1,5 +1,6 @@
 using HelpDesk.Data;
 using HelpDesk.Models;
+using HelpDesk.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -47,6 +48,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+// Application services
+builder.Services.AddScoped<ITicketService, TicketService>();
 
 var app = builder.Build();
 

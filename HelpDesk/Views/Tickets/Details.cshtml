@@ -1,0 +1,145 @@
+﻿@model TicketDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.TicketNumber;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">My tickets</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.TicketNumber</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+    <div>
+        <h1 class="h3 mb-1" id="ticket-title">@Model.Title</h1>
+        <div class="text-muted">
+            <span id="ticket-number">@Model.TicketNumber</span> &middot; submitted <partial name="_LocalTime" model="Model.CreatedAt" />
+        </div>
+    </div>
+
+    @if (Model.CanEdit)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.TicketId" class="btn btn-outline-primary">Edit</a>
+            <form asp-action="Cancel" asp-route-id="@Model.TicketId" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger"
+                        onclick="return confirm('Cancel this ticket? This cannot be undone.');">Cancel ticket</button>
+            </form>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Description</div>
+            <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header">Activity</div>
+            <div class="card-body">
+                <div id="timeline">
+                    @if (!Model.Timeline.Any())
+                    {
+                        <p class="text-muted mb-0">No updates yet. IT will respond soon.</p>
+                    }
+
+                    @foreach (var item in Model.Timeline)
+                    {
+                        <div class="border-start border-3 ps-3 pb-3 timeline-entry @(item.IsFromRequester ? "border-primary" : "border-success")">
+                            <div class="small text-muted">
+                                <strong>@(item.IsFromRequester ? "You" : item.AuthorName)</strong>
+                                @if (!item.IsFromRequester)
+                                {
+                                    <span class="badge text-bg-success">IT Support</span>
+                                }
+                                &middot; <partial name="_LocalTime" model="item.CreatedAt" />
+                            </div>
+
+                            @if (item.NewStatus is not null)
+                            {
+                                <div class="small">Status: @item.OldStatus &rarr; <strong>@item.NewStatus</strong></div>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(item.Message))
+                            {
+                                <div style="white-space: pre-line;">@item.Message</div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <hr />
+
+                @if (Model.CanComment)
+                {
+                    <form asp-action="AddComment" asp-route-id="@Model.TicketId" method="post">
+                        <div class="mb-2">
+                            <label asp-for="NewComment.Message" class="form-label"></label>
+                            <textarea asp-for="NewComment.Message" class="form-control" rows="3" maxlength="2000"></textarea>
+                            <span asp-validation-for="NewComment.Message" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post comment</button>
+                    </form>
+                }
+                else if (Model.StatusId == TicketStatusIds.Resolved)
+                {
+                    <div class="alert alert-success mb-0">IT has marked this ticket as resolved.</div>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0">This ticket is closed to further comments.</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header">Details</div>
+            <div class="card-body">
+                <dl class="mb-0">
+                    <dt>Status</dt>
+                    <dd><span id="ticket-status" class="badge @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span></dd>
+
+                    <dt>Priority</dt>
+                    <dd><span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd>
+
+                    <dt>Category</dt>
+                    <dd>@Model.CategoryName</dd>
+
+                    <dt>Assigned to</dt>
+                    <dd>@(Model.AssignedTechnicianName ?? "Not yet assigned")</dd>
+
+                    <dt>Target resolution</dt>
+                    <dd>
+                        <partial name="_LocalTime" model="Model.DueAt" />
+                        @if (Model.IsOverdue)
+                        {
+                            <span class="badge text-bg-danger">Overdue</span>
+                        }
+                    </dd>
+
+                    @if (Model.UpdatedAt is DateTime updatedAt)
+                    {
+                        <dt>Last updated</dt>
+                        <dd><partial name="_LocalTime" model="updatedAt" /></dd>
+                    }
+
+                    @if (Model.ResolvedAt is DateTime resolvedAt)
+                    {
+                        <dt>Resolved</dt>
+                        <dd><partial name="_LocalTime" model="resolvedAt" /></dd>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
