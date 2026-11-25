@@ -48,6 +48,9 @@ public class TicketDetailsViewModel
     public bool CanRespondToResolution { get; set; }
 
     public IReadOnlyList<TimelineItemViewModel> Timeline { get; set; } = Array.Empty<TimelineItemViewModel>();
+
+    /// <summary>The latest resolution entry, shown in its own panel once the ticket is Resolved or Closed.</summary>
+    public TimelineItemViewModel? Resolution { get; set; }
     public AddCommentViewModel NewComment { get; set; } = new();
 }
 

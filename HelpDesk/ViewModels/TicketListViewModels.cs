@@ -5,6 +5,17 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace HelpDesk.ViewModels;
 
 /// <summary>Search, filters, and page number. Bound from the query string.</summary>
+/// 
+
+public enum TicketSortOrder
+{
+    Newest = 0,
+    Oldest = 1,
+    Updated = 2,
+    Priority = 3,
+    Status = 4,
+    Title = 5
+}
 public class TicketListFilter
 {
     public const int PageSize = 10;
@@ -15,6 +26,8 @@ public class TicketListFilter
     public int? StatusId { get; set; }
     public int? CategoryId { get; set; }
     public int? PriorityId { get; set; }
+
+    public TicketSortOrder Sort { get; set; } = TicketSortOrder.Newest;
 
     [Range(1, 100000, ErrorMessage = "Invalid page number.")]
     public int Page { get; set; } = 1;
@@ -30,6 +43,8 @@ public class TicketListItemViewModel
     public byte PriorityLevel { get; set; }
     public int StatusId { get; set; }
     public string StatusName { get; set; } = string.Empty;
+
+    public string? TechnicianName { get; set; }
     public DateTime CreatedAt { get; set; }
     public int ResolutionTargetHours { get; set; }
 

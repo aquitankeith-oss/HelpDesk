@@ -1,0 +1,36 @@
+﻿@model IReadOnlyList<DashboardTicketViewModel>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Ticket</th>
+                <th scope="col">Title</th>
+                <th scope="col">Status</th>
+                <th scope="col">Assigned to</th>
+                <th scope="col">Last activity</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
+                    <td>@t.Title</td>
+                    <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                    <td>
+                        @if (t.TechnicianName is not null)
+                        {
+                            @t.TechnicianName
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not yet assigned</span>
+                        }
+                    </td>
+                    <td class="text-nowrap"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

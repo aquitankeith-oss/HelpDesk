@@ -109,4 +109,40 @@ public abstract class E2ETestBase : PageTest
         await page.WaitForURLAsync(new Regex(@"/Tickets/Details/\d+"));
         return int.Parse(Regex.Match(page.Url, @"/Tickets/Details/(\d+)").Groups[1].Value);
     }
+
+    // Registers a brand-new employee through the real form. The page ends up signed in.
+    protected static async Task<string> RegisterNewEmployeeAsync(IPage page)
+    {
+        var email = $"emp.{Guid.NewGuid().ToString("N")[..8]}@helpdesk.local";
+
+        await page.GotoAsync($"{BaseUrl}/Account/Register");
+        await page.GetByLabel("Full Name").FillAsync("Dashboard Tester");
+        await page.GetByLabel("Email Address").FillAsync(email);
+        await page.GetByLabel("Department", new() { Exact = true })
+            .SelectOptionAsync(new SelectOptionValue { Label = "Sales" });
+        await page.GetByLabel("Password", new() { Exact = true }).FillAsync("Reg@12345!");
+        await page.GetByLabel("Confirm Password").FillAsync("Reg@12345!");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Create account" }).ClickAsync();
+        await Assertions.Expect(page.GetByRole(AriaRole.Button, new() { Name = "Log out" })).ToBeVisibleAsync();
+
+        return email;
+    }
+
+    // Opens a technician window, claims the ticket, and returns that window.
+    protected async Task<IPage> ClaimTicketAsTechAsync(int ticketId)
+    {
+        var tech = await OpenLoggedInPageAsync("tech1@helpdesk.local");
+        await tech.GotoAsync($"{BaseUrl}/Staff/Details/{ticketId}");
+        await tech.GetByRole(AriaRole.Button, new() { Name = "Claim this ticket" }).ClickAsync();
+        await Expect(tech.Locator("#ticket-status")).ToHaveTextAsync("In Progress");
+        return tech;
+    }
+
+    // Resolves the ticket that the technician's page currently shows.
+    protected async Task ResolveTicketAsTechAsync(IPage tech, string notes)
+    {
+        await tech.GetByLabel("Resolution notes").FillAsync(notes);
+        await tech.GetByRole(AriaRole.Button, new() { Name = "Resolve ticket" }).ClickAsync();
+        await Expect(tech.Locator("#ticket-status")).ToHaveTextAsync("Resolved");
+    }
 }

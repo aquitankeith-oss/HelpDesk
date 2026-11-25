@@ -13,7 +13,17 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    public IActionResult Index() => View();
+    public IActionResult Index()
+    {
+        // Signed-in employees go straight to their dashboard.
+        if (User.Identity?.IsAuthenticated == true &&
+            !User.IsInRole(RoleNames.Technician) && !User.IsInRole(RoleNames.Administrator))
+        {
+            return RedirectToAction("Index", "Dashboard");
+        }
+
+        return View();
+    }
 
     public IActionResult About() => View();
 

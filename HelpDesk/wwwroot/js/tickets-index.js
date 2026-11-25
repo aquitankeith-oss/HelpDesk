@@ -73,8 +73,10 @@
     });
 
     // Clear button
+    // Clear button: empty the search box and return every dropdown to its first option
     document.getElementById('clear-filters').addEventListener('click', function () {
-        form.querySelectorAll('input[type="search"], select').forEach(function (el) { el.value = ''; });
+        form.querySelectorAll('input[type="search"]').forEach(function (el) { el.value = ''; });
+        form.querySelectorAll('select').forEach(function (el) { el.selectedIndex = 0; });
         load(buildUrl(1));
     });
 

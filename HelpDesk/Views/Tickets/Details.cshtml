@@ -37,7 +37,19 @@
             <div class="card-header">Description</div>
             <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
         </div>
-
+        @if (Model.Resolution is not null)
+        {
+            <div class="card border-success shadow-sm mb-4" id="resolution-panel">
+                <div class="card-header bg-success-subtle">How this was resolved</div>
+                <div class="card-body">
+                    <div style="white-space: pre-line;">@Model.Resolution.Message</div>
+                    <div class="small text-muted mt-2">
+                        Resolved by <strong>@Model.Resolution.AuthorName</strong> &middot;
+                        <partial name="_LocalTime" model="Model.Resolution.CreatedAt" />
+                    </div>
+                </div>
+            </div>
+        }
         <div class="card shadow-sm">
             <div class="card-header">Activity</div>
             <div class="card-body">
@@ -55,6 +67,10 @@
                                 @if (!item.IsFromRequester)
                                 {
                                     <span class="badge text-bg-success">IT Support</span>
+                                }
+                                @if (item.UpdateType == TicketUpdateType.Resolution)
+                                {
+                                    <span class="badge text-bg-success">Resolution</span>
                                 }
                                 &middot; <partial name="_LocalTime" model="item.CreatedAt" />
                             </div>

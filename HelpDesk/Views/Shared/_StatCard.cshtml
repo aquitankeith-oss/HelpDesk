@@ -1,0 +1,16 @@
+﻿@model StatCardViewModel
+
+<div class="card shadow-sm h-100 border-start border-4 @("border-" + Model.Style)">
+    <div class="card-body">
+        <div class="text-muted small text-uppercase">@Model.Label</div>
+        <div class="display-6 fw-semibold" id="@Model.Id">@Model.Value</div>
+        @if (!string.IsNullOrWhiteSpace(Model.Hint))
+        {
+            <div class="small text-muted">@Model.Hint</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.Url))
+        {
+            <a href="@Model.Url" class="stretched-link small">View tickets</a>
+        }
+    </div>
+</div>

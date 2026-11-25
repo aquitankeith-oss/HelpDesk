@@ -1,0 +1,93 @@
+﻿@model EmployeeDashboardViewModel
+
+@{
+    ViewData["Title"] = "My dashboard";
+
+    var cards = new[]
+    {
+        new StatCardViewModel
+        {
+            Id = "stat-total", Label = "Total submitted", Value = Model.TotalCount, Style = "primary",
+            Hint = Model.ClosedOrCancelledCount > 0 ? $"{Model.ClosedOrCancelledCount} closed or cancelled" : null,
+            Url = Url.Action("Index", "Tickets")
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-open", Label = "Open", Value = Model.OpenCount, Style = "secondary",
+            Hint = "Waiting for IT to pick up",
+            Url = Url.Action("Index", "Tickets", new { StatusId = TicketStatusIds.New })
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-inprogress", Label = "In progress", Value = Model.InProgressCount, Style = "info",
+            Hint = Model.WaitingForUserCount > 0 ? $"{Model.WaitingForUserCount} waiting for your reply" : "Being worked on"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-resolved", Label = "Resolved", Value = Model.ResolvedCount, Style = "success",
+            Hint = "Waiting for your confirmation",
+            Url = Url.Action("Index", "Tickets", new { StatusId = TicketStatusIds.Resolved })
+        }
+    };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-0" id="dashboard-title">Welcome back, @Model.FullName</h1>
+        <p class="text-muted mb-0">Here is where your support requests stand.</p>
+    </div>
+    <a id="quick-submit" asp-controller="Tickets" asp-action="Create" class="btn btn-primary btn-lg">Submit a new ticket</a>
+</div>
+
+<div class="row g-3 mb-4">
+    @foreach (var card in cards)
+    {
+        <div class="col-6 col-lg-3">
+            <partial name="_StatCard" model="card" />
+        </div>
+    }
+</div>
+
+@if (Model.NeedsAttention.Any())
+{
+    <div class="card border-warning shadow-sm mb-4" id="attention-list">
+        <div class="card-header bg-warning-subtle">Needs your attention</div>
+        <ul class="list-group list-group-flush">
+            @foreach (var t in Model.NeedsAttention)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                        <span class="ms-1">@t.Title</span>
+                        <div class="small text-muted">
+                            @(t.StatusId == TicketStatusIds.Resolved
+                                ? "IT says this is fixed. Please confirm it, or reopen it if the problem remains."
+                                : "IT is waiting for your reply.")
+                        </div>
+                    </div>
+                    <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId"
+                       class="btn btn-sm btn-warning">Open ticket</a>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="card shadow-sm" id="recent-tickets">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Recently updated</span>
+        <a asp-controller="Tickets" asp-action="Index" class="small">View all my tickets</a>
+    </div>
+
+    @if (!Model.RecentTickets.Any())
+    {
+        <div class="card-body" id="no-tickets-yet">
+            <p class="mb-2">You have not submitted any tickets yet.</p>
+            <a asp-controller="Tickets" asp-action="Create" class="btn btn-outline-primary">Submit your first ticket</a>
+        </div>
+    }
+    else
+    {
+        <partial name="_DashboardTicketTable" model="Model.RecentTickets" />
+    }
+</div>

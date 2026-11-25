@@ -6,6 +6,8 @@ namespace HelpDesk.Services;
 public interface ITicketService
 {
     Task<(IReadOnlyList<TicketListItemViewModel> Items, int TotalCount)> GetMyTicketsAsync(int userId, TicketListFilter filter);
+
+    Task<EmployeeDashboardViewModel> GetDashboardAsync(int userId);
     Task<TicketDetailsViewModel?> GetMyTicketDetailsAsync(int userId, int ticketId);
 
     Task<ServiceResult> CreateTicketAsync(int userId, CreateTicketViewModel model);

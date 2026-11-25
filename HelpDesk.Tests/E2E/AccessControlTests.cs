@@ -20,6 +20,7 @@ public class AccessControlTests : E2ETestBase
     private static readonly (string Path, string[] Allowed)[] Routes =
     {
         ("/Tickets", AllUsers),
+        ("/Dashboard", AllUsers),
         ("/Tickets/Create", AllUsers),
         ("/Account/Profile", AllUsers),
         ("/Account/ChangePassword", AllUsers),

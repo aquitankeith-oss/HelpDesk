@@ -23,7 +23,7 @@ public class TicketService : ITicketService
     // ---------- Reading ----------
 
     public async Task<(IReadOnlyList<TicketListItemViewModel> Items, int TotalCount)> GetMyTicketsAsync(
-        int userId, TicketListFilter filter)
+    int userId, TicketListFilter filter)
     {
         // Always scoped to the logged-in requester: users can never list other people's tickets.
         var query = _db.SupportTickets.AsNoTracking()
@@ -63,9 +63,18 @@ public class TicketService : ITicketService
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)TicketListFilter.PageSize));
         filter.Page = Math.Clamp(filter.Page, 1, pages);
 
-        var items = await query
-            .OrderByDescending(t => t.CreatedAt)
-            .ThenByDescending(t => t.TicketId)
+        // The sort choice is an enum, so only these fixed orderings are possible.
+        IOrderedQueryable<SupportTicket> ordered = filter.Sort switch
+        {
+            TicketSortOrder.Oldest => query.OrderBy(t => t.CreatedAt).ThenBy(t => t.TicketId),
+            TicketSortOrder.Updated => query.OrderByDescending(t => t.UpdatedAt ?? t.CreatedAt).ThenByDescending(t => t.TicketId),
+            TicketSortOrder.Priority => query.OrderBy(t => t.Priority.Level).ThenByDescending(t => t.CreatedAt),
+            TicketSortOrder.Status => query.OrderBy(t => t.Status.SortOrder).ThenByDescending(t => t.CreatedAt),
+            TicketSortOrder.Title => query.OrderBy(t => t.Title).ThenByDescending(t => t.TicketId),
+            _ => query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId)
+        };
+
+        var items = await ordered
             .Skip((filter.Page - 1) * TicketListFilter.PageSize)
             .Take(TicketListFilter.PageSize)
             .Select(t => new TicketListItemViewModel
@@ -77,6 +86,10 @@ public class TicketService : ITicketService
                 PriorityLevel = t.Priority.Level,
                 StatusId = t.StatusId,
                 StatusName = t.Status.Name,
+                TechnicianName = t.Assignments
+                    .Where(a => a.UnassignedAt == null)
+                    .Select(a => a.Technician.User.FullName)
+                    .FirstOrDefault(),
                 CreatedAt = t.CreatedAt,
                 ResolutionTargetHours = t.Priority.ResolutionTargetHours
             })
@@ -134,6 +147,11 @@ public class TicketService : ITicketService
             })
             .ToListAsync();
 
+        // Once a ticket is Resolved or Closed, the latest resolution entry gets its own panel.
+        var resolution = ticket.StatusId == TicketStatusIds.Resolved || ticket.StatusId == TicketStatusIds.Closed
+            ? timeline.LastOrDefault(t => t.UpdateType == TicketUpdateType.Resolution)
+            : null;
+
         var isEditable = ticket.StatusId == TicketStatusIds.New && ticket.TechnicianName is null;
 
         return new TicketDetailsViewModel
@@ -157,6 +175,7 @@ public class TicketService : ITicketService
             CanEdit = isEditable,
             CanComment = TicketRules.IsOpenForWork(ticket.StatusId),
             CanRespondToResolution = ticket.StatusId == TicketStatusIds.Resolved,
+            Resolution = resolution,
             Timeline = timeline
         };
     }
@@ -403,6 +422,72 @@ public class TicketService : ITicketService
 
         await _db.SaveChangesAsync();
         return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<EmployeeDashboardViewModel> GetDashboardAsync(int userId)
+    {
+        // Every query starts from the logged-in employee's own, non-deleted tickets.
+        var mine = _db.SupportTickets.AsNoTracking()
+            .Where(t => t.RequesterId == userId && !t.IsDeleted);
+
+        var counts = await mine
+            .GroupBy(t => t.StatusId)
+            .Select(g => new { StatusId = g.Key, Count = g.Count() })
+            .ToListAsync();
+
+        int CountOf(params int[] statusIds) =>
+            counts.Where(c => statusIds.Contains(c.StatusId)).Sum(c => c.Count);
+
+        var recent = await mine
+            .OrderByDescending(t => t.UpdatedAt ?? t.CreatedAt)
+            .ThenByDescending(t => t.TicketId)
+            .Take(5)
+            .Select(t => new DashboardTicketViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                StatusId = t.StatusId,
+                StatusName = t.Status.Name,
+                TechnicianName = t.Assignments
+                    .Where(a => a.UnassignedAt == null)
+                    .Select(a => a.Technician.User.FullName)
+                    .FirstOrDefault(),
+                LastActivityAt = t.UpdatedAt ?? t.CreatedAt
+            })
+            .ToListAsync();
+
+        // Tickets where the ball is in the employee's court
+        var attention = await mine
+            .Where(t => t.StatusId == TicketStatusIds.WaitingForUser || t.StatusId == TicketStatusIds.Resolved)
+            .OrderByDescending(t => t.UpdatedAt ?? t.CreatedAt)
+            .Take(10)
+            .Select(t => new DashboardTicketViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                StatusId = t.StatusId,
+                StatusName = t.Status.Name,
+                LastActivityAt = t.UpdatedAt ?? t.CreatedAt
+            })
+            .ToListAsync();
+
+        var fullName = await _db.Users.AsNoTracking()
+            .Where(u => u.Id == userId)
+            .Select(u => u.FullName)
+            .FirstOrDefaultAsync() ?? string.Empty;
+
+        return new EmployeeDashboardViewModel
+        {
+            FullName = fullName,
+            TotalCount = counts.Sum(c => c.Count),
+            OpenCount = CountOf(TicketStatusIds.New),
+            InProgressCount = CountOf(TicketStatusIds.InProgress, TicketStatusIds.WaitingForUser),
+            WaitingForUserCount = CountOf(TicketStatusIds.WaitingForUser),
+            ResolvedCount = CountOf(TicketStatusIds.Resolved),
+            ClosedOrCancelledCount = CountOf(TicketStatusIds.Closed, TicketStatusIds.Cancelled),
+            NeedsAttention = attention,
+            RecentTickets = recent
+        };
     }
 
     // ---------- Dropdown data ----------

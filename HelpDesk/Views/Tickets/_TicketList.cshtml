@@ -28,6 +28,7 @@ else
                     <th scope="col">Category</th>
                     <th scope="col">Priority</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Assigned to</th>
                     <th scope="col">Submitted</th>
                 </tr>
             </thead>
@@ -46,6 +47,16 @@ else
                         <td>@t.CategoryName</td>
                         <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
                         <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                        <td>
+                            @if (t.TechnicianName is not null)
+                            {
+                                @t.TechnicianName
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not yet assigned</span>
+                            }
+                        </td>
                         <td class="text-nowrap"><partial name="_LocalTime" model="t.CreatedAt" /></td>
                     </tr>
                 }
@@ -61,6 +72,7 @@ else
                     <a class="page-link" data-page="@(Model.Filter.Page - 1)" asp-action="Index"
                        asp-route-Search="@Model.Filter.Search" asp-route-StatusId="@Model.Filter.StatusId"
                        asp-route-CategoryId="@Model.Filter.CategoryId" asp-route-PriorityId="@Model.Filter.PriorityId"
+                       asp-route-Sort="@Model.Filter.Sort"
                        asp-route-Page="@(Model.Filter.Page - 1)">Previous</a>
                 </li>
 
@@ -70,6 +82,7 @@ else
                         <a class="page-link" data-page="@i" asp-action="Index"
                            asp-route-Search="@Model.Filter.Search" asp-route-StatusId="@Model.Filter.StatusId"
                            asp-route-CategoryId="@Model.Filter.CategoryId" asp-route-PriorityId="@Model.Filter.PriorityId"
+                           asp-route-Sort="@Model.Filter.Sort"
                            asp-route-Page="@i">@i</a>
                     </li>
                 }
@@ -78,6 +91,7 @@ else
                     <a class="page-link" data-page="@(Model.Filter.Page + 1)" asp-action="Index"
                        asp-route-Search="@Model.Filter.Search" asp-route-StatusId="@Model.Filter.StatusId"
                        asp-route-CategoryId="@Model.Filter.CategoryId" asp-route-PriorityId="@Model.Filter.PriorityId"
+                       asp-route-Sort="@Model.Filter.Sort"
                        asp-route-Page="@(Model.Filter.Page + 1)">Next</a>
                 </li>
             </ul>
