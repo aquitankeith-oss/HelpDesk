@@ -182,6 +182,42 @@ public class TicketsController : Controller
         return RedirectToAction(nameof(Details), new { id });
     }
 
+    // ---------- Confirm / reopen after resolution ----------
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ConfirmResolution(int id)
+    {
+        var result = await _tickets.ConfirmResolutionAsync(CurrentUserId, id);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = "Thank you. The ticket is now closed.";
+        }
+        else
+        {
+            TempData["Error"] = result.Error;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reopen(int id, string? message)
+    {
+        var result = await _tickets.ReopenAsync(CurrentUserId, id, message);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = "Your ticket was reopened and sent back to IT.";
+        }
+        else
+        {
+            TempData["Error"] = result.Error;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
     // ---------- Helpers ----------
 
     private async Task LoadOptionsAsync(CreateTicketViewModel model)

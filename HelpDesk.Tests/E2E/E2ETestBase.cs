@@ -2,6 +2,7 @@
 using Microsoft.Playwright;
 using Microsoft.Playwright.NUnit;
 using NUnit.Framework;
+using System.Text.RegularExpressions;
 
 namespace HelpDesk.Tests.E2E;
 
@@ -61,5 +62,51 @@ public abstract class E2ETestBase : PageTest
     {
         await LoginAsync(email, password);
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Log out" })).ToBeVisibleAsync();
+    }
+
+    // Browser contexts created by tests that need a second user. Disposed after each test.
+    private readonly List<IBrowserContext> _extraContexts = new();
+
+    [TearDown]
+    public async Task CloseExtraContexts()
+    {
+        foreach (var context in _extraContexts)
+        {
+            await context.CloseAsync();
+        }
+        _extraContexts.Clear();
+    }
+
+    // Opens a separate, already logged-in browser window for another user.
+    protected async Task<IPage> OpenLoggedInPageAsync(string email)
+    {
+        var context = await Browser.NewContextAsync(new() { IgnoreHTTPSErrors = true });
+        _extraContexts.Add(context);
+
+        var page = await context.NewPageAsync();
+        await LoginAsync(page, email);
+        await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Log out" })).ToBeVisibleAsync();
+        return page;
+    }
+
+    protected static string UniqueTitle(string prefix) =>
+        $"{prefix} {Guid.NewGuid().ToString("N")[..8]}";
+
+    // Submits a ticket through the real form and returns its ID from the details URL.
+    protected static async Task<int> SubmitTicketAsync(
+        IPage page, string title, string category = "Hardware", string priority = "Medium")
+    {
+        await page.GotoAsync($"{BaseUrl}/Tickets/Create");
+        await page.GetByLabel("Title", new() { Exact = true }).FillAsync(title);
+        await page.GetByLabel("Category", new() { Exact = true })
+            .SelectOptionAsync(new SelectOptionValue { Label = category });
+        await page.GetByLabel("Priority", new() { Exact = true })
+            .SelectOptionAsync(new SelectOptionValue { Label = priority });
+        await page.GetByLabel("Describe the problem")
+            .FillAsync("Automated test: the device does not respond as expected.");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Submit ticket" }).ClickAsync();
+
+        await page.WaitForURLAsync(new Regex(@"/Tickets/Details/\d+"));
+        return int.Parse(Regex.Match(page.Url, @"/Tickets/Details/(\d+)").Groups[1].Value);
     }
 }

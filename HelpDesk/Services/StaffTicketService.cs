@@ -1,0 +1,689 @@
+﻿using System.Text.RegularExpressions;
+using HelpDesk.Data;
+using HelpDesk.Models;
+using HelpDesk.ViewModels;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
+namespace HelpDesk.Services;
+
+public class StaffTicketService : IStaffTicketService
+{
+    private static readonly Regex TicketNumberPattern =
+        new(@"^(?:HD-?)?0*(\d+)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private readonly ApplicationDbContext _db;
+
+    public StaffTicketService(ApplicationDbContext db)
+    {
+        _db = db;
+    }
+
+    // ---------- Reading ----------
+
+    public async Task<(IReadOnlyList<StaffTicketListItemViewModel> Items, int TotalCount)> GetTicketsAsync(
+        int userId, bool isAdmin, StaffTicketFilter filter)
+    {
+        var query = _db.SupportTickets.AsNoTracking().Where(t => !t.IsDeleted);
+
+        // Only administrators may see every ticket.
+        if (filter.View == StaffListView.All && !isAdmin)
+        {
+            filter.View = StaffListView.Queue;
+        }
+
+        switch (filter.View)
+        {
+            case StaffListView.Queue:
+                query = query.Where(t => t.StatusId == TicketStatusIds.New &&
+                                         !t.Assignments.Any(a => a.UnassignedAt == null));
+                break;
+            case StaffListView.Mine:
+                query = query.Where(t => t.Assignments.Any(a => a.UnassignedAt == null && a.TechnicianId == userId));
+                break;
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Search))
+        {
+            var term = filter.Search.Trim();
+
+            int? numberMatch = null;
+            var match = TicketNumberPattern.Match(term);
+            if (match.Success && int.TryParse(match.Groups[1].Value, out var parsed))
+            {
+                numberMatch = parsed;
+            }
+
+            query = query.Where(t =>
+                t.Title.Contains(term) || t.Description.Contains(term) ||
+                t.Requester.FullName.Contains(term) || t.TicketId == numberMatch);
+        }
+
+        if (filter.StatusId is int statusId)
+        {
+            query = query.Where(t => t.StatusId == statusId);
+        }
+
+        if (filter.CategoryId is int categoryId)
+        {
+            query = query.Where(t => t.CategoryId == categoryId);
+        }
+
+        if (filter.PriorityId is int priorityId)
+        {
+            query = query.Where(t => t.PriorityId == priorityId);
+        }
+
+        var total = await query.CountAsync();
+        var pages = Math.Max(1, (int)Math.Ceiling(total / (double)StaffTicketFilter.PageSize));
+        filter.Page = Math.Clamp(filter.Page, 1, pages);
+
+        // Work lists: most urgent first, oldest first within a priority. "All": newest first.
+        IOrderedQueryable<SupportTicket> ordered = filter.View == StaffListView.All
+            ? query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId)
+            : query.OrderBy(t => t.Priority.Level).ThenBy(t => t.CreatedAt);
+
+        var items = await ordered
+            .Skip((filter.Page - 1) * StaffTicketFilter.PageSize)
+            .Take(StaffTicketFilter.PageSize)
+            .Select(t => new StaffTicketListItemViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                RequesterName = t.Requester.FullName,
+                DepartmentName = t.Requester.Department.Name,
+                CategoryName = t.Category.Name,
+                PriorityName = t.Priority.Name,
+                PriorityLevel = t.Priority.Level,
+                StatusId = t.StatusId,
+                StatusName = t.Status.Name,
+                TechnicianName = t.Assignments
+                    .Where(a => a.UnassignedAt == null)
+                    .Select(a => a.Technician.User.FullName)
+                    .FirstOrDefault(),
+                CreatedAt = t.CreatedAt,
+                ResolutionTargetHours = t.Priority.ResolutionTargetHours
+            })
+            .ToListAsync();
+
+        return (items, total);
+    }
+
+    public async Task<(int Queue, int Mine)> GetCountsAsync(int userId)
+    {
+        var queue = await _db.SupportTickets.CountAsync(t =>
+            !t.IsDeleted && t.StatusId == TicketStatusIds.New &&
+            !t.Assignments.Any(a => a.UnassignedAt == null));
+
+        var mine = await _db.SupportTickets.CountAsync(t =>
+            !t.IsDeleted &&
+            t.Assignments.Any(a => a.UnassignedAt == null && a.TechnicianId == userId));
+
+        return (queue, mine);
+    }
+
+    public async Task<StaffTicketDetailsViewModel?> GetDetailsAsync(int userId, bool isAdmin, int ticketId)
+    {
+        var t = await _db.SupportTickets.AsNoTracking()
+            .Where(x => x.TicketId == ticketId && !x.IsDeleted)
+            .Select(x => new
+            {
+                x.TicketId,
+                x.Title,
+                x.Description,
+                x.CategoryId,
+                CategoryName = x.Category.Name,
+                x.PriorityId,
+                PriorityName = x.Priority.Name,
+                PriorityLevel = x.Priority.Level,
+                x.Priority.ResolutionTargetHours,
+                x.StatusId,
+                StatusName = x.Status.Name,
+                x.CreatedAt,
+                x.UpdatedAt,
+                x.ResolvedAt,
+                x.ClosedAt,
+                RequesterName = x.Requester.FullName,
+                RequesterEmail = x.Requester.Email,
+                DepartmentName = x.Requester.Department.Name
+            })
+            .FirstOrDefaultAsync();
+
+        if (t is null)
+        {
+            return null;
+        }
+
+        var assignments = await _db.TicketAssignments.AsNoTracking()
+            .Where(a => a.TicketId == ticketId)
+            .OrderBy(a => a.AssignedAt).ThenBy(a => a.AssignmentId)
+            .Select(a => new AssignmentHistoryItemViewModel
+            {
+                TechnicianId = a.TechnicianId,
+                TechnicianName = a.Technician.User.FullName,
+                AssignedByName = a.AssignedBy.FullName,
+                AssignedAt = a.AssignedAt,
+                UnassignedAt = a.UnassignedAt,
+                Note = a.Note
+            })
+            .ToListAsync();
+
+        var active = assignments.LastOrDefault(a => a.UnassignedAt == null);
+
+        // Technicians see unassigned New tickets and tickets they have worked on. Administrators see all.
+        // Anyone else gets "not found", exactly as if the ticket did not exist.
+        if (!isAdmin)
+        {
+            var visible = assignments.Any(a => a.TechnicianId == userId) ||
+                          (t.StatusId == TicketStatusIds.New && active is null);
+            if (!visible)
+            {
+                return null;
+            }
+        }
+
+        var timeline = await _db.TicketUpdates.AsNoTracking()
+            .Where(u => u.TicketId == ticketId)
+            .OrderBy(u => u.CreatedAt).ThenBy(u => u.UpdateId)
+            .Select(u => new StaffTimelineItemViewModel
+            {
+                UpdateType = u.UpdateType,
+                AuthorName = u.Author.FullName,
+                Message = u.Message,
+                OldStatus = u.OldStatus != null ? u.OldStatus.Name : null,
+                NewStatus = u.NewStatus != null ? u.NewStatus.Name : null,
+                CreatedAt = u.CreatedAt
+            })
+            .ToListAsync();
+
+        var open = TicketRules.IsOpenForWork(t.StatusId);
+        var assignedToMe = active is not null && active.TechnicianId == userId;
+        var canWork = open && active is not null && (isAdmin || assignedToMe);
+        var inWorkState = t.StatusId == TicketStatusIds.InProgress || t.StatusId == TicketStatusIds.WaitingForUser;
+
+        var canClaim = false;
+        if (t.StatusId == TicketStatusIds.New && active is null)
+        {
+            canClaim = await _db.TechnicianProfiles.AnyAsync(p => p.UserId == userId && p.IsAvailable);
+        }
+
+        return new StaffTicketDetailsViewModel
+        {
+            TicketId = t.TicketId,
+            Title = t.Title,
+            Description = t.Description,
+            CategoryId = t.CategoryId,
+            CategoryName = t.CategoryName,
+            PriorityId = t.PriorityId,
+            PriorityName = t.PriorityName,
+            PriorityLevel = t.PriorityLevel,
+            StatusId = t.StatusId,
+            StatusName = t.StatusName,
+            RequesterName = t.RequesterName,
+            RequesterEmail = t.RequesterEmail,
+            DepartmentName = t.DepartmentName,
+            CreatedAt = t.CreatedAt,
+            UpdatedAt = t.UpdatedAt,
+            ResolvedAt = t.ResolvedAt,
+            ClosedAt = t.ClosedAt,
+            ResolutionTargetHours = t.ResolutionTargetHours,
+            ActiveTechnicianName = active?.TechnicianName,
+            IsAssignedToMe = assignedToMe,
+
+            CanClaim = canClaim,
+            CanAssign = isAdmin && open,
+            CanWork = canWork,
+            CanResolve = canWork && inWorkState,
+            CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
+            CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
+            CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
+
+            Timeline = timeline,
+            Assignments = assignments,
+            Classify = new ClassifyViewModel { CategoryId = t.CategoryId, PriorityId = t.PriorityId }
+        };
+    }
+
+    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync()
+    {
+        var rows = await _db.TechnicianProfiles.AsNoTracking()
+            .Where(p => p.IsAvailable && p.User.IsActive)
+            .OrderBy(p => p.User.FullName)
+            .Select(p => new { p.UserId, p.User.FullName })
+            .ToListAsync();
+
+        return rows.Select(r => new SelectListItem(r.FullName, r.UserId.ToString())).ToList();
+    }
+
+    // ---------- Writing ----------
+
+    public async Task<ServiceResult> ClaimAsync(int userId, int ticketId)
+    {
+        var loaded = await LoadAsync(ticketId, userId, isAdmin: false);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        if (active is not null)
+        {
+            return ServiceResult.Fail("This ticket has already been taken.");
+        }
+
+        if (ticket.StatusId != TicketStatusIds.New)
+        {
+            return ServiceResult.Fail("Only new tickets can be claimed.");
+        }
+
+        if (!await _db.TechnicianProfiles.AnyAsync(p => p.UserId == userId && p.IsAvailable))
+        {
+            return ServiceResult.Fail("You need an active technician profile to claim tickets.");
+        }
+
+        var name = await GetUserNameAsync(userId);
+        var now = DateTime.UtcNow;
+
+        _db.TicketAssignments.Add(new TicketAssignment
+        {
+            TicketId = ticket.TicketId,
+            TechnicianId = userId,
+            AssignedById = userId,
+            AssignedAt = now,
+            Note = "Self-claimed from queue"
+        });
+
+        _db.TicketUpdates.Add(new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = userId,
+            UpdateType = TicketUpdateType.Assignment,
+            Message = $"Assigned to {name} (self-claimed). Work started.",
+            OldStatusId = TicketStatusIds.New,
+            NewStatusId = TicketStatusIds.InProgress,
+            CreatedAt = now
+        });
+
+        ticket.StatusId = TicketStatusIds.InProgress;
+        ticket.UpdatedAt = now;
+
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            // The unique index on ActiveTicketId rejects a second active assignment:
+            // another technician claimed the ticket a moment earlier.
+            return ServiceResult.Fail("Someone else just took this ticket.");
+        }
+
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> AssignAsync(int adminId, int ticketId, int technicianId, string? note)
+    {
+        var loaded = await LoadAsync(ticketId, adminId, isAdmin: true);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        if (!TicketRules.IsOpenForWork(ticket.StatusId))
+        {
+            return ServiceResult.Fail("Only open tickets can be assigned.");
+        }
+
+        var technicianName = await _db.TechnicianProfiles.AsNoTracking()
+            .Where(p => p.UserId == technicianId && p.IsAvailable && p.User.IsActive)
+            .Select(p => p.User.FullName)
+            .FirstOrDefaultAsync();
+
+        if (technicianName is null)
+        {
+            return ServiceResult.Fail("The selected technician is not available.");
+        }
+
+        if (active is not null && active.TechnicianId == technicianId)
+        {
+            return ServiceResult.Fail("This ticket is already assigned to that technician.");
+        }
+
+        var adminName = await GetUserNameAsync(adminId);
+        var now = DateTime.UtcNow;
+
+        // Closing the old assignment and opening the new one must both happen, or neither.
+        // They are saved separately so MySQL never sees two active rows at once.
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+
+        string message;
+        if (active is null)
+        {
+            message = $"Assigned to {technicianName} by {adminName}.";
+        }
+        else
+        {
+            var previousName = await GetUserNameAsync(active.TechnicianId);
+            message = $"Reassigned from {previousName} to {technicianName} by {adminName}.";
+            active.UnassignedAt = now;
+            await _db.SaveChangesAsync();
+        }
+
+        _db.TicketAssignments.Add(new TicketAssignment
+        {
+            TicketId = ticket.TicketId,
+            TechnicianId = technicianId,
+            AssignedById = adminId,
+            AssignedAt = now,
+            Note = string.IsNullOrWhiteSpace(note) ? null : note.Trim()
+        });
+
+        var update = new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = adminId,
+            UpdateType = TicketUpdateType.Assignment,
+            Message = message,
+            CreatedAt = now
+        };
+
+        // Assigning a brand-new ticket starts the work.
+        if (ticket.StatusId == TicketStatusIds.New)
+        {
+            update.OldStatusId = TicketStatusIds.New;
+            update.NewStatusId = TicketStatusIds.InProgress;
+            ticket.StatusId = TicketStatusIds.InProgress;
+        }
+
+        ticket.UpdatedAt = now;
+        _db.TicketUpdates.Add(update);
+
+        await _db.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> SetStatusAsync(int userId, bool isAdmin, int ticketId, int newStatusId)
+    {
+        var loaded = await LoadAsync(ticketId, userId, isAdmin);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        var error = CheckCanWork(ticket, active, userId, isAdmin);
+        if (error is not null)
+        {
+            return ServiceResult.Fail(error);
+        }
+
+        if (!TicketRules.IsAllowedStaffStatusChange(ticket.StatusId, newStatusId))
+        {
+            return ServiceResult.Fail("That status change is not allowed.");
+        }
+
+        var names = await _db.TicketStatuses.AsNoTracking()
+            .Where(s => s.StatusId == ticket.StatusId || s.StatusId == newStatusId)
+            .ToDictionaryAsync(s => s.StatusId, s => s.Name);
+
+        var now = DateTime.UtcNow;
+
+        _db.TicketUpdates.Add(new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = userId,
+            UpdateType = TicketUpdateType.StatusChange,
+            Message = $"Status changed from {names[ticket.StatusId]} to {names[newStatusId]}.",
+            OldStatusId = ticket.StatusId,
+            NewStatusId = newStatusId,
+            CreatedAt = now
+        });
+
+        ticket.StatusId = newStatusId;
+        ticket.UpdatedAt = now;
+
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> AddMessageAsync(
+        int userId, bool isAdmin, int ticketId, string message, bool isInternal)
+    {
+        var text = message?.Trim();
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return ServiceResult.Fail("Please enter a message.");
+        }
+
+        var loaded = await LoadAsync(ticketId, userId, isAdmin);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        var error = CheckCanWork(ticket, active, userId, isAdmin);
+        if (error is not null)
+        {
+            return ServiceResult.Fail(error);
+        }
+
+        var now = DateTime.UtcNow;
+
+        _db.TicketUpdates.Add(new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = userId,
+            UpdateType = isInternal ? TicketUpdateType.InternalNote : TicketUpdateType.Comment,
+            Message = text,
+            CreatedAt = now
+        });
+
+        ticket.UpdatedAt = now;
+
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> ResolveAsync(int userId, bool isAdmin, int ticketId, string notes)
+    {
+        var text = notes?.Trim();
+        if (string.IsNullOrWhiteSpace(text) || text.Length < 10)
+        {
+            return ServiceResult.Fail("Please describe how the problem was resolved (at least 10 characters).");
+        }
+
+        var loaded = await LoadAsync(ticketId, userId, isAdmin);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        var error = CheckCanWork(ticket, active, userId, isAdmin);
+        if (error is not null)
+        {
+            return ServiceResult.Fail(error);
+        }
+
+        if (ticket.StatusId != TicketStatusIds.InProgress && ticket.StatusId != TicketStatusIds.WaitingForUser)
+        {
+            return ServiceResult.Fail("Only tickets that are in progress can be resolved.");
+        }
+
+        var now = DateTime.UtcNow;
+
+        _db.TicketUpdates.Add(new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = userId,
+            UpdateType = TicketUpdateType.Resolution,
+            Message = text,
+            OldStatusId = ticket.StatusId,
+            NewStatusId = TicketStatusIds.Resolved,
+            CreatedAt = now
+        });
+
+        ticket.StatusId = TicketStatusIds.Resolved;
+        ticket.ResolvedAt = now;
+        ticket.UpdatedAt = now;
+
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> UpdateClassificationAsync(
+        int userId, bool isAdmin, int ticketId, int categoryId, int priorityId)
+    {
+        var loaded = await LoadAsync(ticketId, userId, isAdmin);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        var error = CheckCanWork(ticket, active, userId, isAdmin);
+        if (error is not null)
+        {
+            return ServiceResult.Fail(error);
+        }
+
+        var newCategory = await _db.TicketCategories.AsNoTracking()
+            .FirstOrDefaultAsync(c => c.CategoryId == categoryId && c.IsActive);
+        var newPriority = await _db.TicketPriorities.AsNoTracking()
+            .FirstOrDefaultAsync(p => p.PriorityId == priorityId);
+
+        if (newCategory is null || newPriority is null)
+        {
+            return ServiceResult.Fail("Please select a valid category and priority.");
+        }
+
+        var now = DateTime.UtcNow;
+        var changed = false;
+
+        if (ticket.CategoryId != categoryId)
+        {
+            var oldName = await _db.TicketCategories.AsNoTracking()
+                .Where(c => c.CategoryId == ticket.CategoryId).Select(c => c.Name).FirstAsync();
+
+            _db.TicketUpdates.Add(new TicketUpdate
+            {
+                TicketId = ticket.TicketId,
+                AuthorId = userId,
+                UpdateType = TicketUpdateType.CategoryChange,
+                Message = $"Category changed from {oldName} to {newCategory.Name}.",
+                CreatedAt = now
+            });
+            ticket.CategoryId = categoryId;
+            changed = true;
+        }
+
+        if (ticket.PriorityId != priorityId)
+        {
+            var oldName = await _db.TicketPriorities.AsNoTracking()
+                .Where(p => p.PriorityId == ticket.PriorityId).Select(p => p.Name).FirstAsync();
+
+            _db.TicketUpdates.Add(new TicketUpdate
+            {
+                TicketId = ticket.TicketId,
+                AuthorId = userId,
+                UpdateType = TicketUpdateType.PriorityChange,
+                Message = $"Priority changed from {oldName} to {newPriority.Name}.",
+                CreatedAt = now
+            });
+            ticket.PriorityId = priorityId;
+            changed = true;
+        }
+
+        if (!changed)
+        {
+            return ServiceResult.Fail("No changes to save.");
+        }
+
+        ticket.UpdatedAt = now;
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> CloseAsync(int adminId, int ticketId)
+    {
+        var loaded = await LoadAsync(ticketId, adminId, isAdmin: true);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, active) = loaded.Value;
+
+        if (ticket.StatusId != TicketStatusIds.Resolved)
+        {
+            return ServiceResult.Fail("Only resolved tickets can be closed.");
+        }
+
+        TicketLifecycle.Close(_db, ticket, active, adminId, "Closed by an administrator.");
+        await _db.SaveChangesAsync();
+
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    // ---------- Helpers ----------
+
+    // Loads the ticket (tracked) and its active assignment, but only if this user may see it.
+    private async Task<(SupportTicket Ticket, TicketAssignment? Active)?> LoadAsync(
+        int ticketId, int userId, bool isAdmin)
+    {
+        var ticket = await _db.SupportTickets.FirstOrDefaultAsync(t => t.TicketId == ticketId && !t.IsDeleted);
+        if (ticket is null)
+        {
+            return null;
+        }
+
+        var active = await _db.TicketAssignments
+            .FirstOrDefaultAsync(a => a.TicketId == ticketId && a.UnassignedAt == null);
+
+        if (!isAdmin)
+        {
+            var visible = await _db.TicketAssignments.AnyAsync(a => a.TicketId == ticketId && a.TechnicianId == userId)
+                          || (ticket.StatusId == TicketStatusIds.New && active is null);
+            if (!visible)
+            {
+                return null;
+            }
+        }
+
+        return (ticket, active);
+    }
+
+    // Working on a ticket requires: it is open, someone owns it, and that someone is you (or you are an admin).
+    private static string? CheckCanWork(SupportTicket ticket, TicketAssignment? active, int userId, bool isAdmin)
+    {
+        if (!TicketRules.IsOpenForWork(ticket.StatusId))
+        {
+            return "This ticket is no longer open for work.";
+        }
+
+        if (active is null)
+        {
+            return "Claim or assign this ticket first.";
+        }
+
+        if (!isAdmin && active.TechnicianId != userId)
+        {
+            return "This ticket is assigned to another technician.";
+        }
+
+        return null;
+    }
+
+    private Task<string> GetUserNameAsync(int userId) =>
+        _db.Users.AsNoTracking().Where(u => u.Id == userId).Select(u => u.FullName).FirstAsync();
+}

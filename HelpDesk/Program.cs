@@ -51,6 +51,8 @@ builder.Services.AddControllersWithViews();
 // Application services
 builder.Services.AddScoped<ITicketService, TicketService>();
 
+builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

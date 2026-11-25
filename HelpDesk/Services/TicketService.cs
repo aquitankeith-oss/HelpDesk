@@ -156,6 +156,7 @@ public class TicketService : ITicketService
             AssignedTechnicianName = ticket.TechnicianName,
             CanEdit = isEditable,
             CanComment = TicketRules.IsOpenForWork(ticket.StatusId),
+            CanRespondToResolution = ticket.StatusId == TicketStatusIds.Resolved,
             Timeline = timeline
         };
     }
@@ -338,6 +339,69 @@ public class TicketService : ITicketService
         _db.TicketUpdates.Add(update);
         await _db.SaveChangesAsync();
 
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> ConfirmResolutionAsync(int userId, int ticketId)
+    {
+        var ticket = await FindOwnTicketAsync(userId, ticketId);
+        if (ticket is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        if (ticket.StatusId != TicketStatusIds.Resolved)
+        {
+            return ServiceResult.Fail("Only resolved tickets can be confirmed.");
+        }
+
+        var active = await _db.TicketAssignments
+            .FirstOrDefaultAsync(a => a.TicketId == ticketId && a.UnassignedAt == null);
+
+        TicketLifecycle.Close(_db, ticket, active, userId, "Requester confirmed the problem is fixed.");
+        await _db.SaveChangesAsync();
+
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> ReopenAsync(int userId, int ticketId, string? reason)
+    {
+        var text = reason?.Trim();
+        if (string.IsNullOrWhiteSpace(text) || text.Length < 2 || text.Length > 2000)
+        {
+            return ServiceResult.Fail("Please tell us what is still wrong (2 to 2000 characters).");
+        }
+
+        var ticket = await FindOwnTicketAsync(userId, ticketId);
+        if (ticket is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        if (ticket.StatusId != TicketStatusIds.Resolved)
+        {
+            return ServiceResult.Fail("Only resolved tickets can be reopened.");
+        }
+
+        var now = DateTime.UtcNow;
+
+        // One timeline row carries both the explanation and the status change.
+        _db.TicketUpdates.Add(new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = userId,
+            UpdateType = TicketUpdateType.Comment,
+            Message = $"Ticket reopened by the requester: {text}",
+            OldStatusId = TicketStatusIds.Resolved,
+            NewStatusId = TicketStatusIds.InProgress,
+            CreatedAt = now
+        });
+
+        ticket.StatusId = TicketStatusIds.InProgress;
+        ticket.ResolvedAt = null;
+        ticket.UpdatedAt = now;
+
+        await _db.SaveChangesAsync();
         return ServiceResult.Ok(ticket.TicketId);
     }
 

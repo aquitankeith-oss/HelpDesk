@@ -45,6 +45,8 @@ public class TicketDetailsViewModel
     public bool CanEdit { get; set; }
     public bool CanComment { get; set; }
 
+    public bool CanRespondToResolution { get; set; }
+
     public IReadOnlyList<TimelineItemViewModel> Timeline { get; set; } = Array.Empty<TimelineItemViewModel>();
     public AddCommentViewModel NewComment { get; set; } = new();
 }

@@ -1,0 +1,168 @@
+﻿using System.Security.Claims;
+using HelpDesk.Models;
+using HelpDesk.Services;
+using HelpDesk.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace HelpDesk.Controllers;
+
+[Authorize(Roles = RoleNames.Technician + "," + RoleNames.Administrator)]
+public class StaffController : Controller
+{
+    private readonly IStaffTicketService _staff;
+    private readonly ITicketService _tickets;
+
+    public StaffController(IStaffTicketService staff, ITicketService tickets)
+    {
+        _staff = staff;
+        _tickets = tickets;
+    }
+
+    // The user ID and admin flag always come from the login cookie, never from the request.
+    private int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    private bool IsAdmin => User.IsInRole(RoleNames.Administrator);
+    private bool IsAjaxRequest() => Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
+    // ---------- Lists (AJAX search and filters, same pattern as My Tickets) ----------
+
+    [HttpGet]
+    public async Task<IActionResult> Index([FromQuery] StaffTicketFilter filter)
+    {
+        if (!ModelState.IsValid)
+        {
+            filter = new StaffTicketFilter();
+            ModelState.Clear();
+        }
+
+        var (items, total) = await _staff.GetTicketsAsync(CurrentUserId, IsAdmin, filter);
+        var counts = await _staff.GetCountsAsync(CurrentUserId);
+
+        var model = new StaffTicketListViewModel
+        {
+            Filter = filter,
+            Tickets = items,
+            TotalCount = total,
+            QueueCount = counts.Queue,
+            MineCount = counts.Mine,
+            IsAdmin = IsAdmin,
+            Statuses = await _tickets.GetStatusOptionsAsync(),
+            Categories = await _tickets.GetCategoryOptionsAsync(),
+            Priorities = await _tickets.GetPriorityOptionsAsync()
+        };
+
+        return IsAjaxRequest() ? PartialView("_StaffTicketList", model) : View(model);
+    }
+
+    // ---------- Details ----------
+
+    [HttpGet]
+    public async Task<IActionResult> Details(int id)
+    {
+        var model = await _staff.GetDetailsAsync(CurrentUserId, IsAdmin, id);
+        if (model is null)
+        {
+            return NotFound();
+        }
+
+        model.Categories = await _tickets.GetCategoryOptionsAsync();
+        model.Priorities = await _tickets.GetPriorityOptionsAsync();
+
+        if (model.CanAssign)
+        {
+            model.Technicians = await _staff.GetTechnicianOptionsAsync();
+        }
+
+        return View(model);
+    }
+
+    // ---------- Actions (every one is POST, anti-forgery protected, then redirects back) ----------
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Claim(int id) =>
+        Finish(id, await _staff.ClaimAsync(CurrentUserId, id), "You claimed this ticket. Work has started.");
+
+    [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = RoleNames.Administrator)]
+    public async Task<IActionResult> Assign(int id, [Bind(Prefix = "Assign")] AssignViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return Rejected(id);
+        }
+
+        var result = await _staff.AssignAsync(CurrentUserId, id, model.TechnicianId, model.Note);
+        return Finish(id, result, "The ticket was assigned.");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetStatus(int id, int newStatusId) =>
+        Finish(id, await _staff.SetStatusAsync(CurrentUserId, IsAdmin, id, newStatusId), "Status updated.");
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddMessage(int id, [Bind(Prefix = "NewMessage")] StaffMessageViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return Rejected(id);
+        }
+
+        var result = await _staff.AddMessageAsync(CurrentUserId, IsAdmin, id, model.Message, model.IsInternal);
+        return Finish(id, result, model.IsInternal ? "Internal note added." : "Your message was added.");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Resolve(int id, [Bind(Prefix = "Resolve")] ResolveViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return Rejected(id);
+        }
+
+        var result = await _staff.ResolveAsync(CurrentUserId, IsAdmin, id, model.Message);
+        return Finish(id, result, "The ticket was marked as resolved. The requester will be asked to confirm.");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Classify(int id, [Bind(Prefix = "Classify")] ClassifyViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return Rejected(id);
+        }
+
+        var result = await _staff.UpdateClassificationAsync(CurrentUserId, IsAdmin, id, model.CategoryId, model.PriorityId);
+        return Finish(id, result, "Category and priority updated.");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = RoleNames.Administrator)]
+    public async Task<IActionResult> Close(int id) =>
+        Finish(id, await _staff.CloseAsync(CurrentUserId, id), "The ticket was closed.");
+
+    // ---------- Helpers ----------
+
+    private IActionResult Finish(int id, ServiceResult result, string successMessage)
+    {
+        if (result.Succeeded)
+        {
+            TempData["Success"] = successMessage;
+        }
+        else
+        {
+            TempData["Error"] = result.Error;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    private IActionResult Rejected(int id)
+    {
+        TempData["Error"] = ModelState.Values
+            .SelectMany(v => v.Errors)
+            .Select(e => e.ErrorMessage)
+            .FirstOrDefault(m => !string.IsNullOrWhiteSpace(m)) ?? "Please check the form and try again.";
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+}

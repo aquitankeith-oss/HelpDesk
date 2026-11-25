@@ -85,9 +85,28 @@
                         <button type="submit" class="btn btn-primary">Post comment</button>
                     </form>
                 }
-                else if (Model.StatusId == TicketStatusIds.Resolved)
+                else if (Model.CanRespondToResolution)
                 {
-                    <div class="alert alert-success mb-0">IT has marked this ticket as resolved.</div>
+                    <div class="alert alert-success">
+                        <strong>IT has marked this ticket as resolved.</strong>
+                        Please confirm that the problem is fixed, or tell us what is still wrong.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post">
+                                <button type="submit" class="btn btn-success w-100">Yes, it is fixed</button>
+                            </form>
+                        </div>
+                        <div class="col-md-7">
+                            <form asp-action="Reopen" asp-route-id="@Model.TicketId" method="post">
+                                <label for="reopen-message" class="form-label">What is still wrong?</label>
+                                <textarea id="reopen-message" name="message" class="form-control mb-2" rows="3"
+                                          required minlength="2" maxlength="2000"></textarea>
+                                <button type="submit" class="btn btn-outline-danger">Reopen ticket</button>
+                            </form>
+                        </div>
+                    </div>
                 }
                 else
                 {

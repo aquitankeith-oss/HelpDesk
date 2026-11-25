@@ -12,7 +12,8 @@ public interface ITicketService
     Task<ServiceResult> UpdateTicketAsync(int userId, EditTicketViewModel model);
     Task<ServiceResult> CancelTicketAsync(int userId, int ticketId);
     Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message);
-
+    Task<ServiceResult> ConfirmResolutionAsync(int userId, int ticketId);
+    Task<ServiceResult> ReopenAsync(int userId, int ticketId, string? reason);
     Task<List<SelectListItem>> GetCategoryOptionsAsync();
     Task<List<SelectListItem>> GetPriorityOptionsAsync();
     Task<List<SelectListItem>> GetStatusOptionsAsync();
