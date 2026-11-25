@@ -41,12 +41,58 @@ public static class DbSeeder
 
             foreach (var (email, fullName, departmentId, role) in DemoUsers)
             {
-                if (await userManager.FindByEmailAsync(email) is not null)
+                var user = await userManager.FindByEmailAsync(email);
+                if (user is not null)
                 {
-                    continue; // already seeded
+                    var userChanged = false;
+                    if (!user.IsActive)
+                    {
+                        user.IsActive = true;
+                        userChanged = true;
+                    }
+
+                    if (!user.EmailConfirmed)
+                    {
+                        user.EmailConfirmed = true;
+                        userChanged = true;
+                    }
+
+                    if (!await userManager.CheckPasswordAsync(user, DemoPassword))
+                    {
+                        var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
+                        var resetResult = await userManager.ResetPasswordAsync(user, resetToken, DemoPassword);
+                        if (!resetResult.Succeeded)
+                        {
+                            logger.LogWarning("Could not reset demo user password for {Email}: {Errors}",
+                                email, string.Join("; ", resetResult.Errors.Select(e => e.Description)));
+                            continue;
+                        }
+                    }
+
+                    if (user.AccessFailedCount != 0)
+                    {
+                        await userManager.ResetAccessFailedCountAsync(user);
+                    }
+
+                    if (user.LockoutEnd is not null)
+                    {
+                        await userManager.SetLockoutEndDateAsync(user, null);
+                    }
+
+                    if (userChanged)
+                    {
+                        await userManager.UpdateAsync(user);
+                    }
+
+                    if (!await userManager.IsInRoleAsync(user, role))
+                    {
+                        await userManager.AddToRoleAsync(user, role);
+                    }
+
+                    continue;
                 }
 
-                var user = new ApplicationUser
+                user = new ApplicationUser
                 {
                     UserName = email,
                     Email = email,

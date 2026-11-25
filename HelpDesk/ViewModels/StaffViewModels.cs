@@ -134,7 +134,8 @@ public class StaffTicketDetailsViewModel
     public bool CanSetWaiting { get; set; }
     public bool CanResume { get; set; }
     public bool CanClose { get; set; }
-    public bool HasAnyAction => CanClaim || CanAssign || CanWork || CanClose;
+    public bool CanDelete { get; set; }
+    public bool HasAnyAction => CanClaim || CanAssign || CanWork || CanClose || CanDelete;
 
     public IReadOnlyList<StaffTimelineItemViewModel> Timeline { get; set; } = Array.Empty<StaffTimelineItemViewModel>();
     public IReadOnlyList<AssignmentHistoryItemViewModel> Assignments { get; set; } = Array.Empty<AssignmentHistoryItemViewModel>();

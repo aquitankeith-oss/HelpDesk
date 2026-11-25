@@ -1,0 +1,86 @@
+﻿using HelpDesk.Models;
+using HelpDesk.Services;
+using HelpDesk.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace HelpDesk.Controllers;
+
+[Authorize(Roles = RoleNames.Administrator)]
+public class AdminCategoriesController : Controller
+{
+    private readonly ICategoryService _categories;
+
+    public AdminCategoriesController(ICategoryService categories)
+    {
+        _categories = categories;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Index() => View(await _categories.GetAllAsync());
+
+    [HttpGet]
+    public IActionResult Create() => View(new CategoryFormViewModel());
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(CategoryFormViewModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            var result = await _categories.CreateAsync(model);
+            if (result.Succeeded)
+            {
+                TempData["Success"] = $"Category \"{model.Name.Trim()}\" was created.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            ModelState.AddModelError(nameof(model.Name), result.Error!);
+        }
+
+        return View(model);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var model = await _categories.GetAsync(id);
+        return model is null ? NotFound() : View(model);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, CategoryFormViewModel model)
+    {
+        model.CategoryId = id;
+
+        if (ModelState.IsValid)
+        {
+            var result = await _categories.UpdateAsync(model);
+            if (result.Succeeded)
+            {
+                TempData["Success"] = "The category was updated.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            ModelState.AddModelError(string.Empty, result.Error!);
+        }
+
+        return View(model);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var result = await _categories.DeleteAsync(id);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = "The category was deleted.";
+        }
+        else
+        {
+            TempData["Error"] = result.Error;
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+}

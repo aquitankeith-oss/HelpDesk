@@ -237,6 +237,7 @@ public class StaffTicketService : IStaffTicketService
             CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
             CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
             CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
+            CanDelete = isAdmin,
 
             Timeline = timeline,
             Assignments = assignments,
@@ -634,6 +635,60 @@ public class StaffTicketService : IStaffTicketService
 
         return ServiceResult.Ok(ticket.TicketId);
     }
+
+    // Soft delete: the row stays in the database with who and when. Every list and detail query hides it.
+    public async Task<ServiceResult> DeleteTicketAsync(int adminId, int ticketId)
+    {
+        var loaded = await LoadAsync(ticketId, adminId, isAdmin: true);
+        if (loaded is null)
+        {
+            return ServiceResult.Fail("Ticket not found.");
+        }
+
+        var (ticket, _) = loaded.Value;
+        var now = DateTime.UtcNow;
+
+        ticket.IsDeleted = true;
+        ticket.DeletedAt = now;
+        ticket.DeletedById = adminId;
+        ticket.UpdatedAt = now;
+
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<ServiceResult> RestoreTicketAsync(int adminId, int ticketId)
+    {
+        var ticket = await _db.SupportTickets.FirstOrDefaultAsync(t => t.TicketId == ticketId && t.IsDeleted);
+        if (ticket is null)
+        {
+            return ServiceResult.Fail("Deleted ticket not found.");
+        }
+
+        ticket.IsDeleted = false;
+        ticket.DeletedAt = null;
+        ticket.DeletedById = null;
+        ticket.UpdatedAt = DateTime.UtcNow;
+
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    public async Task<IReadOnlyList<DeletedTicketItemViewModel>> GetDeletedTicketsAsync() =>
+        await _db.SupportTickets.AsNoTracking()
+            .Where(t => t.IsDeleted)
+            .OrderByDescending(t => t.DeletedAt)
+            .Take(100)
+            .Select(t => new DeletedTicketItemViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                RequesterName = t.Requester.FullName,
+                StatusName = t.Status.Name,
+                DeletedAt = t.DeletedAt,
+                DeletedByName = t.DeletedBy != null ? t.DeletedBy.FullName : null
+            })
+            .ToListAsync();
 
     // ---------- Helpers ----------
 

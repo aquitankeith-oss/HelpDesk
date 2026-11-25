@@ -1,0 +1,86 @@
+﻿using HelpDesk.Data;
+using HelpDesk.Models;
+using HelpDesk.ViewModels;
+using Microsoft.EntityFrameworkCore;
+
+namespace HelpDesk.Services;
+
+public class ContactService : IContactService
+{
+    private readonly ApplicationDbContext _db;
+
+    public ContactService(ApplicationDbContext db)
+    {
+        _db = db;
+    }
+
+    public async Task SubmitAsync(ContactViewModel model)
+    {
+        // Only the visible form fields are copied. IsRead and SubmittedAt are set here.
+        _db.ContactMessages.Add(new ContactMessage
+        {
+            Name = model.Name.Trim(),
+            Email = model.Email.Trim(),
+            Subject = model.Subject.Trim(),
+            Message = model.Message.Trim(),
+            SubmittedAt = DateTime.UtcNow,
+            IsRead = false
+        });
+
+        await _db.SaveChangesAsync();
+    }
+
+    public async Task<MessageListViewModel> GetMessagesAsync(bool unreadOnly, int page)
+    {
+        var query = _db.ContactMessages.AsNoTracking().AsQueryable();
+        if (unreadOnly)
+        {
+            query = query.Where(m => !m.IsRead);
+        }
+
+        var total = await query.CountAsync();
+        var pages = Math.Max(1, (int)Math.Ceiling(total / (double)MessageListViewModel.PageSize));
+        page = Math.Clamp(page, 1, pages);
+
+        var items = await query
+            .OrderByDescending(m => m.SubmittedAt)
+            .Skip((page - 1) * MessageListViewModel.PageSize)
+            .Take(MessageListViewModel.PageSize)
+            .ToListAsync();
+
+        return new MessageListViewModel
+        {
+            Messages = items,
+            UnreadOnly = unreadOnly,
+            Page = page,
+            TotalCount = total,
+            UnreadCount = await _db.ContactMessages.CountAsync(m => !m.IsRead)
+        };
+    }
+
+    public async Task<ServiceResult> SetReadAsync(int id, bool isRead)
+    {
+        var message = await _db.ContactMessages.FirstOrDefaultAsync(m => m.ContactMessageId == id);
+        if (message is null)
+        {
+            return ServiceResult.Fail("Message not found.");
+        }
+
+        message.IsRead = isRead;
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok(id);
+    }
+
+    public async Task<ServiceResult> DeleteAsync(int id)
+    {
+        var message = await _db.ContactMessages.FirstOrDefaultAsync(m => m.ContactMessageId == id);
+        if (message is null)
+        {
+            return ServiceResult.Fail("Message not found.");
+        }
+
+        _db.ContactMessages.Remove(message);
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok();
+    }
+}

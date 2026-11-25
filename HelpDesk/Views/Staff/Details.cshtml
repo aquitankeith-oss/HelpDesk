@@ -217,6 +217,14 @@
                         </button>
                     </form>
                 }
+
+                @if (Model.CanDelete)
+                {
+                    <form asp-action="Delete" asp-route-id="@Model.TicketId" method="post" class="mt-3 border-top pt-3">
+                        <button type="submit" class="btn btn-outline-danger w-100"
+                                onclick="return confirm('Delete this ticket? It will be hidden from everyone and can be restored by an administrator.');">Delete ticket</button>
+                    </form>
+                }
             </div>
         </div>
 

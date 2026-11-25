@@ -18,4 +18,8 @@ public interface IStaffTicketService
     Task<ServiceResult> ResolveAsync(int userId, bool isAdmin, int ticketId, string notes);
     Task<ServiceResult> UpdateClassificationAsync(int userId, bool isAdmin, int ticketId, int categoryId, int priorityId);
     Task<ServiceResult> CloseAsync(int adminId, int ticketId);
+    Task<ServiceResult> DeleteTicketAsync(int adminId, int ticketId);
+    Task<ServiceResult> RestoreTicketAsync(int adminId, int ticketId);
+    Task<IReadOnlyList<DeletedTicketItemViewModel>> GetDeletedTicketsAsync();
+
 }

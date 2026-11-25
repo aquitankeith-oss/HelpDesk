@@ -38,6 +38,25 @@
                                 <a class="nav-link text-dark" asp-controller="Staff" asp-action="Index">Ticket Queue</a>
                             </li>
                         }
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="About">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Contact" asp-action="Index">Contact</a>
+                        </li>
+                        @if (User.IsInRole(RoleNames.Administrator))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">Administration</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="AdminUsers" asp-action="Index">Users</a></li>
+                                    <li><a class="dropdown-item" asp-controller="AdminCategories" asp-action="Index">Categories</a></li>
+                                    <li><a class="dropdown-item" asp-controller="AdminMessages" asp-action="Index">Contact messages</a></li>
+                                    <li><a class="dropdown-item" asp-controller="AdminTickets" asp-action="Deleted">Deleted tickets</a></li>
+                                </ul>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

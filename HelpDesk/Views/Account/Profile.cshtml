@@ -1,0 +1,82 @@
+﻿@model ProfileViewModel
+
+@{
+    ViewData["Title"] = "My profile";
+}
+
+<h1 class="h3 mb-4">My profile</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header">Your details</div>
+            <div class="card-body">
+                <form asp-action="Profile" method="post" data-loading>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PhoneNumber" class="form-label"></label>
+                        <input asp-for="PhoneNumber" class="form-control" maxlength="30" autocomplete="tel" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" data-loading-text="Saving...">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Account</div>
+            <div class="card-body">
+                <dl class="mb-0">
+                    <dt>Email (your login name)</dt>
+                    <dd id="profile-email">@Model.Email</dd>
+
+                    <dt>Department</dt>
+                    <dd>@Model.DepartmentName</dd>
+
+                    <dt>Roles</dt>
+                    <dd>
+                        @foreach (var role in Model.Roles)
+                        {
+                            var css = role == RoleNames.Administrator ? "text-bg-danger"
+                                    : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
+                            <span class="badge @css">@role</span>
+                        }
+                    </dd>
+
+                    <dt>Member since</dt>
+                    <dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd>
+
+                    @if (Model.LastLoginAt is DateTime lastLogin)
+                    {
+                        <dt>Last login</dt>
+                        <dd><partial name="_LocalTime" model="lastLogin" /></dd>
+                    }
+                </dl>
+                <p class="text-muted small mt-3 mb-0">
+                    Your email, department, and roles are managed by an administrator.
+                </p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h6">Password</h2>
+                <a asp-action="ChangePassword" class="btn btn-outline-primary">Change password</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

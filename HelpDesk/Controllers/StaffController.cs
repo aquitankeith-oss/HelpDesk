@@ -140,6 +140,22 @@ public class StaffController : Controller
     public async Task<IActionResult> Close(int id) =>
         Finish(id, await _staff.CloseAsync(CurrentUserId, id), "The ticket was closed.");
 
+    [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = RoleNames.Administrator)]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var result = await _staff.DeleteTicketAsync(CurrentUserId, id);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = "The ticket was deleted. You can restore it under Administration, Deleted tickets.";
+            return RedirectToAction(nameof(Index), new { View = StaffListView.All });
+        }
+
+        TempData["Error"] = result.Error;
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
     // ---------- Helpers ----------
 
     private IActionResult Finish(int id, ServiceResult result, string successMessage)

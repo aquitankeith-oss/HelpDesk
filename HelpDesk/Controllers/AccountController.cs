@@ -149,7 +149,14 @@ public class AccountController : Controller
         if (result.Succeeded)
         {
             user.LastLoginAt = DateTime.UtcNow;
-            await _userManager.UpdateAsync(user);
+            try
+            {
+                await _userManager.UpdateAsync(user);
+            }
+            catch (DbUpdateException ex)
+            {
+                _logger.LogWarning(ex, "Could not update last login time for {Email}", user.Email);
+            }
 
             // Only follow return URLs that point back to this site (prevents open-redirect attacks).
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -182,6 +189,99 @@ public class AccountController : Controller
     [HttpGet, AllowAnonymous]
     public IActionResult AccessDenied() => View();
 
+    // ---------- Profile and password: any signed-in user, always their OWN account ----------
+
+    [HttpGet, Authorize]
+    public async Task<IActionResult> Profile()
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return Challenge();
+        }
+
+        var model = new ProfileViewModel { FullName = user.FullName, PhoneNumber = user.PhoneNumber };
+        await FillProfileDetailsAsync(user, model);
+        return View(model);
+    }
+
+    [HttpPost, Authorize, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Profile(ProfileViewModel model)
+    {
+        var user = await _userManager.GetUserAsync(User); // identified by the cookie, never by the form
+        if (user is null)
+        {
+            return Challenge();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await FillProfileDetailsAsync(user, model);
+            return View(model);
+        }
+
+        user.FullName = model.FullName.Trim();
+        user.PhoneNumber = string.IsNullOrWhiteSpace(model.PhoneNumber) ? null : model.PhoneNumber.Trim();
+
+        var result = await _userManager.UpdateAsync(user);
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            await FillProfileDetailsAsync(user, model);
+            return View(model);
+        }
+
+        TempData["Success"] = "Your profile was updated.";
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [HttpGet, Authorize]
+    public IActionResult ChangePassword() => View(new ChangePasswordViewModel());
+
+    [HttpPost, Authorize, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var user = await _userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return Challenge();
+        }
+
+        var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+            {
+                if (error.Code == "PasswordMismatch")
+                {
+                    ModelState.AddModelError(nameof(model.CurrentPassword), "The current password is incorrect.");
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            }
+
+            return View(model);
+        }
+
+        // Changing a password updates the security stamp, which would sign this user out.
+        // Refreshing the sign-in keeps them logged in on this device only.
+        await _signInManager.RefreshSignInAsync(user);
+
+        TempData["Success"] = "Your password was changed.";
+        return RedirectToAction(nameof(Profile));
+    }
+
     // ---------- Helpers ----------
 
     private async Task LoadDepartmentsAsync(RegisterViewModel model)
@@ -196,5 +296,17 @@ public class AccountController : Controller
         model.Departments = departments
             .Select(d => new SelectListItem(d.Name, d.DepartmentId.ToString()))
             .ToList();
+    }
+
+    private async Task FillProfileDetailsAsync(ApplicationUser user, ProfileViewModel model)
+    {
+        model.Email = user.Email ?? string.Empty;
+        model.DepartmentName = await _db.Departments.AsNoTracking()
+            .Where(d => d.DepartmentId == user.DepartmentId)
+            .Select(d => d.Name)
+            .FirstOrDefaultAsync() ?? string.Empty;
+        model.Roles = (await _userManager.GetRolesAsync(user)).OrderBy(r => r).ToList();
+        model.CreatedAt = user.CreatedAt;
+        model.LastLoginAt = user.LastLoginAt;
     }
 }

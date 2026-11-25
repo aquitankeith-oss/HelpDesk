@@ -1,0 +1,193 @@
+﻿using System.ComponentModel.DataAnnotations;
+using HelpDesk.Models;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace HelpDesk.ViewModels;
+
+// ---------- Users ----------
+
+public class UserListFilter
+{
+    public const int PageSize = 10;
+
+    [StringLength(100, ErrorMessage = "Search text cannot exceed {1} characters.")]
+    public string? Search { get; set; }
+
+    public string? Role { get; set; }
+
+    /// <summary>"active" or "inactive"; empty means both.</summary>
+    public string? Status { get; set; }
+
+    [Range(1, 100000, ErrorMessage = "Invalid page number.")]
+    public int Page { get; set; } = 1;
+}
+
+public class UserListItemViewModel
+{
+    public int Id { get; set; }
+    public string FullName { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string DepartmentName { get; set; } = string.Empty;
+    public List<string> Roles { get; set; } = new();
+    public bool IsActive { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? LastLoginAt { get; set; }
+}
+
+public class UserListViewModel
+{
+    public UserListFilter Filter { get; set; } = new();
+    public IReadOnlyList<UserListItemViewModel> Users { get; set; } = Array.Empty<UserListItemViewModel>();
+    public int TotalCount { get; set; }
+
+    public int TotalPages =>
+        Math.Max(1, (int)Math.Ceiling(TotalCount / (double)UserListFilter.PageSize));
+}
+
+public class CreateUserViewModel
+{
+    [Required(ErrorMessage = "Full name is required.")]
+    [StringLength(100, MinimumLength = 2, ErrorMessage = "{0} must be between {2} and {1} characters.")]
+    [Display(Name = "Full Name")]
+    public string FullName { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Email address is required.")]
+    [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+    [StringLength(150, ErrorMessage = "{0} cannot exceed {1} characters.")]
+    [Display(Name = "Email Address")]
+    public string Email { get; set; } = string.Empty;
+
+    [Range(1, int.MaxValue, ErrorMessage = "Please select a department.")]
+    [Display(Name = "Department")]
+    public int DepartmentId { get; set; }
+
+    [Required(ErrorMessage = "A temporary password is required.")]
+    [StringLength(100, MinimumLength = 8, ErrorMessage = "{0} must be at least {2} characters long.")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Temporary Password")]
+    public string Password { get; set; } = string.Empty;
+
+    [DataType(DataType.Password)]
+    [Display(Name = "Confirm Password")]
+    [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
+    public string ConfirmPassword { get; set; } = string.Empty;
+
+    [MinLength(1, ErrorMessage = "Select at least one role.")]
+    public List<string> SelectedRoles { get; set; } = new();
+
+    [StringLength(100, ErrorMessage = "{0} cannot exceed {1} characters.")]
+    [Display(Name = "Specialization (technicians only)")]
+    public string? Specialization { get; set; }
+
+    [BindNever, ValidateNever]
+    public IEnumerable<SelectListItem> Departments { get; set; } = new List<SelectListItem>();
+}
+
+public class EditUserViewModel
+{
+    public int Id { get; set; }
+
+    // Shown, not editable: the email is the login name. Carried in a hidden field only so the page can redisplay it.
+    public string Email { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Full name is required.")]
+    [StringLength(100, MinimumLength = 2, ErrorMessage = "{0} must be between {2} and {1} characters.")]
+    [Display(Name = "Full Name")]
+    public string FullName { get; set; } = string.Empty;
+
+    [Range(1, int.MaxValue, ErrorMessage = "Please select a department.")]
+    [Display(Name = "Department")]
+    public int DepartmentId { get; set; }
+
+    [Display(Name = "Account is active")]
+    public bool IsActive { get; set; } = true;
+
+    [MinLength(1, ErrorMessage = "Select at least one role.")]
+    public List<string> SelectedRoles { get; set; } = new();
+
+    [StringLength(100, ErrorMessage = "{0} cannot exceed {1} characters.")]
+    [Display(Name = "Specialization (technicians only)")]
+    public string? Specialization { get; set; }
+
+    [Display(Name = "Accepting tickets (technicians only)")]
+    public bool IsAvailable { get; set; } = true;
+
+    public bool IsSelf { get; set; }
+
+    [BindNever, ValidateNever]
+    public IEnumerable<SelectListItem> Departments { get; set; } = new List<SelectListItem>();
+}
+
+public class ResetPasswordViewModel
+{
+    public int UserId { get; set; }
+    public string FullName { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "A new password is required.")]
+    [StringLength(100, MinimumLength = 8, ErrorMessage = "{0} must be at least {2} characters long.")]
+    [DataType(DataType.Password)]
+    [Display(Name = "New Password")]
+    public string NewPassword { get; set; } = string.Empty;
+
+    [DataType(DataType.Password)]
+    [Display(Name = "Confirm Password")]
+    [Compare(nameof(NewPassword), ErrorMessage = "The passwords do not match.")]
+    public string ConfirmPassword { get; set; } = string.Empty;
+}
+
+// ---------- Categories ----------
+
+public class CategoryListItemViewModel
+{
+    public int CategoryId { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public bool IsActive { get; set; }
+    public int TicketCount { get; set; }
+}
+
+public class CategoryFormViewModel
+{
+    public int CategoryId { get; set; }
+
+    [Required(ErrorMessage = "Category name is required.")]
+    [StringLength(100, MinimumLength = 2, ErrorMessage = "{0} must be between {2} and {1} characters.")]
+    [Display(Name = "Name")]
+    public string Name { get; set; } = string.Empty;
+
+    [StringLength(255, ErrorMessage = "{0} cannot exceed {1} characters.")]
+    [DataType(DataType.MultilineText)]
+    [Display(Name = "Description")]
+    public string? Description { get; set; }
+
+    [Display(Name = "Active")]
+    public bool IsActive { get; set; } = true;
+}
+
+// ---------- Contact messages and deleted tickets ----------
+
+public class MessageListViewModel
+{
+    public const int PageSize = 10;
+
+    public IReadOnlyList<ContactMessage> Messages { get; set; } = Array.Empty<ContactMessage>();
+    public bool UnreadOnly { get; set; }
+    public int Page { get; set; } = 1;
+    public int TotalCount { get; set; }
+    public int UnreadCount { get; set; }
+
+    public int TotalPages => Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
+}
+
+public class DeletedTicketItemViewModel
+{
+    public int TicketId { get; set; }
+    public string TicketNumber => $"HD-{TicketId:D6}";
+    public string Title { get; set; } = string.Empty;
+    public string RequesterName { get; set; } = string.Empty;
+    public string StatusName { get; set; } = string.Empty;
+    public DateTime? DeletedAt { get; set; }
+    public string? DeletedByName { get; set; }
+}

@@ -41,7 +41,7 @@ public class AuthenticationTests : E2ETestBase
     [Test]
     public async Task AnonymousUser_IsRedirectedToLogin()
     {
-        await Page.GotoAsync($"{BaseUrl}/AccessCheck/Any");
+        await Page.GotoAsync($"{BaseUrl}/Tickets");
 
         await Expect(Page).ToHaveURLAsync(new Regex("Account/Login"));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Log in to the Help Desk" })).ToBeVisibleAsync();
@@ -52,7 +52,7 @@ public class AuthenticationTests : E2ETestBase
     public async Task Employee_CannotOpenAdminPage()
     {
         await LoginAndWaitAsync("emp1@helpdesk.local");
-        await Page.GotoAsync($"{BaseUrl}/AccessCheck/Admin");
+        await Page.GotoAsync($"{BaseUrl}/AdminUsers");
 
         await Expect(Page).ToHaveURLAsync(new Regex("AccessDenied"));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Access denied" })).ToBeVisibleAsync();
@@ -63,9 +63,9 @@ public class AuthenticationTests : E2ETestBase
     public async Task Administrator_CanOpenAdminPage()
     {
         await LoginAndWaitAsync("admin@helpdesk.local");
-        await Page.GotoAsync($"{BaseUrl}/AccessCheck/Admin");
+        await Page.GotoAsync($"{BaseUrl}/AdminUsers");
 
-        await Expect(Page.Locator("body")).ToContainTextAsync("Access granted (administrator): admin@helpdesk.local");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Users", Exact = true })).ToBeVisibleAsync();
     }
 
     // TC-AUTH-07. Form validation on the registration page

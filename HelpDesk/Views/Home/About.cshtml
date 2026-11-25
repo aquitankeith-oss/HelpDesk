@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "About";
+}
+
+<h1 class="h3 mb-4">About the IT Help Desk</h1>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">What this system does</h2>
+                <p>
+                    The IT Help Desk and Support Ticketing System gives employees one organized place to report
+                    computer, network, and account problems. The IT team receives every request in a queue, takes
+                    ownership, keeps the requester informed, and records how each problem was solved.
+                </p>
+                <p class="mb-0">
+                    Nothing gets lost: each ticket keeps a complete history of who worked on it, what was said,
+                    and every status change from submission to closure.
+                </p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">Who it is for</h2>
+                <ul class="mb-0">
+                    <li><strong>Employees</strong> submit tickets, follow their progress, reply to technicians, and confirm when a problem is fixed.</li>
+                    <li><strong>IT technicians</strong> work a shared queue, claim tickets, add public replies and private notes, and record resolutions.</li>
+                    <li><strong>Administrators</strong> manage users, roles, and categories, assign tickets, and oversee the whole help desk.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">How a ticket moves</h2>
+                <ol class="mb-0">
+                    <li>An employee submits a ticket (<span class="badge text-bg-primary">New</span>).</li>
+                    <li>A technician claims it, or an administrator assigns it (<span class="badge text-bg-info">In Progress</span>).</li>
+                    <li>If more information is needed, it waits for the requester (<span class="badge text-bg-warning">Waiting for User</span>).</li>
+                    <li>The technician records the fix (<span class="badge text-bg-success">Resolved</span>).</li>
+                    <li>The employee confirms it is fixed (<span class="badge text-bg-secondary">Closed</span>), or reopens it if the problem remains.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">Built with</h2>
+                <ul class="mb-0">
+                    <li>ASP.NET Core MVC</li>
+                    <li>Entity Framework Core</li>
+                    <li>MySQL</li>
+                    <li>ASP.NET Core Identity</li>
+                    <li>Bootstrap, jQuery, and AJAX</li>
+                    <li>NUnit and Playwright tests</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">About the project</h2>
+                <p class="mb-2">Developed as an academic web application project.</p>
+                <p class="mb-0 text-muted small">Developer: [Your name] &middot; [Course / Section] &middot; [School]</p>
+            </div>
+        </div>
+    </div>
+</div>

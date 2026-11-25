@@ -7,7 +7,8 @@
     {
         <li class="nav-item d-flex align-items-center">
             <span class="navbar-text me-3">
-                @User.Identity?.Name
+                <a asp-controller="Account" asp-action="Profile" class="text-dark text-decoration-none"
+                   title="My profile">@User.Identity?.Name</a>
                 @if (User.IsInRole(RoleNames.Administrator))
                 {
                     <span class="badge text-bg-danger">Administrator</span>

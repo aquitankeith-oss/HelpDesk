@@ -44,7 +44,19 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
     options.SlidingExpiration = true;
+
+    options.Cookie.Name = "HelpDesk.Auth";
+    options.Cookie.HttpOnly = true;                           // JavaScript cannot read it
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;                           // HTTPS-only outside development
+    options.Cookie.SameSite = SameSiteMode.Lax;               // not sent on cross-site form posts
 });
+
+// Check the login cookie against the database on every request, so deactivation and
+// role changes apply immediately.
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.Zero);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -52,6 +64,10 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ITicketService, TicketService>();
 
 builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
+
+builder.Services.AddScoped<IUserAdminService, UserAdminService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IContactService, ContactService>();
 
 var app = builder.Build();
 
@@ -80,6 +96,8 @@ app.MapControllerRoute(
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
     await DbSeeder.SeedDemoUsersAsync(scope.ServiceProvider);
 }
 
