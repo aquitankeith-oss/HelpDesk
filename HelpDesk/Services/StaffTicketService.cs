@@ -78,10 +78,17 @@ public class StaffTicketService : IStaffTicketService
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)StaffTicketFilter.PageSize));
         filter.Page = Math.Clamp(filter.Page, 1, pages);
 
-        // Work lists: most urgent first, oldest first within a priority. "All": newest first.
-        IOrderedQueryable<SupportTicket> ordered = filter.View == StaffListView.All
-            ? query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId)
-            : query.OrderBy(t => t.Priority.Level).ThenBy(t => t.CreatedAt);
+        // The sort choice is an enum, so only these fixed orderings are possible.
+        IOrderedQueryable<SupportTicket> ordered = filter.Sort switch
+        {
+            StaffSortOrder.Newest => query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId),
+            StaffSortOrder.Oldest => query.OrderBy(t => t.CreatedAt).ThenBy(t => t.TicketId),
+            StaffSortOrder.Updated => query.OrderByDescending(t => t.UpdatedAt ?? t.CreatedAt).ThenByDescending(t => t.TicketId),
+            StaffSortOrder.Priority => query.OrderBy(t => t.Priority.Level).ThenBy(t => t.CreatedAt),
+            _ => filter.View == StaffListView.All
+                ? query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId)
+                : query.OrderBy(t => t.Priority.Level).ThenBy(t => t.CreatedAt)
+        };
 
         var items = await ordered
             .Skip((filter.Page - 1) * StaffTicketFilter.PageSize)
@@ -122,6 +129,81 @@ public class StaffTicketService : IStaffTicketService
         return (queue, mine);
     }
 
+    public async Task<TechnicianDashboardViewModel> GetTechnicianDashboardAsync(int userId)
+    {
+        // Everything shown is scoped to tickets currently assigned to THIS technician.
+        var rows = await _db.SupportTickets.AsNoTracking()
+            .Where(t => !t.IsDeleted &&
+                        t.Assignments.Any(a => a.UnassignedAt == null && a.TechnicianId == userId))
+            .Select(t => new StaffDashboardTicketViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                RequesterName = t.Requester.FullName,
+                PriorityName = t.Priority.Name,
+                PriorityLevel = t.Priority.Level,
+                StatusId = t.StatusId,
+                StatusName = t.Status.Name,
+                CreatedAt = t.CreatedAt,
+                LastActivityAt = t.UpdatedAt ?? t.CreatedAt,
+                ResolutionTargetHours = t.Priority.ResolutionTargetHours
+            })
+            .ToListAsync();
+
+        var open = rows.Where(r => TicketRules.IsOpenForWork(r.StatusId)).ToList();
+
+        var queuePreview = await _db.SupportTickets.AsNoTracking()
+            .Where(t => !t.IsDeleted && t.StatusId == TicketStatusIds.New &&
+                        !t.Assignments.Any(a => a.UnassignedAt == null))
+            .OrderBy(t => t.Priority.Level).ThenBy(t => t.CreatedAt)
+            .Take(5)
+            .Select(t => new StaffDashboardTicketViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                RequesterName = t.Requester.FullName,
+                PriorityName = t.Priority.Name,
+                PriorityLevel = t.Priority.Level,
+                StatusId = t.StatusId,
+                StatusName = t.Status.Name,
+                CreatedAt = t.CreatedAt,
+                LastActivityAt = t.UpdatedAt ?? t.CreatedAt,
+                ResolutionTargetHours = t.Priority.ResolutionTargetHours
+            })
+            .ToListAsync();
+
+        var queueCount = (await GetCountsAsync(userId)).Queue;
+
+        var since = DateTime.UtcNow.AddDays(-30);
+        var resolvedByMe = await _db.TicketUpdates.AsNoTracking()
+            .Where(u => u.AuthorId == userId && u.UpdateType == TicketUpdateType.Resolution && u.CreatedAt >= since)
+            .Select(u => u.TicketId)
+            .Distinct()
+            .CountAsync();
+
+        var profile = await _db.TechnicianProfiles.AsNoTracking()
+            .Where(p => p.UserId == userId)
+            .Select(p => new { p.IsAvailable, p.User.FullName })
+            .FirstOrDefaultAsync();
+
+        return new TechnicianDashboardViewModel
+        {
+            FullName = profile?.FullName ?? string.Empty,
+            IsAvailable = profile?.IsAvailable ?? false,
+            QueueCount = queueCount,
+            AssignedCount = rows.Count,
+            InProgressCount = rows.Count(r => r.StatusId == TicketStatusIds.InProgress),
+            WaitingCount = rows.Count(r => r.StatusId == TicketStatusIds.WaitingForUser),
+            ResolvedAwaitingCount = rows.Count(r => r.StatusId == TicketStatusIds.Resolved),
+            HighPriorityCount = open.Count(r => r.PriorityLevel <= 2),
+            OverdueCount = open.Count(r => r.IsOverdue),
+            ResolvedByMeLast30Days = resolvedByMe,
+            PriorityTickets = open.OrderBy(r => r.PriorityLevel).ThenBy(r => r.CreatedAt).Take(5).ToList(),
+            RecentAssignments = rows.OrderByDescending(r => r.LastActivityAt).Take(5).ToList(),
+            QueuePreview = queuePreview
+        };
+    }
+
     public async Task<StaffTicketDetailsViewModel?> GetDetailsAsync(int userId, bool isAdmin, int ticketId)
     {
         var t = await _db.SupportTickets.AsNoTracking()
@@ -145,6 +227,7 @@ public class StaffTicketService : IStaffTicketService
                 x.ClosedAt,
                 RequesterName = x.Requester.FullName,
                 RequesterEmail = x.Requester.Email,
+                RequesterPhone = x.Requester.PhoneNumber,
                 DepartmentName = x.Requester.Department.Name
             })
             .FirstOrDefaultAsync();
@@ -192,7 +275,9 @@ public class StaffTicketService : IStaffTicketService
                 Message = u.Message,
                 OldStatus = u.OldStatus != null ? u.OldStatus.Name : null,
                 NewStatus = u.NewStatus != null ? u.NewStatus.Name : null,
-                CreatedAt = u.CreatedAt
+                CreatedAt = u.CreatedAt,
+                TroubleshootingSteps = u.ResolutionDetail != null ? u.ResolutionDetail.TroubleshootingSteps : null,
+                RootCause = u.ResolutionDetail != null ? u.ResolutionDetail.RootCause : null
             })
             .ToListAsync();
 
@@ -206,6 +291,10 @@ public class StaffTicketService : IStaffTicketService
         {
             canClaim = await _db.TechnicianProfiles.AnyAsync(p => p.UserId == userId && p.IsAvailable);
         }
+
+        var latestResolution = t.StatusId == TicketStatusIds.Resolved || t.StatusId == TicketStatusIds.Closed
+            ? timeline.LastOrDefault(i => i.UpdateType == TicketUpdateType.Resolution)
+            : null;
 
         return new StaffTicketDetailsViewModel
         {
@@ -221,6 +310,7 @@ public class StaffTicketService : IStaffTicketService
             StatusName = t.StatusName,
             RequesterName = t.RequesterName,
             RequesterEmail = t.RequesterEmail,
+            RequesterPhone = t.RequesterPhone,
             DepartmentName = t.DepartmentName,
             CreatedAt = t.CreatedAt,
             UpdatedAt = t.UpdatedAt,
@@ -241,6 +331,7 @@ public class StaffTicketService : IStaffTicketService
 
             Timeline = timeline,
             Assignments = assignments,
+            LatestResolution = latestResolution,
             Classify = new ClassifyViewModel { CategoryId = t.CategoryId, PriorityId = t.PriorityId }
         };
     }
@@ -408,8 +499,15 @@ public class StaffTicketService : IStaffTicketService
         return ServiceResult.Ok(ticket.TicketId);
     }
 
-    public async Task<ServiceResult> SetStatusAsync(int userId, bool isAdmin, int ticketId, int newStatusId)
+    public async Task<ServiceResult> SetStatusAsync(
+        int userId, bool isAdmin, int ticketId, int newStatusId, string? explanation)
     {
+        var note = explanation?.Trim();
+        if (note is { Length: > 1000 })
+        {
+            return ServiceResult.Fail("The explanation cannot exceed 1000 characters.");
+        }
+
         var loaded = await LoadAsync(ticketId, userId, isAdmin);
         if (loaded is null)
         {
@@ -434,13 +532,18 @@ public class StaffTicketService : IStaffTicketService
             .ToDictionaryAsync(s => s.StatusId, s => s.Name);
 
         var now = DateTime.UtcNow;
+        var message = $"Status changed from {names[ticket.StatusId]} to {names[newStatusId]}.";
+        if (!string.IsNullOrWhiteSpace(note))
+        {
+            message += $" {note}";
+        }
 
         _db.TicketUpdates.Add(new TicketUpdate
         {
             TicketId = ticket.TicketId,
             AuthorId = userId,
             UpdateType = TicketUpdateType.StatusChange,
-            Message = $"Status changed from {names[ticket.StatusId]} to {names[newStatusId]}.",
+            Message = message,
             OldStatusId = ticket.StatusId,
             NewStatusId = newStatusId,
             CreatedAt = now
@@ -454,7 +557,7 @@ public class StaffTicketService : IStaffTicketService
     }
 
     public async Task<ServiceResult> AddMessageAsync(
-        int userId, bool isAdmin, int ticketId, string message, bool isInternal)
+        int userId, bool isAdmin, int ticketId, string message, StaffMessageKind kind)
     {
         var text = message?.Trim();
         if (string.IsNullOrWhiteSpace(text))
@@ -476,14 +579,22 @@ public class StaffTicketService : IStaffTicketService
             return ServiceResult.Fail(error);
         }
 
+        // Troubleshooting notes and diagnostic findings are internal notes with a label.
+        var (type, labelled) = kind switch
+        {
+            StaffMessageKind.Troubleshooting => (TicketUpdateType.InternalNote, $"Troubleshooting note: {text}"),
+            StaffMessageKind.Diagnostic => (TicketUpdateType.InternalNote, $"Diagnostic finding: {text}"),
+            _ => (TicketUpdateType.Comment, text)
+        };
+
         var now = DateTime.UtcNow;
 
         _db.TicketUpdates.Add(new TicketUpdate
         {
             TicketId = ticket.TicketId,
             AuthorId = userId,
-            UpdateType = isInternal ? TicketUpdateType.InternalNote : TicketUpdateType.Comment,
-            Message = text,
+            UpdateType = type,
+            Message = labelled,
             CreatedAt = now
         });
 
@@ -493,12 +604,25 @@ public class StaffTicketService : IStaffTicketService
         return ServiceResult.Ok(ticket.TicketId);
     }
 
-    public async Task<ServiceResult> ResolveAsync(int userId, bool isAdmin, int ticketId, string notes)
+    public async Task<ServiceResult> ResolveAsync(int userId, bool isAdmin, int ticketId, ResolveViewModel model)
     {
-        var text = notes?.Trim();
-        if (string.IsNullOrWhiteSpace(text) || text.Length < 10)
+        var steps = model.TroubleshootingSteps?.Trim();
+        var description = model.Message?.Trim();
+        var rootCause = string.IsNullOrWhiteSpace(model.RootCause) ? null : model.RootCause.Trim();
+
+        if (string.IsNullOrWhiteSpace(steps) || steps.Length < 10)
+        {
+            return ServiceResult.Fail("Please record the troubleshooting steps you took (at least 10 characters).");
+        }
+
+        if (string.IsNullOrWhiteSpace(description) || description.Length < 10)
         {
             return ServiceResult.Fail("Please describe how the problem was resolved (at least 10 characters).");
+        }
+
+        if (rootCause is { Length: > 1000 })
+        {
+            return ServiceResult.Fail("The root cause cannot exceed 1000 characters.");
         }
 
         var loaded = await LoadAsync(ticketId, userId, isAdmin);
@@ -522,15 +646,22 @@ public class StaffTicketService : IStaffTicketService
 
         var now = DateTime.UtcNow;
 
+        // One Resolution timeline row plus its structured detail, saved together in a single save.
+        // Date and technician come from the update row (CreatedAt, AuthorId).
         _db.TicketUpdates.Add(new TicketUpdate
         {
             TicketId = ticket.TicketId,
             AuthorId = userId,
             UpdateType = TicketUpdateType.Resolution,
-            Message = text,
+            Message = description,
             OldStatusId = ticket.StatusId,
             NewStatusId = TicketStatusIds.Resolved,
-            CreatedAt = now
+            CreatedAt = now,
+            ResolutionDetail = new TicketResolution
+            {
+                TroubleshootingSteps = steps,
+                RootCause = rootCause
+            }
         });
 
         ticket.StatusId = TicketStatusIds.Resolved;

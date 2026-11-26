@@ -1,0 +1,110 @@
+﻿@model TechnicianDashboardViewModel
+
+@{
+    ViewData["Title"] = "Technician dashboard";
+
+    var cards = new[]
+    {
+        new StatCardViewModel
+        {
+            Id = "stat-queue", Label = "Open in queue", Value = Model.QueueCount, Style = "secondary",
+            Hint = "New tickets nobody has taken",
+            Url = Url.Action("Index", "Staff", new { View = StaffListView.Queue })
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-mine", Label = "Assigned to me", Value = Model.AssignedCount, Style = "primary",
+            Url = Url.Action("Index", "Staff", new { View = StaffListView.Mine })
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-inprogress", Label = "In progress", Value = Model.InProgressCount, Style = "info",
+            Hint = Model.WaitingCount > 0 ? $"{Model.WaitingCount} waiting for the requester" : null
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-resolved", Label = "Resolved", Value = Model.ResolvedAwaitingCount, Style = "success",
+            Hint = "Waiting for the requester to confirm"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-high", Label = "High priority", Value = Model.HighPriorityCount, Style = "warning",
+            Hint = "My open tickets, Critical or High"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-overdue", Label = "Overdue", Value = Model.OverdueCount, Style = "danger",
+            Hint = "Past the resolution target"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-resolved30", Label = "Resolved by me", Value = Model.ResolvedByMeLast30Days, Style = "success",
+            Hint = "Last 30 days"
+        }
+    };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-0" id="dashboard-title">Technician dashboard</h1>
+        <p class="text-muted mb-0">Welcome back, @Model.FullName.</p>
+    </div>
+    <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue"
+       class="btn btn-primary btn-lg">Open the ticket queue</a>
+</div>
+
+@if (!Model.IsAvailable)
+{
+    <div class="alert alert-warning" id="unavailable-notice">
+        You are marked as <strong>not accepting tickets</strong>, so you cannot claim from the queue.
+        Ask an administrator to change this.
+    </div>
+}
+
+<div class="row g-3 mb-4">
+    @foreach (var card in cards)
+    {
+        <div class="col-6 col-lg-3">
+            <partial name="_StatCard" model="card" />
+        </div>
+    }
+</div>
+
+<div class="card shadow-sm mb-4" id="priority-tickets">
+    <div class="card-header">Work on these first</div>
+    @if (!Model.PriorityTickets.Any())
+    {
+        <div class="card-body text-muted">You have no open tickets right now.</div>
+    }
+    else
+    {
+        <partial name="_StaffDashboardTable" model="Model.PriorityTickets" />
+    }
+</div>
+
+<div class="card shadow-sm mb-4" id="recent-assignments">
+    <div class="card-header">Recently updated assignments</div>
+    @if (!Model.RecentAssignments.Any())
+    {
+        <div class="card-body text-muted">Nothing is assigned to you yet.</div>
+    }
+    else
+    {
+        <partial name="_StaffDashboardTable" model="Model.RecentAssignments" />
+    }
+</div>
+
+<div class="card shadow-sm" id="queue-preview">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Next in the unassigned queue</span>
+        <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue" class="small">See the full queue</a>
+    </div>
+    @if (!Model.QueuePreview.Any())
+    {
+        <div class="card-body text-muted">The queue is empty. Every new ticket has been taken.</div>
+    }
+    else
+    {
+        <partial name="_StaffDashboardTable" model="Model.QueuePreview" />
+    }
+</div>

@@ -55,4 +55,5 @@ public class TicketUpdate
 
     [ForeignKey(nameof(NewStatusId))]
     public TicketStatus? NewStatus { get; set; }
+    public TicketResolution? ResolutionDetail { get; set; }
 }

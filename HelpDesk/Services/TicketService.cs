@@ -143,7 +143,10 @@ public class TicketService : ITicketService
                 Message = u.Message,
                 OldStatus = u.OldStatus != null ? u.OldStatus.Name : null,
                 NewStatus = u.NewStatus != null ? u.NewStatus.Name : null,
-                CreatedAt = u.CreatedAt
+                CreatedAt = u.CreatedAt,
+                RootCause = u.UpdateType == TicketUpdateType.Resolution && u.ResolutionDetail != null
+                    ? u.ResolutionDetail.RootCause
+                    : null
             })
             .ToListAsync();
 

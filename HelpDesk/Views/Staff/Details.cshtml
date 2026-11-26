@@ -14,8 +14,7 @@
 <div class="mb-3">
     <h1 class="h3 mb-1" id="ticket-title">@Model.Title</h1>
     <div class="text-muted">
-        <span id="ticket-number">@Model.TicketNumber</span> &middot; submitted by
-        <strong>@Model.RequesterName</strong> (@Model.DepartmentName) &middot;
+        <span id="ticket-number">@Model.TicketNumber</span> &middot; submitted
         <partial name="_LocalTime" model="Model.CreatedAt" />
     </div>
 </div>
@@ -26,6 +25,32 @@
             <div class="card-header">Description</div>
             <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
         </div>
+
+        @if (Model.LatestResolution is not null)
+        {
+            <div class="card border-success shadow-sm mb-4" id="resolution-record">
+                <div class="card-header bg-success-subtle">Resolution record</div>
+                <div class="card-body">
+                    <h2 class="h6">Resolution</h2>
+                    <div class="mb-3" style="white-space: pre-line;">@Model.LatestResolution.Message</div>
+
+                    <h2 class="h6">Troubleshooting steps</h2>
+                    <div class="mb-3" style="white-space: pre-line;">
+                        @(string.IsNullOrWhiteSpace(Model.LatestResolution.TroubleshootingSteps)
+                            ? "Not recorded (resolved before structured records existed)."
+                            : Model.LatestResolution.TroubleshootingSteps)
+                    </div>
+
+                    <h2 class="h6">Root cause</h2>
+                    <div class="mb-3">@(string.IsNullOrWhiteSpace(Model.LatestResolution.RootCause) ? "Not identified" : Model.LatestResolution.RootCause)</div>
+
+                    <div class="small text-muted">
+                        Resolved by <strong>@Model.LatestResolution.AuthorName</strong> &middot;
+                        <partial name="_LocalTime" model="Model.LatestResolution.CreatedAt" />
+                    </div>
+                </div>
+            </div>
+        }
 
         <div class="card shadow-sm">
             <div class="card-header">Activity</div>
@@ -43,7 +68,7 @@
                                 <strong>@item.AuthorName</strong>
                                 @if (item.IsInternal)
                                 {
-                                    <span class="badge text-bg-warning">Internal note</span>
+                                    <span class="badge text-bg-warning">Internal, hidden from requester</span>
                                 }
                                 else if (item.UpdateType == TicketUpdateType.Resolution)
                                 {
@@ -61,6 +86,18 @@
                             {
                                 <div style="white-space: pre-line;">@item.Message</div>
                             }
+
+                            @if (item.UpdateType == TicketUpdateType.Resolution)
+                            {
+                                @if (!string.IsNullOrWhiteSpace(item.TroubleshootingSteps))
+                                {
+                                    <div class="small mt-1" style="white-space: pre-line;"><strong>Troubleshooting steps:</strong> @item.TroubleshootingSteps</div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.RootCause))
+                                {
+                                    <div class="small"><strong>Root cause:</strong> @item.RootCause</div>
+                                }
+                            }
                         </div>
                     }
                 </div>
@@ -70,13 +107,18 @@
                     <hr />
                     <form asp-action="AddMessage" asp-route-id="@Model.TicketId" method="post">
                         <div class="mb-2">
+                            <label asp-for="NewMessage.Kind" class="form-label"></label>
+                            <select asp-for="NewMessage.Kind" class="form-select">
+                                <option value="0">Comment to the requester (visible)</option>
+                                <option value="1">Troubleshooting note (internal)</option>
+                                <option value="2">Diagnostic finding (internal)</option>
+                            </select>
+                            <span asp-validation-for="NewMessage.Kind" class="text-danger"></span>
+                        </div>
+                        <div class="mb-2">
                             <label asp-for="NewMessage.Message" class="form-label"></label>
                             <textarea asp-for="NewMessage.Message" class="form-control" rows="3" maxlength="2000"></textarea>
                             <span asp-validation-for="NewMessage.Message" class="text-danger"></span>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input asp-for="NewMessage.IsInternal" class="form-check-input" />
-                            <label asp-for="NewMessage.IsInternal" class="form-check-label"></label>
                         </div>
                         <button type="submit" class="btn btn-primary">Post update</button>
                     </form>
@@ -100,7 +142,12 @@
                     <dd>@Model.CategoryName</dd>
 
                     <dt>Requester</dt>
-                    <dd>@Model.RequesterName<div class="small text-muted">@Model.RequesterEmail</div></dd>
+                    <dd id="requester-info">
+                        @Model.RequesterName
+                        <div class="small text-muted">@Model.DepartmentName</div>
+                        <div class="small"><a href="mailto:@Model.RequesterEmail">@Model.RequesterEmail</a></div>
+                        <div class="small">@(string.IsNullOrWhiteSpace(Model.RequesterPhone) ? "No phone number on file" : Model.RequesterPhone)</div>
+                    </dd>
 
                     <dt>Assigned to</dt>
                     <dd id="assigned-to">@(Model.ActiveTechnicianName ?? "Not yet assigned")</dd>
@@ -167,6 +214,11 @@
                 {
                     <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3">
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.WaitingForUser" />
+                        <div class="mb-2">
+                            <label for="explanation-waiting" class="form-label">What do you need from the requester? (optional)</label>
+                            <textarea id="explanation-waiting" name="explanation" class="form-control" rows="2" maxlength="1000"></textarea>
+                            <div class="form-text">The requester can see this.</div>
+                        </div>
                         <button type="submit" class="btn btn-outline-warning w-100">Mark as Waiting for User</button>
                     </form>
                 }
@@ -175,6 +227,10 @@
                 {
                     <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3">
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.InProgress" />
+                        <div class="mb-2">
+                            <label for="explanation-resume" class="form-label">Note about resuming (optional)</label>
+                            <textarea id="explanation-resume" name="explanation" class="form-control" rows="2" maxlength="1000"></textarea>
+                        </div>
                         <button type="submit" class="btn btn-outline-info w-100">Resume work (In Progress)</button>
                     </form>
                 }
@@ -199,9 +255,21 @@
                 @if (Model.CanResolve)
                 {
                     <form asp-action="Resolve" asp-route-id="@Model.TicketId" method="post">
+                        <h2 class="h6">Resolve this ticket</h2>
+                        <div class="mb-2">
+                            <label asp-for="Resolve.TroubleshootingSteps" class="form-label"></label>
+                            <textarea asp-for="Resolve.TroubleshootingSteps" class="form-control" rows="3" maxlength="2000"></textarea>
+                            <span asp-validation-for="Resolve.TroubleshootingSteps" class="text-danger"></span>
+                        </div>
+                        <div class="mb-2">
+                            <label asp-for="Resolve.RootCause" class="form-label"></label>
+                            <textarea asp-for="Resolve.RootCause" class="form-control" rows="2" maxlength="1000"></textarea>
+                            <span asp-validation-for="Resolve.RootCause" class="text-danger"></span>
+                        </div>
                         <div class="mb-2">
                             <label asp-for="Resolve.Message" class="form-label"></label>
                             <textarea asp-for="Resolve.Message" class="form-control" rows="3" maxlength="2000"></textarea>
+                            <div class="form-text">The requester sees the description and the root cause, not your troubleshooting steps.</div>
                             <span asp-validation-for="Resolve.Message" class="text-danger"></span>
                         </div>
                         <button type="submit" class="btn btn-success w-100">Resolve ticket</button>
@@ -210,11 +278,9 @@
 
                 @if (Model.CanClose)
                 {
-                    <form asp-action="Close" asp-route-id="@Model.TicketId" method="post">
+                    <form asp-action="Close" asp-route-id="@Model.TicketId" method="post" class="mt-3">
                         <button type="submit" class="btn btn-outline-dark w-100"
-                                onclick="return confirm('Close this ticket without waiting for the requester?');">
-                            Close ticket
-                        </button>
+                                onclick="return confirm('Close this ticket without waiting for the requester?');">Close ticket</button>
                     </form>
                 }
 

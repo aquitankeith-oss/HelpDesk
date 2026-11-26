@@ -15,11 +15,17 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        // Signed-in employees go straight to their dashboard.
-        if (User.Identity?.IsAuthenticated == true &&
-            !User.IsInRole(RoleNames.Technician) && !User.IsInRole(RoleNames.Administrator))
+        if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectToAction("Index", "Dashboard");
+            // Administrators keep the welcome page until their own dashboard is built.
+            if (User.IsInRole(RoleNames.Administrator))
+            {
+                return View();
+            }
+
+            return User.IsInRole(RoleNames.Technician)
+                ? RedirectToAction("Dashboard", "Staff")
+                : RedirectToAction("Index", "Dashboard");
         }
 
         return View();

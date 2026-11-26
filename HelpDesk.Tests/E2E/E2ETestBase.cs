@@ -77,14 +77,15 @@ public abstract class E2ETestBase : PageTest
         _extraContexts.Clear();
     }
 
+
     // Opens a separate, already logged-in browser window for another user.
-    protected async Task<IPage> OpenLoggedInPageAsync(string email)
+    protected async Task<IPage> OpenLoggedInPageAsync(string email, string password = DemoPassword)
     {
         var context = await Browser.NewContextAsync(new() { IgnoreHTTPSErrors = true });
         _extraContexts.Add(context);
 
         var page = await context.NewPageAsync();
-        await LoginAsync(page, email);
+        await LoginAsync(page, email, password);
         await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Log out" })).ToBeVisibleAsync();
         return page;
     }
@@ -139,9 +140,17 @@ public abstract class E2ETestBase : PageTest
     }
 
     // Resolves the ticket that the technician's page currently shows.
-    protected async Task ResolveTicketAsTechAsync(IPage tech, string notes)
+    // Resolves the ticket that the technician's page currently shows (steps, optional root cause, description).
+    protected async Task ResolveTicketAsTechAsync(
+        IPage tech, string description, string? rootCause = null, string? steps = null)
     {
-        await tech.GetByLabel("Resolution notes").FillAsync(notes);
+        await tech.GetByLabel("Troubleshooting steps taken")
+            .FillAsync(steps ?? "Checked the device, the logs, and the configuration.");
+        if (rootCause is not null)
+        {
+            await tech.GetByLabel("Root cause (if known)").FillAsync(rootCause);
+        }
+        await tech.GetByLabel("Resolution description").FillAsync(description);
         await tech.GetByRole(AriaRole.Button, new() { Name = "Resolve ticket" }).ClickAsync();
         await Expect(tech.Locator("#ticket-status")).ToHaveTextAsync("Resolved");
     }

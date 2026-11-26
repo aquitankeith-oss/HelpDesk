@@ -12,7 +12,16 @@ public enum StaffListView
     All = 2     // every ticket (administrators only)
 }
 
-/// <summary>Search, filters, tab, and page. Bound from the query string.</summary>
+public enum StaffSortOrder
+{
+    Default = 0,   // work lists: most urgent first. All tickets: newest first.
+    Newest = 1,
+    Oldest = 2,
+    Updated = 3,
+    Priority = 4
+}
+
+/// <summary>Search, filters, tab, sort, and page. Bound from the query string.</summary>
 public class StaffTicketFilter
 {
     public const int PageSize = 10;
@@ -25,6 +34,7 @@ public class StaffTicketFilter
     public int? PriorityId { get; set; }
 
     public StaffListView View { get; set; } = StaffListView.Queue;
+    public StaffSortOrder Sort { get; set; } = StaffSortOrder.Default;
 
     [Range(1, 100000, ErrorMessage = "Invalid page number.")]
     public int Page { get; set; } = 1;
@@ -83,6 +93,10 @@ public class StaffTimelineItemViewModel
     public string? NewStatus { get; set; }
     public DateTime CreatedAt { get; set; }
 
+    // Only filled for Resolution entries
+    public string? TroubleshootingSteps { get; set; }
+    public string? RootCause { get; set; }
+
     public bool IsInternal => UpdateType == TicketUpdateType.InternalNote;
 }
 
@@ -113,6 +127,7 @@ public class StaffTicketDetailsViewModel
 
     public string RequesterName { get; set; } = string.Empty;
     public string? RequesterEmail { get; set; }
+    public string? RequesterPhone { get; set; }
     public string DepartmentName { get; set; } = string.Empty;
 
     public DateTime CreatedAt { get; set; }
@@ -140,6 +155,9 @@ public class StaffTicketDetailsViewModel
     public IReadOnlyList<StaffTimelineItemViewModel> Timeline { get; set; } = Array.Empty<StaffTimelineItemViewModel>();
     public IReadOnlyList<AssignmentHistoryItemViewModel> Assignments { get; set; } = Array.Empty<AssignmentHistoryItemViewModel>();
 
+    /// <summary>The most recent resolution entry, shown as the resolution record once Resolved or Closed.</summary>
+    public StaffTimelineItemViewModel? LatestResolution { get; set; }
+
     // Forms
     public StaffMessageViewModel NewMessage { get; set; } = new();
     public ResolveViewModel Resolve { get; set; } = new();
@@ -152,6 +170,13 @@ public class StaffTicketDetailsViewModel
     public IEnumerable<SelectListItem> Technicians { get; set; } = new List<SelectListItem>();
 }
 
+public enum StaffMessageKind
+{
+    Comment = 0,          // visible to the requester
+    Troubleshooting = 1,  // internal
+    Diagnostic = 2        // internal
+}
+
 public class StaffMessageViewModel
 {
     [Required(ErrorMessage = "Please enter a message.")]
@@ -160,16 +185,28 @@ public class StaffMessageViewModel
     [Display(Name = "Message to add")]
     public string Message { get; set; } = string.Empty;
 
-    [Display(Name = "Internal note (hidden from the requester)")]
-    public bool IsInternal { get; set; }
+    [EnumDataType(typeof(StaffMessageKind), ErrorMessage = "Invalid entry type.")]
+    [Display(Name = "Entry type")]
+    public StaffMessageKind Kind { get; set; } = StaffMessageKind.Comment;
 }
 
 public class ResolveViewModel
 {
+    [Required(ErrorMessage = "Please record the troubleshooting steps you took.")]
+    [StringLength(2000, MinimumLength = 10, ErrorMessage = "{0} must be between {2} and {1} characters.")]
+    [DataType(DataType.MultilineText)]
+    [Display(Name = "Troubleshooting steps taken")]
+    public string TroubleshootingSteps { get; set; } = string.Empty;
+
+    [StringLength(1000, ErrorMessage = "{0} cannot exceed {1} characters.")]
+    [DataType(DataType.MultilineText)]
+    [Display(Name = "Root cause (if known)")]
+    public string? RootCause { get; set; }
+
     [Required(ErrorMessage = "Please describe how the problem was resolved.")]
     [StringLength(2000, MinimumLength = 10, ErrorMessage = "{0} must be between {2} and {1} characters.")]
     [DataType(DataType.MultilineText)]
-    [Display(Name = "Resolution notes")]
+    [Display(Name = "Resolution description")]
     public string Message { get; set; } = string.Empty;
 }
 

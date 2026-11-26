@@ -2,6 +2,15 @@
 
 @{
     ViewData["Title"] = "Ticket queue";
+
+    var sortOptions = new (string Value, string Label)[]
+    {
+        ("Default", "Default order"),
+        ("Newest", "Newest first"),
+        ("Oldest", "Oldest first"),
+        ("Updated", "Recently updated"),
+        ("Priority", "Priority (most urgent first)")
+    };
 }
 
 <h1 class="h3 mb-3">Ticket queue</h1>
@@ -71,8 +80,18 @@
             </select>
         </div>
 
-        <div class="col-6 col-lg-2 d-flex gap-2">
-            <button type="submit" class="btn btn-primary flex-grow-1">Search</button>
+        <div class="col-6 col-lg-2">
+            <label for="Sort" class="form-label">Sort by</label>
+            <select id="Sort" name="Sort" class="form-select">
+                @foreach (var option in sortOptions)
+                {
+                    <option value="@option.Value" selected="@(option.Value == Model.Filter.Sort.ToString())">@option.Label</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Search</button>
             <button type="button" id="clear-filters" class="btn btn-outline-secondary">Clear</button>
         </div>
     </div>

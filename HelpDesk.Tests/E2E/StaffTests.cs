@@ -17,15 +17,17 @@ public class StaffTests : E2ETestBase
         return tech;
     }
 
-    private static async Task ResolveAsync(IPage tech, string notes)
-    {
-        await tech.GetByLabel("Resolution notes").FillAsync(notes);
-        await tech.GetByRole(AriaRole.Button, new() { Name = "Resolve ticket" }).ClickAsync();
-        await Expect_StatusAsync(tech, "Resolved");
-    }
+    private Task ResolveAsync(IPage tech, string notes) => ResolveTicketAsTechAsync(tech, notes);
 
-    private static Task Expect_StatusAsync(IPage page, string status) =>
-        Microsoft.Playwright.Assertions.Expect(page.Locator("#ticket-status")).ToHaveTextAsync(status);
+    //private static async Task ResolveAsync(IPage tech, string notes)
+    //{
+    //    await tech.GetByLabel("Resolution notes").FillAsync(notes);
+    //    await tech.GetByRole(AriaRole.Button, new() { Name = "Resolve ticket" }).ClickAsync();
+    //    await Expect_StatusAsync(tech, "Resolved");
+    //}
+
+    //private static Task Expect_StatusAsync(IPage page, string status) =>
+    //    Microsoft.Playwright.Assertions.Expect(page.Locator("#ticket-status")).ToHaveTextAsync(status);
 
     // TC-STF-01: a new ticket appears in the technician's queue
     [Test]
@@ -55,7 +57,7 @@ public class StaffTests : E2ETestBase
         await Expect(tech.Locator("#assignment-history")).ToContainTextAsync("Current");
     }
 
-    // TC-STF-03: internal notes are visible to staff but hidden from the requester
+    // TC-STF-03: internal entries are visible to staff but hidden from the requester
     [Test]
     public async Task InternalNote_IsHiddenFromRequester()
     {
@@ -64,10 +66,11 @@ public class StaffTests : E2ETestBase
         var tech = await ClaimAsTechnicianAsync(id);
 
         var note = $"Secret diagnosis {Guid.NewGuid().ToString("N")[..8]}";
+        await tech.GetByLabel("Entry type").SelectOptionAsync(new SelectOptionValue { Label = "Diagnostic finding (internal)" });
         await tech.GetByLabel("Message to add").FillAsync(note);
-        await tech.GetByLabel("Internal note (hidden from the requester)").CheckAsync();
         await tech.GetByRole(AriaRole.Button, new() { Name = "Post update" }).ClickAsync();
         await Expect(tech.Locator("#timeline")).ToContainTextAsync(note);
+        await Expect(tech.Locator("#timeline")).ToContainTextAsync("Diagnostic finding:");
 
         await Page.GotoAsync($"{BaseUrl}/Tickets/Details/{id}");
         await Expect(Page.Locator("#ticket-status")).ToHaveTextAsync("In Progress");
@@ -86,6 +89,7 @@ public class StaffTests : E2ETestBase
 
         await Expect(tech.GetByText("Please describe how the problem was resolved.")).ToBeVisibleAsync();
         await Expect(tech.Locator("#ticket-status")).ToHaveTextAsync("In Progress");
+        await Expect(tech.GetByText("Please record the troubleshooting steps you took.")).ToBeVisibleAsync();
     }
 
     // TC-STF-05: full lifecycle from submission to closure

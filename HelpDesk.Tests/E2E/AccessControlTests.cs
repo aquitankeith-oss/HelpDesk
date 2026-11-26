@@ -14,7 +14,9 @@ public class AccessControlTests : E2ETestBase
 
     private static readonly string[] AllUsers = { Employee, Technician, Administrator };
     private static readonly string[] StaffOnly = { Technician, Administrator };
-    private static readonly string[] AdminOnly = { Administrator };
+    private static readonly string[] AdminOnly = { Administrator }; 
+
+    private static readonly string[] TechnicianOnly = { Technician };
 
     // Every protected area and the roles that may open it
     private static readonly (string Path, string[] Allowed)[] Routes =

@@ -75,6 +75,7 @@ else
                        asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                        asp-route-PriorityId="@Model.Filter.PriorityId"
                        asp-route-Page="@(Model.Filter.Page - 1)">Previous</a>
+                       asp-route-Sort="@Model.Filter.Sort"
                 </li>
 
                 @for (var i = 1; i <= Model.TotalPages; i++)

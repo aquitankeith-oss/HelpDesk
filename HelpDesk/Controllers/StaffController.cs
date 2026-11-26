@@ -54,6 +54,12 @@ public class StaffController : Controller
         return IsAjaxRequest() ? PartialView("_StaffTicketList", model) : View(model);
     }
 
+    // ---------- Technician dashboard (technicians only) ----------
+
+    [HttpGet, Authorize(Roles = RoleNames.Technician)]
+    public async Task<IActionResult> Dashboard() =>
+        View(await _staff.GetTechnicianDashboardAsync(CurrentUserId));
+
     // ---------- Details ----------
 
     [HttpGet]
@@ -96,8 +102,9 @@ public class StaffController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> SetStatus(int id, int newStatusId) =>
-        Finish(id, await _staff.SetStatusAsync(CurrentUserId, IsAdmin, id, newStatusId), "Status updated.");
+    public async Task<IActionResult> SetStatus(int id, int newStatusId, string? explanation) =>
+        Finish(id, await _staff.SetStatusAsync(CurrentUserId, IsAdmin, id, newStatusId, explanation), "Status updated.");
+
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> AddMessage(int id, [Bind(Prefix = "NewMessage")] StaffMessageViewModel model)
@@ -107,8 +114,11 @@ public class StaffController : Controller
             return Rejected(id);
         }
 
-        var result = await _staff.AddMessageAsync(CurrentUserId, IsAdmin, id, model.Message, model.IsInternal);
-        return Finish(id, result, model.IsInternal ? "Internal note added." : "Your message was added.");
+        var result = await _staff.AddMessageAsync(CurrentUserId, IsAdmin, id, model.Message, model.Kind);
+        var success = model.Kind == StaffMessageKind.Comment
+            ? "Your message was added."
+            : "The internal entry was added. The requester cannot see it.";
+        return Finish(id, result, success);
     }
 
     [HttpPost, ValidateAntiForgeryToken]
@@ -119,7 +129,7 @@ public class StaffController : Controller
             return Rejected(id);
         }
 
-        var result = await _staff.ResolveAsync(CurrentUserId, IsAdmin, id, model.Message);
+        var result = await _staff.ResolveAsync(CurrentUserId, IsAdmin, id, model);
         return Finish(id, result, "The ticket was marked as resolved. The requester will be asked to confirm.");
     }
 

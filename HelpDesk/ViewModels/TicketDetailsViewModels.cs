@@ -13,6 +13,9 @@ public class TimelineItemViewModel
     public string? OldStatus { get; set; }
     public string? NewStatus { get; set; }
     public DateTime CreatedAt { get; set; }
+
+    /// <summary>Only filled for Resolution entries. The root cause is shared with the requester.</summary>
+    public string? RootCause { get; set; }
 }
 
 public class TicketDetailsViewModel

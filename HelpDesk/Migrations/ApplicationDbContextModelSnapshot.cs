@@ -607,6 +607,25 @@ namespace HelpDesk.Migrations
                         });
                 });
 
+            modelBuilder.Entity("HelpDesk.Models.TicketResolution", b =>
+                {
+                    b.Property<int>("UpdateId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RootCause")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("TroubleshootingSteps")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("text");
+
+                    b.HasKey("UpdateId");
+
+                    b.ToTable("TicketResolutions");
+                });
+
             modelBuilder.Entity("HelpDesk.Models.TicketStatus", b =>
                 {
                     b.Property<int>("StatusId")
@@ -947,6 +966,17 @@ namespace HelpDesk.Migrations
                     b.Navigation("Ticket");
                 });
 
+            modelBuilder.Entity("HelpDesk.Models.TicketResolution", b =>
+                {
+                    b.HasOne("HelpDesk.Models.TicketUpdate", "Update")
+                        .WithOne("ResolutionDetail")
+                        .HasForeignKey("HelpDesk.Models.TicketResolution", "UpdateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Update");
+                });
+
             modelBuilder.Entity("HelpDesk.Models.TicketUpdate", b =>
                 {
                     b.HasOne("HelpDesk.Models.ApplicationUser", "Author")
@@ -1074,6 +1104,11 @@ namespace HelpDesk.Migrations
             modelBuilder.Entity("HelpDesk.Models.TicketStatus", b =>
                 {
                     b.Navigation("Tickets");
+                });
+
+            modelBuilder.Entity("HelpDesk.Models.TicketUpdate", b =>
+                {
+                    b.Navigation("ResolutionDetail");
                 });
 #pragma warning restore 612, 618
         }

@@ -26,6 +26,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, Applicati
     public DbSet<TicketFeedback> TicketFeedbacks => Set<TicketFeedback>();
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
 
+    public DbSet<TicketResolution> TicketResolutions => Set<TicketResolution>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -146,6 +147,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, Applicati
 
         builder.Entity<TicketFeedback>().ToTable("TicketFeedback", t =>
             t.HasCheckConstraint("CK_Feedback_Rating", "`Rating` BETWEEN 1 AND 5"));
+
+        builder.Entity<TicketResolution>(b =>
+        {
+            b.HasOne(r => r.Update)
+                .WithOne(u => u.ResolutionDetail)
+                .HasForeignKey<TicketResolution>(r => r.UpdateId);
+        });
     }
 
     // EF defaults required relationships to CASCADE. Our history must never vanish,

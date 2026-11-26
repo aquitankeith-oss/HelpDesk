@@ -46,6 +46,7 @@ public class TicketListItemViewModel
 
     public string? TechnicianName { get; set; }
     public DateTime CreatedAt { get; set; }
+
     public int ResolutionTargetHours { get; set; }
 
     // The due date is calculated, never stored, so a priority change cannot leave it stale.

@@ -57,7 +57,7 @@ public class AdminTests : E2ETestBase
         await Expect(UserRow(admin, email)).ToContainTextAsync("Technician");
 
         var tech = await LoginPageAsAsync(email, TempPassword);
-        await Expect(tech.GetByRole(AriaRole.Link, new() { Name = "Ticket Queue" })).ToBeVisibleAsync();
+        await Expect(tech.GetByRole(AriaRole.Link, new() { Name = "Ticket Queue", Exact = true })).ToBeVisibleAsync();
         await tech.Context.CloseAsync();
     }
 
