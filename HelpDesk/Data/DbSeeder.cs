@@ -15,10 +15,10 @@ public static class DbSeeder
     // Department IDs match the seeded Departments: 1 IT Support, 2 HR, 3 Finance, 4 Sales
     private static readonly (string Email, string FullName, int DepartmentId, string Role)[] DemoUsers =
     {
-        ("admin@helpdesk.local", "Maria Santos",   1, RoleNames.Administrator),
-        ("tech1@helpdesk.local", "Juan dela Cruz", 1, RoleNames.Technician),
-        ("emp1@helpdesk.local",  "Liza Ramos",     3, RoleNames.Employee),
-        ("emp2@helpdesk.local",  "Carlo Mendoza",  2, RoleNames.Employee)
+        ("admin@helpdesk.com", "Maria Santos",   1, RoleNames.Administrator),
+        ("technician@helpdesk.com", "John Doe", 1, RoleNames.Technician),
+        ("employee@helpdesk.com", "Liza Ramos", 3, RoleNames.Employee),
+        ("emp2@helpdesk.local", "Carlo Mendoza", 2, RoleNames.Employee)
     };
 
     public static async Task SeedDemoUsersAsync(IServiceProvider services)

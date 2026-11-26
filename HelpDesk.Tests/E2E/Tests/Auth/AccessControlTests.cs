@@ -2,10 +2,11 @@
 using Microsoft.Playwright;
 using NUnit.Framework;
 
-namespace HelpDesk.Tests.E2E;
+namespace HelpDesk.Tests.E2E.Tests.Auth;
 
 [TestFixture]
-public class AccessControlTests : E2ETestBase
+[Category("auth")]
+public class AccessControlTests  : BaseTest
 {
     private const string Anonymous = "anonymous";
     private const string Employee = "employee";
@@ -36,9 +37,9 @@ public class AccessControlTests : E2ETestBase
 
     private static string EmailFor(string who) => who switch
     {
-        Employee => "emp1@helpdesk.local",
-        Technician => "tech1@helpdesk.local",
-        Administrator => "admin@helpdesk.local",
+        Employee => TestConfig.EmployeeEmail,
+        Technician => TestConfig.TechnicianEmail,
+        Administrator => TestConfig.AdminEmail,
         _ => throw new ArgumentOutOfRangeException(nameof(who))
     };
 
@@ -64,7 +65,7 @@ public class AccessControlTests : E2ETestBase
             await LoginAndWaitAsync(EmailFor(who));
         }
 
-        var response = await Page.GotoAsync($"{BaseUrl}{path}");
+        var response = await Page.GotoAsync($"{TestConfig.BaseUrl}{path}");
 
         switch (expected)
         {
@@ -81,91 +82,73 @@ public class AccessControlTests : E2ETestBase
         }
     }
 
-    // TC-AUTHZ-02: a forged POST without an anti-forgery token is rejected and changes nothing
     [Test]
+    [Description("TC-AUTHZ-02: a forged POST without an anti-forgery token is rejected and changes nothing")]
     public async Task Post_WithoutAntiForgeryToken_IsRejected()
     {
-        await LoginAndWaitAsync("emp1@helpdesk.local");
+        await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await SubmitTicketAsync(Page, UniqueTitle("Csrf"));
 
         var response = await Page.Context.APIRequest.PostAsync(
-            $"{BaseUrl}/Tickets/Cancel/{id}", new() { IgnoreHTTPSErrors = true });
+            $"{TestConfig.BaseUrl}/Tickets/Cancel/{id}", new() { IgnoreHTTPSErrors = true });
 
         Assert.That(response.Status, Is.EqualTo(400));
 
-        await Page.GotoAsync($"{BaseUrl}/Tickets/Details/{id}");
-        await Expect(Page.Locator("#ticket-status")).ToHaveTextAsync("New");
+        await TicketDetailsPage.NavigateAsync(id);
+        await Expect(TicketDetailsPage.Status).ToHaveTextAsync("New");
     }
 
-    // TC-AUTHZ-03: extra posted fields cannot turn a self-registered user into an administrator
     [Test]
+    [Description("TC-AUTHZ-03: extra posted fields cannot turn a self-registered user into an administrator")]
     public async Task Registration_CannotGrantPrivilegedRoles()
     {
-        var email = $"sneaky.{Guid.NewGuid().ToString("N")[..8]}@helpdesk.local";
+        var email = TestData.UniqueEmail("sneaky");
 
-        await Page.GotoAsync($"{BaseUrl}/Account/Register");
-        await Page.GetByLabel("Full Name").FillAsync("Sneaky Tester");
-        await Page.GetByLabel("Email Address").FillAsync(email);
-        await Page.GetByLabel("Department", new() { Exact = true })
-            .SelectOptionAsync(new SelectOptionValue { Label = "Sales" });
-        await Page.GetByLabel("Password", new() { Exact = true }).FillAsync("Reg@12345!");
-        await Page.GetByLabel("Confirm Password").FillAsync("Reg@12345!");
+        await RegisterPage.NavigateAsync();
+        await RegisterPage.FillAsync("Sneaky Tester", email, "Sales",
+            TestConfig.NewUserPassword, TestConfig.NewUserPassword);
 
         // Simulate an attacker adding role fields the form does not offer.
         await Page.EvaluateAsync(@"() => {
-            const form = document.querySelector('main form');
-            for (const name of ['SelectedRoles', 'Role', 'Roles', 'IsAdmin']) {
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = name;
-                input.value = name === 'IsAdmin' ? 'true' : 'Administrator';
-                form.appendChild(input);
-            }
-        }");
+        const form = document.querySelector('main form');
+        for (const name of ['SelectedRoles', 'Role', 'Roles', 'IsAdmin']) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = name;
+            input.value = name === 'IsAdmin' ? 'true' : 'Administrator';
+            form.appendChild(input);
+        }
+    }");
 
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Create account" }).ClickAsync();
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Log out" })).ToBeVisibleAsync();
+        await RegisterPage.SubmitAsync();
+        await Expect(RegisterPage.LogoutButton).ToBeVisibleAsync();
 
         await Expect(Page.Locator(".navbar .badge")).ToHaveTextAsync("Employee");
 
-        await Page.GotoAsync($"{BaseUrl}/AdminUsers");
+        await new AdminUsersPage(Page).NavigateAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("AccessDenied"));
     }
 
-    // TC-AUTHZ-04: the login page never redirects to another website
     [Test]
+    [Description("TC-AUTHZ-04: the login page never redirects to another website")]
     public async Task Login_IgnoresExternalReturnUrl()
     {
-        var evil = Uri.EscapeDataString("https://evil.example.com/");
-        await Page.GotoAsync($"{BaseUrl}/Account/Login?returnUrl={evil}");
-        await Page.GetByLabel("Email Address", new() { Exact = true }).FillAsync("emp1@helpdesk.local");
-        await Page.GetByLabel("Password", new() { Exact = true }).FillAsync(DemoPassword);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in", Exact = true }).ClickAsync();
+        await LoginPage.NavigateAsync("https://evil.example.com/");
+        await LoginPage.LoginAsync(TestConfig.EmployeeEmail);
 
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Log out" })).ToBeVisibleAsync();
-        Assert.That(Page.Url, Does.StartWith(BaseUrl));
+        await Expect(LoginPage.LogoutButton).ToBeVisibleAsync();
+        Assert.That(Page.Url, Does.StartWith(TestConfig.BaseUrl));
     }
 
-    // TC-AUTHZ-05: login errors do not reveal whether an account exists
     [Test]
+    [Description("TC-AUTHZ-05: login errors do not reveal whether an account exists")]
     public async Task LoginError_IsIdenticalForUnknownEmailAndWrongPassword()
     {
-        var unknownEmail = await FailedLoginMessageAsync("nobody.here@helpdesk.local", "Wrong@12345");
-        var wrongPassword = await FailedLoginMessageAsync("emp1@helpdesk.local", "Wrong@12345");
+        var unknownEmail = await LoginPage.GetFailedLoginMessageAsync("nobody.here@helpdesk.local", "Wrong@12345");
+        var wrongPassword = await LoginPage.GetFailedLoginMessageAsync(TestConfig.EmployeeEmail, "Wrong@12345");
 
         Assert.That(unknownEmail, Is.Not.Empty);
         Assert.That(unknownEmail, Is.EqualTo(wrongPassword));
     }
 
-    private async Task<string> FailedLoginMessageAsync(string email, string password)
-    {
-        await Page.GotoAsync($"{BaseUrl}/Account/Login");
-        await Page.GetByLabel("Email Address", new() { Exact = true }).FillAsync(email);
-        await Page.GetByLabel("Password", new() { Exact = true }).FillAsync(password);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in", Exact = true }).ClickAsync();
-
-        var summary = Page.Locator(".validation-summary-errors");
-        await Expect(summary).ToBeVisibleAsync();
-        return (await summary.InnerTextAsync()).Trim();
-    }
 }
