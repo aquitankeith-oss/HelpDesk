@@ -50,6 +50,12 @@ public class AdminUsersPage : BasePage
         await Row(email).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
     }
 
+    public async Task OpenDetailsAsync(string email)
+    {
+        await NavigateAsync(email);
+        await Row(email).GetByRole(AriaRole.Link, new() { Name = "View", Exact = true }).ClickAsync();
+    }
+
     public Task SaveChangesAsync() =>
         Page.GetByRole(AriaRole.Button, new() { Name = "Save changes" }).ClickAsync();
 

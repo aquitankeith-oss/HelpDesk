@@ -69,6 +69,11 @@ builder.Services.AddScoped<IUserAdminService, UserAdminService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IContactService, ContactService>();
 
+builder.Services.AddScoped<IPriorityService, PriorityService>();
+builder.Services.AddScoped<ITechnicianAdminService, TechnicianAdminService>();
+builder.Services.AddScoped<IAdminReportService, AdminReportService>();
+builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

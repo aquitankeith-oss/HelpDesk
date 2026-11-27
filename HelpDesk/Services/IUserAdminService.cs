@@ -13,4 +13,6 @@ public interface IUserAdminService
     Task<ServiceResult> CreateAsync(CreateUserViewModel model);
     Task<ServiceResult> UpdateAsync(int adminId, EditUserViewModel model);
     Task<ServiceResult> ResetPasswordAsync(int userId, string newPassword);
+
+    Task<UserDetailsViewModel?> GetDetailsAsync(int userId);
 }

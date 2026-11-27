@@ -1,0 +1,158 @@
+﻿@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Administrator dashboard";
+
+    // Link into the all-tickets list (administrators only), optionally pre-filtered.
+    string AllTickets(int? statusId = null, int? priorityId = null) =>
+        Url.Action("Index", "Staff", new { View = StaffListView.All, StatusId = statusId, PriorityId = priorityId })!;
+
+    var peopleCards = new[]
+    {
+        new StatCardViewModel
+        {
+            Id = "stat-total-users", Label = "Total users", Value = Model.TotalUsers, Style = "primary",
+            Hint = $"{Model.ActiveUsers} active",
+            Url = Url.Action("Index", "AdminUsers"), LinkText = "Manage users"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-total-technicians", Label = "Technicians", Value = Model.TotalTechnicians, Style = "info",
+            Hint = $"{Model.ActiveTechnicians} active",
+            Url = Url.Action("Index", "AdminTechnicians"), LinkText = "View workloads"
+        }
+    };
+
+    var ticketCards = new[]
+    {
+        new StatCardViewModel
+        {
+            Id = "stat-total-tickets", Label = "Total tickets", Value = Model.TotalTickets, Style = "primary",
+            Hint = "Excludes deleted tickets", Url = AllTickets(), LinkText = "View all tickets"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-open-tickets", Label = "Open", Value = Model.OpenTickets, Style = "secondary",
+            Hint = "New, waiting to be picked up", Url = AllTickets(TicketStatusIds.New), LinkText = "View open tickets"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-inprogress-tickets", Label = "In progress", Value = Model.InProgressTickets, Style = "info",
+            Hint = "Includes waiting for user", Url = AllTickets(TicketStatusIds.InProgress), LinkText = "View in-progress tickets"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-resolved-tickets", Label = "Resolved", Value = Model.ResolvedTickets, Style = "success",
+            Hint = "Waiting for the requester to confirm", Url = AllTickets(TicketStatusIds.Resolved), LinkText = "View resolved tickets"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-critical-tickets", Label = "Critical", Value = Model.CriticalTickets, Style = "danger",
+            Hint = "Unresolved only", Url = AllTickets(null, PriorityIds.Critical), LinkText = "View critical tickets"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-high-tickets", Label = "High priority", Value = Model.HighTickets, Style = "warning",
+            Hint = "Unresolved only", Url = AllTickets(null, PriorityIds.High), LinkText = "View high-priority tickets"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-unassigned-tickets", Label = "Unassigned", Value = Model.UnassignedTickets, Style = "secondary",
+            Hint = "New with no technician",
+            Url = Url.Action("Index", "Staff", new { View = StaffListView.Queue }), LinkText = "Open the queue"
+        },
+        new StatCardViewModel
+        {
+            Id = "stat-overdue-tickets", Label = "Overdue", Value = Model.OverdueTickets, Style = "danger",
+            Hint = "Open and past the resolution target"
+        }
+    };
+
+    var statusChart = new BarChartViewModel { Id = "chart-status", Title = "Tickets by status", Rows = Model.ByStatus };
+    var priorityChart = new BarChartViewModel { Id = "chart-priority", Title = "Tickets by priority", Rows = Model.ByPriority };
+    var categoryChart = new BarChartViewModel { Id = "chart-category", Title = "Tickets by category", Rows = Model.ByCategory };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-0" id="admin-dashboard-title">Administrator dashboard</h1>
+        <p class="text-muted mb-0">System health at a glance.</p>
+    </div>
+    <a asp-controller="AdminReports" asp-action="Index" class="btn btn-outline-primary">View reports</a>
+</div>
+
+<h2 class="h6 text-uppercase text-muted">People</h2>
+<div class="row g-3 mb-4">
+    @foreach (var card in peopleCards)
+    {
+        <div class="col-6 col-lg-3">
+            <partial name="_StatCard" model="card" />
+        </div>
+    }
+</div>
+
+<h2 class="h6 text-uppercase text-muted">Tickets</h2>
+<div class="row g-3 mb-4">
+    @foreach (var card in ticketCards)
+    {
+        <div class="col-6 col-lg-3">
+            <partial name="_StatCard" model="card" />
+        </div>
+    }
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-4"><partial name="_BarChart" model="statusChart" /></div>
+    <div class="col-lg-4"><partial name="_BarChart" model="priorityChart" /></div>
+    <div class="col-lg-4"><partial name="_BarChart" model="categoryChart" /></div>
+</div>
+
+<div class="card shadow-sm" id="recent-activity">
+    <div class="card-header">Recent ticket activity</div>
+    @if (!Model.RecentActivity.Any())
+    {
+        <div class="card-body text-muted">No ticket activity yet.</div>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var a in Model.RecentActivity)
+            {
+                <li class="list-group-item">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <span>
+                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@a.TicketId">@a.TicketNumber</a>
+                            <span class="ms-1">@a.TicketTitle</span>
+                        </span>
+                        <span class="small text-muted text-nowrap"><partial name="_LocalTime" model="a.CreatedAt" /></span>
+                    </div>
+                    <div class="small">
+                        <span class="badge text-bg-light border">@ActivityLabel(a.UpdateType)</span>
+                        @a.AuthorName
+                        @if (!string.IsNullOrWhiteSpace(a.Message))
+                        {
+                            <span class="text-muted">: @Truncate(a.Message, 140)</span>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@functions {
+    private static string ActivityLabel(TicketUpdateType type) => type switch
+    {
+        TicketUpdateType.Comment => "Comment",
+        TicketUpdateType.InternalNote => "Internal note",
+        TicketUpdateType.StatusChange => "Status change",
+        TicketUpdateType.PriorityChange => "Priority change",
+        TicketUpdateType.CategoryChange => "Category change",
+        TicketUpdateType.Assignment => "Assignment",
+        TicketUpdateType.Resolution => "Resolution",
+        _ => "Update"
+    };
+
+    private static string Truncate(string? text, int max) =>
+        string.IsNullOrEmpty(text) || text.Length <= max ? text ?? string.Empty : text[..max].TrimEnd() + "...";
+}

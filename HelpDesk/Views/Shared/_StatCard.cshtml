@@ -10,7 +10,7 @@
         }
         @if (!string.IsNullOrWhiteSpace(Model.Url))
         {
-            <a href="@Model.Url" class="stretched-link small">View tickets</a>
+            <a href="@Model.Url" class="stretched-link small">@Model.LinkText</a>
         }
     </div>
 </div>

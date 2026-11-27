@@ -1,0 +1,168 @@
+﻿@model AdminReportViewModel
+
+@{
+    ViewData["Title"] = "Reports";
+
+    var categoryChart = new BarChartViewModel { Id = "report-category", Title = "Tickets created, by category", Rows = Model.ByCategory, EmptyText = "No tickets were created in this range." };
+    var priorityChart = new BarChartViewModel { Id = "report-priority", Title = "Tickets created, by priority", Rows = Model.ByPriority, EmptyText = "No tickets were created in this range." };
+    var statusChart = new BarChartViewModel { Id = "report-status", Title = "Tickets created, by current status", Rows = Model.ByStatus, EmptyText = "No tickets were created in this range." };
+    var resolvedChart = new BarChartViewModel
+    {
+        Id = "report-resolved",
+        Title = $"Tickets resolved, {Model.ResolvedBucketLabel}",
+        Rows = Model.ResolvedOverTime,
+        EmptyText = "No tickets were resolved in this range."
+    };
+
+    var createdCard = new StatCardViewModel { Id = "report-created", Label = "Tickets created", Value = Model.TicketsCreated, Style = "primary" };
+    var resolvedCard = new StatCardViewModel { Id = "report-resolved-count", Label = "Tickets resolved", Value = Model.TicketsResolved, Style = "success" };
+}
+
+<h1 class="h3 mb-3">Reports</h1>
+
+<form asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-6 col-lg-3">
+            <label for="From" class="form-label">From</label>
+            <input id="From" name="From" type="date" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-6 col-lg-3">
+            <label for="To" class="form-label">To</label>
+            <input id="To" name="To" type="date" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-12 col-lg-6 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Run report</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Last 30 days</a>
+        </div>
+    </div>
+    <div class="form-text mt-2">Dates are UTC days, both inclusive. Deleted tickets are not counted.</div>
+</form>
+
+@if (Model.Notice is not null)
+{
+    <div class="alert alert-warning" id="report-notice">@Model.Notice</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><partial name="_StatCard" model="createdCard" /></div>
+    <div class="col-6 col-lg-3"><partial name="_StatCard" model="resolvedCard" /></div>
+    <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100 border-start border-4 border-info">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Average resolution time</div>
+                @if (Model.AverageResolutionHours is double avg)
+                {
+                    <div class="display-6 fw-semibold" id="report-average">@FormatHours(avg)</div>
+                    <div class="small text-muted">From creation to resolution, across @Model.TicketsResolved resolved tickets</div>
+                }
+                else
+                {
+                    <div class="fs-5 fw-semibold" id="report-average">Not enough data</div>
+                    <div class="small text-muted">
+                        At least @AdminReportViewModel.MinSampleForAverage resolved tickets are needed in the range
+                        (@Model.TicketsResolved so far).
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-4"><partial name="_BarChart" model="categoryChart" /></div>
+    <div class="col-lg-4"><partial name="_BarChart" model="priorityChart" /></div>
+    <div class="col-lg-4"><partial name="_BarChart" model="statusChart" /></div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-6"><partial name="_BarChart" model="resolvedChart" /></div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100" id="report-resolution-by-priority">
+            <div class="card-header">Resolution time against target</div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Priority</th>
+                            <th scope="col">Target</th>
+                            <th scope="col">Resolved</th>
+                            <th scope="col">Average</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.ResolutionByPriority)
+                        {
+                            <tr>
+                                <td><span class="badge @BadgeStyles.Priority(p.Level)">@p.PriorityName</span></td>
+                                <td>@p.TargetHours h</td>
+                                <td>@p.ResolvedCount</td>
+                                <td>
+                                    @if (p.AverageHours is double hours)
+                                    {
+                                        @FormatHours(hours)
+                                        <span class="badge @(p.MeetsTarget ? "text-bg-success" : "text-bg-danger")">
+                                            @(p.MeetsTarget ? "Within target" : "Over target")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Not enough data</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4" id="report-technicians">
+    <div class="card-header">Technician workload</div>
+    @if (!Model.Technicians.Any())
+    {
+        <div class="card-body text-muted">There are no technicians yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Technician</th>
+                        <th scope="col">Open now</th>
+                        <th scope="col">Overdue now</th>
+                        <th scope="col">Resolutions in range</th>
+                        <th scope="col">Total assigned</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Technicians)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="AdminTechnicians" asp-action="Details" asp-route-id="@t.UserId">@t.FullName</a>
+                                @if (!t.IsActive)
+                                {
+                                    <span class="badge text-bg-dark">Inactive</span>
+                                }
+                            </td>
+                            <td>@t.OpenTickets</td>
+                            <td>@t.OverdueTickets</td>
+                            <td>@t.ResolvedInPeriod</td>
+                            <td>@t.TotalAssigned</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@functions {
+    private static string FormatHours(double hours) =>
+        hours < 24
+            ? $"{hours:0.#} h"
+            : $"{hours / 24:0.#} days ({hours:0} h)";
+}
