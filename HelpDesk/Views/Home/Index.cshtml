@@ -1,8 +1,97 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Welcome";
+    Layout = null;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Welcome - HelpDesk</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body class="welcome-page">
+
+    <main class="welcome-container">
+
+        <div class="welcome-card">
+
+            <!-- Logo -->
+            <div class="welcome-logo">
+                <i class="bi bi-headset"></i>
+            </div>
+
+            <!-- Branding -->
+            <h1 class="welcome-brand">
+                HelpDesk
+            </h1>
+
+            <p class="welcome-subtitle">
+                IT Support &amp; Ticketing System
+            </p>
+
+            <div class="welcome-divider"></div>
+
+            <!-- Welcome Message -->
+            <h2 class="welcome-heading">
+                Welcome to HelpDesk
+            </h2>
+
+            <p class="welcome-description">
+                Sign in to your account to access
+                the support portal.
+            </p>
+
+            <!-- Account Actions -->
+            <div class="welcome-actions">
+
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="welcome-btn welcome-btn-primary">
+
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Log in
+
+                </a>
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="welcome-btn welcome-btn-secondary">
+
+                    <i class="bi bi-person-plus"></i>
+                    Sign up
+
+                </a>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="welcome-footer">
+
+                &copy; @DateTime.Now.Year HelpDesk.
+                All rights reserved.
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
