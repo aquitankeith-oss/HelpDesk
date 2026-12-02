@@ -2,110 +2,71 @@
     ViewData["Title"] = "About";
 }
 
-<div class="mb-4">
-    <h1 class="h3 mb-1">About the IT Help Desk</h1>
-    <p class="text-muted mb-0">Centralized ticket tracking, clear ownership, and full audit history for every request.</p>
-</div>
+<h1 class="h3 mb-4">About the IT Help Desk</h1>
 
-<!-- Row 1: System Overview & Tech Stack -->
-<div class="row g-4 mb-4">
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4">
-                <h2 class="h5 fw-semibold mb-3">What this system does</h2>
-                <p class="text-secondary">
-                    The IT Help Desk gives employees one organized place to submit computer, network, and account
-                    requests. Support staff review incoming items in a shared queue, keep requesters updated, and
-                    document clear resolutions.
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">What this system does</h2>
+                <p>
+                    The IT Help Desk and Support Ticketing System gives employees one organized place to report
+                    computer, network, and account problems. The IT team receives every request in a queue, takes
+                    ownership, keeps the requester informed, and records how each problem was solved.
                 </p>
-                <p class="text-secondary mb-0">
-                    Every ticket preserves a complete timeline of replies, internal notes, assignments, and status
-                    transitions from initial submission through closure.
+                <p class="mb-0">
+                    Nothing gets lost: each ticket keeps a complete history of who worked on it, what was said,
+                    and every status change from submission to closure.
                 </p>
             </div>
         </div>
-    </div>
 
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4">
-                <h2 class="h5 fw-semibold mb-3">Built with</h2>
-                <ul class="list-unstyled mb-0 vstack gap-2 text-secondary">
-                    <li><span class="fw-semibold text-dark">Backend &amp; Data:</span> ASP.NET Core MVC, Entity Framework Core, MySQL</li>
-                    <li><span class="fw-semibold text-dark">Security &amp; Auth:</span> ASP.NET Core Identity</li>
-                    <li><span class="fw-semibold text-dark">Frontend &amp; UI:</span> Bootstrap, jQuery, and AJAX</li>
-                    <li><span class="fw-semibold text-dark">Quality Assurance:</span> NUnit and Playwright tests</li>
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">Who it is for</h2>
+                <ul class="mb-0">
+                    <li><strong>Employees</strong> submit tickets, follow their progress, reply to technicians, and confirm when a problem is fixed.</li>
+                    <li><strong>IT technicians</strong> work a shared queue, claim tickets, add public replies and private notes, and record resolutions.</li>
+                    <li><strong>Administrators</strong> manage users, roles, and categories, assign tickets, and oversee the whole help desk.</li>
                 </ul>
             </div>
         </div>
-    </div>
-</div>
 
-<!-- Row 2: Roles & Project Info -->
-<div class="row g-4 mb-4">
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4">
-                <h2 class="h5 fw-semibold mb-3">Who it is for</h2>
-                <ul class="mb-0 vstack gap-2 text-secondary">
-                    <li>
-                        <strong class="text-dark">Employees:</strong> Submit support requests, track live progress, reply to staff, and confirm fixes.
-                    </li>
-                    <li>
-                        <strong class="text-dark">IT Technicians:</strong> Claim queued tickets, post public replies or private notes, and record resolutions.
-                    </li>
-                    <li>
-                        <strong class="text-dark">Administrators:</strong> Manage accounts, roles, and categories, assign tickets, and oversee operations.
-                    </li>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">How a ticket moves</h2>
+                <ol class="mb-0">
+                    <li>An employee submits a ticket (<span class="badge text-bg-primary">New</span>).</li>
+                    <li>A technician claims it, or an administrator assigns it (<span class="badge text-bg-info">In Progress</span>).</li>
+                    <li>If more information is needed, it waits for the requester (<span class="badge text-bg-warning">Waiting for User</span>).</li>
+                    <li>The technician records the fix (<span class="badge text-bg-success">Resolved</span>).</li>
+                    <li>The employee confirms it is fixed (<span class="badge text-bg-secondary">Closed</span>), or reopens it if the problem remains.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">Built with</h2>
+                <ul class="mb-0">
+                    <li>ASP.NET Core MVC</li>
+                    <li>Entity Framework Core</li>
+                    <li>MySQL</li>
+                    <li>ASP.NET Core Identity</li>
+                    <li>Bootstrap, jQuery, and AJAX</li>
+                    <li>NUnit and Playwright tests</li>
                 </ul>
             </div>
         </div>
-    </div>
 
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4 d-flex flex-column justify-content-between">
-                <div>
-                    <h2 class="h5 fw-semibold mb-3">About the project</h2>
-                    <p class="text-secondary mb-3">
-                        Built as a collaborative academic ticketing application focused on clean workflows, role-based
-                        access, and responsive interface design.
-                    </p>
-                </div>
-                <div class="pt-3 border-top text-muted small">
-                    HelpDesk Development Team &middot; BSIT &middot; University of Cebu - Banilad Campus
-                </div>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">About the project</h2>
+                <p class="mb-2">Developed as an academic web application project.</p>
+                <p class="mb-0 text-muted small">Developer: [Your name] &middot; [Course / Section] &middot; [School]</p>
             </div>
         </div>
-    </div>
-</div>
-
-<!-- Row 3: Ticket Lifecycle -->
-<div class="card shadow-sm border-0">
-    <div class="card-body p-4">
-        <h2 class="h5 fw-semibold mb-3">How a ticket moves</h2>
-        <ol class="mb-0 ps-3 vstack gap-2 text-secondary" style="line-height: 1.75;">
-            <li>
-                An employee submits a request
-                (<span class="badge text-bg-primary align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">New</span>).
-            </li>
-            <li>
-                A technician claims the ticket, or an administrator assigns it
-                (<span class="badge text-bg-info align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">In Progress</span>).
-            </li>
-            <li>
-                Additional details are requested from the employee
-                (<span class="badge text-bg-warning align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">Waiting for User</span>).
-            </li>
-            <li>
-                The technician logs a solution for the issue
-                (<span class="badge text-bg-success align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">Resolved</span>).
-            </li>
-            <li>
-                The employee confirms resolution
-                (<span class="badge text-bg-secondary align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">Closed</span>),
-                or reopens the ticket if the issue persists.
-            </li>
-        </ol>
     </div>
 </div>
