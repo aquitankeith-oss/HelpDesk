@@ -1,15 +1,23 @@
-﻿@model ProfileViewModel
+@model ProfileViewModel
 
 @{
-    ViewData["Title"] = "My profile";
+    ViewData["Title"] = "My Profile";
 }
 
-<h1 class="h3 mb-4">My profile</h1>
+<link rel="stylesheet" href="~/css/profile-details.css" asp-append-version="true" />
+<div class="profile-detail">
+    <header class="pd-heading">
+        <div class="pd-avatar"><i class="bi bi-person-circle" aria-hidden="true"></i></div>
+        <div class="pd-identity">
+            <h2>@Model.FullName</h2>
+            <div class="pd-meta">@Model.Email</div>
+        </div>
+    </header>
 
-<div class="row g-4">
-    <div class="col-lg-7">
-        <div class="card shadow-sm">
-            <div class="card-header">Your details</div>
+<div class="pd-grid">
+    <div class="pd-column">
+        <div class="card pd-panel">
+            <div class="card-header"><i class="bi bi-person"></i> Personal information</div>
             <div class="card-body">
                 <form asp-action="Profile" method="post" data-loading>
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
@@ -32,18 +40,18 @@
         </div>
     </div>
 
-    <div class="col-lg-5">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header">Account</div>
+    <div class="pd-column">
+        <div class="card pd-panel">
+            <div class="card-header"><i class="bi bi-info-circle"></i> Account information</div>
             <div class="card-body">
-                <dl class="mb-0">
-                    <dt>Email (your login name)</dt>
+                <dl class="pd-facts">
+                    <dt>Email</dt>
                     <dd id="profile-email">@Model.Email</dd>
 
                     <dt>Department</dt>
                     <dd>@Model.DepartmentName</dd>
 
-                    <dt>Roles</dt>
+                    <dt>Role</dt>
                     <dd>
                         @foreach (var role in Model.Roles)
                         {
@@ -68,13 +76,16 @@
             </div>
         </div>
 
-        <div class="card shadow-sm">
+        <div class="card pd-panel">
+            <div class="card-header"><i class="bi bi-shield-lock"></i> Account security</div>
             <div class="card-body">
-                <h2 class="h6">Password</h2>
+                <p class="pd-meta">Manage your account password.</p>
                 <a asp-action="ChangePassword" class="btn btn-outline-primary">Change password</a>
             </div>
         </div>
     </div>
+</div>
+
 </div>
 
 @section Scripts {

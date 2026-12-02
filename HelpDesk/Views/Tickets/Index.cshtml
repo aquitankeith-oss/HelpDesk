@@ -1,4 +1,4 @@
-﻿@model TicketListViewModel
+@model TicketListViewModel
 
 @{
     ViewData["Title"] = "My tickets";
@@ -72,12 +72,13 @@
 
         <div class="col-12 d-flex gap-2">
             <button type="submit" class="btn btn-primary">Search</button>
-            <button type="button" id="clear-filters" class="btn btn-outline-secondary">Clear</button>
+            <button type="button" id="clear-filters" hidden class="btn btn-outline-secondary">Clear</button>
         </div>
     </div>
 </form>
 
-<div id="ticket-list">
+<div id="ticket-feedback" role="status" aria-live="polite" class="small mb-2"></div>
+<div id="ticket-list" aria-busy="false">
     <partial name="_TicketList" model="Model" />
 </div>
 

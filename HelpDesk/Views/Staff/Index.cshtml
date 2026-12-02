@@ -1,4 +1,4 @@
-﻿@model StaffTicketListViewModel
+@model StaffTicketListViewModel
 
 @{
     ViewData["Title"] = "Ticket queue";
@@ -15,27 +15,53 @@
 
 <h1 class="h3 mb-3">Ticket queue</h1>
 
+
 <ul class="nav nav-tabs mb-3">
-    <li class="nav-item">
-        <a class="nav-link @(Model.Filter.View == StaffListView.Queue ? "active" : "")"
-           asp-action="Index" asp-route-View="@StaffListView.Queue">
-            Unassigned queue <span class="badge text-bg-primary">@Model.QueueCount</span>
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link @(Model.Filter.View == StaffListView.Mine ? "active" : "")"
-           asp-action="Index" asp-route-View="@StaffListView.Mine">
-            My tickets <span class="badge text-bg-secondary">@Model.MineCount</span>
-        </a>
-    </li>
+
     @if (Model.IsAdmin)
     {
         <li class="nav-item">
             <a class="nav-link @(Model.Filter.View == StaffListView.All ? "active" : "")"
-               asp-action="Index" asp-route-View="@StaffListView.All">All tickets</a>
+               asp-action="Index"
+               asp-route-View="@StaffListView.All">
+                All Tickets
+            </a>
         </li>
     }
+
+    <li class="nav-item">
+        <a class="nav-link @(Model.Filter.View == StaffListView.Queue ? "active" : "")"
+           asp-action="Index"
+           asp-route-View="@StaffListView.Queue">
+
+            Unassigned Tickets
+
+            <span class="badge text-bg-primary">
+                @Model.QueueCount
+            </span>
+
+        </a>
+    </li>
+
+    @if (!Model.IsAdmin)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(Model.Filter.View == StaffListView.Mine ? "active" : "")"
+               asp-action="Index"
+               asp-route-View="@StaffListView.Mine">
+
+                My Tickets
+
+                <span class="badge text-bg-secondary">
+                    @Model.MineCount
+                </span>
+
+            </a>
+        </li>
+    }
+
 </ul>
+
 
 <form id="ticket-filter-form" asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
     <input type="hidden" name="View" value="@Model.Filter.View" />
@@ -92,12 +118,13 @@
 
         <div class="col-12 d-flex gap-2">
             <button type="submit" class="btn btn-primary">Search</button>
-            <button type="button" id="clear-filters" class="btn btn-outline-secondary">Clear</button>
+            <button type="button" id="clear-filters" hidden class="btn btn-outline-secondary">Clear</button>
         </div>
     </div>
 </form>
 
-<div id="ticket-list">
+<div id="ticket-feedback" role="status" aria-live="polite" class="small mb-2"></div>
+<div id="ticket-list" aria-busy="false">
     <partial name="_StaffTicketList" model="Model" />
 </div>
 

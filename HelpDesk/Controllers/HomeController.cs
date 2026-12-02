@@ -1,3 +1,4 @@
+
 using System.Diagnostics;
 using HelpDesk.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -17,15 +18,20 @@ public class HomeController : Controller
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            // Administrators keep the welcome page until their own dashboard is built.
             if (User.IsInRole(RoleNames.Administrator))
             {
-                return View();
+                return RedirectToAction(
+                    "Index", "AdminDashboard");
             }
 
-            return User.IsInRole(RoleNames.Technician)
-                ? RedirectToAction("Dashboard", "Staff")
-                : RedirectToAction("Index", "Dashboard");
+            if (User.IsInRole(RoleNames.Technician))
+            {
+                return RedirectToAction(
+                    "Dashboard", "Staff");
+            }
+
+            return RedirectToAction(
+                "Index", "Dashboard");
         }
 
         return View();
@@ -35,9 +41,15 @@ public class HomeController : Controller
 
     public IActionResult Privacy() => View();
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    [ResponseCache(Duration = 0,
+        Location = ResponseCacheLocation.None,
+        NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(new ErrorViewModel
+        {
+            RequestId = Activity.Current?.Id
+                ?? HttpContext.TraceIdentifier
+        });
     }
 }

@@ -1,0 +1,48 @@
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Dashboard";
+    int days = ViewBag.Days;
+    var stats = new (string Label, string Value, string Icon)[] {
+        ("Total Tickets", Convert.ToString(ViewBag.TotalTickets)!, "ticket-perforated"),
+        ("Unassigned", Convert.ToString(ViewBag.UnassignedTickets)!, "inbox"),
+        ("In Progress", Convert.ToString(ViewBag.InProgressTickets)!, "clock"),
+        ("Resolved / Closed", Convert.ToString(ViewBag.ResolvedTickets)!, "check-circle"),
+        ("Resolution Rate", Convert.ToString(ViewBag.ResolutionRate)!, "graph-up"),
+        ("Avg. Resolution Time", Convert.ToString(ViewBag.AverageHours)!, "stopwatch")
+    };
+}
+<link rel="stylesheet" href="~/css/admin-analytics.css" asp-append-version="true" />
+<div class="analytics">
+    <div class="analytics-toolbar">
+        <div><strong>System overview</strong><p>Ticket performance and support operations.</p></div>
+        <form id="analyticsFilter" method="get" asp-action="Index" class="analytics-filter">
+            <label for="days" class="visually-hidden">Reporting period</label>
+            <select id="days" name="days" class="form-select form-select-sm" onchange="document.forms.namedItem('analyticsFilter')?.requestSubmit()">
+                @foreach (var n in new[] { 7, 30, 90 })
+                {
+                    <option value="@n" selected="@(days == n)">Last @n days</option>
+                }
+            </select>
+            <a asp-action="Export" asp-route-days="@days" class="btn btn-primary btn-sm"><i class="bi bi-download"></i> Export CSV</a>
+        </form>
+    </div>
+    <div class="analytics-stats">
+        @foreach (var stat in stats) {
+            <div class="analytics-panel analytics-stat"><div><span>@stat.Label</span><strong>@stat.Value</strong></div><i class="bi bi-@stat.Icon"></i></div>
+        }
+    </div>
+    <p class="analytics-note">Summary cards show tickets created in the selected period. Resolved includes closed tickets. Dates use Philippine time.</p>
+    <div class="analytics-top"><section class="analytics-panel chart-panel"><h2>Ticket submission trend</h2><div class="chart-body"><div class="analytics-chart"><canvas id="activityChart" role="img" aria-label="Ticket submission trend"></canvas></div><p>Submitted and recorded resolutions per day (Philippine time).</p></div></section><section class="analytics-panel chart-panel"><h2>Tickets by status</h2><div class="chart-body"><div class="analytics-chart"><canvas id="statusChart" role="img" aria-label="Tickets by status"></canvas></div><p>Current status of tickets created in the selected period.</p></div></section></div>
+<div class="analytics-bottom"><section class="analytics-panel chart-panel"><h2>Tickets by priority</h2><div class="chart-body"><div class="analytics-chart"><canvas id="priorityChart" role="img" aria-label="Tickets by priority"></canvas></div><p>Tickets created in the selected period.</p></div></section><section class="analytics-panel chart-panel"><h2>Tickets by category</h2><div class="chart-body"><div class="analytics-chart"><canvas id="categoryChart" role="img" aria-label="Tickets by category"></canvas></div><p>Tickets created in the selected period.</p></div></section><section class="analytics-panel chart-panel"><h2>Technician workload</h2><div class="chart-body"><div class="analytics-chart"><canvas id="workloadChart" role="img" aria-label="Technician workload"></canvas></div><p>Current active assignments across all dates.</p></div></section></div>
+    <section class="analytics-panel"><div class="analytics-toolbar"><h2>Recent tickets</h2><a asp-controller="Staff" asp-action="Index" asp-route-View="All">View all tickets</a></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Ticket</th><th>Subject</th><th>Category</th><th>Status</th><th>Created</th></tr></thead><tbody>
+        @foreach (string[] row in ViewBag.Recent) { <tr>@foreach (var cell in row) { <td>@cell</td> }</tr> }
+        @if (ViewBag.Recent.Count == 0) { <tr><td colspan="5">No tickets in this period.</td></tr> }
+    </tbody></table></div></section>
+    <p id="analytics-chart-error" hidden>Charts could not load. Summary cards and reports remain available.</p>
+</div>
+@section Scripts {
+    <script id="workload-data" type="application/json">@Html.Raw(JsonSerializer.Serialize((object)ViewBag.Workload))</script>
+    <script id="analytics-data" type="application/json">@Html.Raw(JsonSerializer.Serialize((object)ViewBag.ChartData))</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script src="~/js/admin-dashboard.js" asp-append-version="true"></script>
+}
