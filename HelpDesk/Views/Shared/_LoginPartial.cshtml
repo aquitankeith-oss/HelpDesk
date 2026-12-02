@@ -2,40 +2,55 @@
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 
-<ul class="navbar-nav">
-    @if (SignInManager.IsSignedIn(User))
-    {
-        <li class="nav-item d-flex align-items-center">
-            <span class="navbar-text me-3">
-                <a asp-controller="Account" asp-action="Profile" class="text-dark text-decoration-none"
-                   title="My profile">@User.Identity?.Name</a>
-                @if (User.IsInRole(RoleNames.Administrator))
-                {
-                    <span class="badge text-bg-danger">Administrator</span>
-                }
-                else if (User.IsInRole(RoleNames.Technician))
-                {
-                    <span class="badge text-bg-primary">Technician</span>
-                }
-                else
-                {
-                    <span class="badge text-bg-secondary">Employee</span>
-                }
+@if (SignInManager.IsSignedIn(User))
+{
+    <form asp-controller="Account"
+          asp-action="Logout"
+          method="post"
+          class="sidebar-logout-form">
+
+        <button type="submit"
+                class="sidebar-link sidebar-logout"
+                title="Log out"
+                aria-label="Log out">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            <span class="sidebar-label">
+                Log out
             </span>
-        </li>
-        <li class="nav-item">
-            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                <button type="submit" class="nav-link btn btn-link">Log out</button>
-            </form>
-        </li>
-    }
-    else
-    {
-        <li class="nav-item">
-            <a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
-        </li>
-    }
-</ul>
+
+        </button>
+
+    </form>
+}
+else
+{
+    <a asp-controller="Account"
+       asp-action="Login"
+       class="sidebar-link"
+       title="Log in"
+       aria-label="Log in">
+
+        <i class="bi bi-box-arrow-in-right"></i>
+
+        <span class="sidebar-label">
+            Log in
+        </span>
+
+    </a>
+
+    <a asp-controller="Account"
+       asp-action="Register"
+       class="sidebar-link"
+       title="Register"
+       aria-label="Register">
+
+        <i class="bi bi-person-plus"></i>
+
+        <span class="sidebar-label">
+            Register
+        </span>
+
+    </a>
+}
