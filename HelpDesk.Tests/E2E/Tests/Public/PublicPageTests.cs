@@ -14,7 +14,7 @@ public class PublicPageTests  : BaseTest
     {
         await Page.GotoAsync($"{TestConfig.BaseUrl}/Home/About");
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "About the IT Help Desk" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "About HelpDesk" })).ToBeVisibleAsync();
     }
 
     [Test]

@@ -1,0 +1,44 @@
+﻿@model PriorityFormViewModel
+
+@{
+    ViewData["Title"] = "Edit priority";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Edit priority</h1>
+
+                <form asp-action="Edit" asp-route-id="@Model.PriorityId" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="level-display">Urgency level (fixed)</label>
+                        <input id="level-display" class="form-control" value="@Model.Level" disabled />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" maxlength="30" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ResolutionTargetHours" class="form-label"></label>
+                        <input asp-for="ResolutionTargetHours" class="form-control" min="1" max="720" />
+                        <span asp-validation-for="ResolutionTargetHours" class="text-danger"></span>
+                        <div class="form-text">Between 1 and 720 hours. Less urgent priorities must allow at least as much time as more urgent ones.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
