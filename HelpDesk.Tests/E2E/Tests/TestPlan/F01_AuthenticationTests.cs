@@ -5,7 +5,7 @@ namespace HelpDesk.Tests.E2E.Tests.TestPlan;
 public class F01_AuthenticationTests : BaseTest
 {
     [Test]
-    [Description("TC-01: Register with valid details and sign in.")]
+    [Description("TC-01: Register with valid details and redirect to login.")]
     public async Task TC01_Register_WithValidDetails_CreatesEmployeeAndSignsIn()
     {
         var token = TestData.Token();
@@ -16,7 +16,13 @@ public class F01_AuthenticationTests : BaseTest
         await RegisterPage.FillAsync(fullName, email, "Sales", "Abcd@123", "Abcd@123");
         await RegisterPage.SubmitAsync();
 
-        await Expect(RegisterPage.LogoutButton).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/Account/Login"));
+        await Expect(RegisterPage.LogoutButton).ToBeHiddenAsync();
+        await Expect(Page.Locator("#status-success")).ToContainTextAsync("Your account was created successfully. Please log in.");
+
+        await LoginPage.LoginAsync(email, "Abcd@123");
+        await Expect(LoginPage.LogoutButton).ToBeVisibleAsync();
+
         var profile = new ProfilePage(Page);
         await profile.NavigateAsync();
         await profile.AssertProfileAsync(fullName, email, "Sales");
