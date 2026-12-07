@@ -10,6 +10,8 @@ public class ProfilePage : BasePage
     public ILocator RolesContainer => Page.Locator("dt", new() { HasText = "Role" }).Locator("+ dd");
     public ILocator EmployeeRole => RolesContainer.GetByText("Employee", new() { Exact = true });
 
+    public ILocator Roles => RolesContainer;
+
     public async Task AssertProfileAsync(string fullName, string email, string department)
     {
         await Assertions.Expect(FullName).ToHaveValueAsync(fullName);
@@ -19,7 +21,7 @@ public class ProfilePage : BasePage
         await Assertions.Expect(RolesContainer.Locator(".badge")).ToHaveCountAsync(1);
     }
 
-    public ILocator Roles => Page.Locator("dt", new() { HasText = "Role" }).Locator("+ dd").Locator(".badge");
+    public ILocator Roles => Page.Locator("dt", new() { HasText = "Roles" }).Locator("+ dd").Locator(".badge");
 
     public Task NavigateAsync() => GotoAsync("/Account/Profile");
 }
