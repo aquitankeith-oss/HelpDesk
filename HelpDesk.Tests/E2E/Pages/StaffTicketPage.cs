@@ -18,7 +18,7 @@ public class StaffTicketPage : BasePage
     public ILocator TroubleshootingSteps => Page.GetByLabel("Troubleshooting steps taken", new() { Exact = true });
     public ILocator RootCause => Page.GetByLabel("Root cause (if known)", new() { Exact = true });
     public ILocator ResolutionDescription => Page.GetByLabel("Resolution description", new() { Exact = true });
-    public ILocator ErrorMessage => Page.Locator("#status-error");
+    public new ILocator ErrorMessage => Page.Locator("#status-error");
     public ILocator Table => Page.Locator("#ticket-table");
 
     public Task OpenQueueAsync(string? search = null) =>

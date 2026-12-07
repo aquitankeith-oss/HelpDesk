@@ -1,24 +1,27 @@
 ﻿@model StatCardViewModel
 
-<div class="card shadow-sm h-100 border-start border-4 @("border-" + Model.Style)">
+@{
+    var icon = Model.Style switch
+    {
+        "success" => "check-circle",
+        "danger" => "exclamation-circle",
+        "warning" => "exclamation-triangle",
+        "info" => "clock",
+        "secondary" => "inboxes",
+        _ => "ticket-perforated"
+    };
+}
 
-    <div class="card-body">
-
-        <div class="text-muted small text-uppercase">
-            @Model.Label
-        </div>
-
-        <div class="display-6 fw-semibold" id="@Model.Id">
-            @Model.Value
-        </div>
+<div class="role-stat-card role-stat-@Model.Style">
+    <div class="role-stat-content">
+        <span class="role-stat-label">@Model.Label</span>
+        <strong class="role-stat-value" id="@Model.Id">@Model.Value</strong>
 
         @if (!string.IsNullOrWhiteSpace(Model.Hint))
         {
-            <div class="small text-muted">
-                @Model.Hint
-            </div>
+            <span class="role-stat-hint">@Model.Hint</span>
         }
-
     </div>
 
+    <i class="bi bi-@icon role-stat-icon" aria-hidden="true"></i>
 </div>

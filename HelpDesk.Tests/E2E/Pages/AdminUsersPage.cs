@@ -8,7 +8,7 @@ public class AdminUsersPage : BasePage
     public ILocator ActiveCheckbox => Page.GetByLabel("Account is active");
     public ILocator Status => Page.Locator("#user-status");
     public new ILocator SuccessMessage => Page.Locator("#status-success");
-    public ILocator ErrorMessage => Page.Locator("#status-error");
+    public new ILocator ErrorMessage => Page.Locator("#status-error");
     public ILocator CreateFormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Create a user", Exact = true });
     public ILocator EditFullName => Page.GetByLabel("Full Name", new() { Exact = true });
     public ILocator EditDepartment => Page.GetByLabel("Department", new() { Exact = true });

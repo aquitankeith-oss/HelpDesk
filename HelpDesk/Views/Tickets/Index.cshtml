@@ -14,8 +14,12 @@
     };
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">My tickets</h1>
+<div class="role-workspace employee-tickets">
+<div class="role-page-header d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+        <h1 class="h3 mb-1">My tickets</h1>
+        <p class="text-muted mb-0">Search, filter, and track every support request.</p>
+    </div>
     <a asp-action="Create" class="btn btn-primary">New ticket</a>
 </div>
 
@@ -80,6 +84,8 @@
 <div id="ticket-feedback" role="status" aria-live="polite" class="small mb-2"></div>
 <div id="ticket-list" aria-busy="false">
     <partial name="_TicketList" model="Model" />
+</div>
+
 </div>
 
 @section Scripts {
