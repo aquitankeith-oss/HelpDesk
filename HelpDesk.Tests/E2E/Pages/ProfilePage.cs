@@ -7,7 +7,7 @@ public class ProfilePage : BasePage
     public ILocator FullName => Page.GetByLabel("Full Name", new() { Exact = true });
     public ILocator Email => Page.Locator("#profile-email");
     public ILocator Department => Page.Locator("dt", new() { HasText = "Department" }).Locator("+ dd");
-    public ILocator RolesContainer => Page.Locator("dt", new() { HasText = "Roles" }).Locator("+ dd");
+    public ILocator RolesContainer => Page.Locator("dt", new() { HasText = "Role" }).Locator("+ dd");
     public ILocator EmployeeRole => RolesContainer.GetByText("Employee", new() { Exact = true });
 
     public async Task AssertProfileAsync(string fullName, string email, string department)
@@ -19,7 +19,7 @@ public class ProfilePage : BasePage
         await Assertions.Expect(RolesContainer.Locator(".badge")).ToHaveCountAsync(1);
     }
 
-    public ILocator Roles => Page.Locator("dt", new() { HasText = "Roles" }).Locator("+ dd").Locator(".badge");
+    public ILocator Roles => Page.Locator("dt", new() { HasText = "Role" }).Locator("+ dd").Locator(".badge");
 
     public Task NavigateAsync() => GotoAsync("/Account/Profile");
 }
