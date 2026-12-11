@@ -111,7 +111,11 @@ public abstract class BaseTest : PageTest
     {
         var register = new RegisterPage(page);
         var email = await register.RegisterNewAsync();
-        await Assertions.Expect(register.LogoutButton).ToBeVisibleAsync();
+
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Account/Login"));
+        var login = new LoginPage(page);
+        await login.LoginAsync(email, TestConfig.NewUserPassword);
+        await Assertions.Expect(login.LogoutButton).ToBeVisibleAsync();
         return email;
     }
 

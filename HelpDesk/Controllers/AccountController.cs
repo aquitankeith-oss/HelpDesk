@@ -108,8 +108,8 @@ public class AccountController : Controller
             return View(model);
         }
 
-        await _signInManager.SignInAsync(user, isPersistent: false);
-        return RedirectToAction("Index", "Home");
+        TempData["Success"] = "Your account was created successfully. Please log in.";
+        return RedirectToAction(nameof(Login));
     }
 
 

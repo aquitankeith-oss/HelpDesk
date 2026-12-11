@@ -137,6 +137,43 @@ public class ResetPasswordViewModel
     public string ConfirmPassword { get; set; } = string.Empty;
 }
 
+public class UserTicketViewModel
+{
+    public int TicketId { get; set; }
+    public string TicketNumber => $"HD-{TicketId:D6}";
+    public string Title { get; set; } = string.Empty;
+    public int StatusId { get; set; }
+    public string StatusName { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
+}
+
+public class UserDetailsViewModel
+{
+    public int Id { get; set; }
+    public string FullName { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string? PhoneNumber { get; set; }
+    public string DepartmentName { get; set; } = string.Empty;
+    public List<string> Roles { get; set; } = new();
+    public bool IsActive { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? LastLoginAt { get; set; }
+    public DateTimeOffset? LockoutEnd { get; set; }
+    public bool IsLockedOut => LockoutEnd.HasValue && LockoutEnd.Value > DateTimeOffset.UtcNow;
+    public bool IsSelf { get; set; }
+
+    // Technician section (only filled for technicians)
+    public bool IsTechnician { get; set; }
+    public string? Specialization { get; set; }
+    public bool IsAvailable { get; set; }
+    public int OpenAssignedTickets { get; set; }
+
+    // Tickets this user submitted
+    public int TicketsRequested { get; set; }
+    public int OpenTicketsRequested { get; set; }
+    public IReadOnlyList<UserTicketViewModel> RecentTickets { get; set; } = Array.Empty<UserTicketViewModel>();
+}
+
 // ---------- Categories ----------
 
 public class CategoryListItemViewModel

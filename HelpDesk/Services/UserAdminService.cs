@@ -12,6 +12,11 @@ public class UserAdminService : IUserAdminService
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
 
+    private static readonly int[] OpenStatusIds =
+    {
+        TicketStatusIds.New, TicketStatusIds.InProgress, TicketStatusIds.WaitingForUser
+    };
+
     public UserAdminService(ApplicationDbContext db, UserManager<ApplicationUser> userManager)
     {
         _db = db;
@@ -107,6 +112,74 @@ public class UserAdminService : IUserAdminService
             Specialization = profile?.Specialization,
             IsAvailable = profile?.IsAvailable ?? true
         };
+    }
+
+    public async Task<UserDetailsViewModel?> GetDetailsAsync(int userId)
+    {
+        var model = await _db.Users.AsNoTracking()
+            .Where(u => u.Id == userId)
+            .Select(u => new UserDetailsViewModel
+            {
+                Id = u.Id,
+                FullName = u.FullName,
+                Email = u.Email ?? string.Empty,
+                PhoneNumber = u.PhoneNumber,
+                DepartmentName = u.Department.Name,
+                IsActive = u.IsActive,
+                CreatedAt = u.CreatedAt,
+                LastLoginAt = u.LastLoginAt,
+                LockoutEnd = u.LockoutEnd
+            })
+            .FirstOrDefaultAsync();
+
+        if (model is null)
+        {
+            return null;
+        }
+
+        var roleNames = await (from ur in _db.UserRoles
+                               join r in _db.Roles on ur.RoleId equals r.Id
+                               where ur.UserId == userId
+                               orderby r.Name
+                               select r.Name)
+            .ToListAsync();
+        model.Roles = roleNames.Where(n => n != null).Select(n => n!).ToList();
+
+        var profile = await _db.TechnicianProfiles.AsNoTracking()
+            .Where(p => p.UserId == userId)
+            .Select(p => new { p.Specialization, p.IsAvailable })
+            .FirstOrDefaultAsync();
+
+        if (profile is not null && model.Roles.Contains(RoleNames.Technician))
+        {
+            model.IsTechnician = true;
+            model.Specialization = profile.Specialization;
+            model.IsAvailable = profile.IsAvailable;
+            model.OpenAssignedTickets = await _db.TicketAssignments.CountAsync(a =>
+                a.TechnicianId == userId && a.UnassignedAt == null && !a.Ticket.IsDeleted &&
+                OpenStatusIds.Contains(a.Ticket.StatusId));
+        }
+
+        model.TicketsRequested = await _db.SupportTickets
+            .CountAsync(t => t.RequesterId == userId && !t.IsDeleted);
+        model.OpenTicketsRequested = await _db.SupportTickets
+            .CountAsync(t => t.RequesterId == userId && !t.IsDeleted && OpenStatusIds.Contains(t.StatusId));
+
+        model.RecentTickets = await _db.SupportTickets.AsNoTracking()
+            .Where(t => t.RequesterId == userId && !t.IsDeleted)
+            .OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId)
+            .Take(5)
+            .Select(t => new UserTicketViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                StatusId = t.StatusId,
+                StatusName = t.Status.Name,
+                CreatedAt = t.CreatedAt
+            })
+            .ToListAsync();
+
+        return model;
     }
 
     public Task<string?> GetFullNameAsync(int userId) =>
