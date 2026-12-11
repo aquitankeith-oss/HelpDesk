@@ -924,3 +924,16 @@ body.landing-layout .hd-page-content {
         transition: none;
     }
 }
+
+/* Keep the full navigation visible on desktop; collapse it only on small screens. */
+@media (min-width: 900.01px) {
+    .landing-nav-links.collapse:not(.show) {
+        display: flex;
+    }
+}
+
+@media (max-width: 900px) {
+    .landing-nav-links.collapse:not(.show) {
+        display: none;
+    }
+}
