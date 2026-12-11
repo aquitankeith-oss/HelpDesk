@@ -316,21 +316,24 @@
                 </a>
             }
 
-            <!-- ABOUT -->
+            @if (!isAuthenticated)
+            {
+                <!-- ABOUT: keep the guest/landing-page navigation unchanged -->
 
-            <a asp-controller="Home"
-               asp-action="About"
-               class="sidebar-link @aboutActive"
-               title="About"
-               aria-label="About">
+                <a asp-controller="Home"
+                   asp-action="About"
+                   class="sidebar-link @aboutActive"
+                   title="About"
+                   aria-label="About">
 
-                <i class="bi bi-info-circle"></i>
+                    <i class="bi bi-info-circle"></i>
 
-                <span class="sidebar-label">
-                    About
-                </span>
+                    <span class="sidebar-label">
+                        About
+                    </span>
 
-            </a>
+                </a>
+            }
 
            
 
