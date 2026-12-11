@@ -1,4 +1,28 @@
 /* Landing page styles (moved out of site.css so they only load on Home/Index). */
+
+body.landing-layout .hd-sidebar,
+body.landing-layout .sidebar-overlay,
+body.landing-layout .sidebar-toggle,
+body.landing-layout .topbar-divider,
+body.landing-layout .hd-topbar {
+  display: none !important;
+}
+
+body.landing-layout .hd-main-wrapper,
+body.landing-layout.sidebar-collapsed .hd-main-wrapper {
+  margin-left: 0 !important;
+}
+
+body.landing-layout .hd-page-content {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+}
+
+body.landing-layout .hd-page-footer {
+  display: none;
+}
+
 :root {
   --landing-navy: #15253a;
   --landing-blue: #246bfe;
@@ -10,7 +34,12 @@
 
 .landing-page {
   width: 100%;
-  margin-top: -1rem;
+  min-height: 100vh;
+  padding: clamp(18px, 2.5vw, 36px);
+  background:
+    radial-gradient(circle at 82% 9%, rgba(69, 179, 174, 0.10), transparent 22%),
+    radial-gradient(circle at 12% 85%, rgba(36, 107, 254, 0.06), transparent 24%),
+    #ffffff;
 }
 
 .landing-hero {
@@ -20,6 +49,7 @@
   align-items: center;
   gap: 56px;
   overflow: hidden;
+  border: 1px solid rgba(231, 236, 243, 0.92);
   border-radius: 24px;
   background:
     radial-gradient(circle at 85% 15%, rgba(69, 179, 174, 0.13), transparent 28%),
@@ -462,6 +492,10 @@
 }
 
 @media (max-width: 767.98px) {
+  .landing-page {
+    padding: 10px;
+  }
+
   .landing-hero {
     border-radius: 16px;
     padding: 42px 22px;

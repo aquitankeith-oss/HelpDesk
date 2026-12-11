@@ -60,6 +60,10 @@
 
     var contactActive =
         currentController == "Contact" ? "active" : "";
+
+    var isLandingPage =
+        string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
 }
 
 <!DOCTYPE html>
@@ -110,7 +114,7 @@
 
 </head>
 
-<body>
+<body class="@(isLandingPage ? "landing-layout" : "")">
 
     <!-- ========================================
          SIDEBAR

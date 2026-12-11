@@ -8,7 +8,7 @@ public class AdminUsersPage : BasePage
     public ILocator ActiveCheckbox => Page.GetByLabel("Account is active");
     public ILocator Status => Page.Locator("#user-status");
     public new ILocator SuccessMessage => Page.Locator("#status-success");
-    public ILocator ErrorMessage => Page.Locator("#status-error");
+    public new ILocator ErrorMessage => Page.Locator("#status-error");
     public ILocator CreateFormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Create a user", Exact = true });
     public ILocator EditFullName => Page.GetByLabel("Full Name", new() { Exact = true });
     public ILocator EditDepartment => Page.GetByLabel("Department", new() { Exact = true });
@@ -46,6 +46,19 @@ public class AdminUsersPage : BasePage
             .SelectOptionAsync(new SelectOptionValue { Label = department });
         await Page.GetByLabel("Temporary Password").FillAsync(TestConfig.TempPassword);
         await Page.GetByLabel("Confirm Password").FillAsync(TestConfig.TempPassword);
+    }
+
+    public async Task SubmitDuplicateAsync(string email, string fullName, string department, string password)
+    {
+        await NavigateToCreateAsync();
+        await Page.GetByLabel("Full Name", new() { Exact = true }).FillAsync(fullName);
+        await Page.GetByLabel("Email Address", new() { Exact = true }).FillAsync(email);
+        await Page.GetByLabel("Department", new() { Exact = true })
+            .SelectOptionAsync(new SelectOptionValue { Label = department });
+        await Page.GetByLabel("Temporary Password", new() { Exact = true }).FillAsync(password);
+        await Page.GetByLabel("Confirm Password", new() { Exact = true }).FillAsync(password);
+        await RoleCheckbox("Employee").CheckAsync();
+        await ClickCreateAsync();
     }
 
     public async Task CreateAsync(string email, string role = "Employee",
