@@ -22,7 +22,7 @@
                 <a class="landing-nav-link active" href="#home">Home</a>
                 <a class="landing-nav-link" href="#features">Features</a>
                 <a class="landing-nav-link" href="#how-it-works">How it works</a>
-                <a class="landing-nav-link" asp-controller="Home" asp-action="About">About</a>
+                <a class="landing-nav-link" href="#about">About</a>
                 <div class="landing-nav-actions">
                     <a asp-controller="Account" asp-action="Login" class="landing-nav-login">Log in</a>
                     <a asp-controller="Account" asp-action="Register" class="btn landing-nav-register">Create account <i class="bi bi-arrow-right"></i></a>
@@ -158,7 +158,65 @@
             </div>
         </section>
 
+
+        <section class="landing-section landing-about" id="about" aria-labelledby="about-title">
+            <div class="section-heading">
+                <span class="section-kicker">GET TO KNOW THE PLATFORM</span>
+                <h2 id="about-title">Support that brings people and technology together</h2>
+                <p>HelpDesk is a centralized IT support and ticketing system designed to make reporting, managing, and resolving technical concerns more organized.</p>
+            </div>
+
+            <div class="about-role-grid">
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-person"></i></div>
+                    <h3>Employees</h3>
+                    <p>Submit support tickets, monitor progress, communicate with technicians, and confirm successful resolutions.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-tools"></i></div>
+                    <h3>Technicians</h3>
+                    <p>Manage assigned tickets, troubleshoot technical issues, provide updates, and record solutions.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                    <h3>Administrators</h3>
+                    <p>Manage users and categories, assign technicians, and oversee ticket activity and progress.</p>
+                </article>
+            </div>
+
+            <div class="about-details">
+                <div class="about-detail-panel">
+                    <span class="section-kicker">FROM REQUEST TO RESOLUTION</span>
+                    <h3>One organized ticket lifecycle</h3>
+                    <div class="about-lifecycle">
+                        <div><span>01</span><strong>New</strong><small>Ticket submitted</small></div>
+                        <div><span>02</span><strong>In Progress</strong><small>Technician works on it</small></div>
+                        <div><span>03</span><strong>Waiting for User</strong><small>More details may be needed</small></div>
+                        <div><span>04</span><strong>Resolved</strong><small>Solution provided</small></div>
+                        <div><span>05</span><strong>Closed</strong><small>Resolution confirmed</small></div>
+                    </div>
+                    <p class="about-note">Waiting for User is optional. Employees may reopen a resolved ticket if the issue persists.</p>
+                </div>
+
+                <div class="about-detail-panel about-project-panel">
+                    <span class="section-kicker">BUILT AS AN ACADEMIC PROJECT</span>
+                    <h3>About this project</h3>
+                    <p>Developed as an academic web application project to demonstrate practical IT support workflows, database management, and web development.</p>
+                    <div class="about-project-meta">
+                        <strong>College of Computer Studies</strong>
+                        <span>University of Cebu – Banilad</span>
+                    </div>
+                    <div class="about-tech-list">
+                        <span>ASP.NET Core MVC</span><span>Entity Framework Core</span><span>MySQL</span>
+                        <span>ASP.NET Core Identity</span><span>Bootstrap</span><span>jQuery</span>
+                        <span>AJAX</span><span>NUnit</span><span>Playwright</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="landing-cta">
+
             <div>
                 <span class="section-kicker">YOUR SUPPORT STARTS HERE</span>
                 <h2>Need help with an IT issue?</h2>
@@ -177,7 +235,7 @@
         </a>
         <span>© @DateTime.Now.Year HelpDesk. IT Support &amp; Ticketing System.</span>
         <div>
-            <a asp-controller="Home" asp-action="About">About</a>
+            <a href="#about">About</a>
             <a asp-controller="Home" asp-action="Privacy">Privacy policy</a>
         </div>
     </footer>
