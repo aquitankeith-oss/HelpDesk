@@ -100,6 +100,13 @@
           href="~/HelpDesk.styles.css"
           asp-append-version="true" />
 
+    @if (isAuthenticated)
+    {
+        <link rel="stylesheet"
+              href="~/css/workspace-polish.css"
+              asp-append-version="true" />
+    }
+
     <!-- RESTORE SIDEBAR PREFERENCE -->
 
     <script>
