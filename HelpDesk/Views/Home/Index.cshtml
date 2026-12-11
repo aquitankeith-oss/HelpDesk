@@ -240,3 +240,62 @@
         </div>
     </footer>
 </div>
+
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const nav = document.querySelector(".landing-navbar");
+            if (!nav) return;
+
+            const links = Array.from(nav.querySelectorAll(".landing-nav-link[href^='#']"));
+            const sections = links
+                .map(link => document.querySelector(link.getAttribute("href")))
+                .filter(section => section !== null);
+
+            function setActiveSection(id) {
+                links.forEach(link => {
+                    const isActive = link.getAttribute("href") === "#" + id;
+                    link.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            links.forEach(link => {
+                link.addEventListener("click", function () {
+                    const targetId = this.getAttribute("href").slice(1);
+                    setActiveSection(targetId);
+
+                    const menu = document.getElementById("landingNavigation");
+                    if (menu && menu.classList.contains("show") && window.bootstrap) {
+                        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+                    }
+                });
+            });
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver(entries => {
+                    const visibleSections = entries
+                        .filter(entry => entry.isIntersecting)
+                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+                    if (visibleSections.length) {
+                        setActiveSection(visibleSections[0].target.id);
+                    }
+                }, {
+                    rootMargin: "-25% 0px -55% 0px",
+                    threshold: [0, 0.15, 0.3, 0.5, 0.75]
+                });
+
+                sections.forEach(section => observer.observe(section));
+            }
+
+            setActiveSection(window.location.hash.substring(1) || "home");
+        });
+    </script>
+}
