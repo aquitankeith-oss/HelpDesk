@@ -960,3 +960,50 @@ body.landing-layout .hd-page-content {
 .about-tech-list span { border:1px solid #e5ebf3; border-radius:999px; background:#f7f9fc; color:#53647a; padding:7px 10px; font-size:.7rem; font-weight:650; }
 @media (max-width:900px) { .about-details { grid-template-columns:1fr; } .about-lifecycle { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:767.98px) { .about-role-grid { grid-template-columns:1fr; } .about-lifecycle { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* Clear active navigation state for the section currently in view. */
+.landing-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 2px;
+}
+
+.landing-nav-link.active {
+    color: var(--landing-blue);
+    font-weight: 800;
+}
+
+.landing-nav-link.active::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--landing-blue);
+    content: "";
+}
+
+@media (max-width: 900px) {
+    .landing-nav-link {
+        min-height: 44px;
+        padding: 12px 10px;
+        border-radius: 8px;
+    }
+
+    .landing-nav-link.active {
+        background: #edf4ff;
+    }
+
+    .landing-nav-link.active::after {
+        top: 9px;
+        right: auto;
+        bottom: 9px;
+        left: 0;
+        width: 3px;
+        height: auto;
+    }
+}
