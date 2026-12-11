@@ -1,0 +1,340 @@
+/* ========================================
+   AUTHENTICATED WORKSPACE DESIGN SYSTEM
+   Scoped to signed-in workspaces. The public
+   landing page and guest authentication pages
+   do not load this stylesheet.
+   ======================================== */
+
+.hd-main-wrapper {
+    --workspace-ink: #172033;
+    --workspace-muted: #64748b;
+    --workspace-border: #e7ecf3;
+    --workspace-surface: #ffffff;
+    --workspace-canvas: #f6f8fc;
+    --workspace-primary: #2563eb;
+    background: var(--workspace-canvas);
+    color: var(--workspace-ink);
+}
+
+.hd-page-content {
+    padding: clamp(18px, 2.5vw, 32px);
+}
+
+.hd-page-content > * {
+    min-width: 0;
+}
+
+.hd-page-content h1,
+.hd-page-content h2,
+.hd-page-content h3,
+.hd-page-content h4 {
+    color: var(--workspace-ink);
+    letter-spacing: -0.025em;
+}
+
+.hd-page-content h1 {
+    font-weight: 750;
+}
+
+.hd-page-content .text-muted {
+    color: var(--workspace-muted) !important;
+}
+
+.hd-page-content .role-workspace {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.hd-page-content .role-page-header {
+    padding: 2px 0 6px;
+}
+
+.hd-page-content .role-page-header h1 {
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+.hd-page-content .role-page-header p {
+    font-size: .9rem;
+}
+
+/* Shared cards and content panels */
+.hd-page-content .card,
+.hd-page-content .analytics-panel,
+.hd-page-content .staff-queue-results,
+.hd-page-content .staff-queue-filter-card {
+    border: 1px solid var(--workspace-border);
+    border-radius: 14px;
+    background: var(--workspace-surface);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+}
+
+.hd-page-content .card {
+    overflow: hidden;
+}
+
+.hd-page-content .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid #edf1f6;
+    background: #fff;
+    color: #263449;
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.hd-page-content .card-body {
+    padding: 18px;
+}
+
+.hd-page-content .card-body > :last-child {
+    margin-bottom: 0;
+}
+
+.hd-page-content .list-group-item {
+    padding: 14px 18px;
+    border-color: #edf1f6;
+}
+
+/* Buttons */
+.hd-page-content .btn {
+    min-height: 37px;
+    border-radius: 8px;
+    font-size: .84rem;
+    font-weight: 600;
+    transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+.hd-page-content .btn:active {
+    transform: translateY(1px);
+}
+
+.hd-page-content .btn-primary {
+    border-color: var(--workspace-primary);
+    background: var(--workspace-primary);
+    box-shadow: 0 2px 5px rgba(37, 99, 235, .13);
+}
+
+.hd-page-content .btn-primary:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, .18);
+}
+
+.hd-page-content .btn-outline-primary:hover,
+.hd-page-content .btn-outline-secondary:hover {
+    transform: translateY(-1px);
+}
+
+/* Forms and filters */
+.hd-page-content .form-label {
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: .78rem;
+    font-weight: 650;
+}
+
+.hd-page-content .form-control,
+.hd-page-content .form-select {
+    min-height: 40px;
+    border-color: #dce3ed;
+    border-radius: 8px;
+    color: #243247;
+    font-size: .86rem;
+}
+
+.hd-page-content textarea.form-control {
+    min-height: auto;
+}
+
+.hd-page-content .form-control::placeholder {
+    color: #9aa6b6;
+}
+
+.hd-page-content .form-control:focus,
+.hd-page-content .form-select:focus {
+    border-color: #93bafe;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .11);
+}
+
+/* Tables */
+.hd-page-content .table-responsive {
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.hd-page-content .table {
+    margin-bottom: 0;
+    color: #425168;
+    font-size: .84rem;
+    vertical-align: middle;
+}
+
+.hd-page-content .table > :not(caption) > * > * {
+    padding: 12px 14px;
+    border-bottom-color: #edf1f6;
+}
+
+.hd-page-content .table thead th {
+    background: #f7f9fc;
+    color: #64748b;
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hd-page-content .table tbody tr {
+    transition: background-color .15s ease;
+}
+
+.hd-page-content .table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.hd-page-content .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Status labels, alerts, and feedback */
+.hd-page-content .badge {
+    padding: .42em .68em;
+    border-radius: 6px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.hd-page-content .alert {
+    border-radius: 11px;
+    font-size: .86rem;
+}
+
+.hd-page-content .breadcrumb {
+    font-size: .8rem;
+}
+
+/* Pagination */
+.hd-page-content .pagination {
+    gap: 4px;
+    margin-top: 16px;
+}
+
+.hd-page-content .pagination .page-link {
+    min-width: 34px;
+    border-color: #e2e8f0;
+    border-radius: 7px !important;
+    color: #475569;
+    font-size: .8rem;
+    text-align: center;
+}
+
+.hd-page-content .pagination .page-item.active .page-link {
+    border-color: var(--workspace-primary);
+    background: var(--workspace-primary);
+    color: #fff;
+}
+
+/* Employee and technician dashboards */
+.hd-page-content .employee-dashboard .stat-card,
+.hd-page-content .technician-dashboard .stat-card,
+.hd-page-content .admin-stat-card {
+    border-radius: 13px;
+}
+
+.hd-page-content .employee-dashboard #attention-list {
+    border-color: #f5d58a;
+}
+
+.hd-page-content .employee-dashboard #attention-list .card-header {
+    background: #fff9e9;
+    color: #8a5a0a;
+}
+
+.hd-page-content .employee-dashboard #recent-tickets,
+.hd-page-content .technician-dashboard .card {
+    margin-bottom: 18px;
+}
+
+/* Ticket detail pages */
+.hd-page-content .employee-ticket-detail .card,
+.hd-page-content .staff-detail .sd-panel {
+    margin-bottom: 18px;
+}
+
+.hd-page-content .employee-ticket-detail dl dt,
+.hd-page-content .staff-detail .sd-facts dt {
+    margin-top: 12px;
+    color: #748196;
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.hd-page-content .employee-ticket-detail dl dd,
+.hd-page-content .staff-detail .sd-facts dd {
+    margin-bottom: 0;
+    color: #263449;
+    font-size: .86rem;
+}
+
+.hd-page-content .timeline-entry {
+    padding-top: 4px;
+}
+
+/* Analytics and reports */
+.hd-page-content .analytics {
+    color: var(--workspace-ink);
+}
+
+.hd-page-content .analytics h2 {
+    font-weight: 700;
+}
+
+.hd-page-content .analytics .table-responsive {
+    border: 0;
+    border-radius: 0 0 14px 14px;
+}
+
+/* Keyboard accessibility */
+.hd-page-content a:focus-visible,
+.hd-page-content button:focus-visible,
+.hd-page-content input:focus-visible,
+.hd-page-content select:focus-visible,
+.hd-page-content textarea:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .28);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .hd-page-content {
+        padding: 16px 13px 24px;
+    }
+
+    .hd-page-content .card-body {
+        padding: 15px;
+    }
+
+    .hd-page-content .card-header {
+        padding: 12px 15px;
+    }
+
+    .hd-page-content .table > :not(caption) > * > * {
+        padding: 10px 11px;
+    }
+
+    .hd-page-content .role-page-header {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hd-page-content .btn,
+    .hd-page-content .table tbody tr {
+        transition: none;
+    }
+}
