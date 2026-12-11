@@ -66,8 +66,8 @@ else
                             </div>
                         </td>
                         <td><span class="employee-tickets-category">@t.CategoryName</span></td>
-                        <td><span class="badge employee-tickets-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                        <td><span class="badge employee-tickets-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                        <td><span class="badge employee-tickets-badge employee-tickets-priority-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                        <td><span class="badge employee-tickets-badge employee-tickets-status-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
                         <td>
                             @if (t.TechnicianName is not null)
                             {
