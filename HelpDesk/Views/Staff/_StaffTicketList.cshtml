@@ -67,6 +67,7 @@ else
         </table>
     </div>
 
+    
     @if (Model.TotalPages > 1)
     {
         <nav aria-label="Ticket pages">
@@ -76,9 +77,7 @@ else
                        asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                        asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                        asp-route-PriorityId="@Model.Filter.PriorityId"
-                       asp-route-Sort="@Model.Filter.Sort"
                        asp-route-Page="@(Model.Filter.Page - 1)">Previous</a>
-                       asp-route-Sort="@Model.Filter.Sort"
                 </li>
 
                 @for (var i = 1; i <= Model.TotalPages; i++)
@@ -88,8 +87,7 @@ else
                            asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                            asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                            asp-route-PriorityId="@Model.Filter.PriorityId"
-                           asp-route-Sort="@Model.Filter.Sort"
-                       asp-route-Page="@i">@i</a>
+                           asp-route-Page="@i">@i</a>
                     </li>
                 }
 
@@ -98,7 +96,6 @@ else
                        asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                        asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                        asp-route-PriorityId="@Model.Filter.PriorityId"
-                       asp-route-Sort="@Model.Filter.Sort"
                        asp-route-Page="@(Model.Filter.Page + 1)">Next</a>
                 </li>
             </ul>
