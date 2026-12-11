@@ -1,4 +1,4 @@
-﻿@model EmployeeDashboardViewModel
+@model EmployeeDashboardViewModel
 
 @{
     ViewData["Title"] = "My dashboard";
@@ -8,7 +8,7 @@
         new StatCardViewModel
         {
             Id = "stat-total", Label = "Total submitted", Value = Model.TotalCount, Style = "primary",
-            Hint = Model.ClosedOrCancelledCount > 0 ? $"{Model.ClosedOrCancelledCount} closed or cancelled" : null,
+            Hint = Model.ClosedOrCancelledCount > 0 ? $"{Model.ClosedOrCancelledCount} closed or cancelled" : "All your support requests",
             Url = Url.Action("Index", "Tickets")
         },
         new StatCardViewModel
@@ -20,84 +20,106 @@
         new StatCardViewModel
         {
             Id = "stat-inprogress", Label = "In progress", Value = Model.InProgressCount, Style = "info",
-            Hint = Model.WaitingForUserCount > 0 ? $"{Model.WaitingForUserCount} waiting for your reply" : "Being worked on"
+            Hint = Model.WaitingForUserCount > 0 ? $"{Model.WaitingForUserCount} waiting for your reply" : "Currently being worked on"
         },
         new StatCardViewModel
         {
             Id = "stat-resolved", Label = "Resolved", Value = Model.ResolvedCount, Style = "success",
-            Hint = "Waiting for your confirmation",
+            Hint = "Review and confirm the fix",
             Url = Url.Action("Index", "Tickets", new { StatusId = TicketStatusIds.Resolved })
         }
     };
 }
 
 <div class="role-workspace employee-dashboard">
-<div class="role-page-header d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-    <div>
-        <h1 class="h3 mb-1" id="dashboard-title">Welcome back, @Model.FullName</h1>
-        <p class="text-muted mb-0">Here is where your support requests stand.</p>
-    </div>
-    <a id="quick-submit"
-       asp-controller="Tickets"
-       asp-action="Create"
-       class="btn btn-primary">
-
-        <i class="bi bi-plus-lg"></i>
-        Submit Ticket
-
-    </a>
-</div>
-
-<div class="row g-3 mb-4">
-    @foreach (var card in cards)
-    {
-        <div class="col-6 col-lg-3">
-            <partial name="_StatCard" model="card" />
+    <section class="employee-dashboard-hero" aria-labelledby="dashboard-title">
+        <div class="employee-dashboard-hero-copy">
+            <span class="employee-dashboard-eyebrow"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> MY WORKSPACE</span>
+            <h1 id="dashboard-title">Welcome back, @Model.FullName</h1>
+            <p>Keep track of your IT support requests and see what needs your attention.</p>
         </div>
-    }
-</div>
+        <a id="quick-submit" asp-controller="Tickets" asp-action="Create" class="btn employee-dashboard-submit">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Submit a ticket
+        </a>
+        <div class="employee-dashboard-hero-mark" aria-hidden="true">
+            <i class="bi bi-headset"></i>
+        </div>
+    </section>
 
-@if (Model.NeedsAttention.Any())
-{
-    <div class="card border-warning shadow-sm mb-4" id="attention-list">
-        <div class="card-header bg-warning-subtle">Needs your attention</div>
-        <ul class="list-group list-group-flush">
-            @foreach (var t in Model.NeedsAttention)
-            {
-                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <section class="employee-dashboard-stats" aria-label="Ticket summary">
+        @foreach (var card in cards)
+        {
+            <div class="employee-dashboard-stat">
+                <partial name="_StatCard" model="card" />
+            </div>
+        }
+    </section>
+
+    @if (Model.NeedsAttention.Any())
+    {
+        <section class="employee-dashboard-panel employee-dashboard-attention" id="attention-list" aria-labelledby="attention-title">
+            <div class="employee-dashboard-panel-heading">
+                <div class="employee-dashboard-panel-title">
+                    <span class="employee-dashboard-section-icon attention-icon"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
                     <div>
-                        <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                        <span class="ms-1">@t.Title</span>
-                        <div class="small text-muted">
-                            @(t.StatusId == TicketStatusIds.Resolved
-                                ? "IT says this is fixed. Please confirm it, or reopen it if the problem remains."
-                                : "IT is waiting for your reply.")
-                        </div>
+                        <h2 id="attention-title">Needs your attention</h2>
+                        <p>These requests need a response or confirmation from you.</p>
                     </div>
-                    <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId"
-                       class="btn btn-sm btn-warning">Open ticket</a>
-                </li>
-            }
-        </ul>
-    </div>
-}
+                </div>
+                <span class="employee-dashboard-count">@Model.NeedsAttention.Count item(s)</span>
+            </div>
 
-<div class="card shadow-sm" id="recent-tickets">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span>Recently updated</span>
-        <a asp-controller="Tickets" asp-action="Index" class="small">View all my tickets</a>
-    </div>
+            <div class="employee-dashboard-attention-list">
+                @foreach (var t in Model.NeedsAttention)
+                {
+                    <article class="employee-dashboard-attention-item">
+                        <div class="employee-dashboard-attention-main">
+                            <span class="employee-dashboard-ticket-ref">@t.TicketNumber</span>
+                            <a class="employee-dashboard-attention-title" asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.Title</a>
+                            <p>
+                                @(t.StatusId == TicketStatusIds.Resolved
+                                    ? "IT says this is fixed. Please confirm it, or reopen it if the problem remains."
+                                    : "IT is waiting for your reply.")
+                            </p>
+                        </div>
+                        <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId" class="btn employee-dashboard-attention-action">
+                            Review request <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                }
+            </div>
+        </section>
+    }
 
-    @if (!Model.RecentTickets.Any())
-    {
-        <div class="card-body" id="no-tickets-yet">
-            <p class="mb-2">You have not submitted any tickets yet.</p>
-            <a asp-controller="Tickets" asp-action="Create" class="btn btn-outline-primary">Submit your first ticket</a>
+    <section class="employee-dashboard-panel employee-dashboard-recent" id="recent-tickets" aria-labelledby="recent-tickets-title">
+        <div class="employee-dashboard-panel-heading">
+            <div class="employee-dashboard-panel-title">
+                <span class="employee-dashboard-section-icon recent-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+                <div>
+                    <h2 id="recent-tickets-title">Recent activity</h2>
+                    <p>A quick look at the latest updates to your support requests.</p>
+                </div>
+            </div>
+            <a asp-controller="Tickets" asp-action="Index" class="employee-dashboard-view-all">
+                View all tickets <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
-    }
-    else
-    {
-        <partial name="_DashboardTicketTable" model="Model.RecentTickets" />
-    }
-</div>
+
+        @if (!Model.RecentTickets.Any())
+        {
+            <div class="employee-dashboard-empty" id="no-tickets-yet">
+                <span class="employee-dashboard-empty-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                <h3>No support requests yet</h3>
+                <p>When you submit a ticket, its progress and latest updates will appear here.</p>
+                <a asp-controller="Tickets" asp-action="Create" class="btn employee-dashboard-empty-action">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Submit your first ticket
+                </a>
+            </div>
+        }
+        else
+        {
+            <partial name="_DashboardTicketTable" model="Model.RecentTickets" />
+        }
+    </section>
 </div>
