@@ -1,97 +1,148 @@
 ﻿@{
-    ViewData["Title"] = "Welcome";
-    Layout = null;
+    ViewData["Title"] = "IT Support";
 }
 
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="utf-8" />
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
-
-    <title>Welcome - HelpDesk</title>
-
-    <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-
-    <link rel="stylesheet"
-          href="~/css/site.css"
-          asp-append-version="true" />
-</head>
-
-<body class="welcome-page">
-
-    <main class="welcome-container">
-
-        <div class="welcome-card">
-
-            <!-- Logo -->
-            <div class="welcome-logo">
-                <i class="bi bi-headset"></i>
-            </div>
-
-            <!-- Branding -->
-            <h1 class="welcome-brand">
-                HelpDesk
-            </h1>
-
-            <p class="welcome-subtitle">
-                IT Support &amp; Ticketing System
+<link rel="stylesheet" href="~/css/landing-page.css" asp-append-version="true" />
+<section class="landing-page">
+    <div class="landing-hero">
+        <div class="hero-copy">
+            <span class="hero-eyebrow">IT support, simplified</span>
+            <h1>Get help without the <span>back-and-forth.</span></h1>
+            <p class="hero-lead">
+                Submit an issue, keep track of every update, and get back to work with one clear support experience.
             </p>
 
-            <div class="welcome-divider"></div>
-
-            <!-- Welcome Message -->
-            <h2 class="welcome-heading">
-                Welcome to HelpDesk
-            </h2>
-
-            <p class="welcome-description">
-                Sign in to your account to access
-                the support portal.
-            </p>
-
-            <!-- Account Actions -->
-            <div class="welcome-actions">
-
-                <a asp-controller="Account"
-                   asp-action="Login"
-                   class="welcome-btn welcome-btn-primary">
-
-                    <i class="bi bi-box-arrow-in-right"></i>
-                    Log in
-
-                </a>
-
-                <a asp-controller="Account"
-                   asp-action="Register"
-                   class="welcome-btn welcome-btn-secondary">
-
-                    <i class="bi bi-person-plus"></i>
-                    Sign up
-
-                </a>
-
+            <div class="hero-actions">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole(RoleNames.Administrator))
+                    {
+                        <a asp-controller="AdminDashboard" asp-action="Index" class="btn landing-primary-btn">Open admin dashboard</a>
+                        <a asp-controller="Tickets" asp-action="Index" class="btn landing-secondary-btn">View tickets</a>
+                    }
+                    else if (User.IsInRole(RoleNames.Technician))
+                    {
+                        <a asp-controller="Staff" asp-action="Dashboard" class="btn landing-primary-btn">Open technician dashboard</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Tickets" asp-action="Create" class="btn landing-primary-btn">Submit a ticket</a>
+                        <a asp-controller="Dashboard" asp-action="Index" class="btn landing-secondary-btn">View my dashboard</a>
+                    }
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn landing-primary-btn">Create an account</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn landing-secondary-btn">Log in</a>
+                }
             </div>
 
-            <!-- Footer -->
-            <div class="welcome-footer">
-
-                &copy; @DateTime.Now.Year HelpDesk.
-                All rights reserved.
-
+            <div class="hero-trust">
+                <span class="trust-dot"></span>
+                <span>Fast, organized support for every department</span>
             </div>
-
         </div>
 
-    </main>
+        <div class="hero-visual" aria-label="Example support ticket dashboard">
+            <div class="support-window">
+                <div class="window-topbar">
+                    <div class="window-brand">
+                        <span class="window-logo">H</span>
+                        <strong>HelpDesk</strong>
+                    </div>
+                    <span class="window-avatar">AK</span>
+                </div>
 
-</body>
+                <div class="window-content">
+                    <div class="window-heading">
+                        <div>
+                            <span class="window-kicker">My tickets</span>
+                            <h2>Support overview</h2>
+                        </div>
+                        <span class="window-add">+</span>
+                    </div>
 
-</html>
+                    <div class="ticket-summary">
+                        <div>
+                            <span>Open</span>
+                            <strong>8</strong>
+                        </div>
+                        <div>
+                            <span>In progress</span>
+                            <strong>3</strong>
+                        </div>
+                        <div>
+                            <span>Resolved</span>
+                            <strong>12</strong>
+                        </div>
+                    </div>
+
+                    <div class="sample-ticket">
+                        <div class="ticket-status-line">
+                            <span class="ticket-status">In progress</span>
+                            <span class="ticket-number">HD-000042</span>
+                        </div>
+                        <h3>Unable to connect to the office VPN</h3>
+                        <p>Network access · High priority</p>
+                        <div class="ticket-progress"><span></span></div>
+                        <div class="ticket-footer">
+                            <span>Assigned to Alex</span>
+                            <span>Updated 18m ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-stat floating-stat-top">
+                <span class="stat-icon">✓</span>
+                <div><strong>Resolved</strong><small>Issue closed</small></div>
+            </div>
+            <div class="floating-stat floating-stat-bottom">
+                <span class="stat-icon stat-icon-blue">↗</span>
+                <div><strong>Response time</strong><small>Fast & transparent</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="landing-section">
+        <div class="section-heading">
+            <span class="section-kicker">Everything in one place</span>
+            <h2>Support that stays easy to follow</h2>
+            <p>From the first report to the final resolution, everyone has the context they need.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">01</div>
+                <h3>Submit a request</h3>
+                <p>Choose a category and priority, describe the issue, and send it to the IT team.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">02</div>
+                <h3>Track progress</h3>
+                <p>Follow ticket status, technician updates, assignments, and every response.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">03</div>
+                <h3>Resolve and improve</h3>
+                <p>Close issues with documented solutions and reopen them if help is still needed.</p>
+            </article>
+        </div>
+    </div>
+
+    <div class="landing-cta">
+        <div>
+            <span class="section-kicker">Ready when you are</span>
+            <h2>Need a hand with an issue?</h2>
+        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Tickets" asp-action="Create" class="btn landing-primary-btn">Submit a ticket</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn landing-primary-btn">Create your account</a>
+        }
+    </div>
+</section>

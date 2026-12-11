@@ -2,110 +2,276 @@
     ViewData["Title"] = "About";
 }
 
-<div class="mb-4">
-    <h1 class="h3 mb-1">About the IT Help Desk</h1>
-    <p class="text-muted mb-0">Centralized ticket tracking, clear ownership, and full audit history for every request.</p>
-</div>
+<div class="about-page">
 
-<!-- Row 1: System Overview & Tech Stack -->
-<div class="row g-4 mb-4">
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4">
-                <h2 class="h5 fw-semibold mb-3">What this system does</h2>
-                <p class="text-secondary">
-                    The IT Help Desk gives employees one organized place to submit computer, network, and account
-                    requests. Support staff review incoming items in a shared queue, keep requesters updated, and
-                    document clear resolutions.
-                </p>
-                <p class="text-secondary mb-0">
-                    Every ticket preserves a complete timeline of replies, internal notes, assignments, and status
-                    transitions from initial submission through closure.
-                </p>
-            </div>
-        </div>
+    <!-- PAGE HEADER -->
+
+    <div class="mb-4">
+
+        <h1 class="h3 mb-1">About HelpDesk</h1>
+
+        <p class="text-muted mb-0">
+            IT Support and Ticketing System
+        </p>
+
     </div>
 
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4">
-                <h2 class="h5 fw-semibold mb-3">Built with</h2>
-                <ul class="list-unstyled mb-0 vstack gap-2 text-secondary">
-                    <li><span class="fw-semibold text-dark">Backend &amp; Data:</span> ASP.NET Core MVC, Entity Framework Core, MySQL</li>
-                    <li><span class="fw-semibold text-dark">Security &amp; Auth:</span> ASP.NET Core Identity</li>
-                    <li><span class="fw-semibold text-dark">Frontend &amp; UI:</span> Bootstrap, jQuery, and AJAX</li>
-                    <li><span class="fw-semibold text-dark">Quality Assurance:</span> NUnit and Playwright tests</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
+    <!-- SYSTEM OVERVIEW -->
 
-<!-- Row 2: Roles & Project Info -->
-<div class="row g-4 mb-4">
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4">
-                <h2 class="h5 fw-semibold mb-3">Who it is for</h2>
-                <ul class="mb-0 vstack gap-2 text-secondary">
-                    <li>
-                        <strong class="text-dark">Employees:</strong> Submit support requests, track live progress, reply to staff, and confirm fixes.
-                    </li>
-                    <li>
-                        <strong class="text-dark">IT Technicians:</strong> Claim queued tickets, post public replies or private notes, and record resolutions.
-                    </li>
-                    <li>
-                        <strong class="text-dark">Administrators:</strong> Manage accounts, roles, and categories, assign tickets, and oversee operations.
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <div class="card shadow-sm mb-4">
 
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100 border-0">
-            <div class="card-body p-4 d-flex flex-column justify-content-between">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-3 mb-3">
+
+                <div class="about-icon">
+                    <i class="bi bi-headset"></i>
+                </div>
+
                 <div>
-                    <h2 class="h5 fw-semibold mb-3">About the project</h2>
-                    <p class="text-secondary mb-3">
-                        Built as a collaborative academic ticketing application focused on clean workflows, role-based
-                        access, and responsive interface design.
-                    </p>
-                </div>
-                <div class="pt-3 border-top text-muted small">
-                    HelpDesk Development Team &middot; BSIT &middot; University of Cebu - Banilad Campus
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+                    <h2 class="h5 mb-1">HelpDesk</h2>
 
-<!-- Row 3: Ticket Lifecycle -->
-<div class="card shadow-sm border-0">
-    <div class="card-body p-4">
-        <h2 class="h5 fw-semibold mb-3">How a ticket moves</h2>
-        <ol class="mb-0 ps-3 vstack gap-2 text-secondary" style="line-height: 1.75;">
-            <li>
-                An employee submits a request
-                (<span class="badge text-bg-primary align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">New</span>).
-            </li>
-            <li>
-                A technician claims the ticket, or an administrator assigns it
-                (<span class="badge text-bg-info align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">In Progress</span>).
-            </li>
-            <li>
-                Additional details are requested from the employee
-                (<span class="badge text-bg-warning align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">Waiting for User</span>).
-            </li>
-            <li>
-                The technician logs a solution for the issue
-                (<span class="badge text-bg-success align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">Resolved</span>).
-            </li>
-            <li>
-                The employee confirms resolution
-                (<span class="badge text-bg-secondary align-baseline py-1 px-2 fw-semibold" style="font-size: 0.72rem;">Closed</span>),
-                or reopens the ticket if the issue persists.
-            </li>
-        </ol>
+                    <span class="text-muted small">
+                        Centralized IT Support
+                    </span>
+                </div>
+
+            </div>
+
+            <p class="mb-0">
+                HelpDesk provides a centralized platform for
+                reporting, managing, and resolving IT-related
+                concerns. It connects employees, technicians,
+                and administrators through an organized
+                ticketing system that improves communication,
+                accountability, and technical support.
+            </p>
+
+        </div>
+
     </div>
+
+    <!-- USER ROLES -->
+
+    <h2 class="h5 mb-3">User Roles</h2>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="about-icon mb-3">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <h3 class="h6">Employee</h3>
+
+                    <p class="text-muted mb-0">
+                        Submit support tickets, monitor progress,
+                        communicate with technicians, and confirm
+                        successful resolutions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="about-icon mb-3">
+                        <i class="bi bi-tools"></i>
+                    </div>
+
+                    <h3 class="h6">Technician</h3>
+
+                    <p class="text-muted mb-0">
+                        Manage assigned tickets, troubleshoot
+                        technical issues, provide updates, and
+                        record solutions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="about-icon mb-3">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <h3 class="h6">Administrator</h3>
+
+                    <p class="text-muted mb-0">
+                        Monitor system activity, manage users
+                        and categories, assign technicians,
+                        and oversee ticket progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TICKET LIFECYCLE -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5 mb-4">Ticket Lifecycle</h2>
+
+            <div class="about-workflow">
+
+                <div class="about-step">
+
+                    <span class="badge text-bg-primary">
+                        New
+                    </span>
+
+                    <p>Ticket submitted</p>
+
+                </div>
+
+                <div class="about-step">
+
+                    <span class="badge text-bg-info">
+                        In Progress
+                    </span>
+
+                    <p>Technician assigned</p>
+
+                </div>
+
+                <div class="about-step">
+
+                    <span class="badge text-bg-warning">
+                        Waiting for User
+                    </span>
+
+                    <p>Additional details needed</p>
+
+                </div>
+
+                <div class="about-step">
+
+                    <span class="badge text-bg-success">
+                        Resolved
+                    </span>
+
+                    <p>Solution provided</p>
+
+                </div>
+
+                <div class="about-step">
+
+                    <span class="badge text-bg-secondary">
+                        Closed
+                    </span>
+
+                    <p>Resolution confirmed</p>
+
+                </div>
+
+            </div>
+
+            <p class="small text-muted mt-3 mb-0">
+                Waiting for User is optional. Employees may
+                reopen a resolved ticket if the issue persists.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- TECHNOLOGIES AND PROJECT INFORMATION -->
+
+    <div class="row g-3">
+
+        <div class="col-12 col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h5 mb-3">
+                        Technologies Used
+                    </h2>
+
+                    <div class="about-tech-list">
+
+                        <span>ASP.NET Core MVC</span>
+                        <span>Entity Framework Core</span>
+                        <span>MySQL</span>
+                        <span>ASP.NET Core Identity</span>
+                        <span>Bootstrap</span>
+                        <span>jQuery</span>
+                        <span>AJAX</span>
+                        <span>NUnit</span>
+                        <span>Playwright</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h5 mb-3">
+                        About the Project
+                    </h2>
+
+                    <p>
+                        Developed as an academic web application
+                        project to demonstrate practical IT support,
+                        database management, and web development.
+                    </p>
+
+                    <div class="text-muted small">
+
+                        <strong>HelpDesk Development Team</strong>
+
+                        <div>
+                            College of Computer Studies
+                        </div>
+
+                        <div>
+                            University of Cebu - Banilad
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

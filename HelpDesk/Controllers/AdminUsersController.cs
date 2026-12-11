@@ -32,6 +32,21 @@ public class AdminUsersController : Controller
         return View(new UserListViewModel { Filter = filter, Users = items, TotalCount = total });
     }
 
+    // ---------- Details ----------
+
+    [HttpGet]
+    public async Task<IActionResult> Details(int id)
+    {
+        var model = await _users.GetDetailsAsync(id);
+        if (model is null)
+        {
+            return NotFound();
+        }
+
+        model.IsSelf = id == CurrentUserId;
+        return View(model);
+    }
+
     // ---------- Create ----------
 
     [HttpGet]

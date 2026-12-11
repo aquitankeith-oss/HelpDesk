@@ -2153,3 +2153,707 @@ body.auth-page {
         font-size: 24px;
     }
 }
+
+
+/* ========================================
+   SIDEBAR SPACING AND SCROLLBAR FIX
+   ======================================== */
+
+.hd-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar-brand {
+    flex-shrink: 0;
+    min-height: 60px;
+    padding: 12px 16px;
+}
+
+.sidebar-menu {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    padding: 8px 12px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+    .sidebar-link i {
+        font-size: 17px;
+        flex-shrink: 0;
+        width: 20px;
+        text-align: center;
+    }
+
+.sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    padding: 12px 12px 6px;
+    margin: 0;
+}
+
+.sidebar-bottom {
+    flex-shrink: 0;
+    padding: 8px 10px 16px;
+}
+
+    .sidebar-bottom .sidebar-link {
+        min-height: 38px;
+        margin-bottom: 3px;
+    }
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+.sidebar-collapsed .sidebar-link {
+    justify-content: center;
+    padding: 8px;
+    gap: 0;
+}
+
+.sidebar-collapsed .sidebar-section-label {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar-link i {
+    margin: 0;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+.sidebar-role {
+    font-size: 11px;
+    font-weight: 500;
+    color: #94a3b8;
+    line-height: 1.2;
+}
+
+.sidebar-collapsed .sidebar-brand-text {
+    display: none;
+}
+
+
+/* ========================================
+   ABOUT PAGE
+   ======================================== */
+
+.about-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+    .about-page .card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+    }
+
+    .about-page p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .about-page h2 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .about-page h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+.about-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 20px;
+}
+
+.about-workflow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.about-step {
+    text-align: center;
+    padding: 16px 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+    .about-step p {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+
+    .about-step .badge {
+        font-size: 10px;
+        white-space: normal;
+    }
+
+.about-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    .about-tech-list span {
+        padding: 6px 10px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 12px;
+        color: #475569;
+    }
+
+@media (max-width: 1100px) {
+    .about-workflow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .about-workflow {
+        grid-template-columns: 1fr;
+    }
+
+    .about-page .card-body {
+        padding: 18px !important;
+    }
+}
+
+
+/* ========================================
+   GLOBAL TOPBAR TITLE
+   ======================================== */
+
+.hd-topbar {
+    min-height: 56px;
+}
+
+    .hd-topbar .topbar-title {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: #0f172a;
+        margin: 0;
+    }
+
+.dashboard-description {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* ========================================
+   ADMIN DASHBOARD
+   ======================================== */
+
+.admin-dashboard {
+    width: 100%;
+}
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    min-height: 96px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    cursor: default;
+}
+
+.admin-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+    .admin-stat-header span {
+        font-size: 12px;
+        font-weight: 500;
+        color: #64748b;
+    }
+
+.admin-stat-value {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* STATISTIC ICON COLORS */
+
+.stat-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.stat-orange {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.stat-cyan {
+    background: #f0f9ff;
+    color: #0369a1;
+}
+
+.stat-purple {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.stat-green {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.stat-gray {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* QUICK ACTIONS */
+
+.admin-actions-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.admin-actions-header {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-actions-body {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+}
+
+    .admin-actions-body .btn {
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 8px 12px;
+        min-height: 34px;
+        border-radius: 6px;
+    }
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 992px) {
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ========================================
+   EMPLOYEE & TECHNICIAN WORKSPACE POLISH
+   ======================================== */
+
+.role-workspace {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.role-page-header {
+    min-height: 58px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.role-page-header h1 {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.role-page-header p {
+    font-size: 13px;
+}
+
+.employee-dashboard #dashboard-title,
+.technician-dashboard .role-page-header h1 {
+    letter-spacing: -0.01em;
+}
+
+.role-workspace .card {
+    border-color: #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.role-workspace .card-header {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+.role-workspace .table-responsive {
+    border: 0;
+}
+
+.role-workspace .table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.role-workspace .table tbody td {
+    border-color: #edf2f7;
+}
+
+.role-workspace .table tbody td a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.role-workspace .table tbody td a:hover {
+    text-decoration: underline;
+}
+
+.role-workspace form.card.card-body {
+    padding: 18px;
+}
+
+.role-workspace .nav-tabs {
+    border-bottom: 1px solid #dbe4ef;
+}
+
+.role-workspace .nav-tabs .nav-link {
+    min-height: 42px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.role-workspace .nav-tabs .nav-link.active {
+    color: #1d4ed8;
+    border-bottom-color: #2563eb;
+}
+
+.role-workspace #ticket-list,
+.role-workspace #ticket-filter-form,
+.role-workspace #priority-tickets,
+.role-workspace #recent-assignments,
+.role-workspace #queue-preview,
+.role-workspace #attention-list,
+.role-workspace #recent-tickets {
+    border-radius: 8px;
+}
+
+.role-workspace .alert,
+role-workspace #ticket-feedback {
+    border-radius: 8px;
+}
+
+.ticket-title-cell {
+    min-width: 180px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ticket-title-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ticket-title-status {
+    flex: 0 0 auto;
+    margin-left: 0 !important;
+    white-space: nowrap;
+}
+
+.employee-ticket-detail .breadcrumb,
+.employee-ticket-detail .breadcrumb-item {
+    font-size: 13px;
+}
+
+.employee-ticket-detail #ticket-title {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.employee-ticket-detail .timeline-entry {
+    border-left-width: 3px !important;
+    margin-left: 2px;
+}
+
+.employee-ticket-detail .card-body dl,
+.employee-ticket-detail .pd-facts {
+    margin-bottom: 0;
+}
+
+.employee-ticket-detail .card-body dl dt {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.employee-ticket-detail .card-body dl dt:first-child {
+    margin-top: 0;
+}
+
+.employee-ticket-detail .card-body dl dd {
+    margin-bottom: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 13px;
+}
+
+.employee-ticket-detail .card-body dl dd:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.employee-ticket-create .card {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+employee-ticket-create .card-body {
+    padding: 24px !important;
+}
+
+.role-stat-card {
+    min-height: 96px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.role-stat-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.role-stat-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.role-stat-value {
+    color: #0f172a;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.role-stat-hint {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 4px;
+}
+
+.role-stat-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 16px;
+}
+
+.role-stat-success .role-stat-icon {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.role-stat-warning .role-stat-icon {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.role-stat-danger .role-stat-icon {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.role-stat-info .role-stat-icon {
+    background: #ecfeff;
+    color: #0891b2;
+}
+
+.role-stat-secondary .role-stat-icon {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.technician-dashboard .stat-card,
+.technician-dashboard .card {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.technician-dashboard .stat-card:hover,
+.technician-dashboard .card:hover {
+    border-color: #cbd5e1;
+}
+
+.technician-queue .nav-tabs {
+    padding: 4px 4px 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+}
+
+.technician-queue #ticket-filter-form {
+    border-radius: 0 0 8px 8px;
+}
+
+.staff-detail {
+    max-width: 1440px;
+}
+
+.staff-detail .sd-heading {
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.staff-detail .sd-heading h2 {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.staff-detail .sd-panel {
+    border-radius: 8px;
+}
+
+.staff-detail .sd-actions > form {
+    background: #fbfdff;
+}
+
+.staff-detail .sd-timeline-entry {
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.staff-detail .sd-timeline-entry.sd-internal {
+    background: #fffbeb;
+}
+
+@media (max-width: 576px) {
+    .role-page-header {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .role-page-header > .btn,
+    .role-page-header > a {
+        width: 100%;
+    }
+
+    .admin-stat-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        min-height: 88px;
+        padding: 12px 14px;
+    }
+
+    .admin-stat-value {
+        font-size: 24px;
+    }
+}

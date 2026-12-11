@@ -1,4 +1,4 @@
-﻿@model StaffTicketListViewModel
+@model StaffTicketListViewModel
 
 @if (!Model.Tickets.Any())
 {
@@ -47,11 +47,13 @@ else
                     <tr>
                         <td><a asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
                         <td>
-                            @t.Title
-                            @if (t.IsOverdue)
-                            {
-                                <span class="badge text-bg-danger ms-1">Overdue</span>
-                            }
+                            <div class="ticket-title-cell">
+                                <span class="ticket-title-text">@t.Title</span>
+                                @if (t.IsOverdue)
+                                {
+                                    <span class="badge text-bg-danger ticket-title-status">Overdue</span>
+                                }
+                            </div>
                         </td>
                         <td>@t.RequesterName<div class="small text-muted">@t.DepartmentName</div></td>
                         <td>@t.CategoryName</td>
@@ -74,6 +76,7 @@ else
                        asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                        asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                        asp-route-PriorityId="@Model.Filter.PriorityId"
+                       asp-route-Sort="@Model.Filter.Sort"
                        asp-route-Page="@(Model.Filter.Page - 1)">Previous</a>
                        asp-route-Sort="@Model.Filter.Sort"
                 </li>
@@ -85,7 +88,8 @@ else
                            asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                            asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                            asp-route-PriorityId="@Model.Filter.PriorityId"
-                           asp-route-Page="@i">@i</a>
+                           asp-route-Sort="@Model.Filter.Sort"
+                       asp-route-Page="@i">@i</a>
                     </li>
                 }
 
@@ -94,6 +98,7 @@ else
                        asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                        asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                        asp-route-PriorityId="@Model.Filter.PriorityId"
+                       asp-route-Sort="@Model.Filter.Sort"
                        asp-route-Page="@(Model.Filter.Page + 1)">Next</a>
                 </li>
             </ul>

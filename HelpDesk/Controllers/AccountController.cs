@@ -108,9 +108,10 @@ public class AccountController : Controller
             return View(model);
         }
 
-        await _signInManager.SignInAsync(user, isPersistent: false);
-        return RedirectToAction("Index", "Home");
+        TempData["Success"] = "Your account was created successfully. Please log in.";
+        return RedirectToAction(nameof(Login));
     }
+
 
     // ---------- Login / Logout ----------
 
@@ -123,8 +124,10 @@ public class AccountController : Controller
         }
 
         ViewData["ReturnUrl"] = returnUrl;
+
         return View(new LoginViewModel());
     }
+
 
     [HttpPost, AllowAnonymous, ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
@@ -178,13 +181,16 @@ public class AccountController : Controller
         return View(model);
     }
 
+
     // POST only, with an anti-forgery token, so another site cannot log users out.
     [HttpPost, Authorize, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
         await _signInManager.SignOutAsync();
-        return RedirectToAction("Index", "Home");
+
+        return RedirectToAction("Login", "Account");
     }
+
 
     [HttpGet, AllowAnonymous]
     public IActionResult AccessDenied() => View();

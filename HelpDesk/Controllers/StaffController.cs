@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using HelpDesk.Models;
 using HelpDesk.Services;
 using HelpDesk.ViewModels;
@@ -35,6 +35,15 @@ public class StaffController : Controller
             ModelState.Clear();
         }
 
+        if (IsAdmin &&
+    (!Request.Query.ContainsKey("View") ||
+     filter.View == StaffListView.Mine))
+        {
+            filter.View = StaffListView.All;
+        }
+
+        if (!IsAdmin && filter.View == StaffListView.All) return Forbid();
+
         var (items, total) = await _staff.GetTicketsAsync(CurrentUserId, IsAdmin, filter);
         var counts = await _staff.GetCountsAsync(CurrentUserId);
 
@@ -51,7 +60,13 @@ public class StaffController : Controller
             Priorities = await _tickets.GetPriorityOptionsAsync()
         };
 
-        return IsAjaxRequest() ? PartialView("_StaffTicketList", model) : View(model);
+        if (IsAjaxRequest())
+        {
+            Response.Headers["X-Ticket-Fragment"] = "1";
+            Response.Headers["Cache-Control"] = "no-store";
+            return PartialView("_StaffTicketList", model);
+        }
+        return View(model);
     }
 
     // ---------- Technician dashboard (technicians only) ----------

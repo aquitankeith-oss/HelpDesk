@@ -1,0 +1,41 @@
+﻿@model List<PriorityListItemViewModel>
+
+@{
+    ViewData["Title"] = "Priorities";
+}
+
+<h1 class="h3 mb-3">Ticket priorities</h1>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm" id="priority-table">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Priority</th>
+                <th scope="col">Urgency level</th>
+                <th scope="col">Resolution target</th>
+                <th scope="col">Tickets</th>
+                <th scope="col">Open now</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><span class="badge @BadgeStyles.Priority(p.Level)">@p.Name</span></td>
+                    <td>@p.Level</td>
+                    <td>@p.ResolutionTargetHours hours</td>
+                    <td>@p.TicketCount</td>
+                    <td>@p.OpenCount</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@p.PriorityId" class="btn btn-sm btn-outline-primary">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p class="text-muted small">
+    The four priorities are built into the system, so they can be renamed and retimed but not added or removed.
+    Every ticket keeps its priority, and the resolution target decides when an open ticket counts as overdue.
+</p>

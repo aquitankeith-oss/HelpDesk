@@ -1,0 +1,35 @@
+﻿@model BarChartViewModel
+
+@{
+    var max = Model.Rows.Count == 0 ? 0 : Model.Rows.Max(r => r.Value);
+    var total = Model.Rows.Sum(r => r.Value);
+}
+
+<div class="card shadow-sm h-100" id="@Model.Id">
+    <div class="card-header">@Model.Title</div>
+    <div class="card-body">
+        @if (total == 0)
+        {
+            <p class="text-muted mb-0">@Model.EmptyText</p>
+        }
+        else
+        {
+            foreach (var row in Model.Rows)
+            {
+                var percent = max == 0 ? 0 : (int)Math.Round(row.Value * 100.0 / max);
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small">
+                        <span>@row.Label</span>
+                        <span class="fw-semibold">@row.Value</span>
+                    </div>
+                    <div class="progress" style="height: 0.9rem;">
+                        <div class="progress-bar @row.CssClass" role="progressbar"
+                             style="width: @(percent)%"
+                             aria-label="@row.Label"
+                             aria-valuenow="@row.Value" aria-valuemin="0" aria-valuemax="@max"></div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

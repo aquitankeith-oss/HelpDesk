@@ -12,6 +12,9 @@ public class StatCardViewModel
 
     public string? Hint { get; set; }
     public string? Url { get; set; }
+
+    /// <summary>Text of the link shown when Url is set.</summary>
+    public string LinkText { get; set; } = "View tickets";
 }
 
 public class DashboardTicketViewModel

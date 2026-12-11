@@ -1,4 +1,4 @@
-﻿@model TicketListViewModel
+@model TicketListViewModel
 
 @if (!Model.Tickets.Any())
 {
@@ -38,11 +38,13 @@ else
                     <tr>
                         <td><a asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
                         <td>
-                            @t.Title
-                            @if (t.IsOverdue)
-                            {
-                                <span class="badge text-bg-danger ms-1">Overdue</span>
-                            }
+                            <div class="ticket-title-cell">
+                                <span class="ticket-title-text">@t.Title</span>
+                                @if (t.IsOverdue)
+                                {
+                                    <span class="badge text-bg-danger ticket-title-status">Overdue</span>
+                                }
+                            </div>
                         </td>
                         <td>@t.CategoryName</td>
                         <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>

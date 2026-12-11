@@ -323,7 +323,7 @@ public class StaffTicketService : IStaffTicketService
             CanClaim = canClaim,
             CanAssign = isAdmin && open,
             CanWork = canWork,
-            CanResolve = canWork && inWorkState,
+            CanResolve = canWork && t.StatusId == TicketStatusIds.InProgress,
             CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
             CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
             CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
@@ -639,7 +639,7 @@ public class StaffTicketService : IStaffTicketService
             return ServiceResult.Fail(error);
         }
 
-        if (ticket.StatusId != TicketStatusIds.InProgress && ticket.StatusId != TicketStatusIds.WaitingForUser)
+        if (ticket.StatusId != TicketStatusIds.InProgress)
         {
             return ServiceResult.Fail("Only tickets that are in progress can be resolved.");
         }
