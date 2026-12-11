@@ -2,64 +2,94 @@
 
 @if (!Model.Tickets.Any())
 {
-    <div class="alert alert-info" id="no-tickets">
+    <div class="employee-tickets-empty" id="no-tickets">
+        <span class="employee-tickets-empty-icon">
+            <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        </span>
         @if (Model.HasActiveFilter)
         {
-            <text>No tickets match your search or filters.</text>
+            <h3>No matching tickets</h3>
+            <p>We couldn't find any support requests with those search terms or filters. Try adjusting your filters.</p>
+            <a asp-action="Index" class="btn employee-tickets-empty-secondary">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                Clear filters
+            </a>
         }
         else
         {
-            <text>You have not submitted any tickets yet. <a asp-action="Create">Submit your first ticket</a>.</text>
+            <h3>You haven't submitted a ticket yet</h3>
+            <p>When you need help from IT, submit a support request and it will appear here.</p>
+            <a asp-action="Create" class="btn employee-tickets-empty-action">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                Submit your first ticket
+            </a>
         }
     </div>
 }
 else
 {
-    <p class="text-muted small" id="ticket-count">
-        @Model.TotalCount ticket@(Model.TotalCount == 1 ? "" : "s") found
-    </p>
+    <div class="employee-tickets-list-meta">
+        <p id="ticket-count">
+            <strong>@Model.TotalCount</strong> ticket@(Model.TotalCount == 1 ? "" : "s") found
+        </p>
+        <span class="employee-tickets-page-meta">Page @Model.Filter.Page of @Model.TotalPages</span>
+    </div>
 
-    <div class="table-responsive">
-        <table class="table table-hover align-middle bg-white shadow-sm" id="ticket-table">
-            <thead class="table-light">
+    <div class="table-responsive employee-tickets-table-wrap">
+        <table class="table align-middle mb-0 employee-tickets-table" id="ticket-table">
+            <thead>
                 <tr>
                     <th scope="col">Ticket</th>
-                    <th scope="col">Title</th>
+                    <th scope="col">Request</th>
                     <th scope="col">Category</th>
                     <th scope="col">Priority</th>
                     <th scope="col">Status</th>
                     <th scope="col">Assigned to</th>
                     <th scope="col">Submitted</th>
+                    <th scope="col"><span class="visually-hidden">Action</span></th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var t in Model.Tickets)
                 {
                     <tr>
-                        <td><a asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
                         <td>
-                            <div class="ticket-title-cell">
-                                <span class="ticket-title-text">@t.Title</span>
+                            <a class="employee-tickets-number" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                        </td>
+                        <td>
+                            <div class="employee-tickets-request">
+                                <a asp-action="Details" asp-route-id="@t.TicketId" class="employee-tickets-request-title">@t.Title</a>
                                 @if (t.IsOverdue)
                                 {
-                                    <span class="badge text-bg-danger ticket-title-status">Overdue</span>
+                                    <span class="employee-tickets-overdue"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> Overdue</span>
                                 }
                             </div>
                         </td>
-                        <td>@t.CategoryName</td>
-                        <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                        <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                        <td><span class="employee-tickets-category">@t.CategoryName</span></td>
+                        <td><span class="badge employee-tickets-badge employee-tickets-priority-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                        <td><span class="badge employee-tickets-badge employee-tickets-status-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
                         <td>
                             @if (t.TechnicianName is not null)
                             {
-                                @t.TechnicianName
+                                <span class="employee-tickets-assignee">
+                                    <span class="employee-tickets-assignee-avatar"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+                                    @t.TechnicianName
+                                </span>
                             }
                             else
                             {
-                                <span class="text-muted">Not yet assigned</span>
+                                <span class="employee-tickets-unassigned">
+                                    <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                                    Not assigned
+                                </span>
                             }
                         </td>
-                        <td class="text-nowrap"><partial name="_LocalTime" model="t.CreatedAt" /></td>
+                        <td class="employee-tickets-date"><partial name="_LocalTime" model="t.CreatedAt" /></td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@t.TicketId" class="employee-tickets-row-action" aria-label="View @t.TicketNumber">
+                                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                            </a>
+                        </td>
                     </tr>
                 }
             </tbody>
@@ -68,8 +98,8 @@ else
 
     @if (Model.TotalPages > 1)
     {
-        <nav aria-label="Ticket pages">
-            <ul class="pagination">
+        <nav class="employee-tickets-pagination" aria-label="Ticket pages">
+            <ul class="pagination mb-0">
                 <li class="page-item @(Model.Filter.Page <= 1 ? "disabled" : "")">
                     <a class="page-link" data-page="@(Model.Filter.Page - 1)" asp-action="Index"
                        asp-route-Search="@Model.Filter.Search" asp-route-StatusId="@Model.Filter.StatusId"
