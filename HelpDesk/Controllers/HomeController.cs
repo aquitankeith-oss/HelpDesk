@@ -37,7 +37,7 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult About() => View();
+    public IActionResult About() => Redirect($"{Url.Action(nameof(Index))}#about");
 
     public IActionResult Privacy() => View();
 
