@@ -5,8 +5,8 @@ namespace HelpDesk.Tests.E2E.Tests.TestPlan;
 public class F04_TechnicianTicketHandlingTests : BaseTest
 {
     [Test]
-    [Description("TC-13: Claim a new ticket and assign it to the technician.")]
-    public async Task TC13_Claim_NewTicket_SetsInProgressAndAssigns()
+    [Description("TC-16: Claim a new ticket and assign it to the technician.")]
+    public async Task TC16_Claim_NewTicket_SetsInProgressAndAssigns()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var title = UniqueTitle("Claim queue");
@@ -22,8 +22,8 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
     }
 
     [Test]
-    [Description("TC-14: Mark an In Progress ticket as Waiting for User.")]
-    public async Task TC14_SetWaitingForUser_ShowsExplanationToRequester()
+    [Description("TC-17: Mark an In Progress ticket as Waiting for User.")]
+    public async Task TC17_SetWaitingForUser_ShowsExplanationToRequester()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await SubmitTicketAsync(Page, UniqueTitle("Waiting user"));
@@ -42,8 +42,8 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
     }
 
     [Test]
-    [Description("TC-15: Resolve an In Progress ticket with valid details.")]
-    public async Task TC15_Resolve_WithValidDetails_SetsResolvedAndShowsResolution()
+    [Description("TC-18: Resolve an In Progress ticket with valid details.")]
+    public async Task TC18_Resolve_WithValidDetails_SetsResolvedAndShowsResolution()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await SubmitTicketAsync(Page, UniqueTitle("Resolved details"));
@@ -61,8 +61,8 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
     }
 
     [Test]
-    [Description("TC-16: Keep internal notes hidden while visible comments remain visible.")]
-    public async Task TC16_InternalNote_IsHiddenFromRequester_VisibleCommentIsShown()
+    [Description("TC-19: Keep internal notes hidden while visible comments remain visible.")]
+    public async Task TC19_InternalNote_IsHiddenFromRequester_VisibleCommentIsShown()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await SubmitTicketAsync(Page, UniqueTitle("Internal visible"));
@@ -81,5 +81,22 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
         await details.NavigateAsync(id);
         await Expect(details.Timeline).ToContainTextAsync(visibleComment);
         await Expect(details.Timeline).Not.ToContainTextAsync(internalNote);
+    }
+
+    [Test]
+    [Description("TC-20: Reject resolution with too-short troubleshooting steps.")]
+    public async Task TC20_Resolve_WithShortTroubleshootingSteps_IsRejected()
+    {
+        await LoginAndWaitAsync(TestConfig.EmployeeEmail);
+        var id = await SubmitTicketAsync(Page, UniqueTitle("Short troubleshooting"));
+
+        var tech = await ClaimTicketAsTechAsync(id);
+        var staff = new StaffTicketPage(tech);
+        await staff.NavigateAsync(id);
+        await staff.FillResolutionAsync("Too short", null, "Replaced the faulty cable and tested it.");
+        await staff.ClickResolveAndWaitAsync();
+
+        await Expect(staff.TroubleshootingStepsLengthError).ToBeVisibleAsync();
+        await Expect(staff.Status).ToHaveTextAsync("In Progress");
     }
 }

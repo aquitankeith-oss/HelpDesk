@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk Automated Testing Notes - Comprehensive Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0066cc;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: #0066cc;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #0066cc;
+            font-size: 1.6em;
+        }
+
+        h3 {
+            color: #0066cc;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        h4 {
+            color: #0066cc;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: #333;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #f9f9f9;
+        }
+
+        th {
+            background-color: #0066cc;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .toc {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .toc ol {
+            margin-left: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background-color: #e7f3ff;
+            border-left-color: #0066cc;
+            color: #004085;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            border-left-color: #856404;
+            color: #856404;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-left-color: #155724;
+            color: #155724;
+        }
+
+        .section-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .breadcrumb {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .page-break {
+            page-break-after: always;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #ccc;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+            a {
+                color: #0066cc;
+                text-decoration: none;
+            }
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #0066cc;
+            color: #666;
+            font-size: 0.9em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 HelpDesk Automated Testing Notes - Comprehensive Guide</h1>
+
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ol>
+                <li><a href="#quick-start">Quick Start</a></li>
+                <li><a href="#overview">Testing Overview</a></li>
+                <li><a href="#structure">Project Structure</a></li>
+                <li><a href="#config">Configuration & Setup</a></li>
+                <li><a href="#base-test">Base Test Infrastructure</a></li>
+                <li><a href="#classifications">Test Classifications</a></li>
+                <li><a href="#running">Running Tests</a></li>
+                <li><a href="#debugging">Debugging Failed Tests</a></li>
+                <li><a href="#best-practices">Best Practices</a></li>
+            </ol>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2 id="quick-start">Quick Start</h2>
+
+        <h3>Prerequisites</h3>
+        <ul>
+            <li>Application running at <code>https://localhost:7297</code></li>
+            <li>Visual Studio 2026 Community Edition (18.10.3)</li>
+            <li>.NET 10 SDK</li>
+        </ul>
+
+        <h3>Three Ways to Run Tests</h3>
+
+        <h4>1. Visual Studio Test Explorer (GUI)</h4>
+        <pre><code>Ctrl + E, T  →  Build Solution  →  Run All Tests</code></pre>
+
+        <h4>2. Command Line</h4>
+        <pre><code>dotnet test HelpDesk.Tests/HelpDesk.Tests.csproj</code></pre>
+
+        <h4>3. Watch Mode (Auto-run on save)</h4>
+        <pre><code>dotnet watch --project HelpDesk.Tests/HelpDesk.Tests.csproj test</code></pre>
+
+        <div class="page-break"></div>
+
+        <h2 id="overview">Testing Overview</h2>
+
+        <p>The HelpDesk project uses <strong>end-to-end browser testing</strong> via <strong>NUnit + Playwright</strong>.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Framework</strong></td>
+                    <td>.NET 10.0</td>
+                </tr>
+                <tr>
+                    <td><strong>Test Framework</strong></td>
+                    <td>NUnit 4.3.2</td>
+                </tr>
+                <tr>
+                    <td><strong>Browser Automation</strong></td>
+                    <td>Microsoft.Playwright.NUnit 1.65.1</td>
+                </tr>
+                <tr>
+                    <td><strong>Test Project</strong></td>
+                    <td><code>HelpDesk.Tests</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Target</strong></td>
+                    <td>HTTPS application at <code>https://localhost:7297</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Total Tests</strong></td>
+                    <td>20 tests (4 per feature × 5 features)</td>
+                </tr>
+                <tr>
+                    <td><strong>Test Adapter</strong></td>
+                    <td>NUnit3TestAdapter 5.0.0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Key Dependencies</h3>
+        <pre><code>&lt;!-- HelpDesk.Tests.csproj --&gt;
+&lt;PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.0" /&gt;
+&lt;PackageReference Include="NUnit" Version="4.3.2" /&gt;
+&lt;PackageReference Include="NUnit3TestAdapter" Version="5.0.0" /&gt;
+&lt;PackageReference Include="Microsoft.Playwright.NUnit" Version="1.65.1" /&gt;
+&lt;PackageReference Include="coverlet.collector" Version="6.0.4" /&gt;</code></pre>
+
+        <div class="page-break"></div>
+
+        <h2 id="structure">Project Structure</h2>
+
+        <pre><code>HelpDesk.Tests/
+├── E2E/
+│   ├── GlobalUsings.cs                              # Global namespace imports
+│   │
+│   ├── Pages/                                       # Page Object Model (POM)
+│   │   ├── BasePage.cs                              # Base class for all pages
+│   │   ├── LoginPage.cs                             # /Account/Login
+│   │   ├── RegisterPage.cs                          # /Account/Register
+│   │   ├── ProfilePage.cs                           # /Account/Profile
+│   │   ├── TicketCreatePage.cs                      # /Tickets/Create
+│   │   ├── TicketDetailsPage.cs                     # /Tickets/Details/{id}
+│   │   ├── TicketListPage.cs                        # /Tickets
+│   │   ├── DashboardPage.cs                         # /Dashboard
+│   │   ├── StaffTicketPage.cs                       # /Staff/Tickets/{id}
+│   │   ├── AdminUsersPage.cs                        # /AdminUsers/*
+│   │   ├── AdminTechniciansPage.cs                  # /AdminTechnicians/*
+│   │   └── [Other page objects]
+│   │
+│   ├── Tests/
+│   │   ├── BaseTest.cs                              # Shared base class for all tests
+│   │   │
+│   │   └── TestPlan/                                # Feature-based test fixtures
+│   │       ├── F01_AuthenticationTests.cs           # Tests TC-01 to TC-04
+│   │       ├── F02_TicketSubmissionTests.cs         # Tests TC-05 to TC-08
+│   │       ├── F03_RequesterTicketManagementTests.cs # Tests TC-09 to TC-12
+│   │       ├── F04_TechnicianTicketHandlingTests.cs # Tests TC-13 to TC-16
+│   │       └── F05_AdminUserManagementTests.cs      # Tests TC-17 to TC-20
+│   │
+│   └── Utils/
+│       ├── TestConfig.cs                            # Configuration & constants
+│       └── TestData.cs                              # Utilities for unique test data
+│
+└── TestResults/                                     # Test execution reports
+    ├── testplan-results.trx
+    └── [Other TRX result files]</code></pre>
+
+        <div class="page-break"></div>
+
+        <h2 id="config">Configuration & Setup</h2>
+
+        <h3>TestConfig.cs</h3>
+        <p>Central configuration containing environment variables, URLs, timeouts, and pre-seeded accounts.</p>
+
+        <pre><code>public static class TestConfig
+{
+    // Base URL (https://localhost:7297 is default)
+    public static string BaseUrl => 
+        Environment.GetEnvironmentVariable("BASE_URL") ?? "https://localhost:7297";
+
+    // Network timeout for all browser operations
+    public static int DefaultTimeout => 30_000;   // 30 seconds
+
+    // Password Constants
+    public const string DemoPassword = "Demo@12345";
+    public const string NewUserPassword = "Reg@12345!";
+    public const string TempPassword = "Temp@12345";
+
+    // Pre-Seeded Test Accounts
+    public const string EmployeeEmail = "employee@helpdesk.com";
+    public const string Employee2Email = "emp2@helpdesk.local";
+    public const string TechnicianEmail = "technician@helpdesk.com";
+    public const string AdminEmail = "admin@helpdesk.com";
+    public const string TechnicianName = "John Doe";
+}</code></pre>
+
+        <h3>TestData.cs</h3>
+        <p>Utilities to generate unique test data (prevents collisions across test runs):</p>
+
+        <pre><code>public static class TestData
+{
+    // Generate 8-character random token from GUID
+    public static string Token(int length = 8) => 
+        Guid.NewGuid().ToString("N")[..length];
+
+    // Generate unique ticket titles
+    public static string UniqueTitle(string prefix) => 
+        $"{prefix} {Token()}";
+
+    // Generate unique email addresses
+    public static string UniqueEmail(string prefix) => 
+        $"{prefix}.{Token()}@helpdesk.local";
+}</code></pre>
+
+        <div class="page-break"></div>
+
+        <h2 id="base-test">Base Test Infrastructure</h2>
+
+        <h3>BaseTest.cs Lifecycle</h3>
+
+        <pre><code>[OneTimeSetUp]  // Runs ONCE per test fixture
+public async Task EnsureSiteIsRunning()
+{
+    // Verify application is reachable at TestConfig.BaseUrl
+}
+
+[SetUp]         // Runs BEFORE each individual test
+public void InitPages()
+{
+    // Create all Page Object instances
+    LoginPage = new LoginPage(Page);
+    RegisterPage = new RegisterPage(Page);
+    // ... etc
+}
+
+[TearDown]      // Runs AFTER each individual test
+public async Task CloseExtraContexts()
+{
+    // Close any extra browser windows created during test
+}</code></pre>
+
+        <h3>Multi-Window Testing Methods</h3>
+
+        <h4>1. Create new browser window (not logged in)</h4>
+        <pre><code>protected async Task&lt;IPage&gt; NewWindowAsync()
+{
+    var context = await Browser.NewContextAsync(
+        new() { IgnoreHTTPSErrors = true });
+    _extraContexts.Add(context);  // Track for cleanup
+    return await context.NewPageAsync();
+}</code></pre>
+
+        <h4>2. Open new logged-in window and verify success</h4>
+        <pre><code>protected async Task&lt;IPage&gt; OpenLoggedInPageAsync(
+    string email, 
+    string password = TestConfig.DemoPassword)
+{
+    var page = await NewWindowAsync();
+    var login = new LoginPage(page);
+    await login.NavigateAndLoginAsync(email, password);
+    await Expect(login.LogoutButton).ToBeVisibleAsync();
+    return page;
+}</code></pre>
+
+        <h3>Common Test Helpers</h3>
+
+        <h4>Register New Employee</h4>
+        <pre><code>protected async Task&lt;string&gt; RegisterNewEmployeeAsync(IPage page)
+{
+    var register = new RegisterPage(page);
+    var email = await register.RegisterNewAsync();
+    await Assertions.Expect(page).ToHaveURLAsync(
+        new Regex("/Account/Login"));
+    var login = new LoginPage(page);
+    await login.LoginAsync(email, TestConfig.NewUserPassword);
+    await Assertions.Expect(login.LogoutButton).ToBeVisibleAsync();
+    return email;
+}</code></pre>
+
+        <h4>Claim Ticket as Technician</h4>
+        <pre><code>protected async Task&lt;IPage&gt; ClaimTicketAsTechAsync(int ticketId)
+{
+    var tech = await OpenLoggedInPageAsync(TestConfig.TechnicianEmail);
+    var staff = new StaffTicketPage(tech);
+    await staff.NavigateAsync(ticketId);
+    await staff.ClaimAsync();
+    await Expect(staff.Status).ToHaveTextAsync("In Progress");
+    return tech;
+}</code></pre>
+
+        <div class="page-break"></div>
+
+        <h2 id="classifications">Test Classifications</h2>
+
+        <h3>Feature-Based Organization (20 Total Tests)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Class</th>
+                    <th>Test Count</th>
+                    <th>Test Cases</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>F-01 Authentication</td>
+                    <td><code>F01_AuthenticationTests</code></td>
+                    <td>4</td>
+                    <td>TC-01 to TC-04</td>
+                </tr>
+                <tr>
+                    <td>F-02 Ticket Submission</td>
+                    <td><code>F02_TicketSubmissionTests</code></td>
+                    <td>4</td>
+                    <td>TC-05 to TC-08</td>
+                </tr>
+                <tr>
+                    <td>F-03 Requester Ticket Management</td>
+                    <td><code>F03_RequesterTicketManagementTests</code></td>
+                    <td>4</td>
+                    <td>TC-09 to TC-12</td>
+                </tr>
+                <tr>
+                    <td>F-04 Technician Ticket Handling</td>
+                    <td><code>F04_TechnicianTicketHandlingTests</code></td>
+                    <td>4</td>
+                    <td>TC-13 to TC-16</td>
+                </tr>
+                <tr>
+                    <td>F-05 Admin User Management</td>
+                    <td><code>F05_AdminUserManagementTests</code></td>
+                    <td>4</td>
+                    <td>TC-17 to TC-20</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>F01_AuthenticationTests.cs (Category: F-01)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Test ID</th>
+                    <th>Test Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TC-01</td>
+                    <td>TC01_Register_WithValidDetails_CreatesEmployeeAndSignsIn</td>
+                    <td>User registration with valid details</td>
+                </tr>
+                <tr>
+                    <td>TC-02</td>
+                    <td>TC02_Login_WithValidCredentials_ShowsEmployeeDashboard</td>
+                    <td>Employee login success</td>
+                </tr>
+                <tr>
+                    <td>TC-03</td>
+                    <td>TC03_Login_WithInvalidCredentials_ShowsGenericError</td>
+                    <td>Invalid credentials rejection</td>
+                </tr>
+                <tr>
+                    <td>TC-04</td>
+                    <td>TC04_Login_WithInactiveAccount_IsRejected</td>
+                    <td>Inactive account rejection</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>F02_TicketSubmissionTests.cs (Category: F-02)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Test ID</th>
+                    <th>Test Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TC-05</td>
+                    <td>TC05_Submit_WithValidDetails_CreatesNewTicket</td>
+                    <td>Submit valid ticket</td>
+                </tr>
+                <tr>
+                    <td>TC-06</td>
+                    <td>TC06_Submit_WithoutTitle_IsRejected</td>
+                    <td>Reject missing title</td>
+                </tr>
+                <tr>
+                    <td>TC-07</td>
+                    <td>TC07_Submit_WithoutCategory_IsRejected</td>
+                    <td>Reject missing category</td>
+                </tr>
+                <tr>
+                    <td>TC-08</td>
+                    <td>TC08_Ticket_IsPrivateToItsRequester</td>
+                    <td>Ticket privacy checks (multi-window)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2 id="running">Running Tests</h2>
+
+        <h3>Option 1: Visual Studio Test Explorer (GUI)</h3>
+
+        <div class="alert alert-info">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Ctrl + E, T → Open Test Explorer</li>
+                <li>Build Solution (Ctrl+Shift+B)</li>
+                <li>Wait for test discovery → "20 tests found"</li>
+                <li>Right-click test → "Run" (or Ctrl+R, L)</li>
+                <li>View results in Test Results window</li>
+            </ol>
+        </div>
+
+        <h3>Option 2: Command Line (PowerShell)</h3>
+
+        <pre><code># Run all tests
+dotnet test HelpDesk.Tests/HelpDesk.Tests.csproj
+
+# Run tests by category
+dotnet test HelpDesk.Tests/HelpDesk.Tests.csproj --filter Category=F-01
+
+# Run specific test
+dotnet test HelpDesk.Tests/HelpDesk.Tests.csproj `
+  --filter FullyQualifiedName~TC01_Register_WithValidDetails_CreatesEmployeeAndSignsIn
+
+# Generate test results XML (TRX)
+dotnet test HelpDesk.Tests/HelpDesk.Tests.csproj `
+  --logger "trx;LogFileName=testplan-results-custom.trx"</code></pre>
+
+        <h3>Option 3: Watch Mode (Auto-run on Code Changes)</h3>
+
+        <pre><code>dotnet watch --project HelpDesk.Tests/HelpDesk.Tests.csproj test
+  Watches for file changes and automatically runs tests
+  Press 's' to run specific test
+  Press 'q' to quit</code></pre>
+
+        <h3>Test Prerequisites</h3>
+
+        <div class="alert alert-warning">
+            <strong>IMPORTANT:</strong>
+            <ol>
+                <li><strong>Start the Application First</strong>
+                    <ul>
+                        <li>Visual Studio → HelpDesk (set as startup project) → Ctrl+F5</li>
+                        <li>Wait for: <code>https://localhost:7297</code> to open</li>
+                    </ul>
+                </li>
+                <li><strong>Application must be running BEFORE tests start!</strong></li>
+                <li>Database will be seeded with pre-seeded accounts on startup</li>
+            </ol>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2 id="debugging">Debugging Failed Tests</h2>
+
+        <h3>Step 1: Identify the Failure</h3>
+
+        <pre><code>Test Explorer → Right-click test → "Show Test Result Details"
+  Shows: Test name, duration, error message, stack trace</code></pre>
+
+        <h3>Step 2: Debug in Visual Studio</h3>
+
+        <pre><code>Test Explorer → Right-click test → "Debug Selected Tests"
+  → Sets breakpoint on test method entry
+  → Press F10 (step over) or F11 (step into)
+  → View variables in Locals/Watch windows</code></pre>
+
+        <h3>Common Issues & Solutions</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Issue</th>
+                    <th>Cause</th>
+                    <th>Solution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>"Cannot reach the site"</strong></td>
+                    <td>App not running</td>
+                    <td>Start HelpDesk: Ctrl+F5; check listening port</td>
+                </tr>
+                <tr>
+                    <td><strong>Element not found</strong> (Timeout)</td>
+                    <td>Wrong locator</td>
+                    <td>Use Playwright Inspector; check HTML</td>
+                </tr>
+                <tr>
+                    <td><strong>Validation error appears</strong></td>
+                    <td>Form data invalid</td>
+                    <td>Check TestConfig passwords; verify field formats</td>
+                </tr>
+                <tr>
+                    <td><strong>Flaky test</strong> (passes/fails randomly)</td>
+                    <td>Race condition</td>
+                    <td>Add explicit wait: <code>await Expect(...).ToBeVisibleAsync()</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-window chaos</strong></td>
+                    <td>Context not cleaned up</td>
+                    <td>Verify <code>[TearDown]</code> runs; check _extraContexts</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2 id="best-practices">Best Practices</h2>
+
+        <h3>1. Use Descriptive Test Names</h3>
+
+        <pre><code>// ✅ Good: Tells you what's being tested
+public async Task TC01_Register_WithValidDetails_CreatesEmployeeAndSignsIn()
+
+// ❌ Poor: Vague
+public async Task TestUserRegistration()</code></pre>
+
+        <h3>2. Follow AAA (Arrange-Act-Assert)</h3>
+
+        <pre><code>[Test]
+public async Task TC05_Submit_WithValidDetails_CreatesNewTicket()
+{
+    // ===== ARRANGE =====
+    await LoginAndWaitAsync(TestConfig.EmployeeEmail);
+    var title = UniqueTitle("Printer jam");
+
+    // ===== ACT =====
+    await TicketCreatePage.NavigateAsync();
+    await TicketCreatePage.FillAsync(title, "Hardware", "Medium", "Description");
+    await TicketCreatePage.ClickSubmitAsync();
+
+    // ===== ASSERT =====
+    await Expect(Page).ToHaveURLAsync(new Regex(@"/Tickets/Details/\d+"));
+    await Expect(TicketDetailsPage.Status).ToHaveTextAsync("New");
+}</code></pre>
+
+        <h3>3. Use Shared Helpers</h3>
+
+        <pre><code>// ✅ Leverages BaseTest helpers
+var tech = await OpenLoggedInPageAsync(TestConfig.TechnicianEmail);
+
+// ❌ Reinvents login logic
+var techWindow = await Browser.NewContextAsync(...);
+var techPage = await techWindow.NewPageAsync(...);
+await new LoginPage(techPage).NavigateAndLoginAsync(...);</code></pre>
+
+        <h3>4. Generate Unique Data</h3>
+
+        <pre><code>// ✅ Passes every time
+var email = UniqueEmail("register");
+
+// ❌ Fails on second run (email already exists)
+var email = "test@helpdesk.local";</code></pre>
+
+        <h3>5. Test Independent Scenarios</h3>
+
+        <div class="alert alert-success">
+            <strong>Remember:</strong>
+            <ul>
+                <li>Each test should be runnable in isolation</li>
+                <li>Don't rely on test execution order</li>
+                <li>Use unique data to avoid cross-test collisions</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h3>6. Use Exact Text Matching for Stability</h3>
+
+        <pre><code>// ✅ Exact (stable)
+Page.GetByRole(AriaRole.Button, 
+  new() { Name = "Log in", Exact = true })
+
+// ⚠️ Partial (matches " Log in " from other buttons)
+Page.GetByRole(AriaRole.Button, 
+  new() { Name = "Log in" })</code></pre>
+
+        <h3>Playwright Assertion Patterns</h3>
+
+        <pre><code>await Expect(element).ToBeVisibleAsync();         // Exists and visible
+await Expect(element).ToBeHiddenAsync();         // Hidden or absent
+await Expect(page).ToHaveURLAsync(...);          // URL matches pattern
+await Expect(element).ToHaveTextAsync(...);      // Exact text
+await Expect(element).ToContainTextAsync(...);   // Contains substring
+await Expect(element).ToHaveCountAsync(n);       // Count of elements
+await Expect(element).ToHaveValueAsync(...);     // Form input value</code></pre>
+
+        <h3>NUnit Attributes</h3>
+
+        <pre><code>[TestFixture]              // Marks class as test container
+[Test]                     // Marks async method as test
+[Description("...")]       // Test documentation
+[Category("F-01")]         // For filtering (feature area)
+[OneTimeSetUp]             // Runs once per fixture
+[SetUp]                    // Runs before each test
+[TearDown]                 // Runs after each test
+[OneTimeTearDown]          // Runs once after fixture</code></pre>
+
+        <div class="page-break"></div>
+
+        <h3>Resources & External Documentation</h3>
+
+        <ul>
+            <li><strong>NUnit Docs:</strong> https://docs.nunit.org/</li>
+            <li><strong>Playwright.NET API:</strong> https://playwright.dev/dotnet/</li>
+            <li><strong>Locators Guide:</strong> https://playwright.dev/dotnet/docs/locators</li>
+            <li><strong>Assertions:</strong> https://playwright.dev/dotnet/docs/test-assertions</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>HelpDesk Automated Testing Guide</strong></p>
+            <p>Framework: NUnit 4.3.2 + Playwright 1.65.1 | Target: .NET 10.0</p>
+            <p>Generated: 2024 | Last Updated: Current Session</p>
+        </div>
+    </div>
+
+    <script>
+        // Print-friendly functionality
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

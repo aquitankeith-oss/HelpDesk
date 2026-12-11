@@ -5,8 +5,8 @@ namespace HelpDesk.Tests.E2E.Tests.TestPlan;
 public class F03_RequesterTicketManagementTests : BaseTest
 {
     [Test]
-    [Description("TC-09: Edit a new ticket and save the changes.")]
-    public async Task TC09_Edit_NewTicket_SavesChanges()
+    [Description("TC-11: Edit a new ticket and save the changes.")]
+    public async Task TC11_Edit_NewTicket_SavesChanges()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var originalTitle = UniqueTitle("Editable ticket");
@@ -22,8 +22,8 @@ public class F03_RequesterTicketManagementTests : BaseTest
     }
 
     [Test]
-    [Description("TC-10: Cancel a new ticket.")]
-    public async Task TC10_Cancel_NewTicket_SetsStatusCancelled()
+    [Description("TC-12: Cancel a new ticket.")]
+    public async Task TC12_Cancel_NewTicket_SetsStatusCancelled()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await TicketCreatePage.SubmitAsync(UniqueTitle("Cancel ticket"), "Hardware", "Medium", "This ticket will be cancelled.");
@@ -37,8 +37,8 @@ public class F03_RequesterTicketManagementTests : BaseTest
     }
 
     [Test]
-    [Description("TC-11: Add a comment to an open ticket.")]
-    public async Task TC11_Comment_OnOpenTicket_AppearsInTimeline()
+    [Description("TC-13: Add a comment to an open ticket.")]
+    public async Task TC13_Comment_OnOpenTicket_AppearsInTimeline()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await TicketCreatePage.SubmitAsync(UniqueTitle("Comment ticket"), "Hardware", "Medium", "This ticket will receive a comment.");
@@ -52,8 +52,8 @@ public class F03_RequesterTicketManagementTests : BaseTest
     }
 
     [Test]
-    [Description("TC-12: Reply to a waiting-ticket request and return it to In Progress.")]
-    public async Task TC12_Reply_OnWaitingForUserTicket_ReturnsToInProgress()
+    [Description("TC-14: Reply to a waiting-ticket request and return it to In Progress.")]
+    public async Task TC14_Reply_OnWaitingForUserTicket_ReturnsToInProgress()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var id = await TicketCreatePage.SubmitAsync(UniqueTitle("Waiting reply"), "Hardware", "Medium", "A technician will ask for a screenshot.");
@@ -71,5 +71,19 @@ public class F03_RequesterTicketManagementTests : BaseTest
 
         await Expect(TicketDetailsPage.Status).ToHaveTextAsync("In Progress");
         await Expect(TicketDetailsPage.Timeline).ToContainTextAsync(reply);
+    }
+
+    [Test]
+    [Description("TC-15: Block editing after a technician claims the ticket.")]
+    public async Task TC15_Edit_AfterTechnicianClaimed_IsBlocked()
+    {
+        await LoginAndWaitAsync(TestConfig.EmployeeEmail);
+        var id = await TicketCreatePage.SubmitAsync(UniqueTitle("Edit claimed"), "Hardware", "Medium", "This ticket is claimed while testing edit access.");
+
+        await ClaimTicketAsTechAsync(id);
+        await TicketDetailsPage.NavigateToEditAsync(id);
+
+        await Expect(Page).ToHaveURLAsync(new Regex($@"/Tickets/Details/{id}"));
+        await Expect(TicketDetailsPage.ErrorMessage).ToContainTextAsync("This ticket can no longer be edited because IT has started working on it.");
     }
 }

@@ -5,8 +5,8 @@ namespace HelpDesk.Tests.E2E.Tests.TestPlan;
 public class F02_TicketSubmissionTests : BaseTest
 {
     [Test]
-    [Description("TC-05: Submit a ticket with valid details.")]
-    public async Task TC05_Submit_WithValidDetails_CreatesNewTicket()
+    [Description("TC-06: Submit a ticket with valid details.")]
+    public async Task TC06_Submit_WithValidDetails_CreatesNewTicket()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var title = UniqueTitle("Printer jam");
@@ -20,8 +20,8 @@ public class F02_TicketSubmissionTests : BaseTest
     }
 
     [Test]
-    [Description("TC-06: Reject a ticket with no title.")]
-    public async Task TC06_Submit_WithoutTitle_IsRejected()
+    [Description("TC-07: Reject a ticket with no title.")]
+    public async Task TC07_Submit_WithoutTitle_IsRejected()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         await TicketCreatePage.NavigateAsync();
@@ -33,8 +33,8 @@ public class F02_TicketSubmissionTests : BaseTest
     }
 
     [Test]
-    [Description("TC-07: Reject a ticket with no category selected.")]
-    public async Task TC07_Submit_WithoutCategory_IsRejected()
+    [Description("TC-08: Reject a ticket with no category selected.")]
+    public async Task TC08_Submit_WithoutCategory_IsRejected()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         await TicketCreatePage.NavigateAsync();
@@ -46,8 +46,8 @@ public class F02_TicketSubmissionTests : BaseTest
     }
 
     [Test]
-    [Description("TC-08: Keep tickets private to their requester.")]
-    public async Task TC08_Ticket_IsPrivateToItsRequester()
+    [Description("TC-09: Keep tickets private to their requester.")]
+    public async Task TC09_Ticket_IsPrivateToItsRequester()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
         var title = UniqueTitle("Private ticket");
@@ -59,5 +59,19 @@ public class F02_TicketSubmissionTests : BaseTest
         Assert.That(response, Is.Not.Null);
         Assert.That(response!.Status, Is.EqualTo(404));
         await Expect(employeeTwo.Locator("body")).Not.ToContainTextAsync(title);
+    }
+
+    [Test]
+    [Description("TC-10: Reject a title with only four characters.")]
+    public async Task TC10_Submit_WithFourCharacterTitle_IsRejected()
+    {
+        await LoginAndWaitAsync(TestConfig.EmployeeEmail);
+        await TicketCreatePage.NavigateAsync();
+        await TicketCreatePage.FillAsync("Help", "Hardware", "Medium", "The keyboard does not respond.");
+        await TicketCreatePage.ClickSubmitAsync();
+
+        await Expect(TicketCreatePage.TitleLengthError).ToBeVisibleAsync();
+        await Expect(TicketCreatePage.FormHeading).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/Tickets/Create"));
     }
 }

@@ -5,8 +5,8 @@ namespace HelpDesk.Tests.E2E.Tests.TestPlan;
 public class F05_AdminUserManagementTests : BaseTest
 {
     [Test]
-    [Description("TC-17: Create an employee account that can log in.")]
-    public async Task TC17_CreateUser_WithValidDetails_CreatesAccountThatCanLogIn()
+    [Description("TC-21: Create an employee account that can log in.")]
+    public async Task TC21_CreateUser_WithValidDetails_CreatesAccountThatCanLogIn()
     {
         var token = TestData.Token();
         var fullName = $"QA User {token}";
@@ -23,8 +23,8 @@ public class F05_AdminUserManagementTests : BaseTest
     }
 
     [Test]
-    [Description("TC-18: Deactivate a logged-in user and end its session.")]
-    public async Task TC18_DeactivateUser_EndsActiveSessionImmediately()
+    [Description("TC-22: Deactivate a logged-in user and end its session.")]
+    public async Task TC22_DeactivateUser_EndsActiveSessionImmediately()
     {
         var email = UniqueEmail("deactivate");
         var admin = await OpenLoggedInPageAsync(TestConfig.AdminEmail);
@@ -41,8 +41,8 @@ public class F05_AdminUserManagementTests : BaseTest
     }
 
     [Test]
-    [Description("TC-19: Reset a password and verify old/new login behavior.")]
-    public async Task TC19_ResetPassword_NewPasswordWorks_OldPasswordFails()
+    [Description("TC-23: Reset a password and verify old/new login behavior.")]
+    public async Task TC23_ResetPassword_NewPasswordWorks_OldPasswordFails()
     {
         var email = UniqueEmail("reset");
         var fullName = $"QA Reset {TestData.Token()}";
@@ -61,8 +61,8 @@ public class F05_AdminUserManagementTests : BaseTest
     }
 
     [Test]
-    [Description("TC-20: Restrict user administration to administrators.")]
-    public async Task TC20_UserAdministration_IsRestrictedToAdministrators()
+    [Description("TC-24: Restrict user administration to administrators.")]
+    public async Task TC24_UserAdministration_IsRestrictedToAdministrators()
     {
         var employee = await OpenLoggedInPageAsync(TestConfig.EmployeeEmail);
         await employee.GotoAsync($"{TestConfig.BaseUrl}/AdminUsers");
@@ -74,5 +74,22 @@ public class F05_AdminUserManagementTests : BaseTest
 
         await Expect(employee.Locator("main").GetByRole(AriaRole.Heading, new() { Name = "Access denied", Exact = true })).ToBeVisibleAsync();
         await Expect(technician.Locator("main").GetByRole(AriaRole.Heading, new() { Name = "Access denied", Exact = true })).ToBeVisibleAsync();
+    }
+
+    [Test]
+    [Description("TC-25: Reject creation of a user with an existing email.")]
+    public async Task TC25_CreateUser_WithExistingEmail_IsRejected()
+    {
+        var admin = await OpenLoggedInPageAsync(TestConfig.AdminEmail);
+        var users = new AdminUsersPage(admin);
+
+        await users.SubmitDuplicateAsync("employee@helpdesk.com", "QA Duplicate", "Sales", "Temp@12345");
+
+        await Expect(admin).ToHaveURLAsync(new Regex(@"/AdminUsers/Create"));
+        await Expect(admin.Locator("main")).ToContainTextAsync("already taken");
+        await Expect(users.CreateFormHeading).ToBeVisibleAsync();
+
+        await users.NavigateAsync("employee@helpdesk.com");
+        await Expect(admin.Locator("#user-table tbody tr")).ToHaveCountAsync(1);
     }
 }
