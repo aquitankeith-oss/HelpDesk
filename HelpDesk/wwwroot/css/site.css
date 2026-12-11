@@ -2857,3 +2857,628 @@ employee-ticket-create .card-body {
         font-size: 24px;
     }
 }
+
+
+/* ========================================
+   STAFF TICKET QUEUE - MODERN WORKSPACE
+   ======================================== */
+
+.staff-queue-page {
+    --queue-ink: #172033;
+    --queue-muted: #64748b;
+    --queue-border: #e5eaf2;
+    --queue-blue: #2563eb;
+    color: var(--queue-ink);
+}
+
+.staff-queue-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.staff-queue-eyebrow {
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.25px;
+}
+
+.staff-queue-heading h1 {
+    margin: 0;
+    color: #0f172a;
+    font-size: clamp(25px, 3vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.staff-queue-heading p {
+    margin: 7px 0 0;
+    color: var(--queue-muted);
+    font-size: 13px;
+}
+
+.staff-queue-heading-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--queue-border);
+    border-radius: 999px;
+    background: #fff;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.staff-queue-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px #dcfce7;
+}
+
+.staff-queue-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding: 5px;
+    overflow-x: auto;
+    border: 1px solid var(--queue-border);
+    border-radius: 12px;
+    background: #f1f5f9;
+}
+
+.staff-queue-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.staff-queue-tab:hover {
+    color: #1e40af;
+    background: rgba(255,255,255,.7);
+}
+
+.staff-queue-tab.active {
+    border-color: #e2e8f0;
+    background: #fff;
+    color: #1d4ed8;
+    box-shadow: 0 1px 3px rgba(15,23,42,.07);
+}
+
+.staff-queue-tab-icon {
+    font-size: 15px;
+}
+
+.staff-queue-tab-count {
+    min-width: 23px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #eaf0f8;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.staff-queue-tab.active .staff-queue-tab-count {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.staff-queue-filter-card {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid var(--queue-border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15,23,42,.035);
+}
+
+.staff-queue-filter-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 17px;
+}
+
+.staff-queue-filter-heading h2,
+.staff-queue-results-heading h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.staff-queue-filter-heading h2 i {
+    margin-right: 6px;
+    color: #2563eb;
+}
+
+.staff-queue-filter-heading p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.staff-queue-filter-hint {
+    color: #64748b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.staff-queue-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.7fr) repeat(4, minmax(125px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.staff-queue-filter-card .form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.staff-queue-filter-card .form-control,
+.staff-queue-filter-card .form-select {
+    min-height: 41px;
+    border-color: #dce3ed;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #334155;
+    font-size: 12px;
+}
+
+.staff-queue-filter-card .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.staff-queue-filter-card .form-control:focus,
+.staff-queue-filter-card .form-select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+}
+
+.staff-queue-input-wrap {
+    position: relative;
+}
+
+.staff-queue-input-wrap > i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    z-index: 2;
+    color: #94a3b8;
+    font-size: 13px;
+    transform: translateY(-50%);
+}
+
+.staff-queue-input-wrap .form-control {
+    padding-left: 34px;
+}
+
+.staff-queue-filter-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eef2f7;
+}
+
+.staff-queue-filter-tip {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.staff-queue-filter-tip i {
+    margin-right: 4px;
+}
+
+.staff-queue-filter-footer .btn {
+    min-height: 35px;
+    font-size: 11px;
+}
+
+.staff-queue-search-button {
+    margin-left: auto;
+}
+
+.staff-queue-feedback {
+    min-height: 0;
+    margin: -7px 0 7px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.staff-queue-feedback:empty {
+    display: none;
+}
+
+.staff-queue-results {
+    overflow: hidden;
+    border: 1px solid var(--queue-border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15,23,42,.035);
+}
+
+.staff-queue-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px 19px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.staff-queue-results-heading p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.staff-queue-results-heading p strong {
+    color: #334155;
+    font-weight: 700;
+}
+
+.staff-queue-results-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.staff-queue-table-wrap {
+    border-radius: 0;
+}
+
+#ticket-table {
+    min-width: 1040px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#ticket-table thead th {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e8edf4;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .65px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#ticket-table tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #f0f3f7;
+    color: #475569;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+#ticket-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#ticket-table tbody tr {
+    transition: background-color .15s ease;
+}
+
+#ticket-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.staff-queue-ticket-number {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.staff-queue-ticket-number:hover,
+.staff-queue-request-title:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.staff-queue-request-cell {
+    min-width: 190px;
+}
+
+.staff-queue-request-title {
+    display: block;
+    max-width: 260px;
+    overflow: hidden;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.staff-queue-overdue {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    color: #dc2626;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.staff-queue-requester,
+.staff-queue-secondary {
+    display: block;
+    white-space: nowrap;
+}
+
+.staff-queue-requester {
+    color: #334155;
+    font-weight: 600;
+}
+
+.staff-queue-secondary {
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.staff-queue-category {
+    display: inline-block;
+    padding: 4px 7px;
+    border: 1px solid #e8edf4;
+    border-radius: 5px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+#ticket-table .badge {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.staff-queue-unassigned,
+.staff-queue-assignee {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.staff-queue-unassigned {
+    color: #b45309;
+    font-weight: 600;
+}
+
+.staff-queue-assignee {
+    color: #475569;
+}
+
+.staff-queue-date {
+    color: #64748b !important;
+    font-size: 10px !important;
+    white-space: nowrap;
+}
+
+.staff-queue-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 18px;
+    border-top: 1px solid #edf1f6;
+}
+
+.staff-queue-page-summary {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.staff-queue-page-summary strong {
+    color: #334155;
+}
+
+.staff-queue-pagination .pagination {
+    gap: 4px;
+    margin: 0;
+}
+
+.staff-queue-pagination .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 31px;
+    min-height: 31px;
+    padding: 5px 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px !important;
+    background: #fff;
+    color: #475569;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.staff-queue-pagination .page-item.active .page-link {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+.staff-queue-pagination .page-item.disabled .page-link {
+    background: #f8fafc;
+    color: #cbd5e1;
+}
+
+.staff-queue-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 36px 22px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 13px;
+    background: #fff;
+    text-align: center;
+}
+
+.staff-queue-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 23px;
+}
+
+.staff-queue-empty h2 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.staff-queue-empty p {
+    max-width: 430px;
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#ticket-list[aria-busy="true"] {
+    cursor: progress;
+}
+
+.staff-queue-page :focus-visible {
+    outline: 3px solid rgba(37,99,235,.35);
+    outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+    .staff-queue-filter-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .staff-queue-search-field {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .staff-queue-heading {
+        align-items: flex-start;
+    }
+
+    .staff-queue-heading-note,
+    .staff-queue-filter-hint,
+    .staff-queue-filter-tip {
+        display: none;
+    }
+
+    .staff-queue-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-queue-search-field {
+        grid-column: 1 / -1;
+    }
+
+    .staff-queue-filter-card {
+        padding: 15px;
+    }
+
+    .staff-queue-filter-footer {
+        justify-content: flex-end;
+    }
+
+    .staff-queue-results-heading {
+        padding: 14px;
+    }
+
+    .staff-queue-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px;
+    }
+
+    .staff-queue-pagination nav,
+    .staff-queue-pagination .pagination {
+        width: 100%;
+    }
+
+    .staff-queue-pagination .pagination {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .staff-queue-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-queue-search-field {
+        grid-column: auto;
+    }
+
+    .staff-queue-filter-footer .btn {
+        flex: 1 1 auto;
+    }
+
+    .staff-queue-tab {
+        padding: 0 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .staff-queue-tab,
+    #ticket-table tbody tr {
+        transition: none;
+    }
+}
