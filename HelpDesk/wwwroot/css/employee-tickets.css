@@ -292,17 +292,6 @@
     white-space: nowrap;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
 }
-.employee-tickets-badge::before {
-    content: "";
-    display: inline-block;
-    flex: 0 0 6px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: .8;
-}
-
 /* Status badges use calm semantic tints with a matching status dot. */
 .employee-tickets-status-badge.text-bg-primary,
 .employee-tickets-priority-badge.text-bg-primary {
