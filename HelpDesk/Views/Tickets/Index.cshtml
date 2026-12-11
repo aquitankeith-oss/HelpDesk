@@ -15,77 +15,125 @@
 }
 
 <div class="role-workspace employee-tickets">
-<div class="role-page-header d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-    <div>
-        <h1 class="h3 mb-1">My tickets</h1>
-        <p class="text-muted mb-0">Search, filter, and track every support request.</p>
-    </div>
-    <a asp-action="Create" class="btn btn-primary">New ticket</a>
-</div>
+    <section class="employee-tickets-hero" aria-labelledby="my-tickets-title">
+        <div class="employee-tickets-hero-copy">
+            <span class="employee-tickets-eyebrow">
+                <i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i>
+                EMPLOYEE WORKSPACE
+            </span>
+            <h1 id="my-tickets-title">My tickets</h1>
+            <p>All your support requests in one place. Search, filter, and follow every update.</p>
+        </div>
+        <a asp-action="Create" class="btn employee-tickets-primary-action">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            New ticket
+        </a>
+        <div class="employee-tickets-hero-mark" aria-hidden="true">
+            <i class="bi bi-inboxes"></i>
+        </div>
+    </section>
 
-<form id="ticket-filter-form" asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
-    <div class="row g-2 align-items-end">
-        <div class="col-12 col-lg-4">
-            <label for="Search" class="form-label">Search</label>
-            <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
-                   class="form-control" placeholder="Title, description, or HD-000123" />
+    <section class="employee-tickets-toolbar" aria-labelledby="ticket-filters-title">
+        <div class="employee-tickets-toolbar-heading">
+            <div class="employee-tickets-toolbar-title">
+                <span class="employee-tickets-section-icon">
+                    <i class="bi bi-sliders" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <h2 id="ticket-filters-title">Find a ticket</h2>
+                    <p>Use the filters below to narrow down your requests.</p>
+                </div>
+            </div>
+            <span class="employee-tickets-filter-note">
+                <i class="bi bi-funnel" aria-hidden="true"></i>
+                Refine results
+            </span>
         </div>
 
-        <div class="col-6 col-lg-2">
-            <label for="StatusId" class="form-label">Status</label>
-            <select id="StatusId" name="StatusId" class="form-select">
-                <option value="">All</option>
-                @foreach (var s in Model.Statuses)
-                {
-                    <option value="@s.Value" selected="@(s.Value == Model.Filter.StatusId?.ToString())">@s.Text</option>
-                }
-            </select>
+        <form id="ticket-filter-form" asp-action="Index" method="get" class="employee-tickets-filter-form">
+            <div class="employee-tickets-search-field">
+                <label for="Search">Search tickets</label>
+                <div class="employee-tickets-search-input">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
+                           class="form-control" placeholder="Search by title, description, or ticket number..." />
+                </div>
+            </div>
+
+            <div class="employee-tickets-filter-field">
+                <label for="StatusId">Status</label>
+                <select id="StatusId" name="StatusId" class="form-select">
+                    <option value="">All statuses</option>
+                    @foreach (var s in Model.Statuses)
+                    {
+                        <option value="@s.Value" selected="@(s.Value == Model.Filter.StatusId?.ToString())">@s.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="employee-tickets-filter-field">
+                <label for="CategoryId">Category</label>
+                <select id="CategoryId" name="CategoryId" class="form-select">
+                    <option value="">All categories</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Value" selected="@(c.Value == Model.Filter.CategoryId?.ToString())">@c.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="employee-tickets-filter-field">
+                <label for="PriorityId">Priority</label>
+                <select id="PriorityId" name="PriorityId" class="form-select">
+                    <option value="">All priorities</option>
+                    @foreach (var p in Model.Priorities)
+                    {
+                        <option value="@p.Value" selected="@(p.Value == Model.Filter.PriorityId?.ToString())">@p.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="employee-tickets-filter-field employee-tickets-sort-field">
+                <label for="Sort">Sort by</label>
+                <select id="Sort" name="Sort" class="form-select">
+                    @foreach (var option in sortOptions)
+                    {
+                        <option value="@option.Value" selected="@(option.Value == Model.Filter.Sort.ToString())">@option.Label</option>
+                    }
+                </select>
+            </div>
+
+            <div class="employee-tickets-filter-actions">
+                <button type="submit" class="btn employee-tickets-search-button">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    Apply filters
+                </button>
+                <button type="button" id="clear-filters" hidden class="btn employee-tickets-clear-button">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    Clear
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <div id="ticket-feedback" role="status" aria-live="polite" class="employee-tickets-feedback"></div>
+
+    <section class="employee-tickets-results" aria-labelledby="ticket-results-title">
+        <div class="employee-tickets-results-heading">
+            <div class="employee-tickets-results-title">
+                <span class="employee-tickets-section-icon results-icon">
+                    <i class="bi bi-list-check" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <h2 id="ticket-results-title">Your support requests</h2>
+                    <p>Review the status and details of each submitted ticket.</p>
+                </div>
+            </div>
         </div>
-
-        <div class="col-6 col-lg-2">
-            <label for="CategoryId" class="form-label">Category</label>
-            <select id="CategoryId" name="CategoryId" class="form-select">
-                <option value="">All</option>
-                @foreach (var c in Model.Categories)
-                {
-                    <option value="@c.Value" selected="@(c.Value == Model.Filter.CategoryId?.ToString())">@c.Text</option>
-                }
-            </select>
+        <div id="ticket-list" aria-busy="false">
+            <partial name="_TicketList" model="Model" />
         </div>
-
-        <div class="col-6 col-lg-2">
-            <label for="PriorityId" class="form-label">Priority</label>
-            <select id="PriorityId" name="PriorityId" class="form-select">
-                <option value="">All</option>
-                @foreach (var p in Model.Priorities)
-                {
-                    <option value="@p.Value" selected="@(p.Value == Model.Filter.PriorityId?.ToString())">@p.Text</option>
-                }
-            </select>
-        </div>
-
-        <div class="col-6 col-lg-2">
-            <label for="Sort" class="form-label">Sort by</label>
-            <select id="Sort" name="Sort" class="form-select">
-                @foreach (var option in sortOptions)
-                {
-                    <option value="@option.Value" selected="@(option.Value == Model.Filter.Sort.ToString())">@option.Label</option>
-                }
-            </select>
-        </div>
-
-        <div class="col-12 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Search</button>
-            <button type="button" id="clear-filters" hidden class="btn btn-outline-secondary">Clear</button>
-        </div>
-    </div>
-</form>
-
-<div id="ticket-feedback" role="status" aria-live="polite" class="small mb-2"></div>
-<div id="ticket-list" aria-busy="false">
-    <partial name="_TicketList" model="Model" />
-</div>
-
+    </section>
 </div>
 
 @section Scripts {
