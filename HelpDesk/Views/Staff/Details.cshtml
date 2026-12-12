@@ -274,28 +274,6 @@
                 </div>
                 <i class="bi bi-info-circle" aria-hidden="true"></i>
             </div>
-                <div class="card-header"><i class="bi bi-check-circle"></i> Resolution record</div>
-                <div class="card-body">
-                    <h2 class="h6">Resolution</h2>
-                    <div class="mb-3" style="white-space: pre-line;">@Model.LatestResolution.Message</div>
-
-                    <h2 class="h6">Troubleshooting steps</h2>
-                    <div class="mb-3" style="white-space: pre-line;">
-                        @(string.IsNullOrWhiteSpace(Model.LatestResolution.TroubleshootingSteps)
-                            ? "Not recorded (resolved before structured records existed)."
-                            : Model.LatestResolution.TroubleshootingSteps)
-                    </div>
-
-                    <h2 class="h6">Root cause</h2>
-                    <div class="mb-3">@(string.IsNullOrWhiteSpace(Model.LatestResolution.RootCause) ? "Not identified" : Model.LatestResolution.RootCause)</div>
-
-                    <div class="small text-muted">
-                        Resolved by <strong>@Model.LatestResolution.AuthorName</strong> &middot;
-                        <partial name="_LocalTime" model="Model.LatestResolution.CreatedAt" />
-                    </div>
-                </div>
-            </div>
-        }
 
         <div class="card sd-panel" id="ticket-information">
             <div class="card-header"><i class="bi bi-info-circle" aria-hidden="true"></i> Ticket information</div>
