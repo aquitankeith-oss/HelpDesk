@@ -163,3 +163,31 @@
     .technician-dashboard-stat .role-stat-card,
     .technician-dashboard-panel .table tbody tr { transition: none; }
 }
+
+
+/* High-contrast pill badges, matching the Employee Dashboard */
+.technician-dashboard-panel .technician-dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 999px;
+    color: #fff !important;
+    font-size: 9px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: .1px;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+.technician-dashboard-panel .technician-dashboard-status.text-bg-primary { background-color: #2452bd !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-info { background-color: #087987 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-warning { background-color: #92500a !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-success { background-color: #187343 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-secondary { background-color: #475569 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-dark { background-color: #293548 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-danger { background-color: #b42318 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-light { background-color: #64748b !important; }
