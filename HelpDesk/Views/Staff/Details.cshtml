@@ -23,12 +23,6 @@
                 @if (Model.IsOverdue) { <span class="badge text-bg-danger">Overdue</span> }
             </div>
         </div>
-        <nav class="sd-quick-nav" aria-label="Ticket sections">
-            <a href="#ticket-description">Request</a>
-            <a href="#ticket-activity">Activity</a>
-            <a href="#ticket-actions">Actions</a>
-            <a href="#ticket-information">Details</a>
-        </nav>
     </header>
 
 <div class="sd-grid">
@@ -64,79 +58,98 @@
             </div>
         }
 
-        <div class="card sd-panel" id="ticket-activity">
-            <div class="card-header"><i class="bi bi-clock-history" aria-hidden="true"></i> Conversation &amp; activity</div>
-            <div class="card-body">
-                <div class="sd-timeline-scroll"><div id="timeline">
-                    @if (!Model.Timeline.Any())
-                    {
-                        <p class="text-muted mb-0">No activity yet.</p>
-                    }
+        <section class="card sd-panel staff-conversation-panel" id="ticket-activity">
+            <div class="staff-conversation-heading">
+                <div>
+                    <h2>Conversation &amp; updates</h2>
+                    <p>Messages and progress on this request.</p>
+                </div>
+                <i class="bi bi-clock-history" aria-hidden="true"></i>
+            </div>
 
-                    @foreach (var item in Model.Timeline)
-                    {
-                        <div class="sd-timeline-entry timeline-entry @(item.IsInternal ? "sd-internal" : "sd-public")">
-                            <div class="small text-muted">
+            <div class="ticket-timeline" id="timeline">
+                @if (!Model.Timeline.Any())
+                {
+                    <div class="ticket-no-updates">
+                        <i class="bi bi-chat-left-dots" aria-hidden="true"></i>
+                        <p>No updates yet. Add the first update below.</p>
+                    </div>
+                }
+
+                @foreach (var item in Model.Timeline)
+                {
+                    <article class="ticket-timeline-entry @(item.IsInternal ? "from-support" : "from-requester")">
+                        <span class="ticket-timeline-marker" aria-hidden="true">
+                            <i class="bi @(item.IsInternal ? "bi-lock" : "bi-person")"></i>
+                        </span>
+                        <div class="ticket-timeline-content">
+                            <div class="ticket-timeline-meta">
                                 <strong>@item.AuthorName</strong>
                                 @if (item.IsInternal)
                                 {
-                                    <span class="badge text-bg-warning">Internal, hidden from requester</span>
+                                    <span class="ticket-support-label">Internal note · hidden from requester</span>
                                 }
                                 else if (item.UpdateType == TicketUpdateType.Resolution)
                                 {
-                                    <span class="badge text-bg-success">Resolution</span>
+                                    <span class="ticket-resolution-label">Resolution</span>
                                 }
-                                &middot; <partial name="_LocalTime" model="item.CreatedAt" />
+                                <time><partial name="_LocalTime" model="item.CreatedAt" /></time>
                             </div>
 
                             @if (item.NewStatus is not null)
                             {
-                                <div class="small">Status: @item.OldStatus &rarr; <strong>@item.NewStatus</strong></div>
+                                <p class="ticket-status-change">Status changed from @item.OldStatus to <strong>@item.NewStatus</strong></p>
                             }
 
                             @if (!string.IsNullOrWhiteSpace(item.Message))
                             {
-                                <div style="white-space: pre-line;">@item.Message</div>
+                                <div class="ticket-timeline-message">@item.Message</div>
                             }
 
                             @if (item.UpdateType == TicketUpdateType.Resolution)
                             {
                                 @if (!string.IsNullOrWhiteSpace(item.TroubleshootingSteps))
                                 {
-                                    <div class="small mt-1" style="white-space: pre-line;"><strong>Troubleshooting steps:</strong> @item.TroubleshootingSteps</div>
+                                    <div class="ticket-timeline-message"><strong>Troubleshooting steps:</strong> @item.TroubleshootingSteps</div>
                                 }
                                 @if (!string.IsNullOrWhiteSpace(item.RootCause))
                                 {
-                                    <div class="small"><strong>Root cause:</strong> @item.RootCause</div>
+                                    <div class="ticket-timeline-message"><strong>Root cause:</strong> @item.RootCause</div>
                                 }
                             }
                         </div>
-                    }
-                </div></div>
-
-                @if (Model.CanWork)
-                {
-                    <hr />
-                    <form asp-action="AddMessage" asp-route-id="@Model.TicketId" method="post">
-                        <div class="mb-2">
-                            <label asp-for="NewMessage.Kind" class="form-label"></label>
-                            <select asp-for="NewMessage.Kind" class="form-select">
-                                <option value="0">Comment to the requester (visible)</option>
-                                <option value="1">Troubleshooting note (internal)</option>
-                                <option value="2">Diagnostic finding (internal)</option>
-                            </select>
-                            <span asp-validation-for="NewMessage.Kind" class="text-danger"></span>
-                        </div>
-                        <div class="mb-2">
-                            <label asp-for="NewMessage.Message" class="form-label"></label>
-                            <textarea asp-for="NewMessage.Message" class="form-control" rows="3" maxlength="2000"></textarea>
-                            <span asp-validation-for="NewMessage.Message" class="text-danger"></span>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Post update</button>
-                    </form>
+                    </article>
                 }
             </div>
-        </div>
+
+            @if (Model.CanWork)
+            {
+                <div class="ticket-response-area">
+                    <form asp-action="AddMessage" asp-route-id="@Model.TicketId" method="post" class="ticket-comment-form">
+                        <input type="hidden" name="View" value="@ViewBag.ReturnView" />
+                        <label asp-for="NewMessage.Kind">Message type</label>
+                        <select asp-for="NewMessage.Kind" class="form-select mb-2">
+                            <option value="0">Comment to the requester (visible)</option>
+                            <option value="1">Troubleshooting note (internal)</option>
+                            <option value="2">Diagnostic finding (internal)</option>
+                        </select>
+                        <span asp-validation-for="NewMessage.Kind" class="text-danger small"></span>
+
+                        <label asp-for="NewMessage.Message">Add an update</label>
+                        <textarea asp-for="NewMessage.Message" class="form-control" rows="3" maxlength="2000"
+                                  placeholder="Share an update or troubleshooting note..."></textarea>
+                        <span asp-validation-for="NewMessage.Message" class="text-danger small"></span>
+                        <div class="ticket-comment-footer">
+                            <span>Choose whether this update is visible to the requester.</span>
+                            <button type="submit" class="ticket-primary-action">
+                                <i class="bi bi-send" aria-hidden="true"></i> Post update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            }
+        </section>
+
         <div class="card sd-panel" id="ticket-actions">
             <div class="card-header"><i class="bi bi-sliders"></i> Ticket actions</div>
             <div class="card-body"><details class="sd-actions-disclosure"><summary><span><i class="bi bi-sliders" aria-hidden="true"></i> Show available actions</span><i class="bi bi-chevron-down sd-disclosure-chevron" aria-hidden="true"></i></summary><div class="sd-actions">
