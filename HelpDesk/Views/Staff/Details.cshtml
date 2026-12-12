@@ -13,7 +13,7 @@
         <span>@Model.TicketNumber</span>
     </nav>
     <header class="sd-heading">
-        <div class="sd-heading-main">
+        <div class="sd-heading-main">\n            <span class="sd-eyebrow"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> SUPPORT REQUEST</span>
             <div class="sd-meta"><span id="ticket-number">@Model.TicketNumber</span><span aria-hidden="true">·</span> Submitted <partial name="_LocalTime" model="Model.CreatedAt" /></div>
             <h1 id="ticket-title">@Model.Title</h1>
             <div class="sd-heading-badges">
@@ -64,7 +64,7 @@
         }
 
         <div class="card sd-panel" id="ticket-activity">
-            <div class="card-header"><i class="bi bi-clock-history"></i> Conversation &amp; activity</div>
+            <div class="card-header"><i class="bi bi-clock-history" aria-hidden="true"></i> Conversation &amp; activity</div>
             <div class="card-body">
                 <div class="sd-timeline-scroll"><div id="timeline">
                     @if (!Model.Timeline.Any())
@@ -264,7 +264,7 @@
 
     <div class="sd-column">
         <div class="card sd-panel" id="ticket-information">
-            <div class="card-header"><i class="bi bi-info-circle"></i> Ticket overview</div>
+            <div class="card-header"><i class="bi bi-info-circle" aria-hidden="true"></i> Ticket information</div>
             <div class="card-body">
                 <dl class="sd-facts">
                     <dt>Status</dt>
@@ -304,7 +304,7 @@
         </div>
 
         <section class="card sd-panel" id="requester-information">
-            <div class="card-header"><i class="bi bi-person-circle"></i> Requester details</div>
+            <div class="card-header"><i class="bi bi-person-circle" aria-hidden="true"></i> Requester details</div>
             <div class="card-body" id="requester-info">
                 <dl class="sd-facts">
                     <dt>Name</dt><dd>@Model.RequesterName</dd>
