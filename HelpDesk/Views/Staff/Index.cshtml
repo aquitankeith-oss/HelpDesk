@@ -20,9 +20,9 @@
             <h1>Ticket queue</h1>
             <p>Find a request, review its details, and take the next step.</p>
         </div>
-        <div class="queue-heading-count">
-            <span class="queue-heading-count-value">@Model.TotalCount</span>
-            <span class="queue-heading-count-label">tickets in this view</span>
+        <div class="queue-heading-guide">
+            <span class="queue-heading-guide-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+            <span><strong>A simple way to start</strong><small>Review your assigned tickets first, then pick up unassigned requests.</small></span>
         </div>
     </header>
 
@@ -35,12 +35,6 @@
                 <i class="bi bi-inboxes" aria-hidden="true"></i> All tickets
             </a>
         }
-        <a class="queue-view-link @(Model.Filter.View == StaffListView.Queue ? "active" : "")"
-           asp-action="Index" asp-route-View="@StaffListView.Queue"
-           aria-current="@(Model.Filter.View == StaffListView.Queue ? "page" : null)">
-            <i class="bi bi-inbox" aria-hidden="true"></i>
-            Unassigned <span class="queue-view-count">@Model.QueueCount</span>
-        </a>
         @if (!Model.IsAdmin)
         {
             <a class="queue-view-link @(Model.Filter.View == StaffListView.Mine ? "active" : "")"
@@ -50,6 +44,12 @@
                 Assigned <span class="queue-view-count">@Model.MineCount</span>
             </a>
         }
+        <a class="queue-view-link @(Model.Filter.View == StaffListView.Queue ? "active" : "")"
+           asp-action="Index" asp-route-View="@StaffListView.Queue"
+           aria-current="@(Model.Filter.View == StaffListView.Queue ? "page" : null)">
+            <i class="bi bi-inbox" aria-hidden="true"></i>
+            Unassigned <span class="queue-view-count">@Model.QueueCount</span>
+        </a>
     </nav>
 
     <section class="queue-search-panel" aria-label="Find tickets">
