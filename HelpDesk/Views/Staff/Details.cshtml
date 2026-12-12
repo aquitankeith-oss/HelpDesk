@@ -8,7 +8,7 @@
 
 <div class="staff-detail ticket-details-page">
     <nav class="sd-breadcrumb" aria-label="Breadcrumb">
-        <a asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Ticket Queue</a>
+        <a asp-action="Index" asp-route-View="@ViewBag.ReturnView"><i class="bi bi-arrow-left" aria-hidden="true"></i> Ticket Queue</a>
         <span aria-hidden="true">/</span>
         <span>@Model.TicketNumber</span>
     </nav>
@@ -161,6 +161,7 @@
                 @if (Model.CanClaim)
                 {
                     <form asp-action="Claim" asp-route-id="@Model.TicketId" method="post" class="mb-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Claim ticket</h3>
                         <button type="submit" class="btn btn-success w-100">Claim this ticket</button>
                     </form>
@@ -169,6 +170,7 @@
                 @if (Model.CanAssign)
                 {
                     <form asp-action="Assign" asp-route-id="@Model.TicketId" method="post" class="mb-3 border-bottom pb-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Assign technician</h3>
                         <div class="mb-2">
                             <label asp-for="Assign.TechnicianId" class="form-label"></label>
@@ -189,6 +191,7 @@
                 @if (Model.CanSetWaiting)
                 {
                     <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.WaitingForUser" />
                         <h3 class="sd-action-title">Request additional information</h3>
                         <div class="mb-2">
@@ -203,6 +206,7 @@
                 @if (Model.CanResume)
                 {
                     <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.InProgress" />
                         <h3 class="sd-action-title">Resume work</h3>
                         <div class="mb-2">
@@ -216,6 +220,7 @@
                 @if (Model.CanWork)
                 {
                     <form asp-action="Classify" asp-route-id="@Model.TicketId" method="post" class="mb-3 border-bottom pb-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Category and priority</h3>
                         <div class="mb-2">
                             <label asp-for="Classify.CategoryId" class="form-label"></label>
@@ -234,6 +239,7 @@
                 @if (Model.CanResolve)
                 {
                     <form asp-action="Resolve" asp-route-id="@Model.TicketId" method="post" class="sd-resolve-form">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Resolve this ticket</h3>
                         <div class="mb-2">
                             <label asp-for="Resolve.TroubleshootingSteps" class="form-label"></label>
@@ -258,6 +264,7 @@
                 @if (Model.CanClose)
                 {
                     <form asp-action="Close" asp-route-id="@Model.TicketId" method="post" class="mt-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Close ticket</h3>
                         <button type="submit" class="btn btn-outline-dark w-100"
                                 onclick="return confirm('Close this ticket without waiting for the requester?');">Close ticket</button>
@@ -267,6 +274,7 @@
                 @if (Model.CanDelete)
                 {
                     <form asp-action="Delete" asp-route-id="@Model.TicketId" method="post" class="mt-3 border-top pt-3">
+                <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Delete ticket</h3>
                         <button type="submit" class="btn btn-outline-danger w-100"
                                 onclick="return confirm('Delete this ticket? It will be hidden from everyone and can be restored by an administrator.');">Delete ticket</button>
