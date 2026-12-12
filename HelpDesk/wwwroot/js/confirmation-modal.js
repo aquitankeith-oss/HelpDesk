@@ -36,7 +36,7 @@
 
     document.addEventListener("submit", function (event) {
         const form = event.target;
-        if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-confirm")) return;
+        if (!(form instanceof HTMLFormElement) || !form.dataset.confirm?.trim()) return;
 
         if (confirmedForms.has(form)) {
             confirmedForms.delete(form);
