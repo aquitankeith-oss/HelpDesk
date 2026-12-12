@@ -171,7 +171,7 @@
 
                 @if (Model.CanSetWaiting)
                 {
-                    <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3">
+                    <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3" data-confirm="Change the ticket status to Awaiting User Response?" data-confirm-title="Update ticket status?" data-confirm-button="Update status" data-confirm-style="warning">
                 <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.WaitingForUser" />
                         <h3 class="sd-action-title">Request additional information</h3>
