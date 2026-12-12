@@ -122,6 +122,11 @@
         <link rel="stylesheet" href="~/css/employee-tickets.css" asp-append-version="true" />
     }
 
+    @if (currentController == "Tickets" && currentAction == "Details")
+    {
+        <link rel="stylesheet" href="~/css/ticket-details.css" asp-append-version="true" />
+    }
+
     <!-- RESTORE SIDEBAR PREFERENCE -->
 
     <script>
