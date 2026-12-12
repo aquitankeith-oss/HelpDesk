@@ -186,7 +186,7 @@
 
                 @if (Model.CanResume)
                 {
-                    <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3">
+                    <form asp-action="SetStatus" asp-route-id="@Model.TicketId" method="post" class="mb-3" data-confirm="Resume work on this ticket and return it to In Progress?" data-confirm-title="Resume ticket?" data-confirm-button="Resume work" data-confirm-style="primary">
                 <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.InProgress" />
                         <h3 class="sd-action-title">Resume work</h3>
