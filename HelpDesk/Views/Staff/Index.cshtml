@@ -47,7 +47,7 @@
                asp-action="Index" asp-route-View="@StaffListView.Mine"
                aria-current="@(Model.Filter.View == StaffListView.Mine ? "page" : null)">
                 <i class="bi bi-person-workspace" aria-hidden="true"></i>
-                My tickets <span class="queue-view-count">@Model.MineCount</span>
+                Assigned <span class="queue-view-count">@Model.MineCount</span>
             </a>
         }
     </nav>
