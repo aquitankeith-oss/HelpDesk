@@ -119,3 +119,181 @@
 @media (prefers-reduced-motion: reduce) {
     .profile-detail .profile-field .form-control { transition: none; }
 }
+
+
+/* Change password page - aligned with the account profile design. */
+.change-password-page .change-password-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 17px;
+    color: #61718a;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .15s ease;
+}
+.change-password-page .change-password-back:hover { color: #315fa8; }
+.change-password-page .change-password-hero {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px 27px;
+    margin-bottom: 20px;
+    background: linear-gradient(115deg, #ffffff 0%, #f5f8ff 100%);
+    border: 1px solid var(--profile-border);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(25, 42, 70, .045);
+}
+.change-password-page .change-password-hero-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    color: #28744f;
+    background: #eaf7f0;
+    border-radius: 16px;
+    font-size: 25px;
+}
+.change-password-page .change-password-hero h1 {
+    margin: 3px 0 3px;
+    color: var(--profile-ink);
+    font-size: clamp(21px, 2.2vw, 27px);
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+.change-password-page .change-password-hero p {
+    margin: 0;
+    color: var(--profile-muted);
+    font-size: 12px;
+}
+.change-password-page .change-password-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr);
+    gap: 20px;
+    align-items: start;
+}
+.change-password-page .change-password-card { min-width: 0; }
+.change-password-page .profile-field:last-of-type { margin-bottom: 0; }
+.change-password-page .change-password-input-group { flex-wrap: nowrap; }
+.change-password-page .change-password-input-group .form-control {
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 13px;
+    color: var(--profile-ink);
+    border: 1px solid #dce3ed;
+    border-radius: 9px 0 0 9px;
+    font-size: 13px;
+    box-shadow: none;
+}
+.change-password-page .change-password-input-group .form-control:focus {
+    z-index: 3;
+    border-color: #6b96dc;
+    box-shadow: 0 0 0 3px rgba(65, 119, 202, .13);
+}
+.change-password-page .change-password-input-group .btn {
+    min-width: 62px;
+    color: #526176;
+    background: #f8faff;
+    border-color: #dce3ed;
+    border-radius: 0 9px 9px 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+.change-password-page .change-password-input-group .btn:hover {
+    color: #315fa8;
+    background: #edf3ff;
+}
+.change-password-page .change-password-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding-top: 19px;
+    margin-top: 21px;
+    border-top: 1px solid #edf0f5;
+}
+.change-password-page .change-password-form-footer .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.change-password-page .change-password-tips {
+    padding: 21px;
+    background: #fbfcff;
+}
+.change-password-page .change-password-tips-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    margin-bottom: 13px;
+    color: #315fa8;
+    background: #edf3ff;
+    border-radius: 11px;
+    font-size: 18px;
+}
+.change-password-page .change-password-tips h2 {
+    margin: 0 0 5px;
+    color: var(--profile-ink);
+    font-size: 15px;
+    font-weight: 750;
+}
+.change-password-page .change-password-tips p {
+    margin: 0 0 15px;
+    color: var(--profile-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+.change-password-page .change-password-tips ul {
+    display: grid;
+    gap: 11px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.change-password-page .change-password-tips li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #46546a;
+    font-size: 12px;
+}
+.change-password-page .change-password-tips li i {
+    color: #31936a;
+    font-size: 15px;
+}
+.change-password-page .change-password-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: 17px;
+    color: #77849a;
+    border-top: 1px solid #e9edf4;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.change-password-page .change-password-security-note i {
+    color: #31936a;
+    font-size: 14px;
+}
+@media (max-width: 760px) {
+    .change-password-page .change-password-layout { grid-template-columns: minmax(0, 1fr); }
+    .change-password-page .change-password-tips { padding: 18px; }
+}
+@media (max-width: 480px) {
+    .change-password-page .change-password-hero { align-items: flex-start; padding: 19px; }
+    .change-password-page .change-password-hero-icon { flex-basis: 46px; width: 46px; height: 46px; border-radius: 13px; font-size: 21px; }
+    .change-password-page .change-password-form-footer { flex-direction: column-reverse; }
+    .change-password-page .change-password-form-footer .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .change-password-page .change-password-back { transition: none; }
+}
