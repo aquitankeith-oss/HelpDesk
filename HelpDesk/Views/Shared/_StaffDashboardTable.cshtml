@@ -1,41 +1,35 @@
 ﻿@model IReadOnlyList<StaffDashboardTicketViewModel>
 
-@* One row per ticket. The title link is stretched over the row (see technician-dashboard.css), so the whole row opens the ticket. *@
-<div class="tech-table-wrap">
-    <table class="tech-table">
-        <thead>
+<div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
             <tr>
                 <th scope="col">Ticket</th>
+                <th scope="col">Title</th>
+                <th scope="col">Requester</th>
                 <th scope="col">Priority</th>
                 <th scope="col">Status</th>
-                <th scope="col"><span class="visually-hidden">Open ticket</span></th>
+                <th scope="col">Last activity</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var t in Model)
             {
-                <tr class="tech-row">
-                    <td class="tech-cell-main">
-                        <div class="tech-title-line">
-                            <a class="tech-ticket-title" title="@t.Title"
-                               asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.Title</a>
+                <tr>
+                    <td><a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
+                    <td>
+                        <div class="ticket-title-cell">
+                            <span class="ticket-title-text">@t.Title</span>
                             @if (t.IsOverdue)
                             {
-                                <span class="tech-chip tech-chip-danger">Overdue</span>
+                                <span class="badge technician-dashboard-status text-bg-danger ticket-title-status">Overdue</span>
                             }
                         </div>
-                        <span class="tech-meta"
-                              title="Last activity @t.LastActivityAt.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) UTC">
-                            @t.TicketNumber &middot; @t.RequesterName &middot; Updated @RelativeTime.Ago(t.LastActivityAt)
-                        </span>
                     </td>
-                    <td class="tech-cell-nowrap">
-                        <span class="tech-priority" data-level="@t.PriorityLevel">@t.PriorityName</span>
-                    </td>
-                    <td class="tech-cell-nowrap">
-                        <span class="tech-status @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                    </td>
-                    <td class="tech-cell-go" aria-hidden="true"><i class="bi bi-chevron-right"></i></td>
+                    <td>@t.RequesterName</td>
+                    <td><span class="badge technician-dashboard-status @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                    <td><span class="badge technician-dashboard-status @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                    <td class="text-nowrap"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
                 </tr>
             }
         </tbody>
