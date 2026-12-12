@@ -33,7 +33,7 @@
 <div class="sd-grid">
     <div class="sd-column">
         <div class="card sd-panel">
-            <div class="card-header"><i class="bi bi-file-text"></i> Description</div>
+            <div class="card-header"><i class="bi bi-chat-square-text"></i> What you need help with</div>
             <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
         </div>
 
@@ -66,7 +66,7 @@
         <div class="card sd-panel" id="ticket-activity">
             <div class="card-header"><i class="bi bi-clock-history"></i> Conversation &amp; activity</div>
             <div class="card-body">
-                <div id="timeline">
+                <div class="sd-timeline-scroll"><div id="timeline">
                     @if (!Model.Timeline.Any())
                     {
                         <p class="text-muted mb-0">No activity yet.</p>
@@ -111,7 +111,7 @@
                             }
                         </div>
                     }
-                </div>
+                </div></div>
 
                 @if (Model.CanWork)
                 {
@@ -304,7 +304,7 @@
         </div>
 
         <section class="card sd-panel" id="requester-information">
-            <div class="card-header"><i class="bi bi-person-circle"></i> Requester</div>
+            <div class="card-header"><i class="bi bi-person-circle"></i> Requester details</div>
             <div class="card-body" id="requester-info">
                 <dl class="sd-facts">
                     <dt>Name</dt><dd>@Model.RequesterName</dd>
