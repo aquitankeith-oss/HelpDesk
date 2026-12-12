@@ -17,7 +17,7 @@
             <div class="sd-meta"><span id="ticket-number">@Model.TicketNumber</span><span aria-hidden="true">·</span> Submitted <partial name="_LocalTime" model="Model.CreatedAt" /></div>
             <h1 id="ticket-title">@Model.Title</h1>
             <div class="sd-heading-badges">
-                <span id="ticket-status" class="badge @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span>
+                <span id="ticket-status" class="badge ticket-detail-status @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span>
                 <span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName priority</span>
                 @if (Model.IsOverdue) { <span class="badge text-bg-danger">Overdue</span> }
             </div>
@@ -268,7 +268,7 @@
             <div class="card-body">
                 <dl class="sd-facts">
                     <dt>Status</dt>
-                    <dd><span id="ticket-status" class="badge @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span></dd>
+                    <dd></dd>
 
                     <dt>Priority</dt>
                     <dd><span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd>
