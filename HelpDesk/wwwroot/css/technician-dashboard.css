@@ -1,8 +1,9 @@
-/* Technician dashboard — visual language aligned with employee-dashboard.css */
+/* Technician dashboard: focused hierarchy, clear actions, and responsive workspace. */
 .technician-dashboard {
-    --td-ink: #172033;
-    --td-muted: #718096;
-    --td-border: #e8edf4;
+    --td-ink: #18243a;
+    --td-muted: #66758b;
+    --td-soft: #8793a5;
+    --td-border: #e6ebf2;
     --td-blue: #315eea;
     color: var(--td-ink);
 }
@@ -12,185 +13,303 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    min-height: 160px;
-    margin-bottom: 22px;
-    padding: 24px 28px;
+    gap: 28px;
+    min-height: 166px;
+    margin-bottom: 26px;
+    padding: 28px 32px;
     overflow: hidden;
     border: 1px solid #e2e9f7;
     border-radius: 18px;
-    background: linear-gradient(112deg, #fff 0%, #f5f8ff 68%, #edf3ff 100%);
+    background: linear-gradient(112deg, #fff 0%, #f6f8ff 70%, #edf2ff 100%);
 }
-.technician-dashboard-hero-copy { position: relative; z-index: 1; max-width: 620px; }
+.technician-dashboard-hero-copy { position: relative; z-index: 1; max-width: 570px; }
 .technician-dashboard-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 13px;
-    color: #5269a6; font-size: 13px; font-weight: 800; letter-spacing: 1.35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #5269a6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
 }
 .technician-dashboard-hero h1 {
-    margin: 0; color: #17233c; font-size: clamp(25px, 3vw, 34px);
-    font-weight: 750; letter-spacing: -1.1px;
+    margin: 0;
+    color: #17233c;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+    letter-spacing: -.9px;
 }
-.technician-dashboard-hero p { margin: 9px 0 0; color: #697891; font-size: 15px; line-height: 1.7; }
-.technician-dashboard-queue-button {
-    position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px;
-    background: #315eea; color: #fff; font-size: 14px; font-weight: 700;
-    box-shadow: 0 7px 16px rgba(49,94,234,.2); white-space: nowrap;
-}
-.technician-dashboard-queue-button:hover { background: #244ed2; color: #fff; transform: translateY(-1px); }
+.technician-dashboard-hero p { margin: 8px 0 0; color: #697891; font-size: 15px; line-height: 1.6; }
 .technician-dashboard-hero-mark {
-    position: absolute; right: 210px; top: 50%; color: rgba(49,94,234,.055);
-    font-size: 170px; line-height: 1; transform: translateY(-46%) rotate(-12deg); pointer-events: none;
+    position: absolute;
+    right: 235px;
+    bottom: -48px;
+    color: rgba(49,94,234,.045);
+    font-size: 180px;
+    line-height: 1;
+    pointer-events: none;
+}
+.technician-dashboard-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.technician-dashboard-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.technician-dashboard-action-primary {
+    border: 1px solid var(--td-blue);
+    background: var(--td-blue);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(49,94,234,.18);
+}
+.technician-dashboard-action-primary:hover { transform: translateY(-1px); background: #244ed2; color: #fff; }
+.technician-dashboard-action-secondary { border: 1px solid #d7dfeb; background: #fff; color: #34435b; }
+.technician-dashboard-action-secondary:hover { border-color: #b9c8e4; background: #f8faff; color: #244ed2; }
+.technician-dashboard-action-count {
+    display: inline-flex;
+    min-width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: rgba(255,255,255,.2);
+    font-size: 11px;
 }
 
 .technician-dashboard-unavailable {
     margin: 0 0 22px;
-    padding: 13px 17px;
-    border: 1px solid #f3d49b;
+    padding: 13px 16px;
+    border: 1px solid #f2d49a;
     border-radius: 11px;
     background: #fff9ed;
-    color: #8a5a0a;
-    font-size: 14px;
+    color: #80530d;
+    font-size: 13px;
+    line-height: 1.55;
 }
 
+.technician-dashboard-overview { margin-bottom: 25px; }
+.technician-dashboard-section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 12px; }
+.technician-dashboard-section-heading h2 { margin: 0; color: #23324a; font-size: 17px; font-weight: 750; }
+.technician-dashboard-section-heading p { margin: 4px 0 0; color: var(--td-muted); font-size: 13px; }
 .technician-dashboard-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
-    margin-bottom: 22px;
 }
 .technician-dashboard-stat .role-stat-card {
-    min-height: 125px; padding: 19px; border: 1px solid var(--td-border); border-radius: 13px;
-    background: #fff; box-shadow: 0 3px 12px rgba(20,35,65,.035);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display: flex;
+    min-height: 118px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--td-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(20,35,65,.035);
 }
-.technician-dashboard-stat .role-stat-card:hover {
-    transform: translateY(-2px); border-color: #d7e1f4; box-shadow: 0 9px 22px rgba(20,35,65,.07);
-}
-.technician-dashboard-stat .role-stat-label { color: #526176; font-size: 13px; font-weight: 750; letter-spacing: .65px; text-transform: none; }
-.technician-dashboard-stat .role-stat-value { margin-top: 9px; color: #1c2940; font-size: 29px; font-weight: 750; letter-spacing: -.7px; }
-.technician-dashboard-stat .role-stat-hint { margin-top: 5px; color: #526176; font-size: 13px; }
+.technician-dashboard-stat .role-stat-label { color: #627188; font-size: 12px; font-weight: 700; letter-spacing: .15px; }
+.technician-dashboard-stat .role-stat-value { display: block; margin-top: 7px; color: #1c2940; font-size: 29px; font-weight: 750; line-height: 1.1; }
+.technician-dashboard-stat .role-stat-hint { display: block; margin-top: 5px; color: var(--td-soft); font-size: 11px; line-height: 1.4; }
 .technician-dashboard-stat .role-stat-icon {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 39px; height: 39px; flex: 0 0 39px; border-radius: 11px; font-size: 17px;
+    display: inline-flex;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 17px;
 }
 .technician-dashboard-stat .role-stat-primary .role-stat-icon { background: #edf2ff; color: #315eea; }
 .technician-dashboard-stat .role-stat-secondary .role-stat-icon { background: #eef2f8; color: #64748b; }
-.technician-dashboard-stat .role-stat-info .role-stat-icon { background: #e8f7fb; color: #087987; }
 .technician-dashboard-stat .role-stat-success .role-stat-icon { background: #eaf7ef; color: #187343; }
-.technician-dashboard-stat .role-stat-warning .role-stat-icon { background: #fff5e8; color: #b66b12; }
-.technician-dashboard-stat .role-stat-danger .role-stat-icon { background: #fff0ef; color: #b42318; }
+.technician-dashboard-stat .role-stat-danger { border-color: #f2d2ce; background: #fffafa; }
+.technician-dashboard-stat .role-stat-danger .role-stat-value,
+.technician-dashboard-stat .role-stat-danger .role-stat-icon { color: #b42318; }
+.technician-dashboard-stat .role-stat-danger .role-stat-icon { background: #fff0ef; }
 
 .technician-dashboard-panel {
-    margin-bottom: 22px; overflow: hidden; border: 1px solid var(--td-border);
-    border-radius: 15px; background: #fff; box-shadow: 0 3px 12px rgba(20,35,65,.035);
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid var(--td-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(20,35,65,.035);
 }
 .technician-dashboard-panel-heading {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 19px 22px; border-bottom: 1px solid #eef1f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 19px 22px;
 }
 .technician-dashboard-panel-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .technician-dashboard-section-icon {
-    display: inline-flex; flex: 0 0 38px; align-items: center; justify-content: center;
-    width: 38px; height: 38px; border-radius: 11px; font-size: 15px;
+    display: inline-flex;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #edf2ff;
+    color: var(--td-blue);
+    font-size: 17px;
 }
-.technician-dashboard-section-icon.priority-icon { background: #fff5e8; color: #c47a19; }
-.technician-dashboard-section-icon.recent-icon { background: #edf2ff; color: #315eea; }
-.technician-dashboard-section-icon.queue-icon { background: #eaf7ef; color: #187343; }
 .technician-dashboard-panel-heading h2 { margin: 0; color: #1d2a40; font-size: 17px; font-weight: 750; }
-.technician-dashboard-panel-heading p { margin: 4px 0 0; color: #526176; font-size: 13px; }
-.technician-dashboard-view-all {
-    display: inline-flex; align-items: center; gap: 8px; color: #315eea;
-    font-size: 13px; font-weight: 750; text-decoration: none; white-space: nowrap;
+.technician-dashboard-panel-heading p { margin: 4px 0 0; color: var(--td-muted); font-size: 12px; }
+.technician-dashboard-view-all,
+.technician-dashboard-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--td-blue);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
 }
-.technician-dashboard-view-all:hover { color: #1d46c5; }
+.technician-dashboard-view-all:hover,
+.technician-dashboard-footer-link:hover { color: #1d46c5; text-decoration: underline; text-underline-offset: 3px; }
 
+.technician-dashboard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 0 20px;
+    border-bottom: 1px solid #edf0f5;
+}
+.technician-dashboard-tabs .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 -1px;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #68778d;
+    font-size: 12px;
+    font-weight: 700;
+}
+.technician-dashboard-tabs .nav-link:hover { color: #263750; }
+.technician-dashboard-tabs .nav-link.active { border-bottom-color: var(--td-blue); background: transparent; color: var(--td-blue); }
+.technician-dashboard-tab-count {
+    display: inline-flex;
+    min-width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: #eef2f8;
+    color: #58677e;
+    font-size: 10px;
+}
+.technician-dashboard-tabs .active .technician-dashboard-tab-count { background: #edf2ff; color: var(--td-blue); }
+.technician-dashboard-tab-content .tab-pane { min-height: 170px; }
 .technician-dashboard-panel .table-responsive { width: 100%; border: 0; border-radius: 0; }
-.technician-dashboard-panel .table { min-width: 760px; }
+.technician-dashboard-panel .table { min-width: 760px; margin-bottom: 0; }
 .technician-dashboard-panel .table thead th {
-    padding: 12px 17px; border-bottom: 1px solid #e9edf3; background: #f8faff;
-    color: #526176; font-size: 12px; font-weight: 800; letter-spacing: .7px; text-transform: none; white-space: nowrap;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9edf3;
+    background: #f8faff;
+    color: #68778d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .45px;
+    white-space: nowrap;
 }
 .technician-dashboard-panel .table tbody td {
-    padding: 15px 17px; border-bottom: 1px solid #f0f2f6; color: #58667c; font-size: 13px; vertical-align: middle;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f2f6;
+    color: #58667c;
+    font-size: 12px;
+    vertical-align: middle;
 }
 .technician-dashboard-panel .table tbody tr:last-child td { border-bottom: 0; }
-.technician-dashboard-panel .table tbody tr { transition: background .15s ease; }
 .technician-dashboard-panel .table tbody tr:hover { background: #f9fbff; }
-.technician-dashboard-panel .table tbody td a {
-    color: #315eea; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
-}
-.technician-dashboard-panel .table tbody td a:hover { color: #1d46c5; text-decoration: underline; text-underline-offset: 3px; }
+.technician-dashboard-panel .table tbody td a { color: var(--td-blue); font-weight: 750; text-decoration: none; white-space: nowrap; }
+.technician-dashboard-panel .table tbody td a:hover { color: #1d46c5; text-decoration: underline; }
 .technician-dashboard-panel .ticket-title-cell { min-width: 150px; }
-.technician-dashboard-panel .ticket-title-text {
-    display: block; max-width: 270px; overflow: hidden; color: #2a3850;
-    font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap;
-}
+.technician-dashboard-panel .ticket-title-text { display: block; max-width: 260px; overflow: hidden; color: #2a3850; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .technician-dashboard-panel .ticket-title-status { margin-top: 4px; }
-.technician-dashboard-panel .badge { padding: 6px 9px; border-radius: 6px; font-size: 12px; font-weight: 750; white-space: nowrap; }
-.technician-dashboard-panel .text-nowrap { color: #526176; font-size: 13px; }
+.technician-dashboard-panel .technician-dashboard-status { padding: 5px 9px; border: 0; border-radius: 99px; color: #fff !important; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-primary { background: #2452bd !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-info { background: #087987 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-warning { background: #92500a !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-success { background: #187343 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-secondary { background: #475569 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-dark { background: #293548 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-danger { background: #b42318 !important; }
+.technician-dashboard-panel .technician-dashboard-status.text-bg-light { background: #64748b !important; }
+.technician-dashboard-panel .text-nowrap { color: #68778d; font-size: 12px; }
+.technician-dashboard-panel-footer { display: flex; justify-content: flex-end; padding: 13px 20px; border-top: 1px solid #edf0f5; }
 
-.technician-dashboard-empty {
-    display: flex; flex-direction: column; align-items: center; padding: 38px 20px 42px; text-align: center;
-}
+.technician-dashboard-empty { display: flex; flex-direction: column; align-items: center; padding: 38px 20px 42px; text-align: center; }
 .technician-dashboard-empty-icon {
-    display: flex; align-items: center; justify-content: center; width: 52px; height: 52px;
-    margin-bottom: 13px; border-radius: 15px; background: #edf2ff; color: #315eea; font-size: 21px;
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: #edf2ff;
+    color: var(--td-blue);
+    font-size: 20px;
 }
-.technician-dashboard-empty h3 { margin: 0; color: #26354e; font-size: 17px; font-weight: 750; }
-.technician-dashboard-empty p { max-width: 370px; margin: 7px 0 0; color: #526176; font-size: 14px; line-height: 1.65; }
+.technician-dashboard-empty h3 { margin: 0; color: #26354e; font-size: 16px; font-weight: 750; }
+.technician-dashboard-empty p { max-width: 410px; margin: 7px 0 0; color: var(--td-muted); font-size: 13px; line-height: 1.6; }
+.technician-dashboard-empty-action { margin-top: 15px; padding: 9px 14px; border-radius: 9px; background: var(--td-blue); color: #fff; font-size: 12px; font-weight: 700; }
+.technician-dashboard-empty-action:hover { background: #244ed2; color: #fff; }
 
 .technician-dashboard :focus-visible { outline: 3px solid rgba(49,94,234,.3); outline-offset: 3px; }
 
-@media (max-width: 1050px) {
+@media (max-width: 1100px) {
+    .technician-dashboard-hero { align-items: flex-start; flex-direction: column; }
+    .technician-dashboard-actions { width: 100%; justify-content: flex-start; }
+    .technician-dashboard-hero-mark { right: 30px; }
     .technician-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .technician-dashboard-hero-mark { right: 140px; }
 }
 @media (max-width: 650px) {
-    .technician-dashboard-hero { align-items: flex-start; flex-direction: column; padding: 23px 20px; }
-    .technician-dashboard-queue-button { width: 100%; }
-    .technician-dashboard-hero-mark { right: 5px; top: 35px; font-size: 115px; transform: rotate(-12deg); }
+    .technician-dashboard-hero { gap: 20px; padding: 23px 20px; }
+    .technician-dashboard-actions { align-items: stretch; flex-direction: column; }
+    .technician-dashboard-actions .btn { width: 100%; }
+    .technician-dashboard-hero-mark { right: -8px; bottom: -20px; font-size: 120px; }
     .technician-dashboard-panel-heading { align-items: flex-start; padding: 16px; }
-    .technician-dashboard-panel-heading p { max-width: 230px; line-height: 1.5; }
+    .technician-dashboard-view-all { font-size: 0; }
+    .technician-dashboard-view-all i { font-size: 14px; }
+    .technician-dashboard-tabs { gap: 0; padding: 0 10px; }
+    .technician-dashboard-tabs .nav-link { flex: 1 1 auto; justify-content: center; padding: 12px 8px; font-size: 11px; }
+    .technician-dashboard-tabs .nav-link i { display: none; }
+    .technician-dashboard-panel-footer { padding: 12px 15px; }
 }
 @media (max-width: 430px) {
     .technician-dashboard-stats { grid-template-columns: 1fr; gap: 10px; }
     .technician-dashboard-stat .role-stat-card { min-height: 100px; }
-    .technician-dashboard-view-all { font-size: 0; }
-    .technician-dashboard-view-all i { font-size: 14px; }
+    .technician-dashboard-panel-heading { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .technician-dashboard-stat .role-stat-card,
-    .technician-dashboard-panel .table tbody tr { transition: none; }
+    .technician-dashboard-actions .btn { transition: none; }
 }
-
-
-/* High-contrast pill badges, matching the Employee Dashboard */
-.technician-dashboard-panel .technician-dashboard-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 25px;
-    padding: 6px 10px;
-    border: 0;
-    border-radius: 999px;
-    color: #fff !important;
-    font-size: 12px;
-    font-weight: 750;
-    line-height: 1.2;
-    letter-spacing: .1px;
-    white-space: nowrap;
-    box-shadow: none;
-}
-
-.technician-dashboard-panel .technician-dashboard-status.text-bg-primary { background-color: #2452bd !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-info { background-color: #087987 !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-warning { background-color: #92500a !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-success { background-color: #187343 !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-secondary { background-color: #475569 !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-dark { background-color: #293548 !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-danger { background-color: #b42318 !important; }
-.technician-dashboard-panel .technician-dashboard-status.text-bg-light { background-color: #64748b !important; }
-
-@media(max-width: 1200px) { .technician-dashboard-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media(max-width: 520px) { .technician-dashboard-stats { grid-template-columns: 1fr; } }
