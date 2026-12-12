@@ -99,10 +99,11 @@ else
                         <td class="text-nowrap text-end">
                             <a asp-action="Details" asp-route-id="@t.UserId" class="btn btn-sm btn-outline-secondary">View</a>
                             <a asp-action="Edit" asp-route-id="@t.UserId" class="btn btn-sm btn-outline-primary">Edit</a>
-                            <form asp-action="SetActive" asp-route-id="@t.UserId" method="post" class="d-inline">
+                            <form asp-action="SetActive" asp-route-id="@t.UserId" method="post" class="d-inline"
+                                  data-confirm="@(t.IsActive ? "Deactivate this technician? They must have no open tickets." : null)"
+                                  data-confirm-title="Deactivate technician?" data-confirm-button="Deactivate" data-confirm-style="warning">
                                 <input type="hidden" name="isActive" value="@((!t.IsActive).ToString().ToLowerInvariant())" />
-                                <button type="submit" class="btn btn-sm @(t.IsActive ? "btn-outline-danger" : "btn-outline-success")"
-                                        onclick="@(t.IsActive ? "return confirm('Deactivate this technician?');" : "return true;")">
+                                <button type="submit" class="btn btn-sm @(t.IsActive ? "btn-outline-danger" : "btn-outline-success")">
                                     @(t.IsActive ? "Deactivate" : "Activate")
                                 </button>
                             </form>
