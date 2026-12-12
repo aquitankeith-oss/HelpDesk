@@ -11,7 +11,7 @@
                 <h1 class="h3 mb-1">New technician</h1>
                 <p class="text-muted">Creates a login with the Technician role and a technician profile.</p>
 
-                <form asp-action="Create" method="post" autocomplete="off">
+                <form asp-action="Create" method="post" autocomplete="off" data-confirm="Create this technician account and profile?" data-confirm-title="Create technician?" data-confirm-button="Create technician" data-confirm-style="primary">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                     <div class="mb-3">
