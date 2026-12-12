@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using HelpDesk.Models;
 using HelpDesk.Services;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -29,8 +29,11 @@ public class StaffTicketFilter
     [StringLength(100, ErrorMessage = "Search text cannot exceed {1} characters.")]
     public string? Search { get; set; }
 
+    [Range(1, int.MaxValue)]
     public int? StatusId { get; set; }
+    [Range(1, int.MaxValue)]
     public int? CategoryId { get; set; }
+    [Range(1, int.MaxValue)]
     public int? PriorityId { get; set; }
 
     public StaffListView View { get; set; } = StaffListView.Queue;

@@ -97,16 +97,18 @@
                         <tr>
                             <td>
                                 <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                                <div class="small text-muted">@t.Title</div>
+                                <div class="ticket-title-cell mt-1">
+                                    <span class="ticket-title-text small text-muted">@t.Title</span>
+                                    @if (t.IsOverdue)
+                                    {
+                                        <span class="badge text-bg-danger ticket-title-status">Overdue</span>
+                                    }
+                                </div>
                             </td>
                             <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
                             <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
                             <td class="text-nowrap">
                                 <partial name="_LocalTime" model="t.DueAt" />
-                                @if (t.IsOverdue)
-                                {
-                                    <span class="badge text-bg-danger">Overdue</span>
-                                }
                             </td>
                             <td class="text-end">
                                 <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId" class="btn btn-sm btn-outline-primary">Open ticket</a>

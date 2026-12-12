@@ -360,4 +360,7 @@ MigrationBackup/
 .ionide/
 
 # Fody - auto-generated XML schema
+
+# Local Playwright headed/slow run settings
+watch.runsettings
 FodyWeavers.xsd

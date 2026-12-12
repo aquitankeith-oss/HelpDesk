@@ -1,158 +1,48 @@
-﻿@model AdminDashboardViewModel
-
+@using System.Text.Json
 @{
-    ViewData["Title"] = "Administrator dashboard";
-
-    // Link into the all-tickets list (administrators only), optionally pre-filtered.
-    string AllTickets(int? statusId = null, int? priorityId = null) =>
-        Url.Action("Index", "Staff", new { View = StaffListView.All, StatusId = statusId, PriorityId = priorityId })!;
-
-    var peopleCards = new[]
-    {
-        new StatCardViewModel
-        {
-            Id = "stat-total-users", Label = "Total users", Value = Model.TotalUsers, Style = "primary",
-            Hint = $"{Model.ActiveUsers} active",
-            Url = Url.Action("Index", "AdminUsers"), LinkText = "Manage users"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-total-technicians", Label = "Technicians", Value = Model.TotalTechnicians, Style = "info",
-            Hint = $"{Model.ActiveTechnicians} active",
-            Url = Url.Action("Index", "AdminTechnicians"), LinkText = "View workloads"
-        }
+    ViewData["Title"] = "Dashboard";
+    int days = ViewBag.Days;
+    var stats = new (string Label, string Value, string Icon)[] {
+        ("Total Tickets", Convert.ToString(ViewBag.TotalTickets)!, "ticket-perforated"),
+        ("Unassigned", Convert.ToString(ViewBag.UnassignedTickets)!, "inbox"),
+        ("In Progress", Convert.ToString(ViewBag.InProgressTickets)!, "clock"),
+        ("Resolved / Closed", Convert.ToString(ViewBag.ResolvedTickets)!, "check-circle"),
+        ("Resolution Rate", Convert.ToString(ViewBag.ResolutionRate)!, "graph-up"),
+        ("Avg. Resolution Time", Convert.ToString(ViewBag.AverageHours)!, "stopwatch")
     };
-
-    var ticketCards = new[]
-    {
-        new StatCardViewModel
-        {
-            Id = "stat-total-tickets", Label = "Total tickets", Value = Model.TotalTickets, Style = "primary",
-            Hint = "Excludes deleted tickets", Url = AllTickets(), LinkText = "View all tickets"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-open-tickets", Label = "Open", Value = Model.OpenTickets, Style = "secondary",
-            Hint = "New, waiting to be picked up", Url = AllTickets(TicketStatusIds.New), LinkText = "View open tickets"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-inprogress-tickets", Label = "In progress", Value = Model.InProgressTickets, Style = "info",
-            Hint = "Includes waiting for user", Url = AllTickets(TicketStatusIds.InProgress), LinkText = "View in-progress tickets"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-resolved-tickets", Label = "Resolved", Value = Model.ResolvedTickets, Style = "success",
-            Hint = "Waiting for the requester to confirm", Url = AllTickets(TicketStatusIds.Resolved), LinkText = "View resolved tickets"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-critical-tickets", Label = "Critical", Value = Model.CriticalTickets, Style = "danger",
-            Hint = "Unresolved only", Url = AllTickets(null, PriorityIds.Critical), LinkText = "View critical tickets"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-high-tickets", Label = "High priority", Value = Model.HighTickets, Style = "warning",
-            Hint = "Unresolved only", Url = AllTickets(null, PriorityIds.High), LinkText = "View high-priority tickets"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-unassigned-tickets", Label = "Unassigned", Value = Model.UnassignedTickets, Style = "secondary",
-            Hint = "New with no technician",
-            Url = Url.Action("Index", "Staff", new { View = StaffListView.Queue }), LinkText = "Open the queue"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-overdue-tickets", Label = "Overdue", Value = Model.OverdueTickets, Style = "danger",
-            Hint = "Open and past the resolution target"
-        }
-    };
-
-    var statusChart = new BarChartViewModel { Id = "chart-status", Title = "Tickets by status", Rows = Model.ByStatus };
-    var priorityChart = new BarChartViewModel { Id = "chart-priority", Title = "Tickets by priority", Rows = Model.ByPriority };
-    var categoryChart = new BarChartViewModel { Id = "chart-category", Title = "Tickets by category", Rows = Model.ByCategory };
 }
-
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-    <div>
-        <h1 class="h3 mb-0" id="admin-dashboard-title">Administrator dashboard</h1>
-        <p class="text-muted mb-0">System health at a glance.</p>
+<link rel="stylesheet" href="~/css/admin-analytics.css" asp-append-version="true" />
+<div class="analytics">
+    <div class="analytics-toolbar">
+        <div><strong>System overview</strong><p>Ticket performance and support operations.</p></div>
+        <form id="analyticsFilter" method="get" asp-action="Index" class="analytics-filter">
+            <label for="days" class="visually-hidden">Reporting period</label>
+            <select id="days" name="days" class="form-select form-select-sm" onchange="document.forms.namedItem('analyticsFilter')?.requestSubmit()">
+                @foreach (var n in new[] { 7, 30, 90 })
+                {
+                    <option value="@n" selected="@(days == n)">Last @n days</option>
+                }
+            </select>
+            <a asp-action="Export" asp-route-days="@days" class="btn btn-primary btn-sm"><i class="bi bi-download"></i> Export CSV</a>
+        </form>
     </div>
-    <a asp-controller="AdminReports" asp-action="Index" class="btn btn-outline-primary">View reports</a>
+    <div class="analytics-stats">
+        @foreach (var stat in stats) {
+            <div class="analytics-panel analytics-stat"><div><span>@stat.Label</span><strong>@stat.Value</strong></div><i class="bi bi-@stat.Icon"></i></div>
+        }
+    </div>
+    <p class="analytics-note">Summary cards show tickets created in the selected period. Resolved includes closed tickets. Dates use Philippine time.</p>
+    <div class="analytics-top"><section class="analytics-panel chart-panel"><h2>Ticket submission trend</h2><div class="chart-body"><div class="analytics-chart"><canvas id="activityChart" role="img" aria-label="Ticket submission trend"></canvas></div><p>Submitted and recorded resolutions per day (Philippine time).</p></div></section><section class="analytics-panel chart-panel"><h2>Tickets by status</h2><div class="chart-body"><div class="analytics-chart"><canvas id="statusChart" role="img" aria-label="Tickets by status"></canvas></div><p>Current status of tickets created in the selected period.</p></div></section></div>
+<div class="analytics-bottom"><section class="analytics-panel chart-panel"><h2>Tickets by priority</h2><div class="chart-body"><div class="analytics-chart"><canvas id="priorityChart" role="img" aria-label="Tickets by priority"></canvas></div><p>Tickets created in the selected period.</p></div></section><section class="analytics-panel chart-panel"><h2>Tickets by category</h2><div class="chart-body"><div class="analytics-chart"><canvas id="categoryChart" role="img" aria-label="Tickets by category"></canvas></div><p>Tickets created in the selected period.</p></div></section><section class="analytics-panel chart-panel"><h2>Technician workload</h2><div class="chart-body"><div class="analytics-chart"><canvas id="workloadChart" role="img" aria-label="Technician workload"></canvas></div><p>Current active assignments across all dates.</p></div></section></div>
+    <section class="analytics-panel"><div class="analytics-toolbar"><h2>Recent tickets</h2><a asp-controller="Staff" asp-action="Index" asp-route-View="All">View all tickets</a></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Ticket</th><th>Subject</th><th>Category</th><th>Status</th><th>Created</th></tr></thead><tbody>
+        @foreach (string[] row in ViewBag.Recent) { <tr>@foreach (var cell in row) { <td>@cell</td> }</tr> }
+        @if (ViewBag.Recent.Count == 0) { <tr><td colspan="5">No tickets in this period.</td></tr> }
+    </tbody></table></div></section>
+    <p id="analytics-chart-error" hidden>Charts could not load. Summary cards and reports remain available.</p>
 </div>
-
-<h2 class="h6 text-uppercase text-muted">People</h2>
-<div class="row g-3 mb-4">
-    @foreach (var card in peopleCards)
-    {
-        <div class="col-6 col-lg-3">
-            <partial name="_StatCard" model="card" />
-        </div>
-    }
-</div>
-
-<h2 class="h6 text-uppercase text-muted">Tickets</h2>
-<div class="row g-3 mb-4">
-    @foreach (var card in ticketCards)
-    {
-        <div class="col-6 col-lg-3">
-            <partial name="_StatCard" model="card" />
-        </div>
-    }
-</div>
-
-<div class="row g-3 mb-4">
-    <div class="col-lg-4"><partial name="_BarChart" model="statusChart" /></div>
-    <div class="col-lg-4"><partial name="_BarChart" model="priorityChart" /></div>
-    <div class="col-lg-4"><partial name="_BarChart" model="categoryChart" /></div>
-</div>
-
-<div class="card shadow-sm" id="recent-activity">
-    <div class="card-header">Recent ticket activity</div>
-    @if (!Model.RecentActivity.Any())
-    {
-        <div class="card-body text-muted">No ticket activity yet.</div>
-    }
-    else
-    {
-        <ul class="list-group list-group-flush">
-            @foreach (var a in Model.RecentActivity)
-            {
-                <li class="list-group-item">
-                    <div class="d-flex flex-wrap justify-content-between gap-2">
-                        <span>
-                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@a.TicketId">@a.TicketNumber</a>
-                            <span class="ms-1">@a.TicketTitle</span>
-                        </span>
-                        <span class="small text-muted text-nowrap"><partial name="_LocalTime" model="a.CreatedAt" /></span>
-                    </div>
-                    <div class="small">
-                        <span class="badge text-bg-light border">@ActivityLabel(a.UpdateType)</span>
-                        @a.AuthorName
-                        @if (!string.IsNullOrWhiteSpace(a.Message))
-                        {
-                            <span class="text-muted">: @Truncate(a.Message, 140)</span>
-                        }
-                    </div>
-                </li>
-            }
-        </ul>
-    }
-</div>
-
-@functions {
-    private static string ActivityLabel(TicketUpdateType type) => type switch
-    {
-        TicketUpdateType.Comment => "Comment",
-        TicketUpdateType.InternalNote => "Internal note",
-        TicketUpdateType.StatusChange => "Status change",
-        TicketUpdateType.PriorityChange => "Priority change",
-        TicketUpdateType.CategoryChange => "Category change",
-        TicketUpdateType.Assignment => "Assignment",
-        TicketUpdateType.Resolution => "Resolution",
-        _ => "Update"
-    };
-
-    private static string Truncate(string? text, int max) =>
-        string.IsNullOrEmpty(text) || text.Length <= max ? text ?? string.Empty : text[..max].TrimEnd() + "...";
+@section Scripts {
+    <script id="workload-data" type="application/json">@Html.Raw(JsonSerializer.Serialize((object)ViewBag.Workload))</script>
+    <script id="analytics-data" type="application/json">@Html.Raw(JsonSerializer.Serialize((object)ViewBag.ChartData))</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script src="~/js/admin-dashboard.js" asp-append-version="true"></script>
 }

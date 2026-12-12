@@ -1,4 +1,4 @@
-﻿@model TechnicianDashboardViewModel
+@model TechnicianDashboardViewModel
 
 @{
     ViewData["Title"] = "Technician dashboard";
@@ -44,67 +44,122 @@
     };
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-    <div>
-        <h1 class="h3 mb-0" id="dashboard-title">Technician dashboard</h1>
-        <p class="text-muted mb-0">Welcome back, @Model.FullName.</p>
-    </div>
-    <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue"
-       class="btn btn-primary btn-lg">Open the ticket queue</a>
-</div>
+<div class="role-workspace technician-dashboard">
+    <section class="technician-dashboard-hero" aria-labelledby="technician-dashboard-title">
+        <div class="technician-dashboard-hero-copy">
+            <span class="technician-dashboard-eyebrow">
+                <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> TECHNICIAN WORKSPACE
+            </span>
+            <h1 id="technician-dashboard-title">Welcome back, @Model.FullName</h1>
+            <p>Stay on top of your assignments, prioritize urgent requests, and keep tickets moving.</p>
+        </div>
+        <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue"
+           class="btn technician-dashboard-queue-button">
+            <i class="bi bi-inboxes" aria-hidden="true"></i>
+            Open the ticket queue
+        </a>
+        <div class="technician-dashboard-hero-mark" aria-hidden="true">
+            <i class="bi bi-headset"></i>
+        </div>
+    </section>
 
-@if (!Model.IsAvailable)
-{
-    <div class="alert alert-warning" id="unavailable-notice">
-        You are marked as <strong>not accepting tickets</strong>, so you cannot claim from the queue.
-        Ask an administrator to change this.
-    </div>
-}
-
-<div class="row g-3 mb-4">
-    @foreach (var card in cards)
+    @if (!Model.IsAvailable)
     {
-        <div class="col-6 col-lg-3">
-            <partial name="_StatCard" model="card" />
+        <div class="alert alert-warning technician-dashboard-unavailable" id="unavailable-notice" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+            You are marked as <strong>not accepting tickets</strong>, so you cannot claim from the queue.
+            Ask an administrator to change this.
         </div>
     }
-</div>
 
-<div class="card shadow-sm mb-4" id="priority-tickets">
-    <div class="card-header">Work on these first</div>
-    @if (!Model.PriorityTickets.Any())
-    {
-        <div class="card-body text-muted">You have no open tickets right now.</div>
-    }
-    else
-    {
-        <partial name="_StaffDashboardTable" model="Model.PriorityTickets" />
-    }
-</div>
+    <section class="technician-dashboard-stats" aria-label="Technician ticket summary">
+        @foreach (var card in cards)
+        {
+            <div class="technician-dashboard-stat">
+                <partial name="_StatCard" model="card" />
+            </div>
+        }
+    </section>
 
-<div class="card shadow-sm mb-4" id="recent-assignments">
-    <div class="card-header">Recently updated assignments</div>
-    @if (!Model.RecentAssignments.Any())
-    {
-        <div class="card-body text-muted">Nothing is assigned to you yet.</div>
-    }
-    else
-    {
-        <partial name="_StaffDashboardTable" model="Model.RecentAssignments" />
-    }
-</div>
+    <section class="technician-dashboard-panel" id="priority-tickets" aria-labelledby="priority-tickets-title">
+        <div class="technician-dashboard-panel-heading">
+            <div class="technician-dashboard-panel-title">
+                <span class="technician-dashboard-section-icon priority-icon">
+                    <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <h2 id="priority-tickets-title">Work on these first</h2>
+                    <p>Your urgent open assignments that need attention.</p>
+                </div>
+            </div>
+        </div>
+        @if (!Model.PriorityTickets.Any())
+        {
+            <div class="technician-dashboard-empty">
+                <span class="technician-dashboard-empty-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                <h3>You're all caught up</h3>
+                <p>You have no open priority tickets right now.</p>
+            </div>
+        }
+        else
+        {
+            <partial name="_StaffDashboardTable" model="Model.PriorityTickets" />
+        }
+    </section>
 
-<div class="card shadow-sm" id="queue-preview">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span>Next in the unassigned queue</span>
-        <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue" class="small">See the full queue</a>
-    </div>
-    @if (!Model.QueuePreview.Any())
-    {
-        <div class="card-body text-muted">The queue is empty. Every new ticket has been taken.</div>
-    }
-    else
-    {
-        <partial name="_StaffDashboardTable" model="Model.QueuePreview" />
-    }
+    <section class="technician-dashboard-panel" id="recent-assignments" aria-labelledby="recent-assignments-title">
+        <div class="technician-dashboard-panel-heading">
+            <div class="technician-dashboard-panel-title">
+                <span class="technician-dashboard-section-icon recent-icon">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <h2 id="recent-assignments-title">Recently updated assignments</h2>
+                    <p>The latest activity on tickets assigned to you.</p>
+                </div>
+            </div>
+        </div>
+        @if (!Model.RecentAssignments.Any())
+        {
+            <div class="technician-dashboard-empty">
+                <span class="technician-dashboard-empty-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                <h3>No assignments yet</h3>
+                <p>Tickets assigned to you and their latest updates will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <partial name="_StaffDashboardTable" model="Model.RecentAssignments" />
+        }
+    </section>
+
+    <section class="technician-dashboard-panel" id="queue-preview" aria-labelledby="queue-preview-title">
+        <div class="technician-dashboard-panel-heading">
+            <div class="technician-dashboard-panel-title">
+                <span class="technician-dashboard-section-icon queue-icon">
+                    <i class="bi bi-inboxes-fill" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <h2 id="queue-preview-title">Next in the unassigned queue</h2>
+                    <p>New tickets waiting for a technician to pick them up.</p>
+                </div>
+            </div>
+            <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue"
+               class="technician-dashboard-view-all">
+                See the full queue <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+        @if (!Model.QueuePreview.Any())
+        {
+            <div class="technician-dashboard-empty">
+                <span class="technician-dashboard-empty-icon"><i class="bi bi-check2-all" aria-hidden="true"></i></span>
+                <h3>The queue is clear</h3>
+                <p>There are no unassigned tickets waiting right now.</p>
+            </div>
+        }
+        else
+        {
+            <partial name="_StaffDashboardTable" model="Model.QueuePreview" />
+        }
+    </section>
 </div>

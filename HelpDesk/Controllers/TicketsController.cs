@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using HelpDesk.Services;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -46,7 +46,13 @@ public class TicketsController : Controller
         };
 
         // AJAX requests get only the table fragment; normal requests get the whole page.
-        return IsAjaxRequest() ? PartialView("_TicketList", model) : View(model);
+        if (IsAjaxRequest())
+        {
+            Response.Headers["X-Ticket-Fragment"] = "1";
+            Response.Headers["Cache-Control"] = "no-store";
+            return PartialView("_TicketList", model);
+        }
+        return View(model);
     }
 
     // ---------- Details ----------

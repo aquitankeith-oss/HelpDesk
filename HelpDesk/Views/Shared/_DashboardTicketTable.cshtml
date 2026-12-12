@@ -1,34 +1,46 @@
-﻿@model IReadOnlyList<DashboardTicketViewModel>
+@model IReadOnlyList<DashboardTicketViewModel>
 
-<div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
+<div class="table-responsive employee-dashboard-table-wrap">
+    <table class="table align-middle mb-0 employee-dashboard-table">
+        <thead>
             <tr>
                 <th scope="col">Ticket</th>
-                <th scope="col">Title</th>
+                <th scope="col">Request</th>
                 <th scope="col">Status</th>
                 <th scope="col">Assigned to</th>
                 <th scope="col">Last activity</th>
+                <th scope="col"><span class="visually-hidden">Action</span></th>
             </tr>
         </thead>
         <tbody>
             @foreach (var t in Model)
             {
                 <tr>
-                    <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
-                    <td>@t.Title</td>
-                    <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                    <td>
+                        <a class="employee-dashboard-table-ticket" asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                    </td>
+                    <td>
+                        <span class="employee-dashboard-table-title">@t.Title</span>
+                    </td>
+                    <td>
+                        <span class="badge employee-dashboard-status @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
+                    </td>
                     <td>
                         @if (t.TechnicianName is not null)
                         {
-                            @t.TechnicianName
+                            <span class="employee-dashboard-assignee"><span class="employee-dashboard-assignee-avatar"><i class="bi bi-person-fill" aria-hidden="true"></i></span>@t.TechnicianName</span>
                         }
                         else
                         {
-                            <span class="text-muted">Not yet assigned</span>
+                            <span class="employee-dashboard-unassigned"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Not assigned</span>
                         }
                     </td>
-                    <td class="text-nowrap"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
+                    <td class="employee-dashboard-date"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
+                    <td class="text-end">
+                        <a class="employee-dashboard-row-action" asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId" aria-label="View @t.TicketNumber">
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </a>
+                    </td>
                 </tr>
             }
         </tbody>
