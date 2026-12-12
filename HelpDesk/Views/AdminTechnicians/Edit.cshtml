@@ -18,7 +18,7 @@
                     </div>
                 }
 
-                <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <form asp-action="Edit" asp-route-id="@Model.Id" method="post" data-confirm="Save the changes to this technician profile?" data-confirm-title="Save technician changes?" data-confirm-button="Save changes" data-confirm-style="primary">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
                     <input type="hidden" asp-for="Email" />
 
