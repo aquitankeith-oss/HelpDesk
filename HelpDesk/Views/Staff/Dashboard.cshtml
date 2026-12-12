@@ -59,7 +59,7 @@
                 <span class="td-summary-hint">Unassigned tickets <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
             </a>
 
-            <div class="td-summary-card td-summary-overdue">
+            <div class="td-summary-card td-summary-overdue @(Model.OverdueCount > 0 ? "has-overdue" : "")">
                 <span class="td-summary-icon"><i class="bi bi-alarm" aria-hidden="true"></i></span>
                 <span class="td-summary-label">Overdue tickets</span>
                 <strong class="td-summary-value" id="stat-overdue">@Model.OverdueCount</strong>
