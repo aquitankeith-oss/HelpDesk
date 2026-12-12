@@ -6,7 +6,7 @@
 
 <link rel="stylesheet" href="~/css/staff-ticket-details.css" asp-append-version="true" />
 
-<div class="staff-detail">
+<div class="staff-detail ticket-details-page">
     <nav class="sd-breadcrumb" aria-label="Breadcrumb">
         <a asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Ticket Queue</a>
         <span aria-hidden="true">/</span>
@@ -316,7 +316,7 @@
         </section>
 
         <div class="card sd-panel" id="assignment-history-panel">
-            <div class="card-header"><i class="bi bi-people"></i> Assignment history</div>
+            <details class="sd-secondary-details"><summary><span><i class="bi bi-people" aria-hidden="true"></i> Assignment history</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
             <ul class="list-group list-group-flush" id="assignment-history">
                 @if (!Model.Assignments.Any())
                 {
@@ -345,6 +345,7 @@
                     </li>
                 }
             </ul>
+            </details>
         </div>
     </div>
 </div>
