@@ -130,8 +130,8 @@
 .staff-detail.ticket-details-page a:focus-visible,
 .staff-detail.ticket-details-page button:focus-visible,
 .staff-detail.ticket-details-page summary:focus-visible { outline:3px solid rgba(49,94,234,.3); outline-offset:2px; }
-@media (min-width:1101px) { .staff-detail.ticket-details-page .sd-column:last-child { position:sticky; top:18px; } }
-@media (max-width:1100px) {
+@media (min-width:901px) { .staff-detail.ticket-details-page .sd-column:last-child { position:sticky; top:18px; align-self:start; } }
+@media (max-width:900px) {
     .staff-detail.ticket-details-page .sd-grid { grid-template-columns:minmax(0,1fr); }
     .staff-detail.ticket-details-page .sd-column:last-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
     .staff-detail.ticket-details-page #ticket-information { grid-column:1/-1; }
@@ -228,3 +228,8 @@
     .staff-detail.ticket-details-page .ticket-response-area { padding:14px 15px; }
     .staff-detail.ticket-details-page .ticket-comment-footer { align-items:flex-start; flex-direction:column; }
 }
+
+/* Keep the request context beside the conversation for quick reference. */
+.staff-detail.ticket-details-page #ticket-description .card-body { color:#53627a; font-size:11px; line-height:1.75; }
+.staff-detail.ticket-details-page #resolution-record .card-body { font-size:10px; line-height:1.7; }
+/* The sidebar follows the page scroll; avoid a second nested scrollbar. */
