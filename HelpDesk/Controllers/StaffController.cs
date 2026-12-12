@@ -127,7 +127,7 @@ public class StaffController : Controller
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id);
+            return Rejected(id, View);
         }
 
         var result = await _staff.AddMessageAsync(CurrentUserId, IsAdmin, id, model.Message, model.Kind);
@@ -142,7 +142,7 @@ public class StaffController : Controller
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id);
+            return Rejected(id, View);
         }
 
         var result = await _staff.ResolveAsync(CurrentUserId, IsAdmin, id, model);
@@ -154,7 +154,7 @@ public class StaffController : Controller
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id);
+            return Rejected(id, View);
         }
 
         var result = await _staff.UpdateClassificationAsync(CurrentUserId, IsAdmin, id, model.CategoryId, model.PriorityId);
@@ -195,7 +195,7 @@ public class StaffController : Controller
             TempData["Error"] = result.Error;
         }
 
-        return RedirectToAction(nameof(Details), new { id });
+        return RedirectToAction(nameof(Details), new { id, View });
     }
 
     private IActionResult Rejected(int id, StaffListView View)
@@ -205,6 +205,6 @@ public class StaffController : Controller
             .Select(e => e.ErrorMessage)
             .FirstOrDefault(m => !string.IsNullOrWhiteSpace(m)) ?? "Please check the form and try again.";
 
-        return RedirectToAction(nameof(Details), new { id });
+        return RedirectToAction(nameof(Details), new { id, View });
     }
 }
