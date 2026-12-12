@@ -15,6 +15,9 @@ public class StatCardViewModel
 
     /// <summary>Text of the link shown when Url is set.</summary>
     public string LinkText { get; set; } = "View tickets";
+
+    /// <summary>Optional Bootstrap Icons name (without the "bi-" prefix), used by the technician dashboard.</summary>
+    public string? Icon { get; set; }
 }
 
 public class DashboardTicketViewModel
