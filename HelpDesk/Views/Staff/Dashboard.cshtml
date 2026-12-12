@@ -4,192 +4,107 @@
     ViewData["Title"] = "Technician Dashboard";
 
     var queueUrl = Url.Action("Index", "Staff", new { View = StaffListView.Queue });
-    var mineUrl = Url.Action("Index", "Staff", new { View = StaffListView.Mine });
-
-    var cards = new[]
-    {
-        new StatCardViewModel
-        {
-            Id = "stat-queue", Label = "Available in queue", Value = Model.QueueCount,
-            Style = "secondary", Hint = "Unassigned tickets waiting"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-mine", Label = "Assigned to me", Value = Model.AssignedCount,
-            Style = "primary", Hint = "Tickets currently assigned to you"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-overdue", Label = "Overdue", Value = Model.OverdueCount,
-            Style = Model.OverdueCount > 0 ? "danger" : "success",
-            Hint = Model.OverdueCount > 0 ? "Needs attention" : "Nothing past its target"
-        },
-        new StatCardViewModel
-        {
-            Id = "stat-resolved30", Label = "Resolved by me", Value = Model.ResolvedByMeLast30Days,
-            Style = "success", Hint = "Completed in the last 30 days"
-        }
-    };
 }
 
 <div class="role-workspace technician-dashboard">
-    <section class="technician-dashboard-hero" aria-labelledby="technician-dashboard-title">
-        <div class="technician-dashboard-hero-copy">
-            <span class="technician-dashboard-eyebrow">
-                <i class="bi bi-headset" aria-hidden="true"></i>
-                TECHNICIAN WORKSPACE
-            </span>
-            <h1 id="dashboard-title">Welcome back, @Model.FullName</h1>
-            <p>Here is what needs your attention. Choose a task to get started.</p>
+    <section class="td-welcome" aria-labelledby="dashboard-title">
+        <div class="td-welcome-copy">
+            <span class="td-eyebrow"><i class="bi bi-grid-1x2" aria-hidden="true"></i> MY WORKSPACE</span>
+            <h1 id="dashboard-title">Hello, @Model.FullName</h1>
+            <p>Here’s a quick look at the tickets you’re handling.</p>
+            <div class="td-availability @(Model.IsAvailable ? "is-available" : "is-unavailable")">
+                <span class="td-availability-dot" aria-hidden="true"></span>
+                @(Model.IsAvailable ? "Available for new tickets" : "Not accepting new tickets")
+            </div>
         </div>
-
-        <nav class="technician-dashboard-actions" aria-label="Quick actions">
-            <a id="open-queue" asp-controller="Staff" asp-action="Index"
-               asp-route-View="@StaffListView.Queue" class="btn technician-dashboard-action-primary">
-                <i class="bi bi-inboxes" aria-hidden="true"></i>
-                <span>Browse ticket queue</span>
-                <span class="technician-dashboard-action-count">@Model.QueueCount</span>
-            </a>
-            <a id="open-mine" asp-controller="Staff" asp-action="Index"
-               asp-route-View="@StaffListView.Mine" class="btn technician-dashboard-action-secondary">
-                <i class="bi bi-person-workspace" aria-hidden="true"></i>
-                <span>View my tickets</span>
-            </a>
-            <a id="submit-ticket" asp-controller="Tickets" asp-action="Create"
-               class="btn technician-dashboard-action-secondary">
-                <i class="bi bi-plus-circle" aria-hidden="true"></i>
-                <span>Submit a ticket</span>
-            </a>
-        </nav>
-        <div class="technician-dashboard-hero-mark" aria-hidden="true">
-            <i class="bi bi-headset"></i>
-        </div>
+        <a id="open-queue" asp-controller="Staff" asp-action="Index"
+           asp-route-View="@StaffListView.Queue" class="td-primary-action">
+            <i class="bi bi-inboxes" aria-hidden="true"></i>
+            <span>Explore ticket queue</span>
+            <span class="td-action-count">@Model.QueueCount</span>
+        </a>
+        <div class="td-welcome-decoration" aria-hidden="true"><i class="bi bi-headset"></i></div>
     </section>
 
     @if (!Model.IsAvailable)
     {
-        <div class="alert alert-warning technician-dashboard-unavailable" id="unavailable-notice" role="alert">
-            <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
-            <strong>You are not accepting tickets.</strong>
-            You can continue working on assigned tickets, but you cannot claim new ones. Contact an administrator if this status is incorrect.
+        <div class="td-notice" id="unavailable-notice" role="status">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <span>You can still work on your assigned tickets. New tickets cannot be claimed while your availability is off.</span>
         </div>
     }
 
-    <section class="technician-dashboard-overview" aria-labelledby="overview-title">
-        <div class="technician-dashboard-section-heading">
+    <section class="td-overview" aria-labelledby="overview-title">
+        <div class="td-section-heading">
             <div>
-                <h2 id="overview-title">Your overview</h2>
-                <p>A quick summary of your workload.</p>
+                <h2 id="overview-title">At a glance</h2>
+                <p>Your workload, without the extra noise.</p>
             </div>
         </div>
-        <div class="technician-dashboard-stats">
-            @foreach (var card in cards)
-            {
-                <div class="technician-dashboard-stat">
-                    <partial name="_StatCard" model="card" />
-                </div>
-            }
+
+        <div class="td-summary-grid">
+            <a id="open-mine" asp-controller="Staff" asp-action="Index"
+               asp-route-View="@StaffListView.Mine" class="td-summary-card td-summary-assigned">
+                <span class="td-summary-icon"><i class="bi bi-person-workspace" aria-hidden="true"></i></span>
+                <span class="td-summary-label">Assigned to me</span>
+                <strong class="td-summary-value" id="stat-mine">@Model.AssignedCount</strong>
+                <span class="td-summary-hint">View your tickets <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </a>
+
+            <a asp-controller="Staff" asp-action="Index"
+               asp-route-View="@StaffListView.Queue" class="td-summary-card td-summary-queue">
+                <span class="td-summary-icon"><i class="bi bi-inboxes" aria-hidden="true"></i></span>
+                <span class="td-summary-label">Waiting in queue</span>
+                <strong class="td-summary-value" id="stat-queue">@Model.QueueCount</strong>
+                <span class="td-summary-hint">Unassigned tickets <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </a>
+
+            <div class="td-summary-card td-summary-overdue">
+                <span class="td-summary-icon"><i class="bi bi-alarm" aria-hidden="true"></i></span>
+                <span class="td-summary-label">Overdue tickets</span>
+                <strong class="td-summary-value" id="stat-overdue">@Model.OverdueCount</strong>
+                <span class="td-summary-hint">Assigned tickets past their target</span>
+            </div>
         </div>
+
+        <p class="td-completed-note">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            <strong id="stat-resolved30">@Model.ResolvedByMeLast30Days</strong>
+            tickets resolved by you in the last 30 days
+        </p>
     </section>
 
-    <section class="technician-dashboard-panel" aria-labelledby="work-title">
-        <div class="technician-dashboard-panel-heading">
-            <div class="technician-dashboard-panel-title">
-                <span class="technician-dashboard-section-icon" aria-hidden="true">
-                    <i class="bi bi-ticket-detailed"></i>
-                </span>
-                <div>
-                    <h2 id="work-title">Your work</h2>
-                    <p>Switch between urgent work, recent activity, and unassigned tickets.</p>
-                </div>
+    <section class="td-tickets-panel" aria-labelledby="focus-title">
+        <div class="td-panel-heading">
+            <div>
+                <span class="td-panel-kicker">YOUR CURRENT WORKLOAD</span>
+                <h2 id="focus-title">Your active tickets</h2>
+                <p>Start with these tickets. Select one to view its details and take action.</p>
             </div>
             <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Mine"
-               class="technician-dashboard-view-all">
-                All my tickets <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
+               class="td-text-link">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
 
-        <div class="technician-dashboard-tabs nav" role="tablist" aria-label="Ticket groups">
-            <button class="nav-link active" id="priority-tab" type="button" role="tab"
-                    data-bs-toggle="tab" data-bs-target="#priority-pane"
-                    aria-controls="priority-pane" aria-selected="true">
-                <i class="bi bi-lightning-charge" aria-hidden="true"></i>
-                Needs attention
-                <span class="technician-dashboard-tab-count">@Model.PriorityTickets.Count</span>
-            </button>
-            <button class="nav-link" id="recent-tab" type="button" role="tab"
-                    data-bs-toggle="tab" data-bs-target="#recent-pane"
-                    aria-controls="recent-pane" aria-selected="false" tabindex="-1">
-                <i class="bi bi-clock-history" aria-hidden="true"></i>
-                Recently updated
-            </button>
-            <button class="nav-link" id="queue-tab" type="button" role="tab"
-                    data-bs-toggle="tab" data-bs-target="#queue-pane"
-                    aria-controls="queue-pane" aria-selected="false" tabindex="-1">
-                <i class="bi bi-inboxes" aria-hidden="true"></i>
-                Unassigned queue
-                <span class="technician-dashboard-tab-count">@Model.QueueCount</span>
-            </button>
-        </div>
-
-        <div class="tab-content technician-dashboard-tab-content">
-            <div class="tab-pane fade show active" id="priority-pane" role="tabpanel"
-                 aria-labelledby="priority-tab" tabindex="0">
-                @if (!Model.PriorityTickets.Any())
+        @if (!Model.PriorityTickets.Any())
+        {
+            <div class="td-empty-state">
+                <span class="td-empty-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                <h3>You’re all caught up</h3>
+                <p>You have no active tickets that need your attention right now.</p>
+                @if (Model.QueueCount > 0 && Model.IsAvailable)
                 {
-                    <div class="technician-dashboard-empty">
-                        <span class="technician-dashboard-empty-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
-                        <h3>Nothing needs your attention</h3>
-                        <p>Your assigned tickets are in good shape. Check recent activity or browse the queue for new work.</p>
-                        @if (Model.QueueCount > 0)
-                        {
-                            <a href="@queueUrl" class="btn technician-dashboard-empty-action">Browse available tickets</a>
-                        }
-                    </div>
-                }
-                else
-                {
-                    <partial name="_StaffDashboardTable" model="Model.PriorityTickets" />
+                    <a href="@queueUrl" class="td-empty-link">Find a ticket to work on <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                 }
             </div>
-
-            <div class="tab-pane fade" id="recent-pane" role="tabpanel"
-                 aria-labelledby="recent-tab" tabindex="0">
-                @if (!Model.RecentAssignments.Any())
-                {
-                    <div class="technician-dashboard-empty">
-                        <span class="technician-dashboard-empty-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
-                        <h3>No recent activity yet</h3>
-                        <p>Updates to tickets assigned to you will appear here.</p>
-                    </div>
-                }
-                else
-                {
-                    <partial name="_StaffDashboardTable" model="Model.RecentAssignments" />
-                }
+        }
+        else
+        {
+            <partial name="_StaffDashboardTable" model="Model.PriorityTickets" />
+            <div class="td-panel-footer">
+                <span>Showing your 5 highest-priority active tickets</span>
+                <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Mine"
+                   class="td-text-link">See all assigned tickets <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
-
-            <div class="tab-pane fade" id="queue-pane" role="tabpanel"
-                 aria-labelledby="queue-tab" tabindex="0">
-                @if (!Model.QueuePreview.Any())
-                {
-                    <div class="technician-dashboard-empty">
-                        <span class="technician-dashboard-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
-                        <h3>The queue is clear</h3>
-                        <p>There are no unassigned tickets waiting right now.</p>
-                    </div>
-                }
-                else
-                {
-                    <partial name="_StaffDashboardTable" model="Model.QueuePreview" />
-                }
-                <div class="technician-dashboard-panel-footer">
-                    <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Queue"
-                       class="technician-dashboard-footer-link">
-                        Open the full ticket queue <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
+        }
     </section>
 </div>
