@@ -39,9 +39,8 @@
                     </td>
                     <td class="text-nowrap text-end">
                         <a asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <form asp-action="Delete" asp-route-id="@c.CategoryId" method="post" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete this category?');">
+                        <form asp-action="Delete" asp-route-id="@c.CategoryId" method="post" class="d-inline" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
                                 Delete
                             </button>
                         </form>
