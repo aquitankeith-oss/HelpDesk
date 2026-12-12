@@ -10,7 +10,7 @@
             <div class="card-body p-4">
                 <h1 class="h3 mb-4">Create a user</h1>
 
-                <form asp-action="Create" method="post">
+                <form asp-action="Create" method="post" data-confirm="Create this user account with the details entered?" data-confirm-title="Create user account?" data-confirm-button="Create user" data-confirm-style="primary">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                     <div class="mb-3">
