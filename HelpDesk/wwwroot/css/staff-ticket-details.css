@@ -1,7 +1,7 @@
 /* Technician ticket details — aligned with the calmer My Tickets details design. */
 .staff-detail.ticket-details-page {
     --sd-ink:#1c2b42; --sd-muted:#77859a; --sd-border:#e7edf4; --sd-blue:#315eea;
-    max-width:1320px; margin:0 auto; color:var(--sd-ink); font-size:13px; line-height:1.6;
+    max-width:1600px; margin:0 auto; color:var(--sd-ink); font-size:13px; line-height:1.6;
 }
 .staff-detail.ticket-details-page .sd-breadcrumb {
     display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:2px 0 20px;
@@ -40,7 +40,7 @@
 }
 .staff-detail.ticket-details-page .sd-quick-nav a:hover { border-color:#b9c9e5; background:#f8faff; color:var(--sd-blue); }
 .staff-detail.ticket-details-page .sd-grid {
-    display:grid; grid-template-columns:minmax(0,1fr) 340px; align-items:start;
+    display:grid; grid-template-columns:minmax(0,1fr) 375px; align-items:start;
     gap:18px; margin-bottom:20px;
 }
 .staff-detail.ticket-details-page .sd-column { display:flex; min-width:0; flex-direction:column; gap:16px; }
@@ -53,6 +53,40 @@
     border-bottom:1px solid #eef1f6; background:#fff; color:#26364e; font-size:13px; font-weight:760;
 }
 .staff-detail.ticket-details-page .sd-panel .card-header i { color:#93a2b8; }
+.staff-detail.ticket-details-page .sd-description-heading,
+.staff-detail.ticket-details-page .sd-info-heading {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:83px; padding:15px 23px; border-bottom:1px solid #eef1f6; background:#fff;
+}
+.staff-detail.ticket-details-page .sd-description-heading h2,
+.staff-detail.ticket-details-page .sd-info-heading h2 {
+    margin:0; color:#26364e; font-size:13px; font-weight:760;
+}
+.staff-detail.ticket-details-page .sd-description-heading p,
+.staff-detail.ticket-details-page .sd-info-heading p {
+    margin:4px 0 0; color:#929eae; font-size:10px;
+}
+.staff-detail.ticket-details-page .sd-description-heading > i,
+.staff-detail.ticket-details-page .sd-info-heading > i { color:#93a2b8; font-size:16px; }
+.staff-detail.ticket-details-page #ticket-description {
+    color:#53627a; font-size:12px; line-height:1.8; white-space:pre-line;
+}
+.staff-detail.ticket-details-page #ticket-information .card-body { padding:5px 19px 13px; }
+.staff-detail.ticket-details-page #ticket-information .sd-facts {
+    display:block;
+}
+.staff-detail.ticket-details-page #ticket-information .sd-facts dt,
+.staff-detail.ticket-details-page #ticket-information .sd-facts dd {
+    padding:11px 0; border-bottom:1px solid #eef1f6;
+}
+.staff-detail.ticket-details-page #ticket-information .sd-facts dt { padding-bottom:4px; font-size:10px; }
+.staff-detail.ticket-details-page #ticket-information .sd-facts dd { padding-top:0; font-size:11px; font-weight:500; }
+.staff-detail.ticket-details-page .sd-back-queue-link {
+    display:flex; align-items:center; gap:8px; min-height:44px; padding:11px 14px;
+    border:1px solid var(--sd-border); border-radius:10px; background:#fff;
+    color:#64748b; font-size:11px; font-weight:700; text-decoration:none;
+}
+.staff-detail.ticket-details-page .sd-back-queue-link:hover { border-color:#cbd7e8; color:var(--sd-blue); }
 .staff-detail.ticket-details-page .sd-panel .card-body { padding:17px 19px; overflow-wrap:anywhere; }
 .staff-detail.ticket-details-page #ticket-description .card-body,
 .staff-detail.ticket-details-page #resolution-record .card-body {
@@ -137,6 +171,8 @@
     .staff-detail.ticket-details-page #ticket-information { grid-column:1/-1; }
 }
 @media (max-width:700px) {
+    .staff-detail.ticket-details-page .sd-description-heading,
+    .staff-detail.ticket-details-page .sd-info-heading { min-height:70px; padding:13px 15px; }
     .staff-detail.ticket-details-page .sd-heading { flex-direction:column; }
     .staff-detail.ticket-details-page .sd-quick-nav { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
     .staff-detail.ticket-details-page .sd-quick-nav a { justify-content:center; }
