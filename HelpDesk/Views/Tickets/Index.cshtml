@@ -39,7 +39,7 @@
                 <button type="submit" class="employee-tickets-search-button">Search</button>
             </div>
 
-            <details class="employee-tickets-more-filters" @(Model.Filter.StatusId.HasValue || Model.Filter.CategoryId.HasValue || Model.Filter.PriorityId.HasValue || Model.Filter.Sort != TicketSort.Newest ? "open" : "")>
+            <details class="employee-tickets-more-filters" @(Model.Filter.StatusId.HasValue || Model.Filter.CategoryId.HasValue || Model.Filter.PriorityId.HasValue || Model.Filter.Sort != TicketSortOrder.Newest ? "open" : "")>
                 <summary><i class="bi bi-sliders" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down employee-tickets-filter-chevron" aria-hidden="true"></i></summary>
                 <div class="employee-tickets-filter-grid">
                     <div>
