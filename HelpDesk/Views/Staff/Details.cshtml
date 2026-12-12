@@ -141,7 +141,7 @@
 
                 @if (Model.CanClaim)
                 {
-                    <form asp-action="Claim" asp-route-id="@Model.TicketId" method="post" class="mb-3">
+                    <form asp-action="Claim" asp-route-id="@Model.TicketId" method="post" class="mb-3" data-confirm="Assign this ticket to yourself?" data-confirm-title="Claim ticket?" data-confirm-button="Claim ticket" data-confirm-style="primary">
                 <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Claim ticket</h3>
                         <button type="submit" class="btn btn-success w-100">Claim this ticket</button>
