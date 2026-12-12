@@ -6,9 +6,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HelpDesk.Controllers;
 
-[Authorize]
+[Authorize(Roles = HelpDesk.Models.RoleNames.Employee + "," + HelpDesk.Models.RoleNames.Technician)]
 public class TicketsController : Controller
 {
+    public override void OnActionExecuting(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context)
+    {
+        if (User.IsInRole(HelpDesk.Models.RoleNames.Administrator))
+            context.Result = Forbid();
+        base.OnActionExecuting(context);
+    }
+
     private readonly ITicketService _tickets;
 
     public TicketsController(ITicketService tickets)

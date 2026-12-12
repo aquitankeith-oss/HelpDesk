@@ -22,7 +22,7 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
     }
 
     [Test]
-    [Description("TC-17: Mark an In Progress ticket as Waiting for User.")]
+    [Description("TC-17: Mark an In Progress ticket as Awaiting User Response.")]
     public async Task TC17_SetWaitingForUser_ShowsExplanationToRequester()
     {
         await LoginAndWaitAsync(TestConfig.EmployeeEmail);
@@ -33,7 +33,7 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
         await staff.NavigateAsync(id);
         await staff.MarkWaitingForUserAsync("Please send a screenshot of the error.");
 
-        await Expect(staff.Status).ToHaveTextAsync("Waiting for User");
+        await Expect(staff.Status).ToHaveTextAsync("Awaiting User Response");
 
         var requester = await OpenLoggedInPageAsync(TestConfig.EmployeeEmail);
         var details = new TicketDetailsPage(requester);

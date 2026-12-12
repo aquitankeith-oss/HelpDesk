@@ -3482,3 +3482,21 @@ employee-ticket-create .card-body {
         transition: none;
     }
 }
+
+
+/* Phase 14 — readability and layout */
+body.auth-page { background: radial-gradient(ellipse at 12% 8%, #dbeafe 0, transparent 42%), #f1f5f9; }
+.auth-wrapper { max-width: 520px; }
+.auth-container { padding: 28px 18px; }
+.auth-branding { margin-bottom: 20px; }
+.auth-brand-subtitle, .auth-intro { font-size: 15px; color: #475569; line-height: 1.55; }
+.auth-content .card { border-radius: 18px; box-shadow: 0 12px 36px #0f172a12; }
+.auth-content .card-body { padding: clamp(22px,5vw,36px) !important; }
+.auth-content h1 { font-size: 25px; font-weight: 750; letter-spacing: -.025em; }
+.auth-content .form-label, .auth-content .form-check-label { font-size: 15px; color: #334155; }
+.auth-content .form-control, .auth-content .form-select, .auth-content .btn { min-height: 46px; font-size: 16px; border-radius: 9px; }
+.auth-content .form-text, .auth-content .text-danger, .auth-footer { font-size: 13px; }
+.auth-content .btn-primary { font-weight: 650; }
+.auth-content .input-group .btn { font-size: 14px; }
+:where(a,button,input,select,textarea):focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+

@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using Microsoft.Playwright.NUnit;
 
 namespace HelpDesk.Tests.E2E.Tests;
@@ -27,7 +27,13 @@ public abstract class BaseTest : PageTest
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };
         using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(10) };
-        try { using var response = await client.GetAsync(TestConfig.BaseUrl); }
+        try
+        {
+            using var response = await client.GetAsync(TestConfig.BaseUrl);
+            response.EnsureSuccessStatusCode();
+            if (!response.Headers.TryGetValues("X-HelpDesk-E2E", out var values) || !values.Contains("isolated"))
+                throw new InvalidOperationException("Start the dedicated helpdesk_e2e server in HelpDeskE2E mode before running tests.");
+        }
         catch (Exception ex)
         {
             Assert.Fail($"Cannot reach the site at{TestConfig.BaseUrl}. Start it with Ctrl+F5 " +

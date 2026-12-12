@@ -1,4 +1,4 @@
-﻿using HelpDesk.Data;
+using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Identity;
@@ -174,7 +174,7 @@ public class UserAdminService : IUserAdminService
                 TicketId = t.TicketId,
                 Title = t.Title,
                 StatusId = t.StatusId,
-                StatusName = t.Status.Name,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 CreatedAt = t.CreatedAt
             })
             .ToListAsync();

@@ -4,7 +4,7 @@
 
 <link rel="stylesheet" href="~/css/landing-page.css" asp-append-version="true" />
 
-<div class="landing-page" id="home">
+<div class="landing-page">
     <nav class="landing-navbar" aria-label="Main navigation">
         <div class="landing-nav-inner">
             <a asp-controller="Home" asp-action="Index" class="landing-brand" aria-label="HelpDesk home">
@@ -21,18 +21,18 @@
             <div class="collapse landing-nav-links" id="landingNavigation">
                 <a class="landing-nav-link active" href="#home">Home</a>
                 <a class="landing-nav-link" href="#features">Features</a>
-                <a class="landing-nav-link" href="#how-it-works">How it works</a>
+                <a class="landing-nav-link" href="#how-it-works">How It Works</a>
                 <a class="landing-nav-link" href="#about">About</a>
                 <div class="landing-nav-actions">
                     <a asp-controller="Account" asp-action="Login" class="landing-nav-login">Log in</a>
-                    <a asp-controller="Account" asp-action="Register" class="btn landing-nav-register">Create account <i class="bi bi-arrow-right"></i></a>
+                    <a asp-controller="Account" asp-action="Register" class="btn landing-nav-register">Create Account <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main>
-        <section class="landing-hero" aria-labelledby="landing-title">
+    <div class="landing-content">
+        <section id="home" class="landing-hero" aria-labelledby="landing-title">
             <div class="hero-copy">
                 <span class="hero-eyebrow"><i class="bi bi-life-preserver"></i> IT SUPPORT, MADE SIMPLE</span>
                 <h1 id="landing-title">Technology problems shouldn't <span>slow you down.</span></h1>
@@ -191,11 +191,11 @@
                     <div class="about-lifecycle">
                         <div><span>01</span><strong>New</strong><small>Ticket submitted</small></div>
                         <div><span>02</span><strong>In Progress</strong><small>Technician works on it</small></div>
-                        <div><span>03</span><strong>Waiting for User</strong><small>More details may be needed</small></div>
+                        <div><span>03</span><strong>Awaiting User Response</strong><small>More details may be needed</small></div>
                         <div><span>04</span><strong>Resolved</strong><small>Solution provided</small></div>
                         <div><span>05</span><strong>Closed</strong><small>Resolution confirmed</small></div>
                     </div>
-                    <p class="about-note">Waiting for User is optional. Employees may reopen a resolved ticket if the issue persists.</p>
+                    <p class="about-note">Awaiting User Response is optional. Employees may reopen a resolved ticket if the issue persists.</p>
                 </div>
 
                 <div class="about-detail-panel about-project-panel">
@@ -226,7 +226,7 @@
                 Create your account <i class="bi bi-arrow-right"></i>
             </a>
         </section>
-    </main>
+    </div>
 
     <footer class="landing-footer">
         <a asp-controller="Home" asp-action="Index" class="landing-footer-brand">
@@ -244,58 +244,45 @@
 
 @section Scripts {
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", () => {
             const nav = document.querySelector(".landing-navbar");
-            if (!nav) return;
-
-            const links = Array.from(nav.querySelectorAll(".landing-nav-link[href^='#']"));
-            const sections = links
-                .map(link => document.querySelector(link.getAttribute("href")))
-                .filter(section => section !== null);
-
-            function setActiveSection(id) {
+            const links = [...nav.querySelectorAll(".landing-nav-link[href^='#']")];
+            const sections = links.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+            const menu = document.getElementById("landingNavigation");
+            function activate(id) {
                 links.forEach(link => {
-                    const isActive = link.getAttribute("href") === "#" + id;
-                    link.classList.toggle("active", isActive);
-
-                    if (isActive) {
-                        link.setAttribute("aria-current", "location");
-                    } else {
-                        link.removeAttribute("aria-current");
-                    }
+                    const active = link.hash === "#" + id;
+                    link.classList.toggle("active", active);
+                    if (active) link.setAttribute("aria-current", "location");
+                    else link.removeAttribute("aria-current");
                 });
             }
-
-            links.forEach(link => {
-                link.addEventListener("click", function () {
-                    const targetId = this.getAttribute("href").slice(1);
-                    setActiveSection(targetId);
-
-                    const menu = document.getElementById("landingNavigation");
-                    if (menu && menu.classList.contains("show") && window.bootstrap) {
-                        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
-                    }
-                });
-            });
-
-            if ("IntersectionObserver" in window) {
-                const observer = new IntersectionObserver(entries => {
-                    const visibleSections = entries
-                        .filter(entry => entry.isIntersecting)
-                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-                    if (visibleSections.length) {
-                        setActiveSection(visibleSections[0].target.id);
-                    }
-                }, {
-                    rootMargin: "-25% 0px -55% 0px",
-                    threshold: [0, 0.15, 0.3, 0.5, 0.75]
-                });
-
-                sections.forEach(section => observer.observe(section));
+            let queued = false;
+            function update() {
+                queued = false;
+                const line = nav.getBoundingClientRect().bottom + 24;
+                let current = sections[0];
+                for (const section of sections) {
+                    if (section.getBoundingClientRect().top <= line) current = section;
+                }
+                if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) current = sections[sections.length - 1];
+                if (current) activate(current.id);
             }
-
-            setActiveSection(window.location.hash.substring(1) || "home");
+            function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+            links.forEach(link => link.addEventListener("click", () => {
+                activate(link.hash.slice(1));
+                if (menu.classList.contains("show") && window.bootstrap) {
+                    bootstrap.Collapse.getOrCreateInstance(menu).hide();
+                    menu.addEventListener("hidden.bs.collapse", () => {
+                        document.getElementById(link.hash.slice(1))?.scrollIntoView({block: "start"});
+                        schedule();
+                    }, {once:true});
+                }
+            }));
+            window.addEventListener("scroll", schedule, {passive:true});
+            window.addEventListener("resize", schedule);
+            window.addEventListener("hashchange", schedule);
+            schedule();
         });
     </script>
 }

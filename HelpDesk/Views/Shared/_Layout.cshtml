@@ -1,4 +1,4 @@
-﻿
+
 @using HelpDesk.Models
 
 @{
@@ -213,7 +213,7 @@
                 <!-- MY TICKETS -->
                 <!-- NOT AVAILABLE TO ADMINISTRATORS -->
 
-                @if (!isAdmin)
+                @if (!isAdmin && (User.IsInRole(RoleNames.Employee) || isTechnician))
                 {
                     <a asp-controller="Tickets"
                        asp-action="Index"

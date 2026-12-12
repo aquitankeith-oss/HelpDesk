@@ -1,4 +1,4 @@
-﻿using HelpDesk.Data;
+using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -125,7 +125,7 @@ public class TechnicianAdminService : ITechnicianAdminService
                 PriorityName = a.Ticket.Priority.Name,
                 PriorityLevel = a.Ticket.Priority.Level,
                 StatusId = a.Ticket.StatusId,
-                StatusName = a.Ticket.Status.Name,
+                StatusName = a.Ticket.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : a.Ticket.Status.Name,
                 CreatedAt = a.Ticket.CreatedAt,
                 AssignedAt = a.AssignedAt,
                 ResolutionTargetHours = a.Ticket.Priority.ResolutionTargetHours

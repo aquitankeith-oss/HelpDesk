@@ -1,4 +1,4 @@
-﻿namespace HelpDesk.Tests.E2E.Pages;
+namespace HelpDesk.Tests.E2E.Pages;
 
 public class StaffTicketPage : BasePage
 {
@@ -14,7 +14,7 @@ public class StaffTicketPage : BasePage
     public ILocator ClaimButton => Page.GetByRole(AriaRole.Button, new() { Name = "Claim this ticket" });
     public ILocator AssignButton => Page.GetByRole(AriaRole.Button, new() { Name = "Assign ticket" });
     public ILocator ResolveButton => Page.GetByRole(AriaRole.Button, new() { Name = "Resolve ticket", Exact = true });
-    public ILocator WaitingButton => Page.GetByRole(AriaRole.Button, new() { Name = "Mark as Waiting for User", Exact = true });
+    public ILocator WaitingButton => Page.GetByRole(AriaRole.Button, new() { Name = "Request User Response", Exact = true });
     public ILocator ResumeButton => Page.GetByRole(AriaRole.Button, new() { Name = "Resume work (In Progress)", Exact = true });
     public ILocator TroubleshootingSteps => Page.GetByLabel("Troubleshooting steps taken", new() { Exact = true });
     public ILocator TroubleshootingStepsLengthError => Page.GetByText("Troubleshooting steps taken must be between 10 and 2000 characters.", new() { Exact = true });
@@ -86,8 +86,8 @@ public class StaffTicketPage : BasePage
     public async Task MarkWaitingForUserAsync(string? explanation = null)
     {
         if (explanation is not null)
-            await Page.GetByLabel("What do you need from the requester? (optional)").FillAsync(explanation);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Mark as Waiting for User" }).ClickAsync();
+            await Page.GetByLabel("What do you need from the requester?").FillAsync(explanation);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Request User Response" }).ClickAsync();
     }
 
     public async Task DeleteAsync()

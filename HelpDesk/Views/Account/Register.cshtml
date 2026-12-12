@@ -1,4 +1,4 @@
-﻿@model RegisterViewModel
+@model RegisterViewModel
 
 @{
     ViewData["Title"] = "Create account";
@@ -9,7 +9,8 @@
     <div class="col-md-8 col-lg-6">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h1 class="h3 text-center mb-4">Create your employee account</h1>
+                <h1 class="h3 text-center mb-2">Create your employee account</h1>
+                <p class="auth-intro text-center mb-4">Join your organization’s IT support workspace.</p>
 
                 <form asp-action="Register" method="post" data-loading>
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>

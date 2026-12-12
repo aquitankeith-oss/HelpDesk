@@ -1,24 +1,24 @@
 @model TechnicianDashboardViewModel
 
 @{
-    ViewData["Title"] = "Technician dashboard";
+    ViewData["Title"] = "Technician Dashboard";
 
     var cards = new[]
     {
         new StatCardViewModel
         {
-            Id = "stat-queue", Label = "Open in queue", Value = Model.QueueCount, Style = "secondary",
+            Id = "stat-queue", Label = "Open in Queue", Value = Model.QueueCount, Style = "secondary",
             Hint = "New tickets nobody has taken",
             Url = Url.Action("Index", "Staff", new { View = StaffListView.Queue })
         },
         new StatCardViewModel
         {
-            Id = "stat-mine", Label = "Assigned to me", Value = Model.AssignedCount, Style = "primary",
+            Id = "stat-mine", Label = "Assigned to Me", Value = Model.AssignedCount, Style = "primary",
             Url = Url.Action("Index", "Staff", new { View = StaffListView.Mine })
         },
         new StatCardViewModel
         {
-            Id = "stat-inprogress", Label = "In progress", Value = Model.InProgressCount, Style = "info",
+            Id = "stat-inprogress", Label = "In Progress", Value = Model.InProgressCount, Style = "info",
             Hint = Model.WaitingCount > 0 ? $"{Model.WaitingCount} waiting for the requester" : null
         },
         new StatCardViewModel
@@ -28,7 +28,7 @@
         },
         new StatCardViewModel
         {
-            Id = "stat-high", Label = "High priority", Value = Model.HighPriorityCount, Style = "warning",
+            Id = "stat-high", Label = "High Priority", Value = Model.HighPriorityCount, Style = "warning",
             Hint = "My open tickets, Critical or High"
         },
         new StatCardViewModel
@@ -38,7 +38,7 @@
         },
         new StatCardViewModel
         {
-            Id = "stat-resolved30", Label = "Resolved by me", Value = Model.ResolvedByMeLast30Days, Style = "success",
+            Id = "stat-resolved30", Label = "Resolved by Me", Value = Model.ResolvedByMeLast30Days, Style = "success",
             Hint = "Last 30 days"
         }
     };
@@ -57,6 +57,9 @@
            class="btn technician-dashboard-queue-button">
             <i class="bi bi-inboxes" aria-hidden="true"></i>
             Open the ticket queue
+        </a>
+        <a asp-controller="Tickets" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i> Submit Ticket
         </a>
         <div class="technician-dashboard-hero-mark" aria-hidden="true">
             <i class="bi bi-headset"></i>
@@ -88,7 +91,7 @@
                     <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
                 </span>
                 <div>
-                    <h2 id="priority-tickets-title">Work on these first</h2>
+                    <h2 id="priority-tickets-title">Work on These First</h2>
                     <p>Your urgent open assignments that need attention.</p>
                 </div>
             </div>
@@ -114,7 +117,7 @@
                     <i class="bi bi-clock-history" aria-hidden="true"></i>
                 </span>
                 <div>
-                    <h2 id="recent-assignments-title">Recently updated assignments</h2>
+                    <h2 id="recent-assignments-title">Recently Updated Assignments</h2>
                     <p>The latest activity on tickets assigned to you.</p>
                 </div>
             </div>
@@ -123,7 +126,7 @@
         {
             <div class="technician-dashboard-empty">
                 <span class="technician-dashboard-empty-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                <h3>No assignments yet</h3>
+                <h3>No Assignments Yet</h3>
                 <p>Tickets assigned to you and their latest updates will appear here.</p>
             </div>
         }
@@ -140,7 +143,7 @@
                     <i class="bi bi-inboxes-fill" aria-hidden="true"></i>
                 </span>
                 <div>
-                    <h2 id="queue-preview-title">Next in the unassigned queue</h2>
+                    <h2 id="queue-preview-title">Next in the Unassigned Queue</h2>
                     <p>New tickets waiting for a technician to pick them up.</p>
                 </div>
             </div>

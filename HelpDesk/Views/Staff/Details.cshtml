@@ -161,11 +161,11 @@
                         <input type="hidden" name="newStatusId" value="@TicketStatusIds.WaitingForUser" />
                         <h3 class="sd-action-title">Request additional information</h3>
                         <div class="mb-2">
-                            <label for="explanation-waiting" class="form-label">What do you need from the requester? (optional)</label>
-                            <textarea id="explanation-waiting" name="explanation" class="form-control" rows="2" maxlength="1000"></textarea>
+                            <label for="explanation-waiting" class="form-label">What do you need from the requester?</label>
+                            <textarea id="explanation-waiting" name="explanation" required class="form-control" rows="2" maxlength="1000"></textarea>
                             <div class="form-text">The requester can see this.</div>
                         </div>
-                        <button type="submit" class="btn btn-outline-warning w-100">Mark as Waiting for User</button>
+                        <button type="submit" class="btn btn-outline-warning w-100">Request User Response</button>
                     </form>
                 }
 

@@ -74,4 +74,25 @@ public class F02_TicketSubmissionTests : BaseTest
         await Expect(TicketCreatePage.FormHeading).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"/Tickets/Create"));
     }
+    [Test]
+    public async Task Technician_CanSubmitButCannotHandleOwnTicket()
+    {
+        await LoginAndWaitAsync(TestConfig.TechnicianEmail);
+        var title = UniqueTitle("Technician request");
+        var id = await TicketCreatePage.SubmitAsync(title, "Hardware", "Medium", "Personal technician support request.");
+        await Expect(TicketDetailsPage.Status).ToHaveTextAsync("New");
+        var response = await Page.GotoAsync($"{TestConfig.BaseUrl}/Staff/Details/{id}");
+        Assert.That(response, Is.Not.Null);
+        Assert.That(response!.Status, Is.EqualTo(404));
+        await Page.GotoAsync($"{TestConfig.BaseUrl}/Tickets/Details/{id}");
+        await Expect(TicketDetailsPage.Status).ToHaveTextAsync("New");
+    }
+
+    [TestCase(TestConfig.AdminEmail)]
+    public async Task Administrator_CannotOpenTicketCreation(string email)
+    {
+        await LoginAndWaitAsync(email);
+        await Page.GotoAsync($"{TestConfig.BaseUrl}/Tickets/Create");
+        await Expect(Page).ToHaveURLAsync(new Regex("AccessDenied"));
+    }
 }

@@ -2,7 +2,7 @@
 const d=JSON.parse(document.getElementById('analytics-data').textContent);
 const workload=JSON.parse(document.getElementById('workload-data').textContent).map(r=>({label:r[0],count:Number(r[1])}));
 const blue='#0d6efd',green='#198754';
-const colors={'New':blue,'In Progress':'#0dcaf0','Waiting for User':'#ffc107','Resolved':green,'Closed':'#6c757d','Cancelled':'#212529'};
+const colors={'New':blue,'In Progress':'#0dcaf0','Awaiting User Response':'#ffc107','Resolved':green,'Closed':'#6c757d','Cancelled':'#212529'};
 const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:24,font:{size:11}}}}};
 const groups=[['statusChart',d.statuses],['priorityChart',d.priorities],['categoryChart',d.categories],['workloadChart',workload]];
 if(typeof Chart==='undefined'){document.getElementById('analytics-chart-error').hidden=false;return;}

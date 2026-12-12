@@ -24,7 +24,7 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
         var end = today.AddDays(1).AddHours(-8);
         var rows = await Tickets.Where(t => t.CreatedAt >= start && t.CreatedAt < end)
             .Select(t => new { t.TicketId, t.Title, t.CreatedAt, t.ResolvedAt, t.StatusId,
-                Status = t.Status.Name, Category = t.Category.Name, Priority = t.Priority.Name,
+                Status = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name, Category = t.Category.Name, Priority = t.Priority.Name,
                 Assigned = t.Assignments.Any(a => a.UnassignedAt == null) }).ToListAsync();
         var resolved = rows.Where(t => t.StatusId is TicketStatusIds.Resolved or TicketStatusIds.Closed).ToList();
         var timed = resolved.Where(t => t.ResolvedAt.HasValue).ToList();
@@ -59,7 +59,7 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
         var end = LocalDay.AddDays(1).AddHours(-8);
         var start = end.AddDays(-days);
         var rows = await Tickets.Where(t => t.CreatedAt >= start && t.CreatedAt < end).OrderByDescending(t => t.CreatedAt)
-            .Select(t => new { t.TicketId, t.Title, Category = t.Category.Name, Status = t.Status.Name, t.CreatedAt, t.ResolvedAt }).ToListAsync();
+            .Select(t => new { t.TicketId, t.Title, Category = t.Category.Name, Status = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name, t.CreatedAt, t.ResolvedAt }).ToListAsync();
         var csv = new StringBuilder("Ticket,Title,Category,Status,Created (PHT),Resolved (PHT)\r\n");
         foreach (var t in rows)
             csv.AppendLine(string.Join(",", Cell($"HD-{t.TicketId:D6}"), Cell(t.Title), Cell(t.Category), Cell(t.Status), Cell(t.CreatedAt.AddHours(8).ToString("yyyy-MM-dd HH:mm")), Cell(t.ResolvedAt?.AddHours(8).ToString("yyyy-MM-dd HH:mm") ?? "")));

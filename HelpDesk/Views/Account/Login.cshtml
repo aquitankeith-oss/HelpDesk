@@ -1,4 +1,4 @@
-﻿@model LoginViewModel
+@model LoginViewModel
 
 @{
     ViewData["Title"] = "Log in";
@@ -10,7 +10,8 @@
     <div class="col-md-8 col-lg-5">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h1 class="h3 text-center mb-4">Log in to the Help Desk</h1>
+                <h1 class="h3 text-center mb-2">Log in to the Help Desk</h1>
+                <p class="auth-intro text-center mb-4">Access your support workspace and track your requests.</p>
 
                 <form asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" data-loading>
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>

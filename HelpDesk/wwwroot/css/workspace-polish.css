@@ -338,3 +338,14 @@
         transition: none;
     }
 }
+
+
+/* Phase 14 — readability and layout */
+body:not(.landing-layout) .hd-page-content { font-size: 15px; line-height: 1.55; }
+.hd-page-content .role-page-header h1 { font-size: clamp(24px,2.4vw,32px); }
+.hd-page-content .role-page-header p { font-size: 15px; }
+.hd-page-content .form-label { font-size: 14px; font-weight: 600; }
+.hd-page-content .form-control, .hd-page-content .form-select { font-size: 15px; }
+.hd-page-content .btn { font-size: 14px; }
+.hd-page-content .table-responsive { overflow-x: auto; }
+

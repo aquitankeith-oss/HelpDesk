@@ -1,11 +1,11 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using HelpDesk.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HelpDesk.Controllers;
 
-[Authorize]
+[Authorize(Roles = HelpDesk.Models.RoleNames.Employee)]
 public class DashboardController : Controller
 {
     private readonly ITicketService _tickets;
