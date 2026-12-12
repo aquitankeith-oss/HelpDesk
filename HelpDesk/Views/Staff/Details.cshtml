@@ -78,9 +78,9 @@
 
                 @foreach (var item in Model.Timeline)
                 {
-                    <article class="ticket-timeline-entry @(item.IsInternal ? "from-support" : "from-requester")">
+                    <article class="ticket-timeline-entry from-support">
                         <span class="ticket-timeline-marker" aria-hidden="true">
-                            <i class="bi @(item.IsInternal ? "bi-lock" : "bi-person")"></i>
+                            <i class="bi @(item.IsInternal ? "bi-lock" : "bi-headset")"></i>
                         </span>
                         <div class="ticket-timeline-content">
                             <div class="ticket-timeline-meta">
