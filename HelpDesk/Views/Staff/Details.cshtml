@@ -13,7 +13,8 @@
         <span>@Model.TicketNumber</span>
     </nav>
     <header class="sd-heading">
-        <div class="sd-heading-main">\n            <span class="sd-eyebrow"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> SUPPORT REQUEST</span>
+        <div class="sd-heading-main">
+            <span class="sd-eyebrow"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> SUPPORT REQUEST</span>
             <div class="sd-meta"><span id="ticket-number">@Model.TicketNumber</span><span aria-hidden="true">·</span> Submitted <partial name="_LocalTime" model="Model.CreatedAt" /></div>
             <h1 id="ticket-title">@Model.Title</h1>
             <div class="sd-heading-badges">
@@ -267,9 +268,6 @@
             <div class="card-header"><i class="bi bi-info-circle" aria-hidden="true"></i> Ticket information</div>
             <div class="card-body">
                 <dl class="sd-facts">
-                    <dt>Status</dt>
-                    <dd></dd>
-
                     <dt>Priority</dt>
                     <dd><span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd>
 
