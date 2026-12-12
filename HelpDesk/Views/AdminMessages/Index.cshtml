@@ -53,8 +53,7 @@ else
                             <input type="hidden" name="id" value="@m.ContactMessageId" />
                             <input type="hidden" name="unreadOnly" value="@Model.UnreadOnly.ToString().ToLowerInvariant()" />
                             <input type="hidden" name="page" value="@Model.Page" />
-                            <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete this message?');">Delete</button>
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                         </form>
                     </div>
                 </div>
