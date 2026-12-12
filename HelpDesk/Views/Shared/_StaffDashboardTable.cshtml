@@ -1,37 +1,25 @@
-﻿@model IReadOnlyList<StaffDashboardTicketViewModel>
+@model IReadOnlyList<StaffDashboardTicketViewModel>
 
-<div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
-            <tr>
-                <th scope="col">Ticket</th>
-                <th scope="col">Title</th>
-                <th scope="col">Requester</th>
-                <th scope="col">Priority</th>
-                <th scope="col">Status</th>
-                <th scope="col">Last activity</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var t in Model)
-            {
-                <tr>
-                    <td><a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
-                    <td>
-                        <div class="ticket-title-cell">
-                            <span class="ticket-title-text">@t.Title</span>
-                            @if (t.IsOverdue)
-                            {
-                                <span class="badge technician-dashboard-status text-bg-danger ticket-title-status">Overdue</span>
-                            }
-                        </div>
-                    </td>
-                    <td>@t.RequesterName</td>
-                    <td><span class="badge technician-dashboard-status @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                    <td><span class="badge technician-dashboard-status @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
-                    <td class="text-nowrap"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
-                </tr>
-            }
-        </tbody>
-    </table>
+<div class="td-ticket-list">
+    @foreach (var ticket in Model)
+    {
+        <a class="td-ticket-row" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">
+            <span class="td-ticket-leading" aria-hidden="true"><i class="bi bi-ticket-perforated"></i></span>
+            <span class="td-ticket-main">
+                <span class="td-ticket-number">@ticket.TicketNumber</span>
+                <strong class="td-ticket-title">@ticket.Title</strong>
+                <span class="td-ticket-requester">Requested by @ticket.RequesterName</span>
+            </span>
+            <span class="td-ticket-meta">
+                <span class="badge technician-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
+                <span class="badge technician-dashboard-status @BadgeStyles.Status(ticket.StatusId)">@ticket.StatusName</span>
+                @if (ticket.IsOverdue)
+                {
+                    <span class="td-overdue-label"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
+                }
+                <span class="td-ticket-updated"><span>Updated</span> <partial name="_LocalTime" model="ticket.LastActivityAt" /></span>
+            </span>
+            <i class="bi bi-chevron-right td-ticket-chevron" aria-hidden="true"></i>
+        </a>
+    }
 </div>
