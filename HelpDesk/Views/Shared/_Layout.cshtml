@@ -117,6 +117,11 @@
         <link rel="stylesheet" href="~/css/technician-dashboard.css" asp-append-version="true" />
     }
 
+    @if (currentController == "Staff" && currentAction == "Index")
+    {
+        <link rel="stylesheet" href="~/css/staff-ticket-queue.css" asp-append-version="true" />
+    }
+
     @if (currentController == "Tickets" && currentAction == "Index")
     {
         <link rel="stylesheet" href="~/css/employee-tickets.css" asp-append-version="true" />
