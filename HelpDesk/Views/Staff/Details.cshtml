@@ -150,7 +150,7 @@
 
                 @if (Model.CanAssign)
                 {
-                    <form asp-action="Assign" asp-route-id="@Model.TicketId" method="post" class="mb-3 border-bottom pb-3">
+                    <form asp-action="Assign" asp-route-id="@Model.TicketId" method="post" class="mb-3 border-bottom pb-3" data-confirm="Save the technician assignment for this ticket?" data-confirm-title="Assign ticket?" data-confirm-button="Assign ticket" data-confirm-style="primary">
                 <input type="hidden" name="View" value="@ViewBag.ReturnView" />
                         <h3 class="sd-action-title">Assign technician</h3>
                         <div class="mb-2">
