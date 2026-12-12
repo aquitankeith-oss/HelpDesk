@@ -7,10 +7,27 @@
 <link rel="stylesheet" href="~/css/staff-ticket-details.css" asp-append-version="true" />
 
 <div class="staff-detail">
-    <a asp-action="Index" class="btn btn-outline-secondary sd-back"><i class="bi bi-arrow-left me-1"></i> Back to Ticket Queue</a>
+    <nav class="sd-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Ticket Queue</a>
+        <span aria-hidden="true">/</span>
+        <span>@Model.TicketNumber</span>
+    </nav>
     <header class="sd-heading">
-        <div class="sd-meta"><span id="ticket-number">@Model.TicketNumber</span> &middot; Submitted <partial name="_LocalTime" model="Model.CreatedAt" /></div>
-        <h2 id="ticket-title">@Model.Title</h2>
+        <div class="sd-heading-main">
+            <div class="sd-meta"><span id="ticket-number">@Model.TicketNumber</span><span aria-hidden="true">·</span> Submitted <partial name="_LocalTime" model="Model.CreatedAt" /></div>
+            <h1 id="ticket-title">@Model.Title</h1>
+            <div class="sd-heading-badges">
+                <span id="ticket-status" class="badge @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span>
+                <span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName priority</span>
+                @if (Model.IsOverdue) { <span class="badge text-bg-danger">Overdue</span> }
+            </div>
+        </div>
+        <nav class="sd-quick-nav" aria-label="Ticket sections">
+            <a href="#ticket-description">Request</a>
+            <a href="#ticket-activity">Activity</a>
+            <a href="#ticket-actions">Actions</a>
+            <a href="#ticket-information">Details</a>
+        </nav>
     </header>
 
 <div class="sd-grid">
@@ -121,7 +138,7 @@
         </div>
         <div class="card sd-panel">
             <div class="card-header"><i class="bi bi-sliders"></i> Actions</div>
-            <div class="card-body sd-actions">
+            <div class="card-body"><details class="sd-actions-disclosure"><summary><span><i class="bi bi-sliders" aria-hidden="true"></i> Show available actions</span><i class="bi bi-chevron-down sd-disclosure-chevron" aria-hidden="true"></i></summary><div class="sd-actions">
                 @if (!Model.HasAnyAction)
                 {
                     <p class="text-muted mb-0">No actions are available for you on this ticket.</p>
@@ -241,7 +258,7 @@
                                 onclick="return confirm('Delete this ticket? It will be hidden from everyone and can be restored by an administrator.');">Delete ticket</button>
                     </form>
                 }
-            </div>
+            </div></details>
         </div>
     </div>
 
