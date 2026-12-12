@@ -42,7 +42,7 @@ else
         <div class="queue-ticket-list" id="ticket-table">
             @foreach (var t in Model.Tickets)
             {
-                <a class="queue-ticket-card" asp-action="Details" asp-route-id="@t.TicketId">
+                <a class="queue-ticket-card" asp-action="Details" asp-route-id="@t.TicketId" asp-route-View="@Model.Filter.View">
                     <span class="queue-ticket-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
                     <span class="queue-ticket-main">
                         <span class="queue-ticket-number">@t.TicketNumber</span>
