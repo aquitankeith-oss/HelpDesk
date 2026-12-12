@@ -105,6 +105,11 @@ if (e2eMode)
     });
 }
 app.UseHttpsRedirection();
+
+// Serve wwwroot files directly so newly added or changed CSS/JS files
+// are available without depending only on the build-time static asset manifest.
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthentication();
