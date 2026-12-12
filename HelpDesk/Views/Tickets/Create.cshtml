@@ -11,7 +11,7 @@
             <div class="card-body p-4">
                 <h1 class="h3 mb-4">Submit a new ticket</h1>
 
-                <form asp-action="Create" method="post">
+                <form asp-action="Create" method="post" data-confirm="Submit this support request to the IT team?" data-confirm-title="Submit ticket?" data-confirm-button="Submit ticket" data-confirm-style="primary">
                     <partial name="_TicketFormFields" model="Model" />
 
                     <button type="submit" class="btn btn-primary">Submit ticket</button>
