@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="profile-card-body">
-                    <form asp-action="Profile" method="post" data-loading>
+                    <form asp-action="Profile" method="post" data-loading data-confirm="Save the changes you made to your profile?" data-confirm-title="Save profile changes?" data-confirm-button="Save changes" data-confirm-style="primary">
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger profile-validation-summary" role="alert"></div>
 
                         <div class="profile-field">
