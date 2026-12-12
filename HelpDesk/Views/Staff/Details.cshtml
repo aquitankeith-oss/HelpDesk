@@ -28,7 +28,13 @@
 <div class="sd-grid">
     <div class="sd-column">
         <div class="card sd-panel">
-            <div class="card-header"><i class="bi bi-chat-square-text"></i> What you need help with</div>
+            <div class="sd-description-heading">
+                <div>
+                    <h2>What you need help with</h2>
+                    <p>Your original support request</p>
+                </div>
+                <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+            </div>
             <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
         </div>
 
@@ -261,7 +267,13 @@
 
     <div class="sd-column">
         <div class="card sd-panel" id="ticket-information">
-            <div class="card-header"><i class="bi bi-info-circle" aria-hidden="true"></i> Ticket information</div>
+            <div class="sd-info-heading">
+                <div>
+                    <h2>Ticket information</h2>
+                    <p>Key details at a glance</p>
+                </div>
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+            </div>
             <div class="card-body">
                 <dl class="sd-facts">
                     <dt>Priority</dt>
