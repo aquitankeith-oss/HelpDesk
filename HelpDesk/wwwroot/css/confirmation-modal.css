@@ -1,0 +1,12 @@
+/* Shared confirmation dialog */
+.confirmation-modal .modal-dialog{max-width:440px}
+.confirmation-modal .modal-content{border:0;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(15,23,42,.22)}
+.confirmation-modal .modal-body{padding:32px 32px 18px;text-align:center}
+.confirmation-modal-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:#fff1f0;color:#dc3545;font-size:1.7rem}
+.confirmation-modal-icon.warning{background:#fff7e6;color:#b7791f}
+.confirmation-modal-icon.primary{background:#edf4ff;color:#2563eb}
+.confirmation-modal-title{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:#172033;margin:0 0 9px}
+.confirmation-modal-message{font-size:.95rem;line-height:1.6;color:#64748b;margin:0}
+.confirmation-modal .modal-footer{border:0;padding:12px 32px 28px;display:flex;gap:10px;justify-content:center}
+.confirmation-modal .modal-footer .btn{min-width:120px;border-radius:11px;padding:.65rem 1rem;font-weight:600}
+@media(max-width:575.98px){.confirmation-modal .modal-dialog{margin:1rem}.confirmation-modal .modal-body{padding:28px 22px 14px}.confirmation-modal .modal-footer{padding:10px 22px 24px}}
