@@ -38,9 +38,8 @@
                 <a asp-action="Edit" asp-route-id="@Model.TicketId" class="ticket-secondary-action">
                     <i class="bi bi-pencil" aria-hidden="true"></i> Edit
                 </a>
-                <form asp-action="Cancel" asp-route-id="@Model.TicketId" method="post">
-                    <button type="submit" class="ticket-cancel-action"
-                            onclick="return confirm('Cancel this ticket? This cannot be undone.');">
+                <form asp-action="Cancel" asp-route-id="@Model.TicketId" method="post" data-confirm="Cancel this ticket? This cannot be undone." data-confirm-title="Cancel ticket?" data-confirm-button="Cancel ticket" data-confirm-style="danger">
+                    <button type="submit" class="ticket-cancel-action">
                         Cancel ticket
                     </button>
                 </form>
@@ -159,12 +158,12 @@
                             </div>
                         </div>
                         <div class="ticket-resolution-actions">
-                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post">
+                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post" data-confirm="Confirm that the reported issue has been resolved?" data-confirm-title="Confirm resolution?" data-confirm-button="Yes, it is fixed" data-confirm-style="primary">
                                 <button type="submit" class="ticket-primary-action">
                                     <i class="bi bi-check-lg" aria-hidden="true"></i> Yes, it's fixed
                                 </button>
                             </form>
-                            <form asp-action="Reopen" asp-route-id="@Model.TicketId" method="post" class="ticket-reopen-form">
+                            <form asp-action="Reopen" asp-route-id="@Model.TicketId" method="post" class="ticket-reopen-form" data-confirm="Reopen this ticket so the support team can continue helping you?" data-confirm-title="Reopen ticket?" data-confirm-button="Reopen ticket" data-confirm-style="warning">
                                 <label for="reopen-message">Still having trouble?</label>
                                 <textarea id="reopen-message" name="message" class="form-control" rows="2"
                                           required minlength="2" maxlength="2000"
