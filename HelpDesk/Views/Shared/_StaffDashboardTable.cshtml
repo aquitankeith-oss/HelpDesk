@@ -22,13 +22,13 @@
                             <span class="ticket-title-text">@t.Title</span>
                             @if (t.IsOverdue)
                             {
-                                <span class="badge text-bg-danger ticket-title-status">Overdue</span>
+                                <span class="badge technician-dashboard-status text-bg-danger ticket-title-status">Overdue</span>
                             }
                         </div>
                     </td>
                     <td>@t.RequesterName</td>
-                    <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                    <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                    <td><span class="badge technician-dashboard-status @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                    <td><span class="badge technician-dashboard-status @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
                     <td class="text-nowrap"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
                 </tr>
             }
