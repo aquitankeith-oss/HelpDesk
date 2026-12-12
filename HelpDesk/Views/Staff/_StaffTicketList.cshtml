@@ -8,7 +8,7 @@
         {
             <h2>No matching tickets</h2>
             <p>Try changing your search or filters to find the request you're looking for.</p>
-            <button type="button" id="clear-empty-filters" class="queue-empty-reset">Clear search and filters</button>
+            <a asp-action="Index" asp-route-View="@Model.Filter.View" class="queue-empty-reset">Clear search and filters</a>
         }
         else if (Model.Filter.View == StaffListView.Queue)
         {
