@@ -220,6 +220,25 @@
 </a>
 
 
+                <!-- TECHNICIAN AND ADMIN TICKET QUEUE -->
+
+                @if (isTechnician || isAdmin)
+                {
+                    <a asp-controller="Staff"
+                       asp-action="Index"
+                       class="sidebar-link @queueActive"
+                       title="Ticket Queue"
+                       aria-label="Ticket Queue">
+
+                        <i class="bi bi-inboxes"></i>
+
+                        <span class="sidebar-label">
+                            Ticket Queue
+                        </span>
+
+                    </a>
+                }
+
                 <!-- MY TICKETS -->
                 <!-- NOT AVAILABLE TO ADMINISTRATORS -->
 
@@ -235,25 +254,6 @@
 
                         <span class="sidebar-label">
                             My Tickets
-                        </span>
-
-                    </a>
-                }
-
-                <!-- TECHNICIAN AND ADMIN TICKET QUEUE -->
-
-                @if (isTechnician || isAdmin)
-                {
-                    <a asp-controller="Staff"
-                       asp-action="Index"
-                       class="sidebar-link @queueActive"
-                       title="Ticket Queue"
-                       aria-label="Ticket Queue">
-
-                        <i class="bi bi-inboxes"></i>
-
-                        <span class="sidebar-label">
-                            Ticket Queue
                         </span>
 
                     </a>
