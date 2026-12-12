@@ -63,8 +63,8 @@
             </div>
         }
 
-        <div class="card sd-panel">
-            <div class="card-header"><i class="bi bi-clock-history"></i> Activity</div>
+        <div class="card sd-panel" id="ticket-activity">
+            <div class="card-header"><i class="bi bi-clock-history"></i> Conversation &amp; activity</div>
             <div class="card-body">
                 <div id="timeline">
                     @if (!Model.Timeline.Any())
@@ -263,8 +263,8 @@
     </div>
 
     <div class="sd-column">
-        <div class="card sd-panel">
-            <div class="card-header"><i class="bi bi-info-circle"></i> Ticket information</div>
+        <div class="card sd-panel" id="ticket-information">
+            <div class="card-header"><i class="bi bi-info-circle"></i> Ticket overview</div>
             <div class="card-body">
                 <dl class="sd-facts">
                     <dt>Status</dt>
@@ -303,8 +303,8 @@
             </div>
         </div>
 
-        <section class="card sd-panel">
-            <div class="card-header"><i class="bi bi-person-circle"></i> Requester information</div>
+        <section class="card sd-panel" id="requester-information">
+            <div class="card-header"><i class="bi bi-person-circle"></i> Requester</div>
             <div class="card-body" id="requester-info">
                 <dl class="sd-facts">
                     <dt>Name</dt><dd>@Model.RequesterName</dd>
@@ -315,7 +315,7 @@
             </div>
         </section>
 
-        <div class="card sd-panel">
+        <div class="card sd-panel" id="assignment-history-panel">
             <div class="card-header"><i class="bi bi-people"></i> Assignment history</div>
             <ul class="list-group list-group-flush" id="assignment-history">
                 @if (!Model.Assignments.Any())
