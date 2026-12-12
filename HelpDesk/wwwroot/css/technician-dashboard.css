@@ -117,7 +117,8 @@ a.td-summary-card:hover { transform: translateY(-2px); border-color: #cbd7f2; bo
 .td-summary-overdue .td-summary-icon { background: #fff3e8; color: #bd641c; }
 .td-summary-label { align-self: end; color: #68778d; font-size: 11px; font-weight: 700; }
 .td-summary-value { margin-top: 2px; color: #1d2b42; font-size: 27px; font-weight: 780; line-height: 1.15; }
-.td-summary-overdue .td-summary-value { color: @(Model.OverdueCount > 0 ? "#b54735" : "#1d2b42"); }
+.td-summary-overdue .td-summary-value { color: #1d2b42; }
+.td-summary-overdue.has-overdue .td-summary-value { color: #b54735; }
 .td-summary-hint { margin-top: 3px; color: #8491a3; font-size: 10px; }
 .td-summary-hint i { margin-left: 3px; color: #315eea; }
 .td-completed-note { display: flex; align-items: center; gap: 7px; margin: 11px 2px 0; color: #8491a3; font-size: 11px; }
