@@ -2,10 +2,10 @@
 
 @{
     ViewData["Title"] = "Categories";
-    var totalCategories = Model.Count;
-    var activeCategories = Model.Count(c => c.IsActive);
+    var totalCategories = (int)(ViewBag.TotalCategories ?? Model.Count);
+    var activeCategories = (int)(ViewBag.ActiveCategories ?? Model.Count(c => c.IsActive));
     var inactiveCategories = totalCategories - activeCategories;
-    var ticketTotal = Model.Sum(c => c.TicketCount);
+    var ticketTotal = (int)(ViewBag.TicketTotal ?? Model.Sum(c => c.TicketCount));
 }
 
 <section class="admin-categories-page">
