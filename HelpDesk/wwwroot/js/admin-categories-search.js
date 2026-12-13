@@ -9,11 +9,12 @@
     let active = null;
     let pending = '';
 
-    function urlFor() {
+    function urlFor(page = 1) {
         const url = new URL(form.action, window.location.href);
         new FormData(form).forEach((value, key) => {
             if (typeof value === 'string' && value !== '') url.searchParams.set(key, value);
         });
+        url.searchParams.set('page', String(page));
         return url.href;
     }
 
@@ -32,7 +33,10 @@
         pending = url;
         results.setAttribute('aria-busy', 'true');
         results.classList.add('opacity-50');
-        if (feedback) feedback.textContent = 'Searching categories…';
+        if (feedback) {
+            feedback.className = 'small mb-2 text-muted';
+            feedback.textContent = 'Searching…';
+        }
 
         try {
             const response = await fetch(url, {
@@ -50,10 +54,13 @@
             if (active !== request || request.signal.aborted) return;
             results.innerHTML = html;
             window.history.replaceState(null, '', url);
-            if (feedback) feedback.textContent = '';
+            if (feedback) feedback.textContent = 'Results updated.';
         } catch (error) {
             if (active !== request || request.signal.aborted) return;
-            if (feedback) feedback.textContent = (error instanceof Error ? error.message : 'Could not load categories.') + ' Previous results remain visible.';
+            if (feedback) {
+                feedback.className = 'small mb-2 text-danger';
+                feedback.textContent = (error instanceof Error ? error.message : 'Could not load categories.') + ' Previous results remain visible.';
+            }
         } finally {
             if (active === request) {
                 active = null;
@@ -72,6 +79,12 @@
     });
 
     form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => load(urlFor())));
+    results.addEventListener('click', event => {
+        const button = event.target instanceof Element ? event.target.closest('button[data-page]') : null;
+        if (!button || button.disabled || results.getAttribute('aria-busy') === 'true') return;
+        const page = Number(button.dataset.page);
+        if (Number.isInteger(page) && page > 0) load(urlFor(page));
+    });
     form.addEventListener('submit', event => {
         event.preventDefault();
         load(urlFor());
