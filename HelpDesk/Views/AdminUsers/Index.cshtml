@@ -18,6 +18,19 @@
     </header>
 
     <section class="admin-users-filter-card" aria-label="Search and filter users">
+        <div class="admin-users-filter-heading">
+            <div class="admin-users-filter-title">
+                <span class="admin-users-filter-icon" aria-hidden="true"><i class="bi bi-sliders"></i></span>
+                <div>
+                    <h2>Find users</h2>
+                    <p>Search accounts or narrow the list by role and status.</p>
+                </div>
+            </div>
+            @if (hasFilters)
+            {
+                <span class="admin-users-filter-active"><i class="bi bi-funnel-fill" aria-hidden="true"></i> Filters applied</span>
+            }
+        </div>
         <form asp-action="Index" method="get">
             <div class="admin-users-filter-grid">
                 <div class="admin-users-search-field">
