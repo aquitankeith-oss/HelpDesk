@@ -900,3 +900,9 @@
 .admin-user-edit-page .admin-user-edit-technician[hidden] {
     display: none !important;
 }
+
+
+/* AdminUsers/Edit — keep the form compact to match its content */
+.admin-user-edit-page {
+    max-width: 700px;
+}
