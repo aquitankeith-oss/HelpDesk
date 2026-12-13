@@ -115,12 +115,18 @@
                     <tbody>
                     @foreach (var u in Model.Users)
                     {
-                        <tr>
+                        <tr class="@(u.IsCurrentUser ? "admin-user-self-row" : "")">
                             <td>
                                 <div class="admin-user-identity">
                                     <span class="admin-user-avatar" aria-hidden="true">@u.FullName.Substring(0, 1).ToUpperInvariant()</span>
                                     <span class="admin-user-copy">
-                                        <a asp-action="Details" asp-route-id="@u.Id" class="admin-user-name">@u.FullName</a>
+                                        <span class="admin-user-name-line">
+                                            <a asp-action="Details" asp-route-id="@u.Id" class="admin-user-name">@u.FullName</a>
+                                            @if (u.IsCurrentUser)
+                                            {
+                                                <span class="admin-user-self-label"><i class="bi bi-person-check-fill" aria-hidden="true"></i> Your account</span>
+                                            }
+                                        </span>
                                         <span class="admin-user-email">@u.Email</span>
                                     </span>
                                 </div>
