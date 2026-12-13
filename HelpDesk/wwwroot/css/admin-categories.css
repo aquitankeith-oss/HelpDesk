@@ -619,3 +619,115 @@
         transition: none !important;
     }
 }
+
+
+/* Search and instant client-side category filters */
+.admin-categories-tools {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+.admin-categories-search {
+    width: min(100%,390px);
+}
+.admin-categories-filter {
+    position: relative;
+    flex: 0 0 auto;
+}
+.admin-categories-filter > summary {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid #dfe6ef;
+    border-radius: 8px;
+    background: #fff;
+    color: #526278;
+    font-size: 11px;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+.admin-categories-filter > summary::-webkit-details-marker {
+    display: none;
+}
+.admin-categories-filter[open] > summary,
+.admin-categories-filter > summary:hover {
+    border-color: #b9cafa;
+    background: #f8faff;
+    color: #315eea;
+}
+.admin-categories-filter .filter-chevron {
+    margin-left: 3px;
+    font-size: 9px;
+    transition: transform .15s ease;
+}
+.admin-categories-filter[open] .filter-chevron {
+    transform: rotate(180deg);
+}
+.admin-categories-filter-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 7px);
+    right: 0;
+    display: grid;
+    width: 240px;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(25,42,70,.14);
+}
+.admin-categories-filter-menu label {
+    display: block;
+    margin-bottom: 5px;
+    color: #526278;
+    font-size: 10px;
+    font-weight: 700;
+}
+.admin-categories-filter-menu .form-select {
+    min-height: 35px;
+    border-color: #dfe6ef;
+    border-radius: 7px;
+    color: #34445c;
+    font-size: 11px;
+    box-shadow: none;
+}
+.admin-categories-filter-menu .form-select:focus {
+    border-color: #9bb7fb;
+    box-shadow: 0 0 0 3px rgba(49,94,234,.1);
+}
+.admin-categories-clear-filter {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #315eea;
+    font-size: 10px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.admin-categories-clear-filter:hover {
+    color: #244ed2;
+    text-decoration: underline;
+}
+@media (max-width: 600px) {
+    .admin-categories-tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .admin-categories-search {
+        width: 100%;
+    }
+    .admin-categories-filter {
+        align-self: flex-start;
+    }
+    .admin-categories-filter-menu {
+        right: auto;
+        left: 0;
+    }
+}
