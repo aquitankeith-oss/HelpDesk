@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,47 +23,56 @@
     <link rel="stylesheet"
           href="~/HelpDesk.styles.css"
           asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/auth-pages.css" asp-append-version="true" />
 </head>
 
 <body class="auth-page">
 
-    <main class="auth-shell">
-        <aside class="auth-hero" aria-label="About HelpDesk">
-            <a asp-controller="Home" asp-action="Index" class="auth-hero-brand">
-                <span class="auth-hero-logo"><i class="bi bi-headset" aria-hidden="true"></i></span>
-                <span>HelpDesk<small>IT Support &amp; Ticketing System</small></span>
-            </a>
-            <div class="auth-hero-main">
-                <span class="auth-hero-kicker"><span></span> YOUR IT SUPPORT HUB</span>
-                <h2>Support made<br />simpler.</h2>
-                <p>One workspace to connect employees and IT support, from the first request to the final resolution.</p>
-                <div class="auth-hero-preview" aria-hidden="true">
-                    <div class="auth-preview-top"><span><i class="bi bi-ticket-detailed"></i> Support request</span><span class="auth-preview-dots">•••</span></div>
-                    <div class="auth-preview-title">Your request is in progress</div>
-                    <div class="auth-preview-line"></div>
-                    <div class="auth-preview-line short"></div>
-                    <div class="auth-preview-status"><i class="bi bi-check-circle-fill"></i> Connected with IT support</div>
-                </div>
-                <div class="auth-hero-features">
-                    <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Submit requests</span>
-                    <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Track updates</span>
-                    <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Stay connected</span>
-                </div>
+    <main class="auth-container">
+
+        <div class="auth-wrapper">
+
+            <!-- Branding -->
+            <div class="auth-branding">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="auth-brand-link">
+
+                    <div class="auth-logo">
+                        <i class="bi bi-headset"></i>
+                    </div>
+
+                    <h1 class="auth-brand-name">
+                        HelpDesk
+                    </h1>
+
+                </a>
+
+                <p class="auth-brand-subtitle">
+                    IT Support &amp; Ticketing System
+                </p>
+
             </div>
-            <div class="auth-hero-footer">A better way to get IT support.</div>
-        </aside>
-        <div class="auth-workspace">
-            <div class="auth-workspace-top">
-                <a asp-controller="Home" asp-action="Index" class="auth-home-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to home</a>
-                <span class="auth-secure"><i class="bi bi-shield-lock" aria-hidden="true"></i> Account access</span>
-            </div>
-            <div class="auth-content auth-workspace-content">
+
+            <!-- Authentication Form -->
+            <div class="auth-content">
+
                 <partial name="_StatusMessage" />
+
                 @RenderBody()
+
             </div>
-            <footer class="auth-workspace-footer">&copy; @DateTime.Now.Year HelpDesk. All rights reserved.</footer>
+
+            <!-- Footer -->
+            <footer class="auth-footer">
+
+                &copy; @DateTime.Now.Year HelpDesk.
+                All rights reserved.
+
+            </footer>
+
         </div>
+
     </main>
 
     <!-- Existing Scripts -->

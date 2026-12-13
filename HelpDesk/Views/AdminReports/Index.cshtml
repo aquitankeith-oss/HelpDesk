@@ -142,7 +142,7 @@
                     {
                         <tr>
                             <td>
-                                <a asp-controller="AdminUsers" asp-action="Details" asp-route-id="@t.UserId">@t.FullName</a>
+                                <a asp-controller="AdminTechnicians" asp-action="Details" asp-route-id="@t.UserId">@t.FullName</a>
                                 @if (!t.IsActive)
                                 {
                                     <span class="badge text-bg-dark">Inactive</span>

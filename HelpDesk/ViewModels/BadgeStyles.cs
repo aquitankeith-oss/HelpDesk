@@ -1,4 +1,4 @@
-using HelpDesk.Models;
+﻿using HelpDesk.Models;
 
 namespace HelpDesk.ViewModels;
 
@@ -7,20 +7,20 @@ public static class BadgeStyles
 {
     public static string Status(int statusId) => statusId switch
     {
-        TicketStatusIds.New => "hd-unified-ticket-badge text-bg-primary",
-        TicketStatusIds.InProgress => "hd-unified-ticket-badge text-bg-info",
-        TicketStatusIds.WaitingForUser => "hd-unified-ticket-badge text-bg-warning",
-        TicketStatusIds.Resolved => "hd-unified-ticket-badge text-bg-success",
-        TicketStatusIds.Closed => "hd-unified-ticket-badge text-bg-secondary",
-        TicketStatusIds.Cancelled => "hd-unified-ticket-badge text-bg-dark",
-        _ => "hd-unified-ticket-badge text-bg-light"
+        TicketStatusIds.New => "text-bg-primary",
+        TicketStatusIds.InProgress => "text-bg-info",
+        TicketStatusIds.WaitingForUser => "text-bg-warning",
+        TicketStatusIds.Resolved => "text-bg-success",
+        TicketStatusIds.Closed => "text-bg-secondary",
+        TicketStatusIds.Cancelled => "text-bg-dark",
+        _ => "text-bg-light"
     };
 
     public static string Priority(int level) => level switch
     {
-        1 => "hd-unified-ticket-badge text-bg-danger",
-        2 => "hd-unified-ticket-badge text-bg-warning",
-        3 => "hd-unified-ticket-badge text-bg-primary",
-        _ => "hd-unified-ticket-badge text-bg-secondary"
+        1 => "text-bg-danger",
+        2 => "text-bg-warning",
+        3 => "text-bg-primary",
+        _ => "text-bg-secondary"
     };
 }

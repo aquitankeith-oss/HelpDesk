@@ -6,16 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HelpDesk.Controllers;
 
-[Authorize(Roles = HelpDesk.Models.RoleNames.Employee + "," + HelpDesk.Models.RoleNames.Technician)]
+[Authorize]
 public class TicketsController : Controller
 {
-    public override void OnActionExecuting(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context)
-    {
-        if (User.IsInRole(HelpDesk.Models.RoleNames.Administrator))
-            context.Result = Forbid();
-        base.OnActionExecuting(context);
-    }
-
     private readonly ITicketService _tickets;
 
     public TicketsController(ITicketService tickets)
@@ -76,8 +69,6 @@ public class TicketsController : Controller
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        if (User.IsInRole(HelpDesk.Models.RoleNames.Technician)) return Forbid();
-
         var model = new CreateTicketViewModel { PriorityId = Models.PriorityIds.Medium };
         await LoadOptionsAsync(model);
         return View(model);
@@ -86,8 +77,6 @@ public class TicketsController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateTicketViewModel model)
     {
-        if (User.IsInRole(HelpDesk.Models.RoleNames.Technician)) return Forbid();
-
         if (ModelState.IsValid)
         {
             var result = await _tickets.CreateTicketAsync(CurrentUserId, model);
@@ -196,22 +185,6 @@ public class TicketsController : Controller
             TempData["Error"] = result.Error;
         }
 
-        return RedirectToAction(nameof(Details), new { id });
-    }
-
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> RespondToInformationRequest(int id, int requestId, [Bind(Prefix = "NewComment")] AddCommentViewModel model)
-    {
-        if (!ModelState.IsValid || requestId <= 0)
-        {
-            TempData["Error"] = "Please enter a response between 2 and 2000 characters.";
-            return RedirectToAction(nameof(Details), new { id });
-        }
-        var result = await _tickets.AddCommentAsync(CurrentUserId, id, model.Message, requestId);
-        if (result.Succeeded)
-            TempData["Success"] = "Your response was sent to IT Support. Your ticket is back in progress.";
-        else
-            TempData["Error"] = result.Error;
         return RedirectToAction(nameof(Details), new { id });
     }
 

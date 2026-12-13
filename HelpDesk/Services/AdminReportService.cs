@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
@@ -84,7 +84,7 @@ public class AdminReportService : IAdminReportService
         model.ByStatus = statuses
             .Select(s => new BarRowViewModel
             {
-                Label = s.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : s.Name,
+                Label = s.Name,
                 Value = s.Count,
                 CssClass = Bar(BadgeStyles.Status(s.StatusId))
             })

@@ -1,133 +1,151 @@
 @model StaffTicketListViewModel
 
 @{
-    ViewData["Title"] = "Ticket Queue";
+    ViewData["Title"] = "Ticket queue";
 
     var sortOptions = new (string Value, string Label)[]
     {
-        ("Default", "Recommended"),
+        ("Default", "Default order"),
         ("Newest", "Newest first"),
         ("Oldest", "Oldest first"),
         ("Updated", "Recently updated"),
-        ("Priority", "Highest priority")
+        ("Priority", "Priority (most urgent first)")
     };
 }
 
 <section class="staff-queue-page">
-    <header class="queue-page-heading">
+    <header class="staff-queue-heading">
         <div>
-            <span class="queue-eyebrow"><i class="bi bi-headset" aria-hidden="true"></i> SUPPORT WORKSPACE</span>
-            <h1>Ticket Queue</h1>
-            <p>Find a request, review its details, and take the next step.</p>
+            <div class="staff-queue-eyebrow">SUPPORT WORKSPACE</div>
+            <h1>Ticket queue</h1>
+            <p>Review incoming requests, track progress, and manage your assigned work.</p>
         </div>
-</header>
+        <div class="staff-queue-heading-note">
+            <span class="staff-queue-live-dot" aria-hidden="true"></span>
+            <span>Ticket workspace</span>
+        </div>
+    </header>
 
-    <nav class="queue-view-nav" aria-label="Ticket views">
+    <nav class="staff-queue-tabs" aria-label="Ticket views">
         @if (Model.IsAdmin)
         {
-            <a class="queue-view-link @(Model.Filter.View == StaffListView.All ? "active" : "")"
-               asp-action="Index" asp-route-View="@StaffListView.All"
+            <a class="staff-queue-tab @(Model.Filter.View == StaffListView.All ? "active" : "")"
+               asp-action="Index"
+               asp-route-View="@StaffListView.All"
                aria-current="@(Model.Filter.View == StaffListView.All ? "page" : null)">
-                <i class="bi bi-inboxes" aria-hidden="true"></i> All tickets
+                <span class="staff-queue-tab-icon" aria-hidden="true"><i class="bi bi-inboxes"></i></span>
+                <span>All tickets</span>
             </a>
         }
+
+        <a class="staff-queue-tab @(Model.Filter.View == StaffListView.Queue ? "active" : "")"
+           asp-action="Index"
+           asp-route-View="@StaffListView.Queue"
+           aria-current="@(Model.Filter.View == StaffListView.Queue ? "page" : null)">
+            <span class="staff-queue-tab-icon" aria-hidden="true"><i class="bi bi-inbox"></i></span>
+            <span>Unassigned</span>
+            <span class="staff-queue-tab-count">@Model.QueueCount</span>
+        </a>
+
         @if (!Model.IsAdmin)
         {
-            <a class="queue-view-link @(Model.Filter.View == StaffListView.Mine ? "active" : "")"
-               asp-action="Index" asp-route-View="@StaffListView.Mine"
+            <a class="staff-queue-tab @(Model.Filter.View == StaffListView.Mine ? "active" : "")"
+               asp-action="Index"
+               asp-route-View="@StaffListView.Mine"
                aria-current="@(Model.Filter.View == StaffListView.Mine ? "page" : null)">
-                <i class="bi bi-person-workspace" aria-hidden="true"></i>
-                Assigned <span class="queue-view-count">@Model.MineCount</span>
+                <span class="staff-queue-tab-icon" aria-hidden="true"><i class="bi bi-person-workspace"></i></span>
+                <span>My tickets</span>
+                <span class="staff-queue-tab-count">@Model.MineCount</span>
             </a>
         }
-        <a class="queue-view-link @(Model.Filter.View == StaffListView.Queue ? "active" : "")"
-           asp-action="Index" asp-route-View="@StaffListView.Queue"
-           aria-current="@(Model.Filter.View == StaffListView.Queue ? "page" : null)">
-            <i class="bi bi-inbox" aria-hidden="true"></i>
-            Unassigned <span class="queue-view-count">@Model.QueueCount</span>
-        </a>
     </nav>
 
-    <section class="queue-search-panel" aria-label="Find tickets">
+    <section class="staff-queue-filter-card" aria-label="Find and filter tickets">
+        <div class="staff-queue-filter-heading">
+            <div>
+                <h2><i class="bi bi-sliders2" aria-hidden="true"></i> Find tickets</h2>
+                <p>Search by ticket title, requester, or ticket number. Narrow results with filters.</p>
+            </div>
+            <span class="staff-queue-filter-hint">Filters update automatically</span>
+        </div>
+
         <form id="ticket-filter-form" asp-action="Index" method="get">
             <input type="hidden" name="View" value="@Model.Filter.View" />
-            <div class="queue-search-main">
-                <label class="visually-hidden" for="Search">Search tickets</label>
-                <i class="bi bi-search" aria-hidden="true"></i>
-                <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
-                       placeholder="Search by ticket number, request, or requester" autocomplete="off" />
-                <button type="submit" class="queue-search-button"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+
+            <div class="staff-queue-filter-grid">
+                <div class="staff-queue-search-field">
+                    <label for="Search" class="form-label">Search tickets</label>
+                    <div class="staff-queue-input-wrap">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
+                               class="form-control" placeholder="Search title, requester, or HD-000123"
+                               autocomplete="off" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="StatusId" class="form-label">Status</label>
+                    <select id="StatusId" name="StatusId" class="form-select">
+                        <option value="">All statuses</option>
+                        @foreach (var s in Model.Statuses)
+                        {
+                            <option value="@s.Value" selected="@(s.Value == Model.Filter.StatusId?.ToString())">@s.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="CategoryId" class="form-label">Category</label>
+                    <select id="CategoryId" name="CategoryId" class="form-select">
+                        <option value="">All categories</option>
+                        @foreach (var c in Model.Categories)
+                        {
+                            <option value="@c.Value" selected="@(c.Value == Model.Filter.CategoryId?.ToString())">@c.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="PriorityId" class="form-label">Priority</label>
+                    <select id="PriorityId" name="PriorityId" class="form-select">
+                        <option value="">All priorities</option>
+                        @foreach (var p in Model.Priorities)
+                        {
+                            <option value="@p.Value" selected="@(p.Value == Model.Filter.PriorityId?.ToString())">@p.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="Sort" class="form-label">Sort by</label>
+                    <select id="Sort" name="Sort" class="form-select">
+                        @foreach (var option in sortOptions)
+                        {
+                            <option value="@option.Value" selected="@(option.Value == Model.Filter.Sort.ToString())">@option.Label</option>
+                        }
+                    </select>
+                </div>
             </div>
 
-            <details class="queue-filter-details" @(Model.Filter.StatusId.HasValue || Model.Filter.OverdueOnly || Model.Filter.CategoryId.HasValue || Model.Filter.PriorityId.HasValue || Model.Filter.Sort != StaffSortOrder.Default ? "open" : "")>
-                <summary>
-                    <i class="bi bi-sliders" aria-hidden="true"></i>
-                    More filters
-                    <i class="bi bi-chevron-down queue-filter-chevron" aria-hidden="true"></i>
-                </summary>
-                <div class="queue-filter-grid">
-                    <div>
-                        <label for="StatusId">Status</label>
-                        <select id="StatusId" name="StatusId" class="form-select">
-                            <option value="">All statuses</option>
-                            @foreach (var s in Model.Statuses)
-                            {
-                                <option value="@s.Value" selected="@(s.Value == Model.Filter.StatusId?.ToString())">@s.Text</option>
-                            }
-                        </select>
-                    </div>
-                    @if (!Model.IsAdmin)
-                    {
-                        <div>
-                            <label for="OverdueOnly">Due date</label>
-                            <select id="OverdueOnly" name="OverdueOnly" class="form-select">
-                                <option value="false" selected="@(!Model.Filter.OverdueOnly)">All due dates</option>
-                                <option value="true" selected="@Model.Filter.OverdueOnly">Overdue only</option>
-                            </select>
-                        </div>
-                    }
-                    <div>
-                        <label for="CategoryId">Category</label>
-                        <select id="CategoryId" name="CategoryId" class="form-select">
-                            <option value="">All categories</option>
-                            @foreach (var c in Model.Categories)
-                            {
-                                <option value="@c.Value" selected="@(c.Value == Model.Filter.CategoryId?.ToString())">@c.Text</option>
-                            }
-                        </select>
-                    </div>
-                    <div>
-                        <label for="PriorityId">Priority</label>
-                        <select id="PriorityId" name="PriorityId" class="form-select">
-                            <option value="">All priorities</option>
-                            @foreach (var p in Model.Priorities)
-                            {
-                                <option value="@p.Value" selected="@(p.Value == Model.Filter.PriorityId?.ToString())">@p.Text</option>
-                            }
-                        </select>
-                    </div>
-                    <div>
-                        <label for="Sort">Sort by</label>
-                        <select id="Sort" name="Sort" class="form-select">
-                            @foreach (var option in sortOptions)
-                            {
-                                <option value="@option.Value" selected="@(option.Value == Model.Filter.Sort.ToString())">@option.Label</option>
-                            }
-                        </select>
-                    </div>
-                    <button type="button" id="clear-filters" class="queue-reset-button">
-                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
-                    </button>
-                </div>
-            </details>
+            <div class="staff-queue-filter-footer">
+                <span class="staff-queue-filter-tip"><i class="bi bi-info-circle" aria-hidden="true"></i> Choose a filter to refine the ticket list.</span>
+                <button type="button" id="clear-filters" hidden class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset filters
+                </button>
+                <button type="submit" class="btn btn-primary staff-queue-search-button">
+                    <i class="bi bi-search" aria-hidden="true"></i> Search tickets
+                </button>
+            </div>
         </form>
     </section>
 
-    <div id="ticket-feedback" class="queue-feedback" role="status" aria-live="polite"></div>
+    <div id="ticket-feedback" role="status" aria-live="polite" class="staff-queue-feedback"></div>
     <div id="ticket-list" aria-busy="false">
         <partial name="_StaffTicketList" model="Model" />
     </div>
 </section>
+
+</div>
 
 @section Scripts {
     <script src="~/js/tickets-index.js" asp-append-version="true"></script>

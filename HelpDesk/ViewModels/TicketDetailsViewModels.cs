@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using HelpDesk.Models;
 using HelpDesk.Services;
 
@@ -6,8 +6,6 @@ namespace HelpDesk.ViewModels;
 
 public class TimelineItemViewModel
 {
-    public int UpdateId { get; set; }
-    public int? NewStatusId { get; set; }
     public TicketUpdateType UpdateType { get; set; }
     public string AuthorName { get; set; } = string.Empty;
     public bool IsFromRequester { get; set; }
@@ -56,7 +54,6 @@ public class TicketDetailsViewModel
 
     /// <summary>The latest resolution entry, shown in its own panel once the ticket is Resolved or Closed.</summary>
     public TimelineItemViewModel? Resolution { get; set; }
-    public TimelineItemViewModel? InformationRequest { get; set; }
     public AddCommentViewModel NewComment { get; set; } = new();
 }
 

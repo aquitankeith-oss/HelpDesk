@@ -6,16 +6,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace HelpDesk.ViewModels;
 
-public static class AdminRoleOptions
-{
-    public static readonly IReadOnlyList<string> All = new[]
-    {
-        RoleNames.Employee,
-        RoleNames.Technician,
-        RoleNames.Administrator
-    };
-}
-
 // ---------- Users ----------
 
 public class UserListFilter
@@ -37,7 +27,6 @@ public class UserListFilter
 public class UserListItemViewModel
 {
     public int Id { get; set; }
-    public bool IsCurrentUser { get; set; }
     public string FullName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string DepartmentName { get; set; } = string.Empty;
@@ -85,9 +74,8 @@ public class CreateUserViewModel
     [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
     public string ConfirmPassword { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Please select a role.")]
-    [Display(Name = "Role")]
-    public string SelectedRole { get; set; } = RoleNames.Employee;
+    [MinLength(1, ErrorMessage = "Select at least one role.")]
+    public List<string> SelectedRoles { get; set; } = new();
 
     [StringLength(100, ErrorMessage = "{0} cannot exceed {1} characters.")]
     [Display(Name = "Specialization (technicians only)")]
@@ -116,9 +104,8 @@ public class EditUserViewModel
     [Display(Name = "Account is active")]
     public bool IsActive { get; set; } = true;
 
-    [Required(ErrorMessage = "Please select a role.")]
-    [Display(Name = "Role")]
-    public string SelectedRole { get; set; } = RoleNames.Employee;
+    [MinLength(1, ErrorMessage = "Select at least one role.")]
+    public List<string> SelectedRoles { get; set; } = new();
 
     [StringLength(100, ErrorMessage = "{0} cannot exceed {1} characters.")]
     [Display(Name = "Specialization (technicians only)")]
@@ -180,11 +167,6 @@ public class UserDetailsViewModel
     public string? Specialization { get; set; }
     public bool IsAvailable { get; set; }
     public int OpenAssignedTickets { get; set; }
-    public int OverdueAssignedTickets { get; set; }
-    public int TotalAssignedTickets { get; set; }
-    public int ResolutionsRecorded { get; set; }
-    public DateTime? TechnicianMemberSince { get; set; }
-    public IReadOnlyList<TechnicianTicketViewModel> RecentAssignedTickets { get; set; } = Array.Empty<TechnicianTicketViewModel>();
 
     // Tickets this user submitted
     public int TicketsRequested { get; set; }
