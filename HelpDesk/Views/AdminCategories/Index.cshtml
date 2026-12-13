@@ -8,7 +8,7 @@
     var ticketTotal = Model.Sum(c => c.TicketCount);
 }
 
-<section class="admin-categories-page" data-sr-list>
+<section class="admin-categories-page">
     <header class="admin-categories-heading">
         <div>
             <span class="admin-categories-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
@@ -46,103 +46,42 @@
             <span class="admin-categories-count">@totalCategories total</span>
         </div>
 
-        @if (Model.Any())
-        {
-            <div class="admin-categories-tools" data-sr-tools>
-                <div class="admin-categories-search">
-                    <label for="categorySearch"><i class="bi bi-search" aria-hidden="true"></i> Search categories</label>
-                    <input id="categorySearch" class="form-control" type="search" data-sr-search placeholder="Search by name, description, or status..." />
-                </div>
-                <details class="admin-categories-filter">
-                    <summary><i class="bi bi-funnel" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down filter-chevron" aria-hidden="true"></i></summary>
-                    <div class="admin-categories-filter-menu">
-                        <div>
-                            <label for="categoryStatusFilter">Status</label>
-                            <select id="categoryStatusFilter" class="form-select" data-sr-filter-status>
-                                <option value="all">All statuses</option>
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="categoryTicketFilter">Ticket activity</label>
-                            <select id="categoryTicketFilter" class="form-select" data-sr-filter-tickets>
-                                <option value="all">All categories</option>
-                                <option value="with">With tickets</option>
-                                <option value="without">No tickets</option>
-                            </select>
-                        </div>
-                        <button type="button" class="admin-categories-clear-filter" data-sr-filter-clear><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear filters</button>
+        <form id="category-filter-form" class="admin-categories-tools" action="@Url.Action("Index")" method="get" data-category-filter-form>
+            <div class="admin-categories-search">
+                <label for="categorySearch"><i class="bi bi-search" aria-hidden="true"></i> Search categories</label>
+                <input id="categorySearch" name="Search" class="form-control" type="search" value="@Context.Request.Query["Search"]" maxlength="100" placeholder="Search by name or description..." autocomplete="off" />
+            </div>
+            <details class="admin-categories-filter" @((Context.Request.Query["Status"].ToString() != "" && Context.Request.Query["Status"] != "all") || (Context.Request.Query["TicketActivity"].ToString() != "" && Context.Request.Query["TicketActivity"] != "all") ? "open" : "")>
+                <summary><i class="bi bi-funnel" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down filter-chevron" aria-hidden="true"></i></summary>
+                <div class="admin-categories-filter-menu">
+                    <div>
+                        <label for="categoryStatusFilter">Status</label>
+                        <select id="categoryStatusFilter" name="Status" class="form-select">
+                            <option value="all" selected="@(Context.Request.Query["Status"] == "all" || !Context.Request.Query.ContainsKey("Status"))">All statuses</option>
+                            <option value="active" selected="@(Context.Request.Query["Status"] == "active")">Active</option>
+                            <option value="inactive" selected="@(Context.Request.Query["Status"] == "inactive")">Inactive</option>
+                        </select>
                     </div>
-                </details>
-            </div>
-
-            <div class="admin-categories-table-wrap sr-table-wrap" tabindex="0" role="region" aria-label="Ticket categories">
-                <table class="admin-categories-table sr-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Category</th>
-                            <th scope="col">Description</th>
-                            <th scope="col">Tickets</th>
-                            <th scope="col">Status</th>
-                            <th scope="col" class="admin-category-actions-heading">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var category in Model)
-                        {
-                            <tr>
-                                <td>
-                                    <div class="admin-category-name-cell">
-                                        <span class="admin-category-row-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
-                                        <strong>@category.Name</strong>
-                                    </div>
-                                </td>
-                                <td class="admin-category-description">@(string.IsNullOrWhiteSpace(category.Description) ? "No description" : category.Description)</td>
-                                <td><span class="admin-category-ticket-count">@category.TicketCount</span></td>
-                                <td>
-                                    @if (category.IsActive)
-                                    {
-                                        <span class="admin-category-status is-active"><span></span>Active</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="admin-category-status is-inactive"><span></span>Inactive</span>
-                                    }
-                                </td>
-                                <td class="admin-category-actions-cell">
-                                    <div class="admin-category-actions">
-                                        <a asp-action="Edit" asp-route-id="@category.CategoryId" class="admin-category-icon-action" aria-label="Edit @category.Name" title="Edit category"><i class="bi bi-pencil-square" aria-hidden="true"></i></a>
-                                        <form asp-action="Delete" asp-route-id="@category.CategoryId" method="post" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
-                                            <button type="submit" class="admin-category-icon-action is-danger" aria-label="Delete @category.Name" title="Delete category"><i class="bi bi-trash3" aria-hidden="true"></i></button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-            <div class="admin-categories-empty" data-sr-empty hidden>No matching categories.</div>
-            <div class="admin-categories-pagination sr-pagination" data-sr-pagination hidden>
-                <span class="admin-categories-pagination-count" data-sr-count role="status"></span>
-                <nav aria-label="Category pages" data-sr-nav></nav>
-            </div>
-        }
-        else
-        {
-            <div class="admin-categories-empty-state">
-                <span><i class="bi bi-tags" aria-hidden="true"></i></span>
-                <h3>No categories yet</h3>
-                <p>Create your first category to help organize incoming support tickets.</p>
-                <a asp-action="Create" class="btn admin-categories-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add category</a>
-            </div>
-        }
+                    <div>
+                        <label for="categoryTicketFilter">Ticket activity</label>
+                        <select id="categoryTicketFilter" name="TicketActivity" class="form-select">
+                            <option value="all" selected="@(Context.Request.Query["TicketActivity"] == "all" || !Context.Request.Query.ContainsKey("TicketActivity"))">All categories</option>
+                            <option value="with" selected="@(Context.Request.Query["TicketActivity"] == "with")">With tickets</option>
+                            <option value="without" selected="@(Context.Request.Query["TicketActivity"] == "without")">No tickets</option>
+                        </select>
+                    </div>
+                    <button type="button" id="clear-category-filters" class="admin-categories-clear-filter"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
+                </div>
+            </details>
+        </form>
+        <div id="category-results" aria-busy="false">
+            <partial name="_CategoryResults" model="Model" />
+        </div>
     </div>
 
     <p class="admin-categories-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Categories linked to existing tickets cannot be deleted. Deactivate them instead.</p>
 </section>
 
 @section Scripts {
-    <script src="~/js/support-list-pagination.js" asp-append-version="true"></script>
+    <script src="~/js/admin-categories-search.js" asp-append-version="true"></script>
 }
