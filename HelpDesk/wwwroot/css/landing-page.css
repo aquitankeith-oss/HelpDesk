@@ -1007,18 +1007,3 @@ body.landing-layout .hd-page-content {
         height: auto;
     }
 }
-
-
-/* Phase 14 — readability and layout */
-body.landing-layout { overflow-x: clip; }
-body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { overflow: visible; }
-.landing-page section[id] { scroll-margin-top: 96px; }
-.landing-nav-link { font-size: 15px; padding-block: 10px; border-bottom: 2px solid transparent; }
-.landing-nav-link.active { border-bottom-color: var(--landing-blue); }
-.landing-hero { min-height: 470px; padding: clamp(28px,4vw,58px); gap: clamp(24px,4vw,52px); }
-.landing-section { padding: 64px 16px 48px; }
-.landing-workflow { margin-bottom: 48px; }
-.landing-page .hero-lead, .landing-page .feature-card p, .workflow-copy > p { font-size: 16px; line-height: 1.65; }
-.landing-nav-register { font-size: 14px; }
-@media(max-width: 900px) { .landing-hero { min-height: auto; grid-template-columns: 1fr; } .landing-section { padding: 42px 8px; } .landing-nav-link { width: 100%; } }
-

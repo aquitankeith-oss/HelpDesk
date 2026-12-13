@@ -2,108 +2,142 @@
 
 @if (!Model.Tickets.Any())
 {
-    <section class="queue-empty-state">
-        <span class="queue-empty-icon"><i class="bi @(Model.HasActiveFilter ? "bi-search" : "bi-inbox")" aria-hidden="true"></i></span>
+    <section class="staff-queue-empty">
+        <div class="staff-queue-empty-icon" aria-hidden="true">
+            @if (Model.HasActiveFilter)
+            {
+                <i class="bi bi-search"></i>
+            }
+            else
+            {
+                <i class="bi bi-inbox"></i>
+            }
+        </div>
         @if (Model.HasActiveFilter)
         {
             <h2>No matching tickets</h2>
-            <p>Try changing your search or filters to find the request you're looking for.</p>
-            <a asp-action="Index" asp-route-View="@Model.Filter.View" class="queue-empty-reset">Clear search and filters</a>
+            <p>We couldn't find tickets matching your current search or filters. Try changing your criteria or resetting the filters.</p>
         }
         else if (Model.Filter.View == StaffListView.Queue)
         {
-            <h2>The queue is clear</h2>
-            <p>There are no unassigned tickets right now. New requests will appear here.</p>
+            <h2>You're all caught up</h2>
+            <p>There are no unassigned tickets in the queue right now.</p>
         }
         else if (Model.Filter.View == StaffListView.Mine)
         {
-            <h2>No tickets assigned to you</h2>
-            <p>When you claim a request, it will appear in this list.</p>
-            <a asp-action="Index" asp-route-View="@StaffListView.Queue" class="queue-empty-reset">Browse unassigned tickets</a>
+            <h2>No tickets assigned yet</h2>
+            <p>You don't have any assigned tickets. Check the unassigned queue when you're ready to take a request.</p>
         }
         else
         {
-            <h2>No tickets to show</h2>
+            <h2>No tickets yet</h2>
             <p>New support requests will appear here when they are submitted.</p>
         }
     </section>
 }
 else
 {
-    <section class="queue-results-panel">
-        <header class="queue-results-header">
+    <section class="staff-queue-results">
+        <div class="staff-queue-results-heading">
             <div>
-                <h2>@(Model.Filter.View == StaffListView.Queue ? "Unassigned requests" : Model.Filter.View == StaffListView.Mine ? "Your Assigned Tickets" : "All support tickets")</h2>
-                <p id="ticket-count">Showing <strong>@Model.Tickets.Count</strong> of <strong>@Model.TotalCount</strong> tickets</p>
+                <h2>Tickets</h2>
+                <p id="ticket-count">Showing <strong>@Model.Tickets.Count</strong> of <strong>@Model.TotalCount</strong> ticket@(Model.TotalCount == 1 ? "" : "s")</p>
             </div>
-        </header>
+            <span class="staff-queue-results-label"><i class="bi bi-list-check" aria-hidden="true"></i> Latest results</span>
+        </div>
 
-    <div class="hd-ticket-table-wrap" id="ticket-table" tabindex="0" role="region" aria-label="Ticket list">
-        <table class="hd-ticket-table">
-            <thead><tr><th scope="col">Ticket</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assigned To</th><th scope="col">Submitted</th></tr></thead>
-            <tbody>
-            @foreach (var t in Model.Tickets)
-            {
-                var overdueNew = !Model.IsAdmin && t.StatusId == HelpDesk.Models.TicketStatusIds.New && t.IsOverdue;
-                <tr data-ticket-row>
-                    <td><div class="hd-ticket-identity"><span class="hd-ticket-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span><div class="hd-ticket-copy">
-                        <span class="hd-ticket-secondary">@t.TicketNumber</span>
-                        <a class="hd-ticket-link" asp-action="Details" asp-route-id="@t.TicketId" asp-route-View="@Model.Filter.View">@t.Title</a>
-                        <span class="hd-ticket-secondary"><i class="bi bi-person" aria-hidden="true"></i> @t.RequesterName · @t.DepartmentName</span>
-                    </div></div></td>
-                    <td>@t.CategoryName</td>
-                    <td><span class="badge hd-ticket-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                    <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(t.StatusId))">@(overdueNew ? "Overdue" : t.StatusName)</span>
-                        @if (t.IsOverdue && !overdueNew)
-                        {
-                            <span class="hd-ticket-overdue"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
-                        }
-                    </div></td>
-                    <td>@if (string.IsNullOrWhiteSpace(t.TechnicianName))
-                        { <span class="hd-ticket-secondary"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span> }
-                        else
-                        { <span><i class="bi bi-person-circle" aria-hidden="true"></i> @t.TechnicianName</span> }</td>
-                    <td><partial name="_LocalTime" model="t.CreatedAt" /></td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+        <div class="table-responsive staff-queue-table-wrap">
+            <table class="table align-middle" id="ticket-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Request</th>
+                        <th scope="col">Requester</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Assignee</th>
+                        <th scope="col">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Tickets)
+                    {
+                        <tr>
+                            <td>
+                                <a class="staff-queue-ticket-number" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                            </td>
+                            <td class="staff-queue-request-cell">
+                                <a class="staff-queue-request-title" asp-action="Details" asp-route-id="@t.TicketId">@t.Title</a>
+                                @if (t.IsOverdue)
+                                {
+                                    <span class="staff-queue-overdue"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> Overdue</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="staff-queue-requester">@t.RequesterName</span>
+                                <span class="staff-queue-secondary">@t.DepartmentName</span>
+                            </td>
+                            <td><span class="staff-queue-category">@t.CategoryName</span></td>
+                            <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                            <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                            <td>
+                                @if (string.IsNullOrWhiteSpace(t.TechnicianName))
+                                {
+                                    <span class="staff-queue-unassigned"><i class="bi bi-person-plus" aria-hidden="true"></i> Unassigned</span>
+                                }
+                                else
+                                {
+                                    <span class="staff-queue-assignee"><i class="bi bi-person-circle" aria-hidden="true"></i> @t.TechnicianName</span>
+                                }
+                            </td>
+                            <td class="staff-queue-date"><partial name="_LocalTime" model="t.CreatedAt" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
 
         @if (Model.TotalPages > 1)
         {
-            <footer class="queue-pagination">
-                <span>Page <strong>@Model.Filter.Page</strong> of <strong>@Model.TotalPages</strong></span>
+            <div class="staff-queue-pagination">
+                <span class="staff-queue-page-summary">Page <strong>@Model.Filter.Page</strong> of <strong>@Model.TotalPages</strong></span>
                 <nav aria-label="Ticket pages">
-                    <ul class="pagination mb-0">
+                    <ul class="pagination">
                         <li class="page-item @(Model.Filter.Page <= 1 ? "disabled" : "")">
                             <a class="page-link" data-page="@(Model.Filter.Page - 1)" asp-action="Index"
                                asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
-                               asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                               asp-route-Page="@(Model.Filter.Page - 1)" aria-label="Previous page">Previous</a>
+                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                               asp-route-PriorityId="@Model.Filter.PriorityId"
+                               asp-route-Page="@(Model.Filter.Page - 1)" aria-label="Previous page">
+                                <i class="bi bi-chevron-left" aria-hidden="true"></i><span>Previous</span>
+                            </a>
                         </li>
+
                         @for (var i = 1; i <= Model.TotalPages; i++)
                         {
                             <li class="page-item @(i == Model.Filter.Page ? "active" : "")">
                                 <a class="page-link" data-page="@i" asp-action="Index"
                                    asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                                   asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
-                                   asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                                   asp-route-Page="@i" aria-label="Page @i"
-                                   aria-current="@(i == Model.Filter.Page ? "page" : null)">@i</a>
+                                   asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                                   asp-route-PriorityId="@Model.Filter.PriorityId"
+                                   asp-route-Page="@i"
+                                   aria-label="Page @i" aria-current="@(i == Model.Filter.Page ? "page" : null)">@i</a>
                             </li>
                         }
+
                         <li class="page-item @(Model.Filter.Page >= Model.TotalPages ? "disabled" : "")">
                             <a class="page-link" data-page="@(Model.Filter.Page + 1)" asp-action="Index"
                                asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
-                               asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                               asp-route-Page="@(Model.Filter.Page + 1)" aria-label="Next page">Next</a>
+                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                               asp-route-PriorityId="@Model.Filter.PriorityId"
+                               asp-route-Page="@(Model.Filter.Page + 1)" aria-label="Next page">
+                                <span>Next</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                            </a>
                         </li>
                     </ul>
                 </nav>
-            </footer>
+            </div>
         }
     </section>
 }

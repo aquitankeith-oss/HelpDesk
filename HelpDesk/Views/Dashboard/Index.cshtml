@@ -1,13 +1,13 @@
 @model EmployeeDashboardViewModel
 
 @{
-    ViewData["Title"] = "My Dashboard";
+    ViewData["Title"] = "My dashboard";
 
     var cards = new[]
     {
         new StatCardViewModel
         {
-            Id = "stat-total", Label = "Total Submitted", Value = Model.TotalCount, Style = "primary",
+            Id = "stat-total", Label = "Total submitted", Value = Model.TotalCount, Style = "primary",
             Hint = Model.ClosedOrCancelledCount > 0 ? $"{Model.ClosedOrCancelledCount} closed or cancelled" : "All your support requests",
             Url = Url.Action("Index", "Tickets")
         },
@@ -19,7 +19,7 @@
         },
         new StatCardViewModel
         {
-            Id = "stat-inprogress", Label = "In Progress", Value = Model.InProgressCount, Style = "info",
+            Id = "stat-inprogress", Label = "In progress", Value = Model.InProgressCount, Style = "info",
             Hint = Model.WaitingForUserCount > 0 ? $"{Model.WaitingForUserCount} waiting for your reply" : "Currently being worked on"
         },
         new StatCardViewModel
@@ -63,7 +63,7 @@
                 <div class="employee-dashboard-panel-title">
                     <span class="employee-dashboard-section-icon attention-icon"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
                     <div>
-                        <h2 id="attention-title">Needs Your Attention</h2>
+                        <h2 id="attention-title">Needs your attention</h2>
                         <p>These requests need a response or confirmation from you.</p>
                     </div>
                 </div>
@@ -97,7 +97,7 @@
             <div class="employee-dashboard-panel-title">
                 <span class="employee-dashboard-section-icon recent-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
                 <div>
-                    <h2 id="recent-tickets-title">Recent Activity</h2>
+                    <h2 id="recent-tickets-title">Recent activity</h2>
                     <p>A quick look at the latest updates to your support requests.</p>
                 </div>
             </div>
@@ -110,7 +110,7 @@
         {
             <div class="employee-dashboard-empty" id="no-tickets-yet">
                 <span class="employee-dashboard-empty-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                <h3>No Support Requests Yet</h3>
+                <h3>No support requests yet</h3>
                 <p>When you submit a ticket, its progress and latest updates will appear here.</p>
                 <a asp-controller="Tickets" asp-action="Create" class="btn employee-dashboard-empty-action">
                     <i class="bi bi-plus-lg" aria-hidden="true"></i> Submit your first ticket

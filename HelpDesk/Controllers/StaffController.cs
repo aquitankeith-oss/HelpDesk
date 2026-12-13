@@ -42,11 +42,6 @@ public class StaffController : Controller
             filter.View = StaffListView.All;
         }
 
-        if (!IsAdmin && !Request.Query.ContainsKey("View"))
-        {
-            filter.View = StaffListView.Mine;
-        }
-
         if (!IsAdmin && filter.View == StaffListView.All) return Forbid();
 
         var (items, total) = await _staff.GetTicketsAsync(CurrentUserId, IsAdmin, filter);
@@ -83,7 +78,7 @@ public class StaffController : Controller
     // ---------- Details ----------
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id, StaffListView view = StaffListView.Queue)
+    public async Task<IActionResult> Details(int id)
     {
         var model = await _staff.GetDetailsAsync(CurrentUserId, IsAdmin, id);
         if (model is null)
@@ -91,7 +86,6 @@ public class StaffController : Controller
             return NotFound();
         }
 
-        ViewBag.ReturnView = view == StaffListView.Mine || view == StaffListView.All ? view : StaffListView.Queue;
         model.Categories = await _tickets.GetCategoryOptionsAsync();
         model.Priorities = await _tickets.GetPriorityOptionsAsync();
 
@@ -106,90 +100,90 @@ public class StaffController : Controller
     // ---------- Actions (every one is POST, anti-forgery protected, then redirects back) ----------
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Claim(int id, StaffListView view = StaffListView.Queue) =>
-        Finish(id, await _staff.ClaimAsync(CurrentUserId, id), "You claimed this ticket. Work has started.", view);
+    public async Task<IActionResult> Claim(int id) =>
+        Finish(id, await _staff.ClaimAsync(CurrentUserId, id), "You claimed this ticket. Work has started.");
 
     [HttpPost, ValidateAntiForgeryToken]
     [Authorize(Roles = RoleNames.Administrator)]
-    public async Task<IActionResult> Assign(int id, [Bind(Prefix = "Assign")] AssignViewModel model, StaffListView view = StaffListView.Queue)
+    public async Task<IActionResult> Assign(int id, [Bind(Prefix = "Assign")] AssignViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id, view);
+            return Rejected(id);
         }
 
         var result = await _staff.AssignAsync(CurrentUserId, id, model.TechnicianId, model.Note);
-        return Finish(id, result, "The ticket was assigned.", view);
+        return Finish(id, result, "The ticket was assigned.");
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> SetStatus(int id, int newStatusId, string? explanation, StaffListView view = StaffListView.Queue) =>
-        Finish(id, await _staff.SetStatusAsync(CurrentUserId, IsAdmin, id, newStatusId, explanation), "Status updated.", view);
+    public async Task<IActionResult> SetStatus(int id, int newStatusId, string? explanation) =>
+        Finish(id, await _staff.SetStatusAsync(CurrentUserId, IsAdmin, id, newStatusId, explanation), "Status updated.");
 
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> AddMessage(int id, [Bind(Prefix = "NewMessage")] StaffMessageViewModel model, StaffListView view = StaffListView.Queue)
+    public async Task<IActionResult> AddMessage(int id, [Bind(Prefix = "NewMessage")] StaffMessageViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id, view);
+            return Rejected(id);
         }
 
         var result = await _staff.AddMessageAsync(CurrentUserId, IsAdmin, id, model.Message, model.Kind);
         var success = model.Kind == StaffMessageKind.Comment
             ? "Your message was added."
             : "The internal entry was added. The requester cannot see it.";
-        return Finish(id, result, success, view);
+        return Finish(id, result, success);
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Resolve(int id, [Bind(Prefix = "Resolve")] ResolveViewModel model, StaffListView view = StaffListView.Queue)
+    public async Task<IActionResult> Resolve(int id, [Bind(Prefix = "Resolve")] ResolveViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id, view);
+            return Rejected(id);
         }
 
         var result = await _staff.ResolveAsync(CurrentUserId, IsAdmin, id, model);
-        return Finish(id, result, "The ticket was marked as resolved. The requester will be asked to confirm.", view);
+        return Finish(id, result, "The ticket was marked as resolved. The requester will be asked to confirm.");
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Classify(int id, [Bind(Prefix = "Classify")] ClassifyViewModel model, StaffListView view = StaffListView.Queue)
+    public async Task<IActionResult> Classify(int id, [Bind(Prefix = "Classify")] ClassifyViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            return Rejected(id, view);
+            return Rejected(id);
         }
 
         var result = await _staff.UpdateClassificationAsync(CurrentUserId, IsAdmin, id, model.CategoryId, model.PriorityId);
-        return Finish(id, result, "Category and priority updated.", view);
+        return Finish(id, result, "Category and priority updated.");
     }
 
     [HttpPost, ValidateAntiForgeryToken]
     [Authorize(Roles = RoleNames.Administrator)]
-    public async Task<IActionResult> Close(int id, StaffListView view = StaffListView.Queue) =>
-        Finish(id, await _staff.CloseAsync(CurrentUserId, id), "The ticket was closed.", view);
+    public async Task<IActionResult> Close(int id) =>
+        Finish(id, await _staff.CloseAsync(CurrentUserId, id), "The ticket was closed.");
 
     [HttpPost, ValidateAntiForgeryToken]
     [Authorize(Roles = RoleNames.Administrator)]
-    public async Task<IActionResult> Delete(int id, StaffListView view = StaffListView.Queue)
+    public async Task<IActionResult> Delete(int id)
     {
         var result = await _staff.DeleteTicketAsync(CurrentUserId, id);
 
         if (result.Succeeded)
         {
             TempData["Success"] = "The ticket was deleted. You can restore it under Administration, Deleted tickets.";
-            return RedirectToAction(nameof(Index), new { View = view });
+            return RedirectToAction(nameof(Index), new { View = StaffListView.All });
         }
 
         TempData["Error"] = result.Error;
-        return RedirectToAction(nameof(Details), new { id, View = view });
+        return RedirectToAction(nameof(Details), new { id });
     }
 
     // ---------- Helpers ----------
 
-    private IActionResult Finish(int id, ServiceResult result, string successMessage, StaffListView view)
+    private IActionResult Finish(int id, ServiceResult result, string successMessage)
     {
         if (result.Succeeded)
         {
@@ -200,16 +194,16 @@ public class StaffController : Controller
             TempData["Error"] = result.Error;
         }
 
-        return RedirectToAction(nameof(Details), new { id, View = view });
+        return RedirectToAction(nameof(Details), new { id });
     }
 
-    private IActionResult Rejected(int id, StaffListView view)
+    private IActionResult Rejected(int id)
     {
         TempData["Error"] = ModelState.Values
             .SelectMany(v => v.Errors)
             .Select(e => e.ErrorMessage)
             .FirstOrDefault(m => !string.IsNullOrWhiteSpace(m)) ?? "Please check the form and try again.";
 
-        return RedirectToAction(nameof(Details), new { id, View = view });
+        return RedirectToAction(nameof(Details), new { id });
     }
 }

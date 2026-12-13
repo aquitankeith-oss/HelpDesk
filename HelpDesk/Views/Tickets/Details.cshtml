@@ -1,264 +1,201 @@
-@model TicketDetailsViewModel
+﻿@model TicketDetailsViewModel
 
 @{
     ViewData["Title"] = Model.TicketNumber;
-    var isTechnician = User.IsInRole(HelpDesk.Models.RoleNames.Technician);
-    var homeController = isTechnician ? "Staff" : "Dashboard";
-    var homeAction = isTechnician ? "Dashboard" : "Index";
 }
 
-<link rel="stylesheet" href="~/css/ticket-details-simplified.css" asp-append-version="true" />
+<div class="role-workspace employee-ticket-detail">
 
-<div class="role-workspace ticket-details-page td-simple">
-    <nav class="ticket-details-topnav" aria-label="Ticket navigation">
-        <a asp-controller="@homeController" asp-action="@homeAction" class="ticket-back-link">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            <span>Dashboard</span>
-        </a>
-        <span class="ticket-nav-divider" aria-hidden="true">/</span>
-        <a asp-controller="Tickets" asp-action="Index" class="ticket-back-link">My tickets</a>
-        <span class="ticket-nav-divider" aria-hidden="true">/</span>
-        <span class="ticket-nav-current">@Model.TicketNumber</span>
-    </nav>
+<div class="mb-3">
 
-    <header class="td-overview">
-        <div class="td-overview-top">
-            <div class="td-overview-identity">
-                <p class="td-overview-reference" id="ticket-number">@Model.TicketNumber</p>
-                <h1 id="ticket-title">@Model.Title</h1>
-            </div>
-            <div class="td-overview-status">
-                <span id="ticket-status" class="badge ticket-detail-status @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span>
-                @if (Model.IsOverdue) { <span class="badge text-bg-danger">Overdue</span> }
-            </div>
+    <a asp-controller="Dashboard"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">My tickets</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.TicketNumber</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+    <div>
+        <h1 class="h3 mb-1" id="ticket-title">@Model.Title</h1>
+        <div class="text-muted">
+            <span id="ticket-number">@Model.TicketNumber</span> &middot; submitted <partial name="_LocalTime" model="Model.CreatedAt" />
         </div>
-        <div class="td-overview-facts" role="group" aria-label="Ticket summary">
-            <div class="td-overview-fact">
-                <span class="td-fact-label">Priority</span>
-                <div class="td-fact-value"><span class="badge ticket-detail-priority @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></div>
-            </div>
-            <div class="td-overview-fact td-fact-assignee">
-                <span class="td-fact-label">Assigned technician</span>
-                <div class="td-fact-value">@(Model.AssignedTechnicianName ?? "Awaiting assignment")</div>
-            </div>
-            <div class="td-overview-fact">
-                <span class="td-fact-label">Submitted</span>
-                <div class="td-fact-value"><partial name="_LocalTime" model="Model.CreatedAt" /></div>
-            </div>
+    </div>
+
+    @if (Model.CanEdit)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.TicketId" class="btn btn-outline-primary">Edit</a>
+            <form asp-action="Cancel" asp-route-id="@Model.TicketId" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger"
+                        onclick="return confirm('Cancel this ticket? This cannot be undone.');">Cancel ticket</button>
+            </form>
         </div>
-        @if (Model.CanEdit)
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Description</div>
+            <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
+        </div>
+        @if (Model.Resolution is not null)
         {
-            <div class="ticket-details-actions">
-                <a asp-action="Edit" asp-route-id="@Model.TicketId" class="btn btn-outline-secondary ticket-secondary-action">
-                    <i class="bi bi-pencil" aria-hidden="true"></i> Edit
-                </a>
-                <form asp-action="Cancel" asp-route-id="@Model.TicketId" method="post" data-confirm="Cancel this ticket? This cannot be undone." data-confirm-title="Cancel ticket?" data-confirm-button="Cancel ticket" data-confirm-style="danger">
-                    <button type="submit" class="btn btn-outline-danger ticket-cancel-action">
-                        Cancel ticket
-                    </button>
-                </form>
-            </div>
-        }
-    </header>
+            <div class="card border-success shadow-sm mb-4" id="resolution-panel">
+                <div class="card-header bg-success-subtle">How this was resolved</div>
+                <div class="card-body">
+                    <div style="white-space: pre-line;">@Model.Resolution.Message</div>
 
-    <div class="ticket-details-layout">
-        <main class="ticket-details-main">
-            @if (Model.InformationRequest is { } request)
-            {
-                var requestText = request.Message ?? "Please provide the information requested by IT Support.";
-                var statusPrefix = $"Status changed from {request.OldStatus} to {request.NewStatus}. ";
-                if (requestText.StartsWith(statusPrefix, StringComparison.Ordinal))
-                    requestText = requestText.Substring(statusPrefix.Length);
-                <section class="ticket-detail-panel ticket-information-request" id="information-request" aria-labelledby="information-request-heading">
-                    <div class="ticket-request-header">
-                        <span class="ticket-request-icon"><i class="bi bi-exclamation-circle" aria-hidden="true"></i></span>
-                        <div>
-                            <span class="ticket-request-kicker">Action required</span>
-                            <h2 id="information-request-heading">Additional information requested</h2>
-
-                        </div>
-                    </div>
-                    <div class="ticket-request-body">
-                    <div class="ticket-request-question">
-                        <div class="ticket-request-byline">Requested by <strong>@request.AuthorName</strong> · <partial name="_LocalTime" model="request.CreatedAt" /></div>
-                        <p>@requestText</p>
-                    </div>
-                    <form asp-action="RespondToInformationRequest" asp-route-id="@Model.TicketId" method="post" class="ticket-comment-form">
-                        <input type="hidden" name="requestId" value="@request.UpdateId" />
-                        <label asp-for="NewComment.Message">Your response</label>
-                        <textarea asp-for="NewComment.Message" class="form-control" rows="2" required minlength="2" maxlength="2000" placeholder="Provide the requested information here..."></textarea>
-                        <span asp-validation-for="NewComment.Message" class="text-danger small"></span>
-                        <div class="ticket-comment-footer">
-                            <span>Your reply returns the ticket to In Progress.</span>
-                            <button type="submit" class="btn btn-primary ticket-primary-action"><i class="bi bi-send" aria-hidden="true"></i> Submit response</button>
-                        </div>
-                    </form>
-                    </div>
-                </section>
-            }
-
-            @if (Model.Resolution is not null)
-            {
-                <section class="ticket-detail-panel ticket-resolution-panel" id="resolution-panel" aria-labelledby="ticket-resolution-heading">
-                    <div class="ticket-panel-heading">
-                        <div>
-
-                            <h2 id="ticket-resolution-heading">Resolution</h2>
-                        </div>
-                        <span class="ticket-resolution-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
-                    </div>
-                    <div class="ticket-description-content">@Model.Resolution.Message</div>
                     @if (!string.IsNullOrWhiteSpace(Model.Resolution.RootCause))
                     {
-                        <div class="ticket-root-cause"><strong>Root cause</strong><p>@Model.Resolution.RootCause</p></div>
+                        <div class="mt-2"><strong>Root cause:</strong> @Model.Resolution.RootCause</div>
                     }
-                    <p class="ticket-resolution-byline">
-                        Resolved by <strong>@Model.Resolution.AuthorName</strong>
-                        <span aria-hidden="true">·</span>
+
+                    <div class="small text-muted mt-2">
+                        Resolved by <strong>@Model.Resolution.AuthorName</strong> &middot;
                         <partial name="_LocalTime" model="Model.Resolution.CreatedAt" />
-                    </p>
-                </section>
-            }
-
-            @if (Model.InformationRequest is null && !Model.CanComment && Model.CanRespondToResolution)
-            {
-                <section class="ticket-detail-panel td-resolution-action" aria-label="Confirm resolution">
-                    <div class="ticket-resolution-review">
-                        <div class="ticket-resolution-prompt">
-                            <span class="ticket-resolution-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
-                            <div>
-                                <strong>Has your issue been fixed?</strong>
-                                <p>Confirm the fix or reopen the ticket.</p>
-                            </div>
-                        </div>
-                        <div class="ticket-resolution-actions">
-
-                            <div class="ticket-resolution-confirm">
-                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post" data-confirm="Confirm that the reported issue has been resolved?" data-confirm-title="Confirm resolution?" data-confirm-button="Yes, it is fixed" data-confirm-style="primary">
-                                <button type="submit" class="btn btn-primary ticket-primary-action">
-                                    <i class="bi bi-check-lg" aria-hidden="true"></i> Yes, it's fixed
-                                </button>
-                            </form>
-                            </div>
-<details class="td-reopen" open="@(!ViewData.ModelState.IsValid)"><summary>Still having trouble? <i class="bi bi-chevron-down" aria-hidden="true"></i></summary><form asp-action="Reopen" asp-route-id="@Model.TicketId" method="post" class="ticket-reopen-form" data-confirm="Reopen this ticket so the support team can continue helping you?" data-confirm-title="Reopen ticket?" data-confirm-button="Reopen ticket" data-confirm-style="warning">
-                                <label for="reopen-message">What is still wrong?</label>
-                                <textarea id="reopen-message" name="message" class="form-control" rows="2"
-                                          required minlength="2" maxlength="2000"
-                                          placeholder="Tell us what is still wrong..."></textarea>
-                                <button type="submit" class="btn btn-outline-secondary ticket-secondary-action">
-                                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reopen ticket
-                                </button>
-                            </form></details>
-                        </div>
-                        </div>
-                </section>
-            }
-
-            <section class="ticket-detail-panel" aria-labelledby="ticket-description-heading">
-                <div class="ticket-panel-heading">
-                    <div>
-                        <h2 id="ticket-description-heading">Issue description</h2>
-
                     </div>
-
                 </div>
-                <div class="ticket-description-content" id="ticket-description">@Model.Description</div>
-            </section>
-
-            <section class="ticket-detail-panel ticket-activity-panel" aria-labelledby="ticket-activity-heading">
-                <div class="ticket-panel-heading">
-                    <div>
-                        <h2 id="ticket-activity-heading">Conversation</h2>
-
-                    </div>
-
-                </div>
-
-                <div class="ticket-timeline" id="timeline">
+            </div>
+        }
+        <div class="card shadow-sm">
+            <div class="card-header">Activity</div>
+            <div class="card-body">
+                <div id="timeline">
                     @if (!Model.Timeline.Any())
                     {
-                        <div class="ticket-no-updates">
-                            <i class="bi bi-chat-left-dots" aria-hidden="true"></i>
-                            <p>No updates yet. IT will respond here when there is progress.</p>
+                        <p class="text-muted mb-0">No updates yet. IT will respond soon.</p>
+                    }
+
+                    @foreach (var item in Model.Timeline)
+                    {
+                        <div class="border-start border-3 ps-3 pb-3 timeline-entry @(item.IsFromRequester ? "border-primary" : "border-success")">
+                            <div class="small text-muted">
+                                <strong>@(item.IsFromRequester ? "You" : item.AuthorName)</strong>
+                                @if (!item.IsFromRequester)
+                                {
+                                    <span class="badge text-bg-success">IT Support</span>
+                                }
+                                @if (item.UpdateType == TicketUpdateType.Resolution)
+                                {
+                                    <span class="badge text-bg-success">Resolution</span>
+                                }
+                                &middot; <partial name="_LocalTime" model="item.CreatedAt" />
+                            </div>
+
+                            @if (item.NewStatus is not null)
+                            {
+                                <div class="small">Status: @item.OldStatus &rarr; <strong>@item.NewStatus</strong></div>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(item.Message))
+                            {
+                                <div style="white-space: pre-line;">@item.Message</div>
+                            }
                         </div>
                     }
-                    @if (Model.Timeline.Count() > 5)
-                    {
-                        <details class="td-older-updates">
-                            <summary>Earlier updates (@(Model.Timeline.Count() - 5)) <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
-                            @foreach (var item in Model.Timeline.Take(Model.Timeline.Count() - 5))
-                            {
-                                <partial name="_TicketTimelineEntry" model="item" />
-                            }
-                        </details>
-                    }
-                    @foreach (var item in Model.Timeline.Skip(Math.Max(0, Model.Timeline.Count() - 5)))
-                    {
-                        <partial name="_TicketTimelineEntry" model="item" />
-                    }
                 </div>
 
-                <div class="ticket-response-area" hidden="@(Model.InformationRequest is null && !Model.CanComment && Model.CanRespondToResolution)">
-                    @if (Model.InformationRequest is not null)
-                    {
-                        <p class="ticket-closed-note"><a href="#information-request">Reply to the pending information request.</a></p>
-                    }
-                    else if (Model.CanComment)
-                    {
-                        <form asp-action="AddComment" asp-route-id="@Model.TicketId" method="post" class="ticket-comment-form">
-                            <label asp-for="NewComment.Message">Write a message</label>
-                            <textarea asp-for="NewComment.Message" class="form-control" rows="3" maxlength="2000"
-                                      placeholder="Write a message or share more details..."></textarea>
-                            <span asp-validation-for="NewComment.Message" class="text-danger small"></span>
-                            <div class="ticket-comment-footer">
+                <hr />
 
-                                <button type="submit" class="btn btn-primary ticket-primary-action">
-                                    <i class="bi bi-send" aria-hidden="true"></i> Send message
-                                </button>
-                            </div>
-                        </form>
-                    }
-                    else if (!Model.CanRespondToResolution)
-                    {
-                        <p class="ticket-closed-note"><i class="bi bi-lock" aria-hidden="true"></i> This request is closed to further messages.</p>
-                    }
-                </div>
-            </section>
-        </main>
+                @if (Model.CanComment)
+                {
+                    <form asp-action="AddComment" asp-route-id="@Model.TicketId" method="post">
+                        <div class="mb-2">
+                            <label asp-for="NewComment.Message" class="form-label"></label>
+                            <textarea asp-for="NewComment.Message" class="form-control" rows="3" maxlength="2000"></textarea>
+                            <span asp-validation-for="NewComment.Message" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post comment</button>
+                    </form>
+                }
+                else if (Model.CanRespondToResolution)
+                {
+                    <div class="alert alert-success">
+                        <strong>IT has marked this ticket as resolved.</strong>
+                        Please confirm that the problem is fixed, or tell us what is still wrong.
+                    </div>
 
-        <aside class="ticket-details-sidebar td-records" aria-label="Ticket information">
-            <section class="ticket-detail-panel ticket-info-panel">
-                <details class="td-disclosure"><summary>More ticket information <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
-                <dl class="ticket-info-list">
-<div>
-                        <dt>Category</dt>
-                        <dd>@Model.CategoryName</dd>
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post">
+                                <button type="submit" class="btn btn-success w-100">Yes, it is fixed</button>
+                            </form>
+                        </div>
+                        <div class="col-md-7">
+                            <form asp-action="Reopen" asp-route-id="@Model.TicketId" method="post">
+                                <label for="reopen-message" class="form-label">What is still wrong?</label>
+                                <textarea id="reopen-message" name="message" class="form-control mb-2" rows="3"
+                                          required minlength="2" maxlength="2000"></textarea>
+                                <button type="submit" class="btn btn-outline-danger">Reopen ticket</button>
+                            </form>
+                        </div>
                     </div>
-<div>
-                        <dt>Target resolution</dt>
-                        <dd>
-                            <partial name="_LocalTime" model="Model.DueAt" />
-                        </dd>
-                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0">This ticket is closed to further comments.</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header">Details</div>
+            <div class="card-body">
+                <dl class="mb-0">
+                    <dt>Status</dt>
+                    <dd><span id="ticket-status" class="badge @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span></dd>
+
+                    <dt>Priority</dt>
+                    <dd><span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd>
+
+                    <dt>Category</dt>
+                    <dd>@Model.CategoryName</dd>
+
+                    <dt>Assigned to</dt>
+                    <dd>@(Model.AssignedTechnicianName ?? "Not yet assigned")</dd>
+
+                    <dt>Target resolution</dt>
+                    <dd>
+                        <partial name="_LocalTime" model="Model.DueAt" />
+                        @if (Model.IsOverdue)
+                        {
+                            <span class="badge text-bg-danger ms-2 align-middle">Overdue</span>
+                        }
+                    </dd>
+
                     @if (Model.UpdatedAt is DateTime updatedAt)
                     {
-                        <div>
-                            <dt>Last updated</dt>
-                            <dd><partial name="_LocalTime" model="updatedAt" /></dd>
-                        </div>
+                        <dt>Last updated</dt>
+                        <dd><partial name="_LocalTime" model="updatedAt" /></dd>
                     }
+
                     @if (Model.ResolvedAt is DateTime resolvedAt)
                     {
-                        <div>
-                            <dt>Resolved</dt>
-                            <dd><partial name="_LocalTime" model="resolvedAt" /></dd>
-                        </div>
+                        <dt>Resolved</dt>
+                        <dd><partial name="_LocalTime" model="resolvedAt" /></dd>
                     }
                 </dl>
-                </details>
-            </section>
-        </aside>
+            </div>
+        </div>
     </div>
+</div>
 </div>
 
 @section Scripts {

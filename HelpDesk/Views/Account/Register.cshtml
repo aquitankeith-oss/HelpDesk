@@ -1,65 +1,71 @@
-@model RegisterViewModel
+﻿@model RegisterViewModel
 
 @{
     ViewData["Title"] = "Create account";
     Layout = "_AuthLayout";
 }
 
-<section class="auth-form-panel" aria-labelledby="auth-heading">
-    <header class="auth-form-heading">
-        <span class="auth-eyebrow">GET STARTED</span>
-        <h1 id="auth-heading">Create your account</h1>
-        <p>Set up your employee account to get connected with IT support.</p>
-    </header>
-    <form asp-action="Register" method="post" data-loading>
-        <div asp-validation-summary="ModelOnly" class="text-danger auth-validation"></div>
-    
-        <div class="auth-field">
-            <label asp-for="FullName" class="form-label"></label>
-            <input asp-for="FullName" class="form-control" autocomplete="name" placeholder="Enter your full name" />
-            <span asp-validation-for="FullName" class="text-danger"></span>
-        </div>
-    
-        <div class="auth-field">
-            <label asp-for="Email" class="form-label"></label>
-            <input asp-for="Email" class="form-control" autocomplete="username" placeholder="you@example.com" />
-            <span asp-validation-for="Email" class="text-danger"></span>
-        </div>
-    
-        <div class="auth-field">
-            <label asp-for="DepartmentId" class="form-label"></label>
-            <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select">
-                <option value="0">Select your department</option>
-            </select>
-            <span asp-validation-for="DepartmentId" class="text-danger"></span>
-        </div>
-    
-        <div class="auth-field">
-            <label asp-for="Password" class="form-label"></label>
-            <div class="input-group">
-                <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Enter your password" />
-                <button type="button" class="btn btn-outline-secondary"
-                        data-toggle-password="#Password" aria-label="Show password">Show</button>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 text-center mb-4">Create your employee account</h1>
+
+                <form asp-action="Register" method="post" data-loading>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="username" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DepartmentId" class="form-label"></label>
+                        <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select">
+                            <option value="0">Select your department</option>
+                        </select>
+                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                            <button type="button" class="btn btn-outline-secondary"
+                                    data-toggle-password="#Password" aria-label="Show password">Show</button>
+                        </div>
+                        <div class="form-text">At least 8 characters, with upper and lower case letters, a number, and a symbol.</div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                            <button type="button" class="btn btn-outline-secondary"
+                                    data-toggle-password="#ConfirmPassword" data-toggle-label="password confirmation"
+                                    aria-label="Show password confirmation">Show</button>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100" data-loading-text="Creating account...">Create account</button>
+                </form>
+
+                <p class="text-center mt-3 mb-0">
+                    Already registered? <a asp-action="Login">Log in</a>
+                </p>
             </div>
-            <div class="form-text">At least 8 characters, with upper and lower case letters, a number, and a symbol.</div>
-            <span asp-validation-for="Password" class="text-danger"></span>
         </div>
-    
-        <div class="auth-field">
-            <label asp-for="ConfirmPassword" class="form-label"></label>
-            <div class="input-group">
-                <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Re-enter your password" />
-                <button type="button" class="btn btn-outline-secondary"
-                        data-toggle-password="#ConfirmPassword" data-toggle-label="password confirmation"
-                        aria-label="Show password confirmation">Show</button>
-            </div>
-            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-        </div>
-    
-        <button type="submit" class="btn btn-primary w-100 auth-submit" data-loading-text="Creating account...">Create account</button>
-    </form>
-    <p class="auth-switch">Already have an account? <a asp-action="Login">Log in <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
-</section>
+    </div>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

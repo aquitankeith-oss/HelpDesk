@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
@@ -85,7 +85,7 @@ public class TicketService : ITicketService
                 PriorityName = t.Priority.Name,
                 PriorityLevel = t.Priority.Level,
                 StatusId = t.StatusId,
-                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                StatusName = t.Status.Name,
                 TechnicianName = t.Assignments
                     .Where(a => a.UnassignedAt == null)
                     .Select(a => a.Technician.User.FullName)
@@ -114,7 +114,7 @@ public class TicketService : ITicketService
                 PriorityLevel = t.Priority.Level,
                 t.Priority.ResolutionTargetHours,
                 t.StatusId,
-                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                StatusName = t.Status.Name,
                 t.CreatedAt,
                 t.UpdatedAt,
                 t.ResolvedAt,
@@ -137,14 +137,12 @@ public class TicketService : ITicketService
             .OrderBy(u => u.CreatedAt).ThenBy(u => u.UpdateId)
             .Select(u => new TimelineItemViewModel
             {
-                UpdateId = u.UpdateId,
-                NewStatusId = u.NewStatusId,
                 UpdateType = u.UpdateType,
                 AuthorName = u.Author.FullName,
                 IsFromRequester = u.AuthorId == userId,
                 Message = u.Message,
-                OldStatus = u.OldStatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : u.OldStatus != null ? u.OldStatus.Name : null,
-                NewStatus = u.NewStatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : u.NewStatus != null ? u.NewStatus.Name : null,
+                OldStatus = u.OldStatus != null ? u.OldStatus.Name : null,
+                NewStatus = u.NewStatus != null ? u.NewStatus.Name : null,
                 CreatedAt = u.CreatedAt,
                 RootCause = u.UpdateType == TicketUpdateType.Resolution && u.ResolutionDetail != null
                     ? u.ResolutionDetail.RootCause
@@ -181,9 +179,6 @@ public class TicketService : ITicketService
             CanComment = TicketRules.IsOpenForWork(ticket.StatusId),
             CanRespondToResolution = ticket.StatusId == TicketStatusIds.Resolved,
             Resolution = resolution,
-            InformationRequest = ticket.StatusId == TicketStatusIds.WaitingForUser
-                ? timeline.LastOrDefault(t => t.UpdateType == TicketUpdateType.StatusChange && t.NewStatusId == TicketStatusIds.WaitingForUser && !t.IsFromRequester)
-                : null,
             Timeline = timeline
         };
     }
@@ -192,15 +187,6 @@ public class TicketService : ITicketService
 
     public async Task<ServiceResult> CreateTicketAsync(int userId, CreateTicketViewModel model)
     {
-        if (!await (from userRole in _db.UserRoles
-                    join role in _db.Roles on userRole.RoleId equals role.Id
-                    join user in _db.Users on userRole.UserId equals user.Id
-                    where user.Id == userId && user.IsActive && (role.Name == RoleNames.Employee || role.Name == RoleNames.Technician)
-                    select userRole).AnyAsync())
-        {
-            return ServiceResult.Fail("Only employees and technicians may submit tickets.");
-        }
-
         if (!await _db.TicketCategories.AnyAsync(c => c.CategoryId == model.CategoryId && c.IsActive))
         {
             return ServiceResult.Fail("Please select a valid category.");
@@ -334,9 +320,9 @@ public class TicketService : ITicketService
         return ServiceResult.Ok(ticket.TicketId);
     }
 
-    public async Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message, int? informationRequestId = null)
+    public async Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message)
     {
-        if (string.IsNullOrWhiteSpace(message) || message.Trim().Length < 2 || message.Length > 2000)
+        if (string.IsNullOrWhiteSpace(message))
         {
             return ServiceResult.Fail("Please enter a comment.");
         }
@@ -352,24 +338,13 @@ public class TicketService : ITicketService
             return ServiceResult.Fail("Comments are closed on this ticket.");
         }
 
-        if (informationRequestId.HasValue)
-        {
-            var latestRequestId = await _db.TicketUpdates.AsNoTracking()
-                .Where(u => u.TicketId == ticketId && u.UpdateType == TicketUpdateType.StatusChange
-                    && u.NewStatusId == TicketStatusIds.WaitingForUser && u.AuthorId != userId)
-                .OrderByDescending(u => u.CreatedAt).ThenByDescending(u => u.UpdateId)
-                .Select(u => (int?)u.UpdateId).FirstOrDefaultAsync();
-            if (ticket.StatusId != TicketStatusIds.WaitingForUser || latestRequestId != informationRequestId)
-                return ServiceResult.Fail("This information request is no longer pending. Please review the latest updates.");
-        }
-
         var now = DateTime.UtcNow;
         var update = new TicketUpdate
         {
             TicketId = ticket.TicketId,
             AuthorId = userId,
             UpdateType = TicketUpdateType.Comment,
-            Message = informationRequestId.HasValue ? "Response to information request: " + message.Trim() : message.Trim(),
+            Message = message.Trim(),
             CreatedAt = now
         };
 
@@ -475,7 +450,7 @@ public class TicketService : ITicketService
                 TicketId = t.TicketId,
                 Title = t.Title,
                 StatusId = t.StatusId,
-                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                StatusName = t.Status.Name,
                 TechnicianName = t.Assignments
                     .Where(a => a.UnassignedAt == null)
                     .Select(a => a.Technician.User.FullName)
@@ -494,7 +469,7 @@ public class TicketService : ITicketService
                 TicketId = t.TicketId,
                 Title = t.Title,
                 StatusId = t.StatusId,
-                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                StatusName = t.Status.Name,
                 LastActivityAt = t.UpdatedAt ?? t.CreatedAt
             })
             .ToListAsync();
@@ -548,7 +523,7 @@ public class TicketService : ITicketService
             .Select(s => new { s.StatusId, s.Name })
             .ToListAsync();
 
-        return rows.Select(r => new SelectListItem(r.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : r.Name, r.StatusId.ToString())).ToList();
+        return rows.Select(r => new SelectListItem(r.Name, r.StatusId.ToString())).ToList();
     }
 
     // ---------- Helpers ----------

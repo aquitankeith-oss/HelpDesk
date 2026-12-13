@@ -1,4 +1,4 @@
-using HelpDesk.Data;
+﻿using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -69,7 +69,7 @@ public class AdminDashboardService : IAdminDashboardService
         model.ByStatus = statuses
             .Select(s => new BarRowViewModel
             {
-                Label = s.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : s.Name,
+                Label = s.Name,
                 Value = s.Count,
                 CssClass = Bar(BadgeStyles.Status(s.StatusId))
             })

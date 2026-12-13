@@ -10,7 +10,7 @@
             <div class="card-body p-4">
                 <h1 class="h3 mb-4">Edit priority</h1>
 
-                <form asp-action="Edit" asp-route-id="@Model.PriorityId" method="post" data-confirm="Save the changes to this ticket priority?" data-confirm-title="Save priority changes?" data-confirm-button="Save changes" data-confirm-style="primary">
+                <form asp-action="Edit" asp-route-id="@Model.PriorityId" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                     <div class="mb-3">
