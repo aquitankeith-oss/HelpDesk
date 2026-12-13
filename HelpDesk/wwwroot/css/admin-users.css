@@ -442,12 +442,10 @@
 }
 .admin-reset-password-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(250px, .85fr);
+    grid-template-columns: minmax(0, 760px);
     align-items: start;
-    gap: 17px;
 }
-.admin-reset-password-main,
-.admin-reset-password-guidance {
+.admin-reset-password-main {
     min-width: 0;
     border: 1px solid var(--users-border);
     border-radius: 14px;
@@ -594,84 +592,6 @@
     background: #effaf4;
     border-color: #d9f0e3;
     color: #21845a;
-}
-.admin-reset-password-guidance h2 {
-    margin: 0 0 7px;
-    color: #293950;
-    font-size: 14px;
-    font-weight: 700;
-}
-.admin-reset-password-guidance > p {
-    margin: 0;
-    color: #7d899b;
-    font-size: 11px;
-    line-height: 1.65;
-}
-.admin-reset-password-guidance ul {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    margin: 17px 0;
-    padding: 15px 0;
-    border-top: 1px solid #edf1f5;
-    border-bottom: 1px solid #edf1f5;
-    list-style: none;
-}
-.admin-reset-password-guidance li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    color: #526278;
-    font-size: 10px;
-    line-height: 1.5;
-}
-.admin-reset-password-guidance li i {
-    margin-top: 1px;
-    color: #21845a;
-    font-size: 13px;
-}
-.admin-reset-guidance-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 10px;
-    border: 1px solid #dce7ff;
-    border-radius: 9px;
-    background: #f5f8ff;
-    color: #526b9d;
-    font-size: 10px;
-    line-height: 1.55;
-}
-.admin-reset-guidance-note i {
-    flex: 0 0 auto;
-    margin-top: 1px;
-    color: #315eea;
-    font-size: 13px;
-}
-@media (max-width: 800px) {
-    .admin-reset-password-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .admin-reset-password-guidance {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 12px;
-        align-items: start;
-    }
-    .admin-reset-guidance-icon {
-        grid-row: 1 / span 2;
-        margin: 0;
-    }
-    .admin-reset-password-guidance h2 {
-        align-self: end;
-    }
-    .admin-reset-password-guidance > p {
-        grid-column: 2;
-    }
-    .admin-reset-password-guidance ul,
-    .admin-reset-guidance-note {
-        grid-column: 1 / -1;
-    }
 }
 @media (max-width: 600px) {
     .admin-reset-password-card {
