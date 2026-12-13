@@ -10,7 +10,7 @@
         <div>
             <span class="admin-users-eyebrow"><i class="bi bi-person-vcard" aria-hidden="true"></i> USER MANAGEMENT</span>
             <h1>User details</h1>
-            <p>Review account information and submitted requests, with workload details for technicians.</p>
+            <p>@(Model.Roles.Contains(RoleNames.Administrator) ? "Review administrator account information and access details." : "Review account information and submitted requests, with workload details for technicians.")</p>
         </div>
         <div class="admin-user-details-actions">
             <a asp-action="Index" class="btn admin-users-clear"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to users</a>
@@ -254,7 +254,7 @@
             </div>
         </section>
     }
-    else
+    else if (!Model.Roles.Contains(RoleNames.Administrator))
     {
         <section class="admin-user-activity-section" aria-label="User activity">
             <div class="admin-user-activity-heading">
@@ -346,6 +346,33 @@
                         </div>
                     </section>
                 </div>
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="card admin-user-detail-card admin-user-admin-account-card">
+            <div class="card-header">
+                <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+                <div><h2>Account information</h2><p>Administrator account and contact details</p></div>
+            </div>
+            <div class="card-body">
+                <dl class="admin-user-detail-list">
+                    <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
+                    <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
+                    <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
+                    <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
+                    <div><dt>Last login</dt><dd>
+                        @if (Model.LastLoginAt is DateTime last)
+                        {
+                            <partial name="_LocalTime" model="last" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">Never</span>
+                        }
+                    </dd></div>
+                </dl>
             </div>
         </section>
     }
