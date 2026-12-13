@@ -731,3 +731,17 @@
         left: 0;
     }
 }
+
+.admin-categories-results-heading {
+    display: flex;
+    justify-content: flex-end;
+    padding: 9px 17px;
+    border-bottom: 1px solid #edf0f5;
+    color: #8995a6;
+    font-size: 10px;
+    font-weight: 650;
+}
+#category-results[aria-busy="true"] {
+    cursor: progress;
+    pointer-events: none;
+}
