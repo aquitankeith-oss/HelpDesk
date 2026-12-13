@@ -21,7 +21,14 @@
 .admin-users-filter-card, .admin-users-results, .admin-user-form-page .card, .admin-user-details-page .card {
     overflow:hidden; border:1px solid var(--users-border); border-radius:13px; background:#fff; box-shadow:0 3px 12px rgba(20,35,65,.035);
 }
-.admin-users-filter-card { margin-bottom:16px; padding:17px; }
+.admin-users-filter-card { margin-bottom:16px; padding:0; }
+.admin-users-filter-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 19px; border-bottom:1px solid #edf0f5; background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%); }
+.admin-users-filter-title { display:flex; min-width:0; align-items:center; gap:11px; }
+.admin-users-filter-icon { display:grid; width:36px; height:36px; flex:0 0 36px; place-items:center; border:1px solid #e4eaff; border-radius:10px; background:#f1f5ff; color:#315eea; font-size:15px; }
+.admin-users-filter-title h2 { margin:0 0 3px; color:#293950; font-size:14px; font-weight:700; }
+.admin-users-filter-title p { margin:0; color:#8995a6; font-size:11px; line-height:1.45; }
+.admin-users-filter-active { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid #dce7ff; border-radius:20px; background:#f3f7ff; color:#315eea; font-size:10px; font-weight:700; white-space:nowrap; }
+.admin-users-filter-card form { padding:16px 19px 18px; }
 .admin-users-filter-grid { display:grid; grid-template-columns:minmax(220px,1.6fr) minmax(140px,.8fr) minmax(140px,.8fr) auto; align-items:end; gap:13px; }
 .admin-users-filter-grid label, .admin-user-form-page .form-label { display:block; margin-bottom:6px; color:#526278; font-size:12px; font-weight:650; }
 .admin-users-filter-grid .form-control, .admin-users-filter-grid .form-select, .admin-user-form-page .form-control, .admin-user-form-page .form-select {
