@@ -252,8 +252,24 @@
                     </a>
                 }
 
-                <!-- MY TICKETS -->
-                <!-- NOT AVAILABLE TO ADMINISTRATORS -->
+                @if (isAdmin)
+                {
+                    <a asp-controller="Tickets"
+                       asp-action="Index"
+                       class="sidebar-link @ticketsActive"
+                       title="Tickets"
+                       aria-label="Tickets">
+
+                        <i class="bi bi-ticket-perforated"></i>
+
+                        <span class="sidebar-label">
+                            Tickets
+                        </span>
+
+                    </a>
+                }
+
+                <!-- EMPLOYEE AND TECHNICIAN MY TICKETS -->
 
                 @if (!isAdmin && (User.IsInRole(RoleNames.Employee) || isTechnician))
                 {
