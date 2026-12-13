@@ -886,3 +886,17 @@
         width: 100%;
     }
 }
+
+
+/* AdminUsers/Edit — keep every section and field in one vertical flow */
+.admin-user-edit-page .admin-user-edit-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.admin-user-edit-page .admin-user-edit-fields {
+    grid-template-columns: 1fr;
+}
+.admin-user-edit-page .admin-user-edit-technician[hidden] {
+    display: none !important;
+}
