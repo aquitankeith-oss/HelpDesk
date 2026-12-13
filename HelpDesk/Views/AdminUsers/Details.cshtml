@@ -1,67 +1,89 @@
-﻿@model UserDetailsViewModel
+@model UserDetailsViewModel
 
 @{
     ViewData["Title"] = "User details";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-9">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-            <div>
-                <h1 class="h3 mb-0" id="user-name">@Model.FullName</h1>
-                <div class="text-muted" id="user-email">@Model.Email</div>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a asp-action="Index" class="btn btn-outline-secondary">Back to users</a>
+<section class="admin-users-page admin-user-details-page">
+    <header class="admin-user-details-heading">
+        <div>
+            <span class="admin-users-eyebrow"><i class="bi bi-person-vcard" aria-hidden="true"></i> USER MANAGEMENT</span>
+            <h1>User details</h1>
+            <p>Review account access, profile information, and activity.</p>
+        </div>
+        <div class="admin-user-details-actions">
+            <a asp-action="Index" class="btn admin-users-clear"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to users</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn admin-users-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit user</a>
+        </div>
+    </header>
+
+    @if (Model.IsSelf)
+    {
+        <div class="alert alert-info admin-user-self-alert"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>This is your own account.</div>
+    }
+
+    <section class="admin-user-profile-card" aria-label="User profile summary">
+        <div class="admin-user-profile-main">
+            <span class="admin-user-profile-avatar" aria-hidden="true">@Model.FullName.Substring(0, 1).ToUpperInvariant()</span>
+            <div class="admin-user-profile-copy">
+                <h2 id="user-name">@Model.FullName</h2>
+                <p id="user-email"><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
+                <div class="admin-user-profile-badges" id="user-roles">
+                    @foreach (var role in Model.Roles)
+                    {
+                        var css = role == RoleNames.Administrator ? "text-bg-danger"
+                                : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
+                        <span class="badge @css">@role</span>
+                    }
+                    @if (Model.IsActive)
+                    {
+                        <span class="admin-user-status-pill is-active"><span></span> Active</span>
+                    }
+                    else
+                    {
+                        <span class="admin-user-status-pill is-inactive"><span></span> Inactive</span>
+                    }
+                    @if (Model.IsLockedOut)
+                    {
+                        <span class="badge text-bg-warning">Locked out</span>
+                    }
+                </div>
             </div>
         </div>
+        <div class="admin-user-profile-meta">
+            <div>
+                <span class="admin-user-meta-label">Department</span>
+                <strong>@Model.DepartmentName</strong>
+            </div>
+            <div>
+                <span class="admin-user-meta-label">Last login</span>
+                <strong>
+                    @if (Model.LastLoginAt is DateTime lastLogin)
+                    {
+                        <partial name="_LocalTime" model="lastLogin" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Never</span>
+                    }
+                </strong>
+            </div>
+        </div>
+    </section>
 
-        @if (Model.IsSelf)
-        {
-            <div class="alert alert-info">This is your own account.</div>
-        }
-
-        <div class="card shadow-sm mb-3">
-            <div class="card-header">Account</div>
+    <div class="admin-user-details-grid">
+        <section class="card admin-user-detail-card">
+            <div class="card-header">
+                <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+                <div><h2>Account information</h2><p>Personal and account details</p></div>
+            </div>
             <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Status</dt>
-                    <dd class="col-sm-8" id="user-status">
-                        @if (Model.IsActive)
-                        {
-                            <span class="badge text-bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge text-bg-dark">Inactive</span>
-                        }
-                        @if (Model.IsLockedOut)
-                        {
-                            <span class="badge text-bg-warning">Locked out after failed logins</span>
-                        }
-                    </dd>
-
-                    <dt class="col-sm-4">Roles</dt>
-                    <dd class="col-sm-8" id="user-roles">
-                        @foreach (var role in Model.Roles)
-                        {
-                            var css = role == RoleNames.Administrator ? "text-bg-danger"
-                                    : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
-                            <span class="badge @css">@role</span>
-                        }
-                    </dd>
-
-                    <dt class="col-sm-4">Department</dt>
-                    <dd class="col-sm-8">@Model.DepartmentName</dd>
-
-                    <dt class="col-sm-4">Phone</dt>
-                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd>
-
-                    <dt class="col-sm-4">Created</dt>
-                    <dd class="col-sm-8"><partial name="_LocalTime" model="Model.CreatedAt" /></dd>
-
-                    <dt class="col-sm-4">Last login</dt>
-                    <dd class="col-sm-8">
+                <dl class="admin-user-detail-list">
+                    <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
+                    <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
+                    <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
+                    <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
+                    <div><dt>Last login</dt><dd>
                         @if (Model.LastLoginAt is DateTime last)
                         {
                             <partial name="_LocalTime" model="last" />
@@ -70,52 +92,64 @@
                         {
                             <span class="text-muted">Never</span>
                         }
-                    </dd>
+                    </dd></div>
                 </dl>
             </div>
-        </div>
+        </section>
 
         @if (Model.IsTechnician)
         {
-            <div class="card shadow-sm mb-3" id="technician-section">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <span>Technician profile</span>
-                    <a asp-controller="AdminTechnicians" asp-action="Details" asp-route-id="@Model.Id" class="small">Open workload</a>
+            <section class="card admin-user-detail-card" id="technician-section">
+                <div class="card-header">
+                    <span class="admin-user-section-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
+                    <div><h2>Technician profile</h2><p>Availability and assigned workload</p></div>
+                    <a asp-controller="AdminTechnicians" asp-action="Details" asp-route-id="@Model.Id" class="admin-user-section-link">Open workload <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="card-body">
-                    <dl class="row mb-0">
-                        <dt class="col-sm-4">Specialization</dt>
-                        <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Specialization) ? "Not set" : Model.Specialization)</dd>
-                        <dt class="col-sm-4">Accepting tickets</dt>
-                        <dd class="col-sm-8">@(Model.IsAvailable ? "Yes" : "No")</dd>
-                        <dt class="col-sm-4">Open tickets assigned</dt>
-                        <dd class="col-sm-8">@Model.OpenAssignedTickets</dd>
+                    <dl class="admin-user-detail-list">
+                        <div><dt>Specialization</dt><dd>@(string.IsNullOrWhiteSpace(Model.Specialization) ? "Not set" : Model.Specialization)</dd></div>
+                        <div><dt>Accepting tickets</dt><dd>@(Model.IsAvailable ? "Yes" : "No")</dd></div>
+                        <div><dt>Open tickets assigned</dt><dd>@Model.OpenAssignedTickets</dd></div>
                     </dl>
                 </div>
-            </div>
+            </section>
         }
 
-        <div class="card shadow-sm">
-            <div class="card-header">Tickets submitted (@Model.TicketsRequested total, @Model.OpenTicketsRequested open)</div>
+        <section class="card admin-user-detail-card admin-user-tickets-card">
+            <div class="card-header">
+                <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                <div>
+                    <h2>Submitted tickets</h2>
+                    <p>Recent requests submitted by this user</p>
+                </div>
+                <div class="admin-user-ticket-counts">
+                    <span><strong>@Model.TicketsRequested</strong> total</span>
+                    <span><strong>@Model.OpenTicketsRequested</strong> open</span>
+                </div>
+            </div>
             @if (!Model.RecentTickets.Any())
             {
-                <div class="card-body text-muted">This user has not submitted any tickets.</div>
+                <div class="admin-user-no-tickets">
+                    <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
+                    <strong>No submitted tickets</strong>
+                    <p>This user has not submitted any tickets yet.</p>
+                </div>
             }
             else
             {
-                <ul class="list-group list-group-flush">
+                <ul class="list-group list-group-flush admin-user-ticket-list">
                     @foreach (var t in Model.RecentTickets)
                     {
-                        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <span>
+                        <li class="list-group-item">
+                            <div class="admin-user-ticket-info">
                                 <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                                @t.Title
-                            </span>
+                                <span>@t.Title</span>
+                            </div>
                             <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
                         </li>
                     }
                 </ul>
             }
-        </div>
+        </section>
     </div>
-</div>
+</section>

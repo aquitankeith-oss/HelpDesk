@@ -1,175 +1,213 @@
-﻿@model UserListViewModel
+@model UserListViewModel
 
 @{
     ViewData["Title"] = "Users";
+    var hasFilters = !string.IsNullOrWhiteSpace(Model.Filter.Search) || !string.IsNullOrWhiteSpace(Model.Filter.Role) || !string.IsNullOrWhiteSpace(Model.Filter.Status);
+    var firstItem = Model.TotalCount == 0 ? 0 : ((Model.Filter.Page - 1) * UserListFilter.PageSize) + 1;
+    var lastItem = Math.Min(Model.Filter.Page * UserListFilter.PageSize, Model.TotalCount);
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Users</h1>
-    <a asp-action="Create" class="btn btn-primary">New user</a>
-</div>
-
-<form asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
-    <div class="row g-2 align-items-end">
-        <div class="col-12 col-lg-5">
-            <label for="Search" class="form-label">Search</label>
-            <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
-                   class="form-control" placeholder="Name or email" />
+<section class="admin-users-page">
+    <header class="admin-users-heading">
+        <div>
+            <span class="admin-users-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> ADMINISTRATION</span>
+            <h1>User management</h1>
+            <p>Manage accounts, roles, departments, and access to HelpDesk.</p>
         </div>
-        <div class="col-6 col-lg-3">
-            <label for="Role" class="form-label">Role</label>
-            <select id="Role" name="Role" class="form-select">
-                <option value="">All</option>
-                @foreach (var role in RoleNames.All)
+        <a asp-action="Create" class="btn admin-users-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add user</a>
+    </header>
+
+    <section class="admin-users-filter-card" aria-label="Search and filter users">
+        <div class="admin-users-filter-heading">
+            <div class="admin-users-filter-title">
+                <span class="admin-users-filter-icon" aria-hidden="true"><i class="bi bi-sliders"></i></span>
+                <div>
+                    <h2>Find users</h2>
+                    <p>Search accounts or narrow the list by role and status.</p>
+                </div>
+            </div>
+            @if (hasFilters)
+            {
+                <span class="admin-users-filter-active"><i class="bi bi-funnel-fill" aria-hidden="true"></i> Filters applied</span>
+            }
+        </div>
+        <form asp-action="Index" method="get">
+            <div class="admin-users-filter-grid">
+                <div class="admin-users-search-field">
+                    <label for="Search">Search users</label>
+                    <div class="admin-users-input-icon">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
+                               class="form-control" placeholder="Search by name or email" />
+                    </div>
+                </div>
+                <div>
+                    <label for="Role">Role</label>
+                    <select id="Role" name="Role" class="form-select">
+                        <option value="">All roles</option>
+                        @foreach (var role in RoleNames.All)
+                        {
+                            <option value="@role" selected="@(role == Model.Filter.Role)">@role</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label for="Status">Account status</label>
+                    <select id="Status" name="Status" class="form-select">
+                        <option value="">All statuses</option>
+                        <option value="active" selected="@(Model.Filter.Status == "active")">Active</option>
+                        <option value="inactive" selected="@(Model.Filter.Status == "inactive")">Inactive</option>
+                    </select>
+                </div>
+                <div class="admin-users-filter-actions">
+                    <button type="submit" class="btn admin-users-primary">Apply filters</button>
+                    @if (hasFilters)
+                    {
+                        <a asp-action="Index" class="btn admin-users-clear">Clear</a>
+                    }
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="admin-users-results">
+        <div class="admin-users-results-heading">
+            <div>
+                <h2>All users</h2>
+                <p>@Model.TotalCount user@(Model.TotalCount == 1 ? "" : "s") found</p>
+            </div>
+            @if (Model.TotalCount > 0)
+            {
+                <span class="admin-users-range">Showing @firstItem–@lastItem of @Model.TotalCount</span>
+            }
+        </div>
+
+        @if (!Model.Users.Any())
+        {
+            <div class="admin-users-empty">
+                <span class="admin-users-empty-icon"><i class="bi @(hasFilters ? "bi-search" : "bi-people")" aria-hidden="true"></i></span>
+                <h3>@(hasFilters ? "No matching users" : "No users yet")</h3>
+                <p>@(hasFilters ? "Try adjusting your search or filters." : "Create a user account to get started.")</p>
+                @if (hasFilters)
                 {
-                    <option value="@role" selected="@(role == Model.Filter.Role)">@role</option>
+                    <a asp-action="Index" class="btn admin-users-clear">Clear filters</a>
                 }
-            </select>
-        </div>
-        <div class="col-6 col-lg-2">
-            <label for="Status" class="form-label">Status</label>
-            <select id="Status" name="Status" class="form-select">
-                <option value="">All</option>
-                <option value="active" selected="@(Model.Filter.Status == "active")">Active</option>
-                <option value="inactive" selected="@(Model.Filter.Status == "inactive")">Inactive</option>
-            </select>
-        </div>
-        <div class="col-12 col-lg-2 d-flex gap-2">
-            <button type="submit" class="btn btn-primary flex-grow-1">Search</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
-        </div>
-    </div>
-</form>
-
-@if (!Model.Users.Any())
-{
-    <div class="alert alert-info">No users match your search.</div>
-}
-else
-{
-    <p class="text-muted small">@Model.TotalCount user@(Model.TotalCount == 1 ? "" : "s") found</p>
-
-    <div class="table-responsive">
-        <table class="table table-hover align-middle bg-white shadow-sm" id="user-table">
-            <thead class="table-light">
-                <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Department</th>
-                    <th scope="col">Roles</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Last login</th>
-                    <th scope="col"><span class="visually-hidden">Actions</span></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var u in Model.Users)
+                else
                 {
-                    <tr>
-                        <td>@u.FullName<div class="small text-muted">@u.Email</div></td>
-                        <td>@u.DepartmentName</td>
-                        <td>
-                            @foreach (var role in u.Roles)
-                            {
-                                var css = role == RoleNames.Administrator ? "text-bg-danger"
+                    <a asp-action="Create" class="btn admin-users-primary">Add user</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="admin-users-table-wrap" tabindex="0" role="region" aria-label="User accounts">
+                <table class="admin-users-table" id="user-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">User</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Last login</th>
+                            <th scope="col"><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var u in Model.Users)
+                    {
+                        <tr>
+                            <td>
+                                <div class="admin-user-identity">
+                                    <span class="admin-user-avatar" aria-hidden="true">@u.FullName.Substring(0, 1).ToUpperInvariant()</span>
+                                    <span class="admin-user-copy">
+                                        <a asp-action="Details" asp-route-id="@u.Id" class="admin-user-name">@u.FullName</a>
+                                        <span class="admin-user-email">@u.Email</span>
+                                    </span>
+                                </div>
+                            </td>
+                            <td>@u.DepartmentName</td>
+                            <td>
+                                <div class="admin-user-roles">
+                                @foreach (var role in u.Roles)
+                                {
+                                    var css = role == RoleNames.Administrator ? "text-bg-danger"
                                         : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
-                                <span class="badge @css">@role</span>
-                            }
-                        </td>
-                        <td>
-                            @if (u.IsActive)
-                            {
-                                <span class="badge text-bg-success">Active</span>
-                            }
-                            else
-                            {
-                                <span class="badge text-bg-dark">Inactive</span>
-                            }
-                        </td>
-                        <td class="text-nowrap">
-                            @if (u.LastLoginAt is DateTime last)
-                            {
-                                <partial name="_LocalTime" model="last" />
-                            }
-                            else
-                            {
-                                <span class="text-muted">Never</span>
-                            }
-                        </td>
-                        <td class="text-nowrap text-end">
-                            <a asp-action="Details" asp-route-id="@u.Id" class="btn btn-sm btn-outline-secondary">View</a>
-                            <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                            <a asp-action="ResetPassword" asp-route-id="@u.Id" class="btn btn-sm btn-outline-secondary">Reset password</a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-
-    @if (Model.TotalPages > 1)
-    {
-        const int windowSize = 5;
-        var currentPage = Model.Filter.Page;
-        var totalPages = Model.TotalPages;
-
-        var startPage = Math.Max(1, currentPage - windowSize / 2);
-        var endPage = Math.Min(totalPages, startPage + windowSize - 1);
-        startPage = Math.Max(1, endPage - windowSize + 1);
-
-        <nav aria-label="User pages">
-            <ul class="pagination">
-                <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
-                    <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
-                       asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                       asp-route-Page="@(currentPage - 1)">Previous</a>
-                </li>
-
-                @if (startPage > 1)
-                {
-                    <li class="page-item">
-                        <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
-                           asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                           asp-route-Page="1">1</a>
-                    </li>
-                    if (startPage > 2)
-                    {
-                        <li class="page-item disabled">
-                            <span class="page-link" aria-hidden="true">&hellip;</span>
-                        </li>
+                                    <span class="badge admin-user-role @css">@role</span>
+                                }
+                                </div>
+                            </td>
+                            <td>
+                                @if (u.IsActive)
+                                {
+                                    <span class="admin-user-status is-active"><span></span> Active</span>
+                                }
+                                else
+                                {
+                                    <span class="admin-user-status is-inactive"><span></span> Inactive</span>
+                                }
+                            </td>
+                            <td class="admin-user-last-login">
+                                @if (u.LastLoginAt is DateTime last)
+                                {
+                                    <partial name="_LocalTime" model="last" />
+                                }
+                                else
+                                {
+                                    <span>Never</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="admin-user-actions">
+                                    <a asp-action="Details" asp-route-id="@u.Id" class="admin-user-action" aria-label="View @u.FullName" title="View details"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                    <a asp-action="Edit" asp-route-id="@u.Id" class="admin-user-action" aria-label="Edit @u.FullName" title="Edit user"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    <a asp-action="ResetPassword" asp-route-id="@u.Id" class="admin-user-action" aria-label="Reset password for @u.FullName" title="Reset password"><i class="bi bi-key" aria-hidden="true"></i></a>
+                                </div>
+                            </td>
+                        </tr>
                     }
-                }
+                    </tbody>
+                </table>
+            </div>
 
-                @for (var i = startPage; i <= endPage; i++)
-                {
-                    <li class="page-item @(i == currentPage ? "active" : "")">
-                        <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
-                           asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                           asp-route-Page="@i"
-                           aria-current="@(i == currentPage ? "page" : null)">@i</a>
-                    </li>
-                }
+            @if (Model.TotalPages > 1)
+            {
+                const int windowSize = 5;
+                var currentPage = Model.Filter.Page;
+                var totalPages = Model.TotalPages;
+                var startPage = Math.Max(1, currentPage - windowSize / 2);
+                var endPage = Math.Min(totalPages, startPage + windowSize - 1);
+                startPage = Math.Max(1, endPage - windowSize + 1);
 
-                @if (endPage < totalPages)
-                {
-                    if (endPage < totalPages - 1)
-                    {
-                        <li class="page-item disabled">
-                            <span class="page-link" aria-hidden="true">&hellip;</span>
-                        </li>
-                    }
-                    <li class="page-item">
-                        <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
-                           asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                           asp-route-Page="@totalPages">@totalPages</a>
-                    </li>
-                }
-
-                <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
-                    <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
-                       asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                       asp-route-Page="@(currentPage + 1)">Next</a>
-                </li>
-            </ul>
-        </nav>
-    }
-}
+                <footer class="admin-users-pagination">
+                    <span>Page <strong>@currentPage</strong> of <strong>@totalPages</strong></span>
+                    <nav aria-label="User pages">
+                        <ul class="pagination mb-0">
+                            <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@(currentPage - 1)" aria-label="Previous page">Previous</a>
+                            </li>
+                            @if (startPage > 1)
+                            {
+                                <li class="page-item"><a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="1">1</a></li>
+                                @if (startPage > 2) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+                            }
+                            @for (var i = startPage; i <= endPage; i++)
+                            {
+                                <li class="page-item @(i == currentPage ? "active" : "")">
+                                    <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@i" aria-current="@(i == currentPage ? "page" : null)">@i</a>
+                                </li>
+                            }
+                            @if (endPage < totalPages)
+                            {
+                                @if (endPage < totalPages - 1) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+                                <li class="page-item"><a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@totalPages">@totalPages</a></li>
+                            }
+                            <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@(currentPage + 1)" aria-label="Next page">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </footer>
+            }
+        }
+    </section>
+</section>
