@@ -30,7 +30,7 @@ public class AdminUsersController : Controller
             ModelState.Clear();
         }
 
-        var (items, total) = await _users.GetUsersAsync(filter);
+        var (items, total) = await _users.GetUsersAsync(filter, CurrentUserId);
         return View(new UserListViewModel { Filter = filter, Users = items, TotalCount = total });
     }
 
