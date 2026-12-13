@@ -80,7 +80,7 @@
                     </div>
                 </section>
 
-                <section class="admin-user-edit-section admin-user-edit-technician" aria-labelledby="edit-technician-heading">
+                <section id="technicianSettings" class="admin-user-edit-section admin-user-edit-technician" aria-labelledby="edit-technician-heading" hidden="@(Model.SelectedRole != RoleNames.Technician)">
                     <div class="admin-user-edit-section-heading">
                         <span class="admin-user-edit-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
                         <h3 id="edit-technician-heading">Technician settings</h3>
@@ -114,4 +114,19 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const roleSelect = document.getElementById("roleSelect");
+            const technicianSettings = document.getElementById("technicianSettings");
+
+            if (!roleSelect || !technicianSettings) return;
+
+            function toggleTechnicianSettings() {
+                technicianSettings.hidden = roleSelect.value !== "Technician";
+            }
+
+            roleSelect.addEventListener("change", toggleTechnicianSettings);
+            toggleTechnicianSettings();
+        });
+    </script>
 }
