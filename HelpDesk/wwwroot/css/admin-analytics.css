@@ -348,3 +348,229 @@
         box-shadow: 0 4px 14px rgba(22, 43, 77, .055);
     }
 }
+
+
+/* Recent tickets table: clear scanning, restrained status colors, and mobile-friendly overflow. */
+.recent-card {
+    border-radius: 13px;
+}
+
+.recent-heading {
+    padding: 19px 22px;
+}
+
+.recent-heading h3 {
+    font-size: 17px;
+}
+
+.recent-heading p {
+    margin-top: 4px;
+}
+
+.recent-table-wrap {
+    border-top: 1px solid var(--dashboard-border);
+}
+
+.dashboard-table {
+    min-width: 720px;
+    table-layout: fixed;
+}
+
+.dashboard-table thead th {
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-top: 0;
+    border-bottom: 1px solid var(--dashboard-border);
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+
+.dashboard-table thead th:nth-child(1) { width: 15%; }
+.dashboard-table thead th:nth-child(2) { width: 32%; }
+.dashboard-table thead th:nth-child(3) { width: 17%; }
+.dashboard-table thead th:nth-child(4) { width: 18%; }
+.dashboard-table thead th:nth-child(5) { width: 18%; }
+
+.dashboard-table tbody tr {
+    transition: background-color .14s ease;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.dashboard-table tbody td {
+    padding: 15px 18px;
+    border-color: #edf1f5;
+    color: #526278;
+    font-size: 12px;
+}
+
+.recent-ticket-id {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border: 1px solid #e1eaf5;
+    border-radius: 6px;
+    background: #f3f7fc;
+    color: #285b91;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.recent-ticket-subject {
+    display: block;
+    overflow: hidden;
+    color: #24364b;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-ticket-category {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #64748b;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.recent-status {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.status-new {
+    background: #edf4ff;
+    color: #285f9d;
+}
+
+.status-progress {
+    background: #e9f6f8;
+    color: #217484;
+}
+
+.status-waiting {
+    background: #fff5df;
+    color: #8a641d;
+}
+
+.status-resolved {
+    background: #eaf5ef;
+    color: #28734f;
+}
+
+.status-closed {
+    background: #eef1f4;
+    color: #586779;
+}
+
+.status-cancelled {
+    background: #f2eff1;
+    color: #75616b;
+}
+
+.status-default {
+    background: #f0f3f7;
+    color: #526278;
+}
+
+.recent-ticket-date {
+    color: #64748b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.recent-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 22px;
+    border-top: 1px solid var(--dashboard-border);
+    background: #fbfcfe;
+    color: #718096;
+    font-size: 11px;
+}
+
+.recent-card-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.recent-card-footer a {
+    color: #285b91;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.recent-card-footer a:hover {
+    text-decoration: underline;
+}
+
+.recent-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 30px 16px;
+    color: #718096;
+    text-align: center;
+}
+
+.recent-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 17px;
+}
+
+.recent-empty-state strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.recent-empty-state > span:last-child {
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .recent-heading {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .recent-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-table tbody tr {
+        transition: none;
+    }
+}
