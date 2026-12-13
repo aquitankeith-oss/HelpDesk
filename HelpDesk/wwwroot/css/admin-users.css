@@ -49,10 +49,19 @@
 .admin-user-name:hover { color:#315eea; text-decoration:underline; }
 .admin-user-email { overflow:hidden; color:#8995a6; font-size:11px; text-overflow:ellipsis; }
 .admin-user-roles { display:flex; flex-wrap:wrap; gap:5px; }
-.admin-user-role { display:inline-flex; align-items:center; padding:4px 8px; border-radius:6px; font-size:10px; font-weight:650; white-space:nowrap; }
-.admin-role-admin { background:#fff0f0; color:#b54747; }
-.admin-role-tech { background:#edf3ff; color:#315bb8; }
-.admin-role-employee { background:#f0f2f5; color:#586579; }
+.admin-user-role {
+    display:inline-flex;
+    min-height:23px;
+    align-items:center;
+    padding:.42em .68em;
+    border:0;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.01em;
+    line-height:1;
+    white-space:nowrap;
+}
 .admin-user-status { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:650; white-space:nowrap; }
 .admin-user-status > span { width:7px; height:7px; border-radius:50%; background:currentColor; }
 .admin-user-status.is-active { color:#21845a; }
