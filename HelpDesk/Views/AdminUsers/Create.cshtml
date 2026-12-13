@@ -49,8 +49,14 @@
                         At least 8 characters with upper and lower case letters, a number, and a symbol. The user should change it after logging in.
                     </div>
 
-                    <partial name="_RoleCheckboxes" model="Model.SelectedRoles" />
-                    <span asp-validation-for="SelectedRoles" class="text-danger d-block mb-3"></span>
+                    <label asp-for="SelectedRole" class="form-label"></label>
+                    <select asp-for="SelectedRole" class="form-select mb-1" id="roleSelect">
+                        @foreach (var role in AdminRoleOptions.All)
+                        {
+                            <option value="@role">@role</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SelectedRole" class="text-danger d-block mb-3"></span>
 
                     <div class="mb-3">
                         <label asp-for="Specialization" class="form-label"></label>

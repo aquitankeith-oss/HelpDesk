@@ -52,7 +52,7 @@ public class AdminUsersController : Controller
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        var model = new CreateUserViewModel { SelectedRoles = new List<string> { RoleNames.Employee } };
+        var model = new CreateUserViewModel { SelectedRole = RoleNames.Employee };
         model.Departments = await _users.GetDepartmentOptionsAsync();
         return View(model);
     }

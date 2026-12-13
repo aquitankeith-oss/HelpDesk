@@ -85,7 +85,7 @@ public class AdminTechniciansController : Controller
                 Password = model.Password,
                 ConfirmPassword = model.ConfirmPassword,
                 Specialization = model.Specialization,
-                SelectedRoles = new List<string> { RoleNames.Technician }
+                SelectedRole = RoleNames.Technician
             });
 
             if (result.Succeeded)
@@ -107,7 +107,7 @@ public class AdminTechniciansController : Controller
     public async Task<IActionResult> Edit(int id)
     {
         var user = await _users.GetForEditAsync(id);
-        if (user is null || !user.SelectedRoles.Contains(RoleNames.Technician))
+        if (user is null || user.SelectedRole != RoleNames.Technician)
         {
             return NotFound();
         }
@@ -134,7 +134,7 @@ public class AdminTechniciansController : Controller
         model.IsSelf = id == CurrentUserId;
 
         var user = await _users.GetForEditAsync(id);
-        if (user is null || !user.SelectedRoles.Contains(RoleNames.Technician))
+        if (user is null || user.SelectedRole != RoleNames.Technician)
         {
             return NotFound();
         }
@@ -170,7 +170,7 @@ public class AdminTechniciansController : Controller
     public async Task<IActionResult> SetActive(int id, bool isActive)
     {
         var user = await _users.GetForEditAsync(id);
-        if (user is null || !user.SelectedRoles.Contains(RoleNames.Technician))
+        if (user is null || user.SelectedRole != RoleNames.Technician)
         {
             return NotFound();
         }

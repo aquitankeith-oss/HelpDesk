@@ -158,7 +158,6 @@
             </div>
         </section>
 
-
         <section class="landing-section landing-about" id="about" aria-labelledby="about-title">
             <div class="section-heading">
                 <span class="section-kicker">GET TO KNOW THE PLATFORM</span>
@@ -216,7 +215,6 @@
         </section>
 
         <section class="landing-cta">
-
             <div>
                 <span class="section-kicker">YOUR SUPPORT STARTS HERE</span>
                 <h2>Need help with an IT issue?</h2>
@@ -240,48 +238,6 @@
     </footer>
 </div>
 
-
 @section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const nav = document.querySelector(".landing-navbar");
-            const links = [...nav.querySelectorAll(".landing-nav-link[href^='#']")];
-            const sections = links.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
-            const menu = document.getElementById("landingNavigation");
-            function activate(id) {
-                links.forEach(link => {
-                    const active = link.hash === "#" + id;
-                    link.classList.toggle("active", active);
-                    if (active) link.setAttribute("aria-current", "location");
-                    else link.removeAttribute("aria-current");
-                });
-            }
-            let queued = false;
-            function update() {
-                queued = false;
-                const line = nav.getBoundingClientRect().bottom + 24;
-                let current = sections[0];
-                for (const section of sections) {
-                    if (section.getBoundingClientRect().top <= line) current = section;
-                }
-                if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) current = sections[sections.length - 1];
-                if (current) activate(current.id);
-            }
-            function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-            links.forEach(link => link.addEventListener("click", () => {
-                activate(link.hash.slice(1));
-                if (menu.classList.contains("show") && window.bootstrap) {
-                    bootstrap.Collapse.getOrCreateInstance(menu).hide();
-                    menu.addEventListener("hidden.bs.collapse", () => {
-                        document.getElementById(link.hash.slice(1))?.scrollIntoView({block: "start"});
-                        schedule();
-                    }, {once:true});
-                }
-            }));
-            window.addEventListener("scroll", schedule, {passive:true});
-            window.addEventListener("resize", schedule);
-            window.addEventListener("hashchange", schedule);
-            schedule();
-        });
-    </script>
+    <script src="~/js/landing-page.js" asp-append-version="true"></script>
 }
