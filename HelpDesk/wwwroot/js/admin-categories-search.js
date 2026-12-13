@@ -64,7 +64,7 @@
         }
     }
 
-    const search = form.querySelector('[name="search"]');
+    const search = form.querySelector('[name="Search"]');
     search?.addEventListener('input', () => {
         cancel();
         if (feedback) feedback.textContent = 'Searching…';
@@ -78,7 +78,7 @@
     });
 
     document.getElementById('clear-category-filters')?.addEventListener('click', () => {
-        const searchInput = form.querySelector('[name="search"]');
+        const searchInput = form.querySelector('[name="Search"]');
         if (searchInput) searchInput.value = '';
         form.querySelectorAll('select').forEach(select => { select.selectedIndex = 0; });
         load(urlFor());
