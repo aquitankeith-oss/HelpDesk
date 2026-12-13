@@ -400,3 +400,37 @@
         gap:3px;
     }
 }
+
+
+/* Current administrator identity in the user directory */
+.admin-user-name-line {
+    display:flex;
+    min-width:0;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:7px;
+}
+.admin-user-self-label {
+    display:inline-flex;
+    flex:0 0 auto;
+    align-items:center;
+    gap:4px;
+    padding:4px 7px;
+    border:1px solid #dce7ff;
+    border-radius:6px;
+    background:#f1f5ff;
+    color:#315eea;
+    font-size:9px;
+    font-weight:750;
+    line-height:1.2;
+    white-space:nowrap;
+}
+.admin-users-table tbody tr.admin-user-self-row {
+    background:#f6f8ff;
+}
+.admin-users-table tbody tr.admin-user-self-row:hover {
+    background:#eff3ff;
+}
+.admin-users-table tbody tr.admin-user-self-row td:first-child {
+    box-shadow:inset 3px 0 0 #5275ed;
+}
