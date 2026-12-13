@@ -17,7 +17,41 @@ public class AdminCategoriesController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index() => View(await _categories.GetAllAsync());
+    public async Task<IActionResult> Index(string? search, string? status, string? ticketActivity)
+    {
+        var categories = await _categories.GetAllAsync();
+
+        var filtered = categories.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            filtered = filtered.Where(category =>
+                category.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                (category.Description?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false));
+        }
+
+        if (string.Equals(status, "active", StringComparison.OrdinalIgnoreCase))
+            filtered = filtered.Where(category => category.IsActive);
+        else if (string.Equals(status, "inactive", StringComparison.OrdinalIgnoreCase))
+            filtered = filtered.Where(category => !category.IsActive);
+
+        if (string.Equals(ticketActivity, "with", StringComparison.OrdinalIgnoreCase))
+            filtered = filtered.Where(category => category.TicketCount > 0);
+        else if (string.Equals(ticketActivity, "without", StringComparison.OrdinalIgnoreCase))
+            filtered = filtered.Where(category => category.TicketCount == 0);
+
+        var results = filtered.ToList();
+
+        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+        {
+            Response.Headers["X-Category-Fragment"] = "1";
+            Response.Headers["Cache-Control"] = "no-store";
+            return PartialView("_CategoryResults", results);
+        }
+
+        return View(categories);
+    }
 
     [HttpGet]
     public IActionResult Create() => View(new CategoryFormViewModel());
