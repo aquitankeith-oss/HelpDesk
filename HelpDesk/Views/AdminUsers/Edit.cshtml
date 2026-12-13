@@ -4,12 +4,12 @@
     ViewData["Title"] = "Edit user";
 }
 
-<div class="row justify-content-center">
+<section class="admin-users-page admin-user-form-page">\n<div class="admin-user-form-heading"><span class="admin-users-eyebrow"><i class="bi bi-person-gear" aria-hidden="true"></i> USER MANAGEMENT</span><h1>Edit user</h1><p>Update account information, department, and access settings.</p></div>\n<div class="row justify-content-center">
     <div class="col-lg-7">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h1 class="h3 mb-1">Edit user</h1>
-                <p class="text-muted">@Model.Email</p>
+                <div class="admin-user-form-intro"><h2>Account information</h2>
+                <p>@Model.Email</p></div>
 
                 @if (Model.IsSelf)
                 {
