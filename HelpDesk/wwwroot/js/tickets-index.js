@@ -76,3 +76,12 @@
         if (Number.isInteger(page) && page > 0) load(urlFor(page));
     });
 })();
+
+// Preserve native links and support pointer activation of the rest of a ticket row.
+document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const row = event.target.closest('[data-ticket-row]');
+    if (!row || event.target.closest('a,button,input,select,textarea') || window.getSelection()?.toString()) return;
+    const link = row.querySelector('.hd-ticket-link');
+    if (link) window.location.assign(link.href);
+});

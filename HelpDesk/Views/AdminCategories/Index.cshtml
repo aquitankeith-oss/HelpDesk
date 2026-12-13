@@ -1,54 +1,66 @@
-﻿@model List<CategoryListItemViewModel>
+@model List<CategoryListItemViewModel>
 
 @{
     ViewData["Title"] = "Categories";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Ticket categories</h1>
-    <a asp-action="Create" class="btn btn-primary">New category</a>
-</div>
-
-<div class="table-responsive">
-    <table class="table table-hover align-middle bg-white shadow-sm" id="category-table">
-        <thead class="table-light">
+<link rel="stylesheet" href="~/css/admin-support-refinement.css" asp-append-version="true" />
+<section class="support-refinement" data-sr-list>
+    <header class="sr-heading"><div><h1>Categories</h1><p>Manage the categories employees use when submitting tickets.</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> New Category</a></header>
+    <div class="sr-card">
+        <div class="sr-list-heading"><h2>Ticket Categories</h2><span class="sr-muted">@Model.Count categories</span></div>
+        @if (Model.Any())
+        {
+            <div class="sr-list-tools" data-sr-tools hidden><label for="categorySearch">Search categories</label><input id="categorySearch" class="form-control" type="search" data-sr-search placeholder="Name, description or status" /></div>
+            <div class="sr-table-wrap" tabindex="0" role="region" aria-label="Ticket categories">
+                <table class="sr-table" id="category-table">
+        <thead>
             <tr>
                 <th scope="col">Name</th>
                 <th scope="col">Description</th>
                 <th scope="col">Tickets</th>
                 <th scope="col">Status</th>
-                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                <th scope="col" class="sr-action-cell">Actions</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var c in Model)
             {
                 <tr>
-                    <td>@c.Name</td>
-                    <td>@c.Description</td>
+                    <td class="sr-name">@c.Name</td>
+                    <td class="sr-description">@(string.IsNullOrWhiteSpace(c.Description) ? "—" : c.Description)</td>
                     <td>@c.TicketCount</td>
                     <td>
                         @if (c.IsActive)
                         {
-                            <span class="badge text-bg-success">Active</span>
+                            <span class="sr-status sr-active">Active</span>
                         }
                         else
                         {
-                            <span class="badge text-bg-dark">Inactive</span>
+                            <span class="sr-status sr-inactive">Inactive</span>
                         }
                     </td>
-                    <td class="text-nowrap text-end">
-                        <a asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <form asp-action="Delete" asp-route-id="@c.CategoryId" method="post" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete this category?');">
+                    <td class="sr-action-cell">
+                        <div class="sr-row-actions"><a asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@c.CategoryId" method="post" class="d-inline" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
                                 Delete
                             </button>
-                        </form>
+                        </form></div>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
-</div>
-<p class="text-muted small">A category that tickets already use cannot be deleted. Deactivate it instead, and it disappears from the new-ticket form.</p>
+            </div>
+            <div class="sr-empty" data-sr-empty hidden>No matching categories.</div>
+            <div class="sr-pagination" data-sr-pagination hidden><span class="sr-muted" data-sr-count role="status"></span><nav aria-label="Category pages" data-sr-nav></nav></div>
+        }
+        else
+        {
+            <div class="sr-empty"><i class="bi bi-tags" aria-hidden="true"></i><h2>No categories yet</h2><p>Create a category to organize incoming tickets.</p><a asp-action="Create" class="btn btn-outline-primary">New Category</a></div>
+        }
+    </div>
+    <p class="sr-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Categories already used by tickets cannot be deleted. Deactivate them instead.</p>
+</section>
+@section Scripts { <script src="~/js/support-list-pagination.js" asp-append-version="true"></script> }

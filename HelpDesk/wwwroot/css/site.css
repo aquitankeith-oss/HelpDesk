@@ -1665,17 +1665,17 @@ textarea.form-control {
 
     .table thead th {
         padding: 12px 14px;
-        font-size: 11px;
+        font-size: 14px;
         font-weight: 600;
-        letter-spacing: 0.4px;
-        text-transform: uppercase;
+        letter-spacing: normal;
+        text-transform: none;
         background-color: #f1f5f9;
         color: #475569;
     }
 
     .table tbody td {
         padding: 12px 14px;
-        font-size: 13px;
+        font-size: 15px;
         vertical-align: middle;
     }
 
@@ -2576,7 +2576,7 @@ body.auth-page {
 
 .role-workspace .table tbody td {
     border-color: #edf2f7;
-}
+ font-size: 15px;}
 
 .role-workspace .table tbody td a {
     color: #1d4ed8;
@@ -3161,7 +3161,7 @@ employee-ticket-create .card-body {
 }
 
 #ticket-table {
-    min-width: 1040px;
+    min-width: 0;
     margin: 0;
     border-collapse: separate;
     border-spacing: 0;
@@ -3172,20 +3172,20 @@ employee-ticket-create .card-body {
     border-bottom: 1px solid #e8edf4;
     background: #f8fafc;
     color: #64748b;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .65px;
-    text-transform: uppercase;
-    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: normal;
 }
 
 #ticket-table tbody td {
     padding: 14px;
     border-bottom: 1px solid #f0f3f7;
     color: #475569;
-    font-size: 11px;
+    font-size: 15px;
     vertical-align: middle;
-}
+ font-weight: 400;}
 
 #ticket-table tbody tr:last-child td {
     border-bottom: 0;
@@ -3272,9 +3272,9 @@ employee-ticket-create .card-body {
     display: inline-block;
     padding: 5px 8px;
     border-radius: 6px;
-    font-size: 9px;
-    font-weight: 700;
-    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: normal;
 }
 
 .staff-queue-unassigned,
@@ -3296,8 +3296,8 @@ employee-ticket-create .card-body {
 
 .staff-queue-date {
     color: #64748b !important;
-    font-size: 10px !important;
-    white-space: nowrap;
+    font-size: 14px;
+    white-space: normal;
 }
 
 .staff-queue-pagination {
@@ -3482,3 +3482,28 @@ employee-ticket-create .card-body {
         transition: none;
     }
 }
+
+
+/* Phase 14 — readability and layout */
+body.auth-page { background: radial-gradient(ellipse at 12% 8%, #dbeafe 0, transparent 42%), #f1f5f9; }
+.auth-wrapper { max-width: 520px; }
+.auth-container { padding: 28px 18px; }
+.auth-branding { margin-bottom: 20px; }
+.auth-brand-subtitle, .auth-intro { font-size: 15px; color: #475569; line-height: 1.55; }
+.auth-content .card { border-radius: 18px; box-shadow: 0 12px 36px #0f172a12; }
+.auth-content .card-body { padding: clamp(22px,5vw,36px) !important; }
+.auth-content h1 { font-size: 25px; font-weight: 600; letter-spacing: -.025em; }
+.auth-content .form-label, .auth-content .form-check-label { font-size: 15px; color: #334155; }
+.auth-content .form-control, .auth-content .form-select, .auth-content .btn { min-height: 46px; font-size: 16px; border-radius: 9px; }
+.auth-content .form-text, .auth-content .text-danger, .auth-footer { font-size: 13px; }
+.auth-content .btn-primary { font-weight: 650; }
+.auth-content .input-group .btn { font-size: 14px; }
+:where(a,button,input,select,textarea):focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+
+
+/* Phase 14: shared readable navigation and form typography. */
+.hd-sidebar .sidebar-link { font-size: 15px; }
+.hd-sidebar .sidebar-link > i { font-size: 19px; }
+.hd-page-content { min-width: 0; font-size: 15px; line-height: 1.5; }
+.hd-page-content .breadcrumb { font-size: 14px; }
+.hd-page-content .form-text, .hd-page-content .invalid-feedback { font-size: 13px; }

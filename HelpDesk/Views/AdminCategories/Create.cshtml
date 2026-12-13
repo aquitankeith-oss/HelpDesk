@@ -1,24 +1,23 @@
-﻿@model CategoryFormViewModel
+@model CategoryFormViewModel
 
 @{
     ViewData["Title"] = "New category";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">New category</h1>
-
-                <form asp-action="Create" method="post">
+<link rel="stylesheet" href="~/css/admin-support-refinement.css" asp-append-version="true" />
+<section class="support-refinement">
+    <nav class="sr-breadcrumb" aria-label="Breadcrumb"><a asp-action="Index">Categories</a><span aria-hidden="true">/</span><span aria-current="page">New Category</span></nav>
+    <header class="sr-heading"><div><h1>New Category</h1><p>Create a category for new support requests.</p></div></header>
+    <div class="sr-card sr-form-card">
+        <form asp-action="Create" method="post" data-confirm="Create this ticket category?" data-confirm-title="Create category?" data-confirm-button="Create category" data-confirm-style="primary">
                     <partial name="_CategoryFormFields" model="Model" />
-                    <button type="submit" class="btn btn-primary">Create category</button>
+                    <div class="sr-form-actions">
                     <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Create category</button>
+                    </div>
                 </form>
-            </div>
-        </div>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

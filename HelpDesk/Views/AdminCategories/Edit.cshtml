@@ -1,24 +1,23 @@
-﻿@model CategoryFormViewModel
+@model CategoryFormViewModel
 
 @{
     ViewData["Title"] = "Edit category";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">Edit category</h1>
-
-                <form asp-action="Edit" asp-route-id="@Model.CategoryId" method="post">
+<link rel="stylesheet" href="~/css/admin-support-refinement.css" asp-append-version="true" />
+<section class="support-refinement">
+    <nav class="sr-breadcrumb" aria-label="Breadcrumb"><a asp-action="Index">Categories</a><span aria-hidden="true">/</span><span aria-current="page">Edit Category</span></nav>
+    <header class="sr-heading"><div><h1>Edit Category</h1><p>Update the category details and availability.</p></div></header>
+    <div class="sr-card sr-form-card">
+        <form asp-action="Edit" asp-route-id="@Model.CategoryId" method="post" data-confirm="Save the changes to this ticket category?" data-confirm-title="Save category changes?" data-confirm-button="Save changes" data-confirm-style="primary">
                     <partial name="_CategoryFormFields" model="Model" />
-                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    <div class="sr-form-actions">
                     <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
                 </form>
-            </div>
-        </div>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

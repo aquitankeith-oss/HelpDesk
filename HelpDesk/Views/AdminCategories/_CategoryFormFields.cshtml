@@ -1,20 +1,21 @@
-﻿@model CategoryFormViewModel
+@model CategoryFormViewModel
 
-<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div asp-validation-summary="ModelOnly" class="text-danger sr-validation" role="alert"></div>
 
-<div class="mb-3">
+<div class="sr-field">
     <label asp-for="Name" class="form-label"></label>
     <input asp-for="Name" class="form-control" maxlength="100" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
-<div class="mb-3">
+<div class="sr-field">
     <label asp-for="Description" class="form-label"></label>
     <textarea asp-for="Description" class="form-control" rows="3" maxlength="255"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
 
-<div class="form-check mb-3">
+<div class="form-check sr-check">
     <input asp-for="IsActive" class="form-check-input" />
-    <label asp-for="IsActive" class="form-check-label"></label>
+    <label asp-for="IsActive" class="form-check-label">Active</label>
+    <div class="sr-muted">Available when employees submit new tickets.</div>
 </div>

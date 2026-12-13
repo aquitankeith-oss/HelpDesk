@@ -1,4 +1,4 @@
-﻿@model LoginViewModel
+@model LoginViewModel
 
 @{
     ViewData["Title"] = "Log in";
@@ -6,46 +6,40 @@
     var returnUrl = ViewData["ReturnUrl"] as string;
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 text-center mb-4">Log in to the Help Desk</h1>
-
-                <form asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" data-loading>
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
-                        <input asp-for="Email" class="form-control" autocomplete="username" />
-                        <span asp-validation-for="Email" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label"></label>
-                        <div class="input-group">
-                            <input asp-for="Password" class="form-control" autocomplete="current-password" />
-                            <button type="button" class="btn btn-outline-secondary"
-                                    data-toggle-password="#Password" aria-label="Show password">Show</button>
-                        </div>
-                        <span asp-validation-for="Password" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-check mb-3">
-                        <input asp-for="RememberMe" class="form-check-input" />
-                        <label asp-for="RememberMe" class="form-check-label"></label>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100" data-loading-text="Signing in...">Log in</button>
-                </form>
-
-                <p class="text-center mt-3 mb-0">
-                    New employee? <a asp-action="Register">Create an account</a>
-                </p>
-            </div>
+<section class="auth-form-panel" aria-labelledby="auth-heading">
+    <header class="auth-form-heading">
+        <span class="auth-eyebrow">YOUR SUPPORT WORKSPACE</span>
+        <h1 id="auth-heading">Welcome back</h1>
+        <p>Sign in to your workspace to manage or track support requests.</p>
+    </header>
+    <form asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" data-loading>
+        <div asp-validation-summary="ModelOnly" class="text-danger auth-validation"></div>
+    
+        <div class="auth-field">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" autocomplete="username" placeholder="you@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
         </div>
-    </div>
-</div>
+    
+        <div class="auth-field">
+            <label asp-for="Password" class="form-label"></label>
+            <div class="input-group">
+                <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Enter your password" />
+                <button type="button" class="btn btn-outline-secondary"
+                        data-toggle-password="#Password" aria-label="Show password">Show</button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+    
+        <div class="form-check auth-remember">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label asp-for="RememberMe" class="form-check-label"></label>
+        </div>
+    
+        <button type="submit" class="btn btn-primary w-100 auth-submit" data-loading-text="Signing in...">Log in</button>
+    </form>
+    <p class="auth-switch">New employee? <a asp-action="Register">Create an account <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

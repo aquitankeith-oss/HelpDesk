@@ -49,12 +49,11 @@ else
                                 @(m.IsRead ? "Mark as unread" : "Mark as read")
                             </button>
                         </form>
-                        <form asp-action="Delete" method="post">
+                        <form asp-action="Delete" method="post" data-confirm="Delete this contact message? This action cannot be undone." data-confirm-title="Delete message?" data-confirm-button="Delete message" data-confirm-style="danger">
                             <input type="hidden" name="id" value="@m.ContactMessageId" />
                             <input type="hidden" name="unreadOnly" value="@Model.UnreadOnly.ToString().ToLowerInvariant()" />
                             <input type="hidden" name="page" value="@Model.Page" />
-                            <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete this message?');">Delete</button>
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                         </form>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-﻿using HelpDesk.Data;
+using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Identity;
@@ -25,7 +25,7 @@ public class UserAdminService : IUserAdminService
 
     // ---------- Reading ----------
 
-    public async Task<(IReadOnlyList<UserListItemViewModel> Items, int TotalCount)> GetUsersAsync(UserListFilter filter)
+    public async Task<(IReadOnlyList<UserListItemViewModel> Items, int TotalCount)> GetUsersAsync(UserListFilter filter, int currentUserId)
     {
         var query = _db.Users.AsNoTracking();
 
@@ -55,12 +55,14 @@ public class UserAdminService : IUserAdminService
         filter.Page = Math.Clamp(filter.Page, 1, pages);
 
         var users = await query
-            .OrderBy(u => u.FullName)
+            .OrderByDescending(u => u.Id == currentUserId)
+            .ThenBy(u => u.FullName)
             .Skip((filter.Page - 1) * UserListFilter.PageSize)
             .Take(UserListFilter.PageSize)
             .Select(u => new UserListItemViewModel
             {
                 Id = u.Id,
+                IsCurrentUser = u.Id == currentUserId,
                 FullName = u.FullName,
                 Email = u.Email ?? string.Empty,
                 DepartmentName = u.Department.Name,
@@ -108,7 +110,7 @@ public class UserAdminService : IUserAdminService
             FullName = user.FullName,
             DepartmentId = user.DepartmentId,
             IsActive = user.IsActive,
-            SelectedRoles = roles.ToList(),
+            SelectedRole = ResolveSingleRole(roles),
             Specialization = profile?.Specialization,
             IsAvailable = profile?.IsAvailable ?? true
         };
@@ -174,7 +176,7 @@ public class UserAdminService : IUserAdminService
                 TicketId = t.TicketId,
                 Title = t.Title,
                 StatusId = t.StatusId,
-                StatusName = t.Status.Name,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 CreatedAt = t.CreatedAt
             })
             .ToListAsync();
@@ -200,10 +202,10 @@ public class UserAdminService : IUserAdminService
 
     public async Task<ServiceResult> CreateAsync(CreateUserViewModel model)
     {
-        var roles = NormalizeRoles(model.SelectedRoles);
-        if (roles.Count == 0)
+        var selectedRole = AdminRoleOptions.All.Contains(model.SelectedRole) ? model.SelectedRole : null;
+        if (selectedRole is null)
         {
-            return ServiceResult.Fail("Select at least one role.");
+            return ServiceResult.Fail("Please select a valid role.");
         }
 
         if (!await _db.Departments.AnyAsync(d => d.DepartmentId == model.DepartmentId && d.IsActive))
@@ -211,7 +213,7 @@ public class UserAdminService : IUserAdminService
             return ServiceResult.Fail("Please select a valid department.");
         }
 
-        // The user, their roles, and the technician profile are saved together, or not at all.
+        // The user, their single role, and the technician profile are saved together, or not at all.
         await using var transaction = await _db.Database.BeginTransactionAsync();
 
         var email = model.Email.Trim();
@@ -231,13 +233,13 @@ public class UserAdminService : IUserAdminService
             return ServiceResult.Fail(Describe(created));
         }
 
-        var rolesAdded = await _userManager.AddToRolesAsync(user, roles);
-        if (!rolesAdded.Succeeded)
+        var roleAdded = await _userManager.AddToRoleAsync(user, selectedRole);
+        if (!roleAdded.Succeeded)
         {
-            return ServiceResult.Fail(Describe(rolesAdded));
+            return ServiceResult.Fail(Describe(roleAdded));
         }
 
-        if (roles.Contains(RoleNames.Technician))
+        if (selectedRole == RoleNames.Technician)
         {
             _db.TechnicianProfiles.Add(new TechnicianProfile
             {
@@ -260,10 +262,10 @@ public class UserAdminService : IUserAdminService
             return ServiceResult.Fail("User not found.");
         }
 
-        var roles = NormalizeRoles(model.SelectedRoles);
-        if (roles.Count == 0)
+        var selectedRole = AdminRoleOptions.All.Contains(model.SelectedRole) ? model.SelectedRole : null;
+        if (selectedRole is null)
         {
-            return ServiceResult.Fail("Select at least one role.");
+            return ServiceResult.Fail("Please select a valid role.");
         }
 
         if (!await _db.Departments.AnyAsync(d =>
@@ -275,8 +277,8 @@ public class UserAdminService : IUserAdminService
         var currentRoles = await _userManager.GetRolesAsync(user);
         var wasAdmin = currentRoles.Contains(RoleNames.Administrator);
         var wasTechnician = currentRoles.Contains(RoleNames.Technician);
-        var willBeAdmin = roles.Contains(RoleNames.Administrator);
-        var willBeTechnician = roles.Contains(RoleNames.Technician);
+        var willBeAdmin = selectedRole == RoleNames.Administrator;
+        var willBeTechnician = selectedRole == RoleNames.Technician;
         var deactivating = user.IsActive && !model.IsActive;
 
         // Safety rules: an administrator can never lock themselves or the system out.
@@ -323,24 +325,26 @@ public class UserAdminService : IUserAdminService
             return ServiceResult.Fail(Describe(updated));
         }
 
-        var toRemove = currentRoles.Except(roles).ToList();
-        var toAdd = roles.Except(currentRoles).ToList();
-
-        if (toRemove.Count > 0)
+        var rolesChanged = currentRoles.Count != 1 || !currentRoles.Contains(selectedRole);
+        if (rolesChanged)
         {
-            var removed = await _userManager.RemoveFromRolesAsync(user, toRemove);
-            if (!removed.Succeeded)
+            var toRemove = currentRoles.Where(r => r != selectedRole).ToList();
+            if (toRemove.Count > 0)
             {
-                return ServiceResult.Fail(Describe(removed));
+                var removed = await _userManager.RemoveFromRolesAsync(user, toRemove);
+                if (!removed.Succeeded)
+                {
+                    return ServiceResult.Fail(Describe(removed));
+                }
             }
-        }
 
-        if (toAdd.Count > 0)
-        {
-            var added = await _userManager.AddToRolesAsync(user, toAdd);
-            if (!added.Succeeded)
+            if (!currentRoles.Contains(selectedRole))
             {
-                return ServiceResult.Fail(Describe(added));
+                var added = await _userManager.AddToRoleAsync(user, selectedRole);
+                if (!added.Succeeded)
+                {
+                    return ServiceResult.Fail(Describe(added));
+                }
             }
         }
 
@@ -372,8 +376,8 @@ public class UserAdminService : IUserAdminService
         await _db.SaveChangesAsync();
 
         // Changing the security stamp makes the user's existing login cookie invalid,
-        // so a deactivation takes effect immediately.
-        if (activeChanged || toRemove.Count > 0 || toAdd.Count > 0)
+        // so a deactivation or role change takes effect immediately.
+        if (activeChanged || rolesChanged)
         {
             await _userManager.UpdateSecurityStampAsync(user);
         }
@@ -406,12 +410,13 @@ public class UserAdminService : IUserAdminService
 
     // ---------- Helpers ----------
 
-    // Only the three real roles are accepted, whatever the browser sends.
-    private static List<string> NormalizeRoles(IEnumerable<string>? selected) =>
-        (selected ?? Enumerable.Empty<string>())
-            .Where(r => RoleNames.All.Contains(r))
-            .Distinct()
-            .ToList();
+    private static string ResolveSingleRole(IEnumerable<string> roles)
+    {
+        var list = roles.ToList();
+        if (list.Contains(RoleNames.Administrator)) return RoleNames.Administrator;
+        if (list.Contains(RoleNames.Technician)) return RoleNames.Technician;
+        return list.FirstOrDefault() ?? RoleNames.Employee;
+    }
 
     private async Task<int> CountOtherActiveAdministratorsAsync(int excludeUserId)
     {

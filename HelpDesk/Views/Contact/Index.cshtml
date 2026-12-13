@@ -1,4 +1,4 @@
-﻿@model ContactViewModel
+@model ContactViewModel
 
 @{
     ViewData["Title"] = "Contact us";
@@ -33,10 +33,13 @@
         <div class="card shadow-sm">
             <div class="card-body p-4">
                 <h2 class="h5 mb-3">Send us a message</h2>
-                <p class="text-muted small">
-                    For a technical problem, <a asp-controller="Tickets" asp-action="Create">submit a ticket</a> instead,
-                    so it can be tracked and assigned.
-                </p>
+                @if (User.IsInRole(HelpDesk.Models.RoleNames.Employee))
+                {
+                    <p class="text-muted small">
+                        For a technical problem, <a asp-controller="Tickets" asp-action="Create">submit a ticket</a> instead,
+                        so it can be tracked and assigned.
+                    </p>
+                }
 
                 <form asp-action="Index" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>

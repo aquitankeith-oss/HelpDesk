@@ -2,66 +2,131 @@
 
 @{
     ViewData["Title"] = "Edit user";
+    var initials = string.Join("", (Model.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0])).ToUpperInvariant();
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-7">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-1">Edit user</h1>
-                <p class="text-muted">@Model.Email</p>
+<section class="admin-users-page admin-user-edit-page">
+    <div class="admin-user-form-heading">
+        <span class="admin-users-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> USER MANAGEMENT</span>
+        <h1>Edit user</h1>
+    </div>
 
-                @if (Model.IsSelf)
-                {
-                    <div class="alert alert-info">
-                        You are editing your own account. You cannot deactivate it or remove your own Administrator role.
-                    </div>
-                }
-
-                <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                    <input type="hidden" asp-for="Email" />
-
-                    <div class="mb-3">
-                        <label asp-for="FullName" class="form-label"></label>
-                        <input asp-for="FullName" class="form-control" maxlength="100" />
-                        <span asp-validation-for="FullName" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="DepartmentId" class="form-label"></label>
-                        <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select"></select>
-                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-check form-switch mb-3">
-                        <input asp-for="IsActive" class="form-check-input" />
-                        <label asp-for="IsActive" class="form-check-label"></label>
-                        <div class="form-text">Inactive users cannot log in, and are signed out immediately. Their tickets and history are kept.</div>
-                    </div>
-
-                    <partial name="_RoleCheckboxes" model="Model.SelectedRoles" />
-                    <span asp-validation-for="SelectedRoles" class="text-danger d-block mb-3"></span>
-
-                    <div class="mb-3">
-                        <label asp-for="Specialization" class="form-label"></label>
-                        <input asp-for="Specialization" class="form-control" maxlength="100" />
-                        <span asp-validation-for="Specialization" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-check mb-3">
-                        <input asp-for="IsAvailable" class="form-check-input" />
-                        <label asp-for="IsAvailable" class="form-check-label"></label>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Save changes</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-                </form>
+    <div class="admin-user-edit-card">
+        <div class="admin-user-edit-profile">
+            <div class="admin-user-edit-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(initials) ? "U" : initials)</div>
+            <div class="admin-user-edit-profile-copy">
+                <h2>@Model.FullName</h2>
+                <p><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
             </div>
         </div>
+
+        @if (Model.IsSelf)
+        {
+            <div class="alert alert-info admin-user-self-alert">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                You cannot deactivate your own account or remove your Administrator role.
+            </div>
+        }
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" data-confirm="Save the changes to this user account?" data-confirm-title="Save user changes?" data-confirm-button="Save changes" data-confirm-style="primary" class="admin-user-edit-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger admin-user-edit-validation"></div>
+            <input type="hidden" asp-for="Email" />
+
+            <div class="admin-user-edit-grid">
+                <section class="admin-user-edit-section" aria-labelledby="edit-profile-heading">
+                    <div class="admin-user-edit-section-heading">
+                        <span class="admin-user-edit-section-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
+                        <h3 id="edit-profile-heading">Personal details</h3>
+                    </div>
+                    <div class="admin-user-edit-fields">
+                        <div class="admin-user-edit-field">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+                        <div class="admin-user-edit-field">
+                            <label asp-for="DepartmentId" class="form-label"></label>
+                            <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select"></select>
+                            <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-user-edit-section" aria-labelledby="edit-access-heading">
+                    <div class="admin-user-edit-section-heading">
+                        <span class="admin-user-edit-section-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                        <h3 id="edit-access-heading">Account access</h3>
+                    </div>
+                    <div class="admin-user-edit-fields">
+                        <div class="admin-user-edit-field">
+                            <label asp-for="SelectedRole" class="form-label"></label>
+                            <select asp-for="SelectedRole" class="form-select" id="roleSelect">
+                                @foreach (var role in AdminRoleOptions.All)
+                                {
+                                    <option value="@role">@role</option>
+                                }
+                            </select>
+                            <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                        </div>
+                        <div class="admin-user-edit-setting">
+                            <div>
+                                <label asp-for="IsActive" class="form-check-label"></label>
+                                <span>Active / inactive</span>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="technicianSettings" class="admin-user-edit-section admin-user-edit-technician" aria-labelledby="edit-technician-heading" hidden="@(Model.SelectedRole != RoleNames.Technician)">
+                    <div class="admin-user-edit-section-heading">
+                        <span class="admin-user-edit-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
+                        <h3 id="edit-technician-heading">Technician settings</h3>
+                    </div>
+                    <div class="admin-user-edit-fields">
+                        <div class="admin-user-edit-field">
+                            <label asp-for="Specialization" class="form-label"></label>
+                            <input asp-for="Specialization" class="form-control" maxlength="100" />
+                            <span asp-validation-for="Specialization" class="text-danger"></span>
+                        </div>
+                        <div class="admin-user-edit-setting">
+                            <div>
+                                <label asp-for="IsAvailable" class="form-check-label"></label>
+                                <span>Available for new tickets</span>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="IsAvailable" class="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="admin-user-edit-actions">
+                <a asp-action="Index" class="btn admin-users-clear">Cancel</a>
+                <button type="submit" class="btn admin-users-primary"><i class="bi bi-check2" aria-hidden="true"></i> Save changes</button>
+            </div>
+        </form>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const roleSelect = document.getElementById("roleSelect");
+            const technicianSettings = document.getElementById("technicianSettings");
+
+            if (!roleSelect || !technicianSettings) return;
+
+            function toggleTechnicianSettings() {
+                technicianSettings.hidden = roleSelect.value !== "Technician";
+            }
+
+            roleSelect.addEventListener("change", toggleTechnicianSettings);
+            toggleTechnicianSettings();
+        });
+    </script>
 }

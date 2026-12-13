@@ -4,13 +4,15 @@
     ViewData["Title"] = "New user";
 }
 
+<section class="admin-users-page admin-user-form-page">
+<div class="admin-user-form-heading"><span class="admin-users-eyebrow"><i class="bi bi-person-plus" aria-hidden="true"></i> USER MANAGEMENT</span><h1>Create a user</h1><p>Add an account and assign its department and access role.</p></div>
 <div class="row justify-content-center">
     <div class="col-lg-7">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h1 class="h3 mb-4">Create a user</h1>
+                <div class="admin-user-form-intro"><h2>Account information</h2><p>Enter the user details below. Fields marked as required must be completed.</p></div>
 
-                <form asp-action="Create" method="post">
+                <form asp-action="Create" method="post" data-confirm="Create this user account with the details entered?" data-confirm-title="Create user account?" data-confirm-button="Create user" data-confirm-style="primary">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                     <div class="mb-3">
@@ -49,8 +51,14 @@
                         At least 8 characters with upper and lower case letters, a number, and a symbol. The user should change it after logging in.
                     </div>
 
-                    <partial name="_RoleCheckboxes" model="Model.SelectedRoles" />
-                    <span asp-validation-for="SelectedRoles" class="text-danger d-block mb-3"></span>
+                    <label asp-for="SelectedRole" class="form-label"></label>
+                    <select asp-for="SelectedRole" class="form-select mb-1" id="roleSelect">
+                        @foreach (var role in AdminRoleOptions.All)
+                        {
+                            <option value="@role">@role</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SelectedRole" class="text-danger d-block mb-3"></span>
 
                     <div class="mb-3">
                         <label asp-for="Specialization" class="form-label"></label>
@@ -58,13 +66,16 @@
                         <span asp-validation-for="Specialization" class="text-danger"></span>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Create user</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <div class="admin-user-form-actions">
+                        <button type="submit" class="btn admin-users-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create user</button>
+                        <a asp-action="Index" class="btn admin-users-clear">Cancel</a>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
 </div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

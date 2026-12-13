@@ -1,4 +1,4 @@
-﻿using HelpDesk.Services;
+using HelpDesk.Services;
 
 namespace HelpDesk.ViewModels;
 
@@ -15,6 +15,8 @@ public class StaffDashboardTicketViewModel
     public DateTime CreatedAt { get; set; }
     public DateTime LastActivityAt { get; set; }
     public int ResolutionTargetHours { get; set; }
+
+    public DateTime? InformationResponseAt { get; set; }
 
     public DateTime DueAt => CreatedAt.AddHours(ResolutionTargetHours);
     public bool IsOverdue => TicketRules.IsOpenForWork(StatusId) && DateTime.UtcNow > DueAt;
@@ -34,6 +36,7 @@ public class TechnicianDashboardViewModel
     public int OverdueCount { get; set; }
     public int ResolvedByMeLast30Days { get; set; }
 
+    public IReadOnlyList<StaffDashboardTicketViewModel> InformationResponses { get; set; } = Array.Empty<StaffDashboardTicketViewModel>();
     public IReadOnlyList<StaffDashboardTicketViewModel> PriorityTickets { get; set; } = Array.Empty<StaffDashboardTicketViewModel>();
     public IReadOnlyList<StaffDashboardTicketViewModel> RecentAssignments { get; set; } = Array.Empty<StaffDashboardTicketViewModel>();
     public IReadOnlyList<StaffDashboardTicketViewModel> QueuePreview { get; set; } = Array.Empty<StaffDashboardTicketViewModel>();
