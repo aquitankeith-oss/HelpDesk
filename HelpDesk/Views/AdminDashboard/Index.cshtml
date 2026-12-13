@@ -100,57 +100,62 @@
             </a>
         </div>
 
-        <div class="recent-table-wrap">
-            <div class="table-responsive">
-                <table class="table dashboard-table align-middle">
-                    <thead>
+        <div class="recent-table-wrap" tabindex="0" role="region" aria-label="Recent ticket list">
+            <table class="recent-ticket-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Assigned To</th>
+                        <th scope="col">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in ViewBag.Recent)
+                    {
                         <tr>
-                            <th scope="col">Ticket ID</th>
-                            <th scope="col">Subject</th>
-                            <th scope="col">Category</th>
-                            <th scope="col">Status</th>
-                            <th scope="col">Date created</th>
+                            <td>
+                                <div class="recent-ticket-identity">
+                                    <span class="recent-ticket-number">@ticket.TicketNumber</span>
+                                    <a class="recent-ticket-title" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId" asp-route-View="All">@ticket.Title</a>
+                                    <span class="recent-ticket-requester"><i class="bi bi-person" aria-hidden="true"></i> @ticket.RequesterName · @ticket.DepartmentName</span>
+                                </div>
+                            </td>
+                            <td>@ticket.Category</td>
+                            <td><span class="badge @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.Priority</span></td>
+                            <td><span class="badge @BadgeStyles.Status(ticket.StatusId)">@ticket.Status</span></td>
+                            <td>
+                                @if (string.IsNullOrWhiteSpace((string)ticket.TechnicianName))
+                                {
+                                    <span class="recent-ticket-muted"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span>
+                                }
+                                else
+                                {
+                                    <span class="recent-ticket-assignee"><i class="bi bi-person-circle" aria-hidden="true"></i> @ticket.TechnicianName</span>
+                                }
+                            </td>
+                            <td><span class="recent-ticket-date">@(((DateTime)ticket.CreatedAt).AddHours(8).ToString("MMM d, yyyy"))</span></td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (string[] row in ViewBag.Recent)
-                        {
-                            var statusClass = row[3] switch
-                            {
-                                "New" => "status-new",
-                                "In Progress" => "status-progress",
-                                "Awaiting User Response" => "status-waiting",
-                                "Resolved" => "status-resolved",
-                                "Closed" => "status-closed",
-                                "Cancelled" => "status-cancelled",
-                                _ => "status-default"
-                            };
-                            <tr>
-                                <td><span class="recent-ticket-id">@row[0]</span></td>
-                                <td><span class="recent-ticket-subject" title="@row[1]">@row[1]</span></td>
-                                <td><span class="recent-ticket-category">@row[2]</span></td>
-                                <td><span class="recent-status @statusClass">@row[3]</span></td>
-                                <td><span class="recent-ticket-date">@row[4]</span></td>
-                            </tr>
-                        }
-                        @if (ViewBag.Recent.Count == 0)
-                        {
-                            <tr>
-                                <td colspan="5">
-                                    <div class="recent-empty-state">
-                                        <span class="recent-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
-                                        <strong>No recent tickets</strong>
-                                        <span>There are no tickets in this reporting period.</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+                    }
+                    @if (ViewBag.Recent.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <div class="recent-empty-state">
+                                    <span class="recent-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+                                    <strong>No recent tickets</strong>
+                                    <span>There are no tickets in this reporting period.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
         <div class="recent-card-footer">
-            <span><i class="bi bi-info-circle" aria-hidden="true"></i> Showing the 8 most recent tickets</span>
+            <span><i class="bi bi-info-circle" aria-hidden="true"></i> Showing the latest 8 tickets</span>
             <a asp-controller="Staff" asp-action="Index" asp-route-View="All">Open ticket list</a>
         </div>
     </section>
