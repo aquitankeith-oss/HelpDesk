@@ -42,6 +42,11 @@ public class StaffController : Controller
             filter.View = StaffListView.All;
         }
 
+        if (!IsAdmin && !Request.Query.ContainsKey("View"))
+        {
+            filter.View = StaffListView.Mine;
+        }
+
         if (!IsAdmin && filter.View == StaffListView.All) return Forbid();
 
         var (items, total) = await _staff.GetTicketsAsync(CurrentUserId, IsAdmin, filter);

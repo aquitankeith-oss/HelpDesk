@@ -195,6 +195,22 @@ public class TicketsController : Controller
         return RedirectToAction(nameof(Details), new { id });
     }
 
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> RespondToInformationRequest(int id, int requestId, [Bind(Prefix = "NewComment")] AddCommentViewModel model)
+    {
+        if (!ModelState.IsValid || requestId <= 0)
+        {
+            TempData["Error"] = "Please enter a response between 2 and 2000 characters.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+        var result = await _tickets.AddCommentAsync(CurrentUserId, id, model.Message, requestId);
+        if (result.Succeeded)
+            TempData["Success"] = "Your response was sent to IT Support. Your ticket is back in progress.";
+        else
+            TempData["Error"] = result.Error;
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
     // ---------- Confirm / reopen after resolution ----------
 
     [HttpPost, ValidateAntiForgeryToken]

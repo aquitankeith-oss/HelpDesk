@@ -36,7 +36,7 @@
                     <input id="Search" name="Search" type="search" value="@Model.Filter.Search" maxlength="100"
                            placeholder="Search by ticket number, title, or description" autocomplete="off" />
                 </div>
-                <button type="submit" class="employee-tickets-search-button">Search</button>
+                <button type="submit" class="employee-tickets-search-button"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
             </div>
 
             <details class="employee-tickets-more-filters" @(Model.Filter.StatusId.HasValue || Model.Filter.CategoryId.HasValue || Model.Filter.PriorityId.HasValue || Model.Filter.Sort != TicketSortOrder.Newest ? "open" : "")>

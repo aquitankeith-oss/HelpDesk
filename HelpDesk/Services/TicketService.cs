@@ -137,6 +137,8 @@ public class TicketService : ITicketService
             .OrderBy(u => u.CreatedAt).ThenBy(u => u.UpdateId)
             .Select(u => new TimelineItemViewModel
             {
+                UpdateId = u.UpdateId,
+                NewStatusId = u.NewStatusId,
                 UpdateType = u.UpdateType,
                 AuthorName = u.Author.FullName,
                 IsFromRequester = u.AuthorId == userId,
@@ -179,6 +181,9 @@ public class TicketService : ITicketService
             CanComment = TicketRules.IsOpenForWork(ticket.StatusId),
             CanRespondToResolution = ticket.StatusId == TicketStatusIds.Resolved,
             Resolution = resolution,
+            InformationRequest = ticket.StatusId == TicketStatusIds.WaitingForUser
+                ? timeline.LastOrDefault(t => t.UpdateType == TicketUpdateType.StatusChange && t.NewStatusId == TicketStatusIds.WaitingForUser && !t.IsFromRequester)
+                : null,
             Timeline = timeline
         };
     }
@@ -329,9 +334,9 @@ public class TicketService : ITicketService
         return ServiceResult.Ok(ticket.TicketId);
     }
 
-    public async Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message)
+    public async Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message, int? informationRequestId = null)
     {
-        if (string.IsNullOrWhiteSpace(message))
+        if (string.IsNullOrWhiteSpace(message) || message.Trim().Length < 2 || message.Length > 2000)
         {
             return ServiceResult.Fail("Please enter a comment.");
         }
@@ -347,13 +352,24 @@ public class TicketService : ITicketService
             return ServiceResult.Fail("Comments are closed on this ticket.");
         }
 
+        if (informationRequestId.HasValue)
+        {
+            var latestRequestId = await _db.TicketUpdates.AsNoTracking()
+                .Where(u => u.TicketId == ticketId && u.UpdateType == TicketUpdateType.StatusChange
+                    && u.NewStatusId == TicketStatusIds.WaitingForUser && u.AuthorId != userId)
+                .OrderByDescending(u => u.CreatedAt).ThenByDescending(u => u.UpdateId)
+                .Select(u => (int?)u.UpdateId).FirstOrDefaultAsync();
+            if (ticket.StatusId != TicketStatusIds.WaitingForUser || latestRequestId != informationRequestId)
+                return ServiceResult.Fail("This information request is no longer pending. Please review the latest updates.");
+        }
+
         var now = DateTime.UtcNow;
         var update = new TicketUpdate
         {
             TicketId = ticket.TicketId,
             AuthorId = userId,
             UpdateType = TicketUpdateType.Comment,
-            Message = message.Trim(),
+            Message = informationRequestId.HasValue ? "Response to information request: " + message.Trim() : message.Trim(),
             CreatedAt = now
         };
 

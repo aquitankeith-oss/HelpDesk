@@ -33,53 +33,41 @@ else
     <section class="queue-results-panel">
         <header class="queue-results-header">
             <div>
-                <h2>@(Model.Filter.View == StaffListView.Queue ? "Unassigned requests" : Model.Filter.View == StaffListView.Mine ? "Your assigned tickets" : "All support tickets")</h2>
+                <h2>@(Model.Filter.View == StaffListView.Queue ? "Unassigned requests" : Model.Filter.View == StaffListView.Mine ? "Your Assigned Tickets" : "All support tickets")</h2>
                 <p id="ticket-count">Showing <strong>@Model.Tickets.Count</strong> of <strong>@Model.TotalCount</strong> tickets</p>
             </div>
-            <span class="queue-results-hint"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i> Select a ticket to view details</span>
         </header>
 
-        <div class="queue-ticket-list" id="ticket-table">
+    <div class="hd-ticket-table-wrap" id="ticket-table" tabindex="0" role="region" aria-label="Ticket list">
+        <table class="hd-ticket-table">
+            <thead><tr><th scope="col">Ticket</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assigned To</th><th scope="col">Submitted</th></tr></thead>
+            <tbody>
             @foreach (var t in Model.Tickets)
             {
-                <a class="queue-ticket-card" asp-action="Details" asp-route-id="@t.TicketId" asp-route-View="@Model.Filter.View">
-                    <span class="queue-ticket-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                    <span class="queue-ticket-main">
-                        <span class="queue-ticket-number">@t.TicketNumber</span>
-                        <strong>@t.Title</strong>
-                        <span class="queue-ticket-requester">
-                            <i class="bi bi-person" aria-hidden="true"></i> @t.RequesterName
-                            <span aria-hidden="true">·</span> @t.DepartmentName
-                        </span>
-                    </span>
-                    <span class="queue-ticket-classification">
-                        <span class="queue-ticket-category">@t.CategoryName</span>
-                        <span class="badge queue-ticket-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span>
-                        <span class="badge queue-ticket-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
+                <tr data-ticket-row>
+                    <td><div class="hd-ticket-identity"><span class="hd-ticket-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span><div class="hd-ticket-copy">
+                        <span class="hd-ticket-secondary">@t.TicketNumber</span>
+                        <a class="hd-ticket-link" asp-action="Details" asp-route-id="@t.TicketId" asp-route-View="@Model.Filter.View">@t.Title</a>
+                        <span class="hd-ticket-secondary"><i class="bi bi-person" aria-hidden="true"></i> @t.RequesterName · @t.DepartmentName</span>
+                    </div></div></td>
+                    <td>@t.CategoryName</td>
+                    <td><span class="badge hd-ticket-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                    <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
                         @if (t.IsOverdue)
                         {
-                            <span class="queue-ticket-overdue"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
+                            <span class="hd-ticket-overdue"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
                         }
-                    </span>
-                    <span class="queue-ticket-assignee">
-                        <span class="queue-ticket-label">Assigned to</span>
-                        @if (string.IsNullOrWhiteSpace(t.TechnicianName))
-                        {
-                            <span class="queue-ticket-unassigned"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span>
-                        }
+                    </div></td>
+                    <td>@if (string.IsNullOrWhiteSpace(t.TechnicianName))
+                        { <span class="hd-ticket-secondary"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span> }
                         else
-                        {
-                            <span><i class="bi bi-person-circle" aria-hidden="true"></i> @t.TechnicianName</span>
-                        }
-                    </span>
-                    <span class="queue-ticket-date">
-                        <span class="queue-ticket-label">Submitted</span>
-                        <partial name="_LocalTime" model="t.CreatedAt" />
-                    </span>
-                    <i class="bi bi-chevron-right queue-ticket-chevron" aria-hidden="true"></i>
-                </a>
+                        { <span><i class="bi bi-person-circle" aria-hidden="true"></i> @t.TechnicianName</span> }</td>
+                    <td><partial name="_LocalTime" model="t.CreatedAt" /></td>
+                </tr>
             }
-        </div>
+            </tbody>
+        </table>
+    </div>
 
         @if (Model.TotalPages > 1)
         {

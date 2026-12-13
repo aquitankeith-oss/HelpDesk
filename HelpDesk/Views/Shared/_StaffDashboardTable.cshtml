@@ -17,6 +17,10 @@
                 {
                     <span class="td-overdue-label"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
                 }
+                else
+                {
+                    <span class="td-overdue-label td-overdue-placeholder" aria-hidden="true"></span>
+                }
                 <span class="td-ticket-updated"><span>Updated</span> <partial name="_LocalTime" model="ticket.LastActivityAt" /></span>
             </span>
             <i class="bi bi-chevron-right td-ticket-chevron" aria-hidden="true"></i>

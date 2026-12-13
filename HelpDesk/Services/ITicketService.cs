@@ -1,4 +1,4 @@
-﻿using HelpDesk.ViewModels;
+using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace HelpDesk.Services;
@@ -13,7 +13,7 @@ public interface ITicketService
     Task<ServiceResult> CreateTicketAsync(int userId, CreateTicketViewModel model);
     Task<ServiceResult> UpdateTicketAsync(int userId, EditTicketViewModel model);
     Task<ServiceResult> CancelTicketAsync(int userId, int ticketId);
-    Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message);
+    Task<ServiceResult> AddCommentAsync(int userId, int ticketId, string message, int? informationRequestId = null);
     Task<ServiceResult> ConfirmResolutionAsync(int userId, int ticketId);
     Task<ServiceResult> ReopenAsync(int userId, int ticketId, string? reason);
     Task<List<SelectListItem>> GetCategoryOptionsAsync();

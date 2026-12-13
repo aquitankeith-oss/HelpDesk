@@ -16,19 +16,16 @@
                 <span class="profile-eyebrow">ACCOUNT SETTINGS</span>
                 <h1>@Model.FullName</h1>
                 <p class="profile-email"><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
-                <div class="profile-role-list" aria-label="Account roles">
-                    @foreach (var role in Model.Roles)
-                    {
-                        var css = role == RoleNames.Administrator ? "profile-role-admin"
-                                : role == RoleNames.Technician ? "profile-role-tech" : "profile-role-default";
-                        <span class="profile-role @css">@role</span>
-                    }
-                </div>
+
             </div>
         </div>
-        <div class="profile-hero-note">
-            <i class="bi bi-person-check" aria-hidden="true"></i>
-            <span>Manage your personal details and account preferences.</span>
+        <div class="profile-role-list" aria-label="Account roles">
+            @foreach (var role in Model.Roles)
+            {
+                var css = role == RoleNames.Administrator ? "profile-role-admin"
+                        : role == RoleNames.Technician ? "profile-role-tech" : "profile-role-default";
+                <span class="profile-role @css">@role</span>
+            }
         </div>
     </header>
 
@@ -38,7 +35,7 @@
                 <div class="profile-card-heading">
                     <div class="profile-heading-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
                     <div>
-                        <h2 id="profile-personal-heading">Personal information</h2>
+                        <h2 id="profile-personal-heading">Personal Information</h2>
                         <p>Keep your contact details up to date.</p>
                     </div>
                 </div>
@@ -84,13 +81,13 @@
                 <div class="profile-card-heading">
                     <div class="profile-heading-icon"><i class="bi bi-card-list" aria-hidden="true"></i></div>
                     <div>
-                        <h2 id="profile-overview-heading">Account overview</h2>
+                        <h2 id="profile-overview-heading">Account Overview</h2>
                         <p>Your registered account details.</p>
                     </div>
                 </div>
                 <div class="profile-card-body">
                     <dl class="profile-facts">
-                        <dt>Email address</dt>
+                        <dt>Email Address</dt>
                         <dd id="profile-email">@Model.Email</dd>
 
                         <dt>Department</dt>
@@ -106,12 +103,12 @@
                             }
                         </dd>
 
-                        <dt>Member since</dt>
+                        <dt>Member Since</dt>
                         <dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd>
 
                         @if (Model.LastLoginAt is DateTime lastLogin)
                         {
-                            <dt>Last login</dt>
+                            <dt>Last Login</dt>
                             <dd><partial name="_LocalTime" model="lastLogin" /></dd>
                         }
                     </dl>
@@ -121,7 +118,7 @@
             <section class="profile-card profile-security-card" aria-labelledby="profile-security-heading">
                 <div class="profile-security-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
                 <div class="profile-security-copy">
-                    <h2 id="profile-security-heading">Account security</h2>
+                    <h2 id="profile-security-heading">Account Security</h2>
                     <p>Protect your account by keeping your password private and up to date.</p>
                     <a asp-action="ChangePassword" class="btn btn-outline-primary profile-password-button">
                         <i class="bi bi-key" aria-hidden="true"></i> Change password

@@ -148,6 +148,14 @@ public class StaffTicketService : IStaffTicketService
                 StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 CreatedAt = t.CreatedAt,
                 LastActivityAt = t.UpdatedAt ?? t.CreatedAt,
+                InformationResponseAt = t.Updates
+                    .Where(u => u.AuthorId == t.RequesterId && u.UpdateType == TicketUpdateType.Comment
+                        && u.OldStatusId == TicketStatusIds.WaitingForUser
+                        && u.NewStatusId == TicketStatusIds.InProgress
+                        && !t.Updates.Any(later => later.AuthorId != t.RequesterId
+                            && later.UpdateId > u.UpdateId))
+                    .OrderByDescending(u => u.UpdateId)
+                    .Select(u => (DateTime?)u.CreatedAt).FirstOrDefault(),
                 ResolutionTargetHours = t.Priority.ResolutionTargetHours
             })
             .ToListAsync();
@@ -200,6 +208,8 @@ public class StaffTicketService : IStaffTicketService
             HighPriorityCount = open.Count(r => r.PriorityLevel <= 2),
             OverdueCount = open.Count(r => r.IsOverdue),
             ResolvedByMeLast30Days = resolvedByMe,
+            InformationResponses = open.Where(r => r.StatusId == TicketStatusIds.InProgress && r.InformationResponseAt.HasValue)
+                .OrderByDescending(r => r.InformationResponseAt).ToList(),
             PriorityTickets = open.OrderBy(r => r.PriorityLevel).ThenBy(r => r.CreatedAt).Take(5).ToList(),
             RecentAssignments = rows.OrderByDescending(r => r.LastActivityAt).Take(5).ToList(),
             QueuePreview = queuePreview

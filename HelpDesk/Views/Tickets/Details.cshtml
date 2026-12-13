@@ -35,11 +35,11 @@
         @if (Model.CanEdit)
         {
             <div class="ticket-details-actions">
-                <a asp-action="Edit" asp-route-id="@Model.TicketId" class="ticket-secondary-action">
+                <a asp-action="Edit" asp-route-id="@Model.TicketId" class="btn btn-outline-secondary ticket-secondary-action">
                     <i class="bi bi-pencil" aria-hidden="true"></i> Edit
                 </a>
                 <form asp-action="Cancel" asp-route-id="@Model.TicketId" method="post" data-confirm="Cancel this ticket? This cannot be undone." data-confirm-title="Cancel ticket?" data-confirm-button="Cancel ticket" data-confirm-style="danger">
-                    <button type="submit" class="ticket-cancel-action">
+                    <button type="submit" class="btn btn-outline-danger ticket-cancel-action">
                         Cancel ticket
                     </button>
                 </form>
@@ -49,6 +49,40 @@
 
     <div class="ticket-details-layout">
         <main class="ticket-details-main">
+            @if (Model.InformationRequest is { } request)
+            {
+                var requestText = request.Message ?? "Please provide the information requested by IT Support.";
+                var statusPrefix = $"Status changed from {request.OldStatus} to {request.NewStatus}. ";
+                if (requestText.StartsWith(statusPrefix, StringComparison.Ordinal))
+                    requestText = requestText.Substring(statusPrefix.Length);
+                <section class="ticket-detail-panel ticket-information-request" id="information-request" aria-labelledby="information-request-heading">
+                    <div class="ticket-request-header">
+                        <span class="ticket-request-icon"><i class="bi bi-exclamation-circle" aria-hidden="true"></i></span>
+                        <div>
+                            <span class="ticket-request-kicker">Action required</span>
+                            <h2 id="information-request-heading">Additional Information Requested</h2>
+                            <p>IT Support needs your response to continue working on this ticket.</p>
+                        </div>
+                    </div>
+                    <div class="ticket-request-body">
+                    <div class="ticket-request-question">
+                        <div class="ticket-request-byline">Requested by <strong>@request.AuthorName</strong> · <partial name="_LocalTime" model="request.CreatedAt" /></div>
+                        <p>@requestText</p>
+                    </div>
+                    <form asp-action="RespondToInformationRequest" asp-route-id="@Model.TicketId" method="post" class="ticket-comment-form">
+                        <input type="hidden" name="requestId" value="@request.UpdateId" />
+                        <label asp-for="NewComment.Message">Your response</label>
+                        <textarea asp-for="NewComment.Message" class="form-control" rows="2" required minlength="2" maxlength="2000" placeholder="Provide the requested information here..."></textarea>
+                        <span asp-validation-for="NewComment.Message" class="text-danger small"></span>
+                        <div class="ticket-comment-footer">
+                            <span>Sending your response will return this ticket to In Progress.</span>
+                            <button type="submit" class="btn btn-primary ticket-primary-action"><i class="bi bi-send" aria-hidden="true"></i> Submit Response</button>
+                        </div>
+                    </form>
+                    </div>
+                </section>
+            }
+
             <section class="ticket-detail-panel" aria-labelledby="ticket-description-heading">
                 <div class="ticket-panel-heading">
                     <div>
@@ -133,7 +167,11 @@
                 </div>
 
                 <div class="ticket-response-area">
-                    @if (Model.CanComment)
+                    @if (Model.InformationRequest is not null)
+                    {
+                        <p class="ticket-closed-note">IT Support is waiting for your response. <a href="#information-request">Respond to the information request above.</a></p>
+                    }
+                    else if (Model.CanComment)
                     {
                         <form asp-action="AddComment" asp-route-id="@Model.TicketId" method="post" class="ticket-comment-form">
                             <label asp-for="NewComment.Message">Add a message</label>
@@ -142,7 +180,7 @@
                             <span asp-validation-for="NewComment.Message" class="text-danger small"></span>
                             <div class="ticket-comment-footer">
                                 <span>Your message will be visible to IT Support.</span>
-                                <button type="submit" class="ticket-primary-action">
+                                <button type="submit" class="btn btn-primary ticket-primary-action">
                                     <i class="bi bi-send" aria-hidden="true"></i> Send message
                                 </button>
                             </div>
@@ -150,6 +188,7 @@
                     }
                     else if (Model.CanRespondToResolution)
                     {
+                        <div class="ticket-resolution-review">
                         <div class="ticket-resolution-prompt">
                             <span class="ticket-resolution-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
                             <div>
@@ -158,20 +197,23 @@
                             </div>
                         </div>
                         <div class="ticket-resolution-actions">
-                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post" data-confirm="Confirm that the reported issue has been resolved?" data-confirm-title="Confirm resolution?" data-confirm-button="Yes, it is fixed" data-confirm-style="primary">
-                                <button type="submit" class="ticket-primary-action">
-                                    <i class="bi bi-check-lg" aria-hidden="true"></i> Yes, it's fixed
-                                </button>
-                            </form>
                             <form asp-action="Reopen" asp-route-id="@Model.TicketId" method="post" class="ticket-reopen-form" data-confirm="Reopen this ticket so the support team can continue helping you?" data-confirm-title="Reopen ticket?" data-confirm-button="Reopen ticket" data-confirm-style="warning">
                                 <label for="reopen-message">Still having trouble?</label>
                                 <textarea id="reopen-message" name="message" class="form-control" rows="2"
                                           required minlength="2" maxlength="2000"
                                           placeholder="Tell us what is still wrong..."></textarea>
-                                <button type="submit" class="ticket-secondary-action">
+                                <button type="submit" class="btn btn-outline-secondary ticket-secondary-action">
                                     <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reopen ticket
                                 </button>
                             </form>
+                            <div class="ticket-resolution-confirm">
+                            <form asp-action="ConfirmResolution" asp-route-id="@Model.TicketId" method="post" data-confirm="Confirm that the reported issue has been resolved?" data-confirm-title="Confirm resolution?" data-confirm-button="Yes, it is fixed" data-confirm-style="primary">
+                                <button type="submit" class="btn btn-primary ticket-primary-action">
+                                    <i class="bi bi-check-lg" aria-hidden="true"></i> Yes, it's fixed
+                                </button>
+                            </form>
+                            </div>
+                        </div>
                         </div>
                     }
                     else
