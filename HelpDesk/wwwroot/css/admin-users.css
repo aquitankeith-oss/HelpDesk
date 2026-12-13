@@ -434,3 +434,234 @@
 .admin-users-table tbody tr.admin-user-self-row td:first-child {
     box-shadow:inset 3px 0 0 #5275ed;
 }
+
+
+/* AdminUsers/Edit — structured account editing */
+.admin-user-edit-page {
+    max-width: 920px;
+}
+.admin-user-edit-page .admin-user-form-heading {
+    margin-bottom: 20px;
+}
+.admin-user-edit-card {
+    overflow: hidden;
+    border: 1px solid var(--users-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(20,35,65,.045);
+}
+.admin-user-edit-profile {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f5;
+    background: linear-gradient(120deg,#fff 0%,#f8faff 100%);
+}
+.admin-user-edit-avatar {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border: 1px solid #dfe8ff;
+    border-radius: 14px;
+    background: #edf2ff;
+    color: #315eea;
+    font-size: 16px;
+    font-weight: 750;
+}
+.admin-user-edit-profile-copy {
+    min-width: 0;
+}
+.admin-user-edit-overline {
+    color: #8995a6;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .08em;
+}
+.admin-user-edit-profile-copy h2 {
+    margin: 3px 0 3px;
+    color: #26364e;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.admin-user-edit-profile-copy p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: #8995a6;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+.admin-user-edit-profile-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 6px 9px;
+    border: 1px solid #dce7ff;
+    border-radius: 20px;
+    background: #f3f7ff;
+    color: #315eea;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.admin-user-edit-card > .admin-user-self-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 18px 24px 0;
+    padding: 11px 13px;
+}
+.admin-user-edit-form {
+    padding: 4px 24px 22px;
+}
+.admin-user-edit-validation:empty {
+    display: none;
+}
+.admin-user-edit-section {
+    padding: 21px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+.admin-user-edit-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+.admin-user-edit-section-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border: 1px solid #e5ebff;
+    border-radius: 10px;
+    background: #f2f5ff;
+    color: #315eea;
+    font-size: 15px;
+}
+.admin-user-edit-section-heading h3 {
+    margin: 0 0 3px;
+    color: #293950;
+    font-size: 13px;
+    font-weight: 700;
+}
+.admin-user-edit-section-heading p {
+    margin: 0;
+    color: #8995a6;
+    font-size: 10px;
+}
+.admin-user-edit-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    gap: 16px;
+    padding-left: 47px;
+}
+.admin-user-edit-field {
+    min-width: 0;
+}
+.admin-user-edit-field .form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #526278;
+    font-size: 12px;
+    font-weight: 650;
+}
+.admin-user-edit-field .form-control,
+.admin-user-edit-field .form-select {
+    min-height: 41px;
+    border: 1px solid #dfe6ef;
+    border-radius: 8px;
+    color: #34445c;
+    font-size: 12px;
+    box-shadow: none;
+}
+.admin-user-edit-field .form-control:focus,
+.admin-user-edit-field .form-select:focus {
+    border-color: #9bb7fb;
+    box-shadow: 0 0 0 3px rgba(49,94,234,.1);
+}
+.admin-user-edit-field .text-danger {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+}
+.admin-user-edit-setting {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 13px;
+    border: 1px solid #e8edf4;
+    border-radius: 9px;
+    background: #fbfcfe;
+}
+.admin-user-edit-setting > div:first-child {
+    min-width: 0;
+}
+.admin-user-edit-setting .form-check-label {
+    color: #34445c;
+    font-size: 11px;
+    font-weight: 650;
+}
+.admin-user-edit-setting p {
+    margin: 3px 0 0;
+    color: #8995a6;
+    font-size: 10px;
+    line-height: 1.45;
+}
+.admin-user-edit-setting .form-check {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+.admin-user-edit-setting .form-check-input {
+    float: none;
+    margin: 0;
+    cursor: pointer;
+}
+.admin-user-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 19px;
+}
+@media (max-width:650px) {
+    .admin-user-edit-profile {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+    .admin-user-edit-profile-tag {
+        margin-left: 62px;
+    }
+    .admin-user-edit-form {
+        padding: 2px 17px 18px;
+    }
+    .admin-user-edit-card > .admin-user-self-alert {
+        margin: 15px 17px 0;
+    }
+    .admin-user-edit-fields {
+        grid-template-columns: 1fr;
+        padding-left: 0;
+    }
+    .admin-user-edit-section {
+        padding: 18px 0;
+    }
+    .admin-user-edit-actions {
+        flex-direction: column-reverse;
+    }
+    .admin-user-edit-actions .btn {
+        width: 100%;
+    }
+}
