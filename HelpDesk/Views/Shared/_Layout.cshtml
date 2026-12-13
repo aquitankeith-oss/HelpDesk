@@ -109,7 +109,12 @@
               asp-append-version="true" />
     }
 
-    @if (currentController == "AdminUsers")\n    {\n        <link rel="stylesheet" href="~/css/admin-users.css" asp-append-version="true" />\n    }\n\n    @if (currentController == "Dashboard" && currentAction == "Index")
+    @if (currentController == "AdminUsers")
+    {
+        <link rel="stylesheet" href="~/css/admin-users.css" asp-append-version="true" />
+    }
+
+    @if (currentController == "Dashboard" && currentAction == "Index")
     {
         <link rel="stylesheet" href="~/css/employee-dashboard.css" asp-append-version="true" />
     }
