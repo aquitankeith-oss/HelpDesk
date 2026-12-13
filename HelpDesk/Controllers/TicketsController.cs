@@ -76,8 +76,6 @@ public class TicketsController : Controller
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        if (User.IsInRole(HelpDesk.Models.RoleNames.Technician)) return Forbid();
-
         var model = new CreateTicketViewModel { PriorityId = Models.PriorityIds.Medium };
         await LoadOptionsAsync(model);
         return View(model);
@@ -86,8 +84,6 @@ public class TicketsController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateTicketViewModel model)
     {
-        if (User.IsInRole(HelpDesk.Models.RoleNames.Technician)) return Forbid();
-
         if (ModelState.IsValid)
         {
             var result = await _tickets.CreateTicketAsync(CurrentUserId, model);
