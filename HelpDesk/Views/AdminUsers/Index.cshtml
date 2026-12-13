@@ -117,9 +117,9 @@
                                 <div class="admin-user-roles">
                                 @foreach (var role in u.Roles)
                                 {
-                                    var css = role == RoleNames.Administrator ? "admin-role-admin"
-                                        : role == RoleNames.Technician ? "admin-role-tech" : "admin-role-employee";
-                                    <span class="admin-user-role @css">@role</span>
+                                    var css = role == RoleNames.Administrator ? "text-bg-danger"
+                                        : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
+                                    <span class="badge admin-user-role @css">@role</span>
                                 }
                                 </div>
                             </td>
