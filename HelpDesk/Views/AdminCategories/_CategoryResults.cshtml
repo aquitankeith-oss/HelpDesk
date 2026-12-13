@@ -1,5 +1,14 @@
 @model List<CategoryListItemViewModel>
 
+@{
+    var resultCount = (int)(ViewBag.ResultCount ?? Model.Count);
+    var currentPage = (int)(ViewBag.CurrentPage ?? 1);
+    var totalPages = (int)(ViewBag.TotalPages ?? 1);
+    var pageSize = (int)(ViewBag.PageSize ?? 10);
+    var firstResult = resultCount == 0 ? 0 : (currentPage - 1) * pageSize + 1;
+    var lastResult = Math.Min(currentPage * pageSize, resultCount);
+}
+
 @if (!Model.Any())
 {
     <div class="admin-categories-empty-state">
@@ -7,32 +16,10 @@
         <h3>No matching categories</h3>
         <p>Try another search term or adjust your filters.</p>
     </div>
-    @if (totalPages > 1)
-    {
-        <footer class="admin-categories-pagination">
-            <span class="admin-categories-pagination-count">Page <strong>@currentPage</strong> of <strong>@totalPages</strong></span>
-            <nav aria-label="Category pages">
-                <button type="button" data-page="@(currentPage - 1)" aria-label="Previous page" disabled="@(currentPage <= 1)"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-                @for (var i = 1; i <= totalPages; i++)
-                {
-                    <button type="button" data-page="@i" aria-current="@(i == currentPage ? "page" : null)">@i</button>
-                }
-                <button type="button" data-page="@(currentPage + 1)" aria-label="Next page" disabled="@(currentPage >= totalPages)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-            </nav>
-        </footer>
-    }
 }
 else
 {
     <div class="admin-categories-results-heading">
-        @{
-            var resultCount = (int)(ViewBag.ResultCount ?? Model.Count);
-            var currentPage = (int)(ViewBag.CurrentPage ?? 1);
-            var totalPages = (int)(ViewBag.TotalPages ?? 1);
-            var pageSize = (int)(ViewBag.PageSize ?? 10);
-            var firstResult = (currentPage - 1) * pageSize + 1;
-            var lastResult = Math.Min(currentPage * pageSize, resultCount);
-        }
         <span>Showing <strong>@firstResult–@lastResult</strong> of <strong>@resultCount</strong> categories</span>
     </div>
     <div class="admin-categories-table-wrap" tabindex="0" role="region" aria-label="Ticket categories">
@@ -76,4 +63,19 @@ else
             </tbody>
         </table>
     </div>
+}
+
+@if (totalPages > 1)
+{
+    <footer class="admin-categories-pagination">
+        <span class="admin-categories-pagination-count">Page <strong>@currentPage</strong> of <strong>@totalPages</strong></span>
+        <nav aria-label="Category pages">
+            <button type="button" data-page="@(currentPage - 1)" aria-label="Previous page" disabled="@(currentPage <= 1)"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            @for (var i = 1; i <= totalPages; i++)
+            {
+                <button type="button" data-page="@i" aria-current="@(i == currentPage ? "page" : null)">@i</button>
+            }
+            <button type="button" data-page="@(currentPage + 1)" aria-label="Next page" disabled="@(currentPage >= totalPages)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </nav>
+    </footer>
 }
