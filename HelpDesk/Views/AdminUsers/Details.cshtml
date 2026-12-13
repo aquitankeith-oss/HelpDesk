@@ -4,15 +4,15 @@
     ViewData["Title"] = "User details";
 }
 
-<div class="row justify-content-center">
+<section class="admin-users-page admin-user-details-page">\n<div class="admin-user-details-heading"><span class="admin-users-eyebrow"><i class="bi bi-person-vcard" aria-hidden="true"></i> USER MANAGEMENT</span>
     <div class="col-lg-9">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
             <div>
-                <h1 class="h3 mb-0" id="user-name">@Model.FullName</h1>
-                <div class="text-muted" id="user-email">@Model.Email</div>
+                <h1 id="user-name">@Model.FullName</h1>
+                <p id="user-email">@Model.Email</p></div>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a asp-action="Index" class="btn btn-outline-secondary">Back to users</a>
+                <a asp-action="Index" class="btn admin-users-clear"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to users</a>\n                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn admin-users-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit user</a>
             </div>
         </div>
 
