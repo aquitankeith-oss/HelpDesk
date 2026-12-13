@@ -574,3 +574,68 @@
         transition: none;
     }
 }
+
+
+/* Recent tickets follows the Ticket Queue table structure and visual language. */
+.recent-table-wrap {
+    overflow-x: auto;
+    border-top: 1px solid #edf0f5;
+}
+.recent-ticket-table {
+    width: 100%;
+    min-width: 850px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #1d2b41;
+    font-size: 12px;
+}
+.recent-ticket-table thead th {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e7edf4;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .055em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.recent-ticket-table tbody td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #edf1f5;
+    color: #526278;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.recent-ticket-table tbody tr:last-child td { border-bottom: 0; }
+.recent-ticket-table tbody tr:hover { background: #f8fbff; }
+.recent-ticket-identity {
+    display: grid;
+    min-width: 190px;
+    grid-template-columns: 1fr;
+    gap: 3px;
+}
+.recent-ticket-number,
+.recent-ticket-requester,
+.recent-ticket-muted {
+    color: #8995a6;
+    font-size: 11px;
+}
+.recent-ticket-title {
+    overflow: hidden;
+    color: #26364e;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+}
+.recent-ticket-title:hover { color: #315eea; text-decoration: underline; }
+.recent-ticket-requester { overflow: hidden; text-overflow: ellipsis; }
+.recent-ticket-assignee { color: #526278; font-size: 11px; }
+.recent-ticket-date { color: #64748b; font-size: 11px; }
+.recent-ticket-table .badge { font-size: 10px; font-weight: 600; }
+@media (max-width: 600px) {
+    .recent-heading { align-items: flex-start; flex-direction: column; }
+}
