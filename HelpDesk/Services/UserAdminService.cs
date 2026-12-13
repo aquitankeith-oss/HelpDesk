@@ -25,7 +25,7 @@ public class UserAdminService : IUserAdminService
 
     // ---------- Reading ----------
 
-    public async Task<(IReadOnlyList<UserListItemViewModel> Items, int TotalCount)> GetUsersAsync(UserListFilter filter)
+    public async Task<(IReadOnlyList<UserListItemViewModel> Items, int TotalCount)> GetUsersAsync(UserListFilter filter, int currentUserId)
     {
         var query = _db.Users.AsNoTracking();
 
@@ -55,12 +55,14 @@ public class UserAdminService : IUserAdminService
         filter.Page = Math.Clamp(filter.Page, 1, pages);
 
         var users = await query
-            .OrderBy(u => u.FullName)
+            .OrderByDescending(u => u.Id == currentUserId)
+            .ThenBy(u => u.FullName)
             .Skip((filter.Page - 1) * UserListFilter.PageSize)
             .Take(UserListFilter.PageSize)
             .Select(u => new UserListItemViewModel
             {
                 Id = u.Id,
+                IsCurrentUser = u.Id == currentUserId,
                 FullName = u.FullName,
                 Email = u.Email ?? string.Empty,
                 DepartmentName = u.Department.Name,
