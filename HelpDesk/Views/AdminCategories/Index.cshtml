@@ -49,7 +49,7 @@
         <form id="category-filter-form" class="admin-categories-tools" action="@Url.Action("Index")" method="get" data-category-filter-form>
             <div class="admin-categories-search">
                 <label for="categorySearch"><i class="bi bi-search" aria-hidden="true"></i> Search categories</label>
-                <input id="categorySearch" name="Search" class="form-control" type="search" value="@Context.Request.Query["Search"]" maxlength="100" placeholder="Search by name or description..." autocomplete="off" />
+                <input id="categorySearch" name="Search" class="form-control" type="search" value="@Context.Request.Query["Search"]" maxlength="100" placeholder="Search by category name, description, status, or ticket count..." autocomplete="off" />
             </div>
             <details class="admin-categories-filter" @((Context.Request.Query["Status"].ToString() != "" && Context.Request.Query["Status"] != "all") || (Context.Request.Query["TicketActivity"].ToString() != "" && Context.Request.Query["TicketActivity"] != "all") ? "open" : "")>
                 <summary><i class="bi bi-funnel" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down filter-chevron" aria-hidden="true"></i></summary>
