@@ -262,6 +262,13 @@ public class AccountController : Controller
             return Challenge();
         }
 
+        if (await _userManager.CheckPasswordAsync(user, model.CurrentPassword) &&
+            string.Equals(model.NewPassword, model.CurrentPassword, StringComparison.Ordinal))
+        {
+            ModelState.AddModelError(nameof(model.NewPassword), "New password must be different from your current password.");
+            return View(model);
+        }
+
         var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
         if (!result.Succeeded)
         {

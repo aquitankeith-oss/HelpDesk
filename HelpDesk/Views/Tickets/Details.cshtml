@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = Model.TicketNumber;
     var isTechnician = User.IsInRole(HelpDesk.Models.RoleNames.Technician);
+    var overdueNew = isTechnician && Model.StatusId == HelpDesk.Models.TicketStatusIds.New && Model.IsOverdue;
     var homeController = isTechnician ? "Staff" : "Dashboard";
     var homeAction = isTechnician ? "Dashboard" : "Index";
 }
@@ -24,7 +25,7 @@
             <span class="ticket-details-eyebrow"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> SUPPORT REQUEST</span>
             <div class="ticket-details-title-row">
                 <h1 id="ticket-title">@Model.Title</h1>
-                <span id="ticket-status" class="badge ticket-detail-status @BadgeStyles.Status(Model.StatusId)">@Model.StatusName</span>
+                <span id="ticket-status" class="badge ticket-detail-status @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(Model.StatusId))">@(overdueNew ? "Overdue" : Model.StatusName)</span>
             </div>
             <p class="ticket-details-subtitle">
                 <span id="ticket-number">@Model.TicketNumber</span>

@@ -148,7 +148,7 @@
 .queue-filter-details[open] .queue-filter-chevron { transform: rotate(180deg); }
 .queue-filter-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
     align-items: end;
     gap: 11px;
     margin-top: 13px;

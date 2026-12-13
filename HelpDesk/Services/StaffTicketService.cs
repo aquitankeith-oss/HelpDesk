@@ -66,6 +66,15 @@ public class StaffTicketService : IStaffTicketService
             query = query.Where(t => t.StatusId == statusId);
         }
 
+        if (!isAdmin && filter.OverdueOnly)
+        {
+            var now = DateTime.UtcNow;
+            query = query.Where(t =>
+                (t.StatusId == TicketStatusIds.New || t.StatusId == TicketStatusIds.InProgress ||
+                 t.StatusId == TicketStatusIds.WaitingForUser) &&
+                t.CreatedAt.AddHours(t.Priority.ResolutionTargetHours) < now);
+        }
+
         if (filter.CategoryId is int categoryId)
         {
             query = query.Where(t => t.CategoryId == categoryId);

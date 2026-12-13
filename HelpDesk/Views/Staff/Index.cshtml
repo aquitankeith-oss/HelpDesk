@@ -59,7 +59,7 @@
                 <button type="submit" class="queue-search-button"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
             </div>
 
-            <details class="queue-filter-details" @(Model.Filter.StatusId.HasValue || Model.Filter.CategoryId.HasValue || Model.Filter.PriorityId.HasValue || Model.Filter.Sort != StaffSortOrder.Default ? "open" : "")>
+            <details class="queue-filter-details" @(Model.Filter.StatusId.HasValue || Model.Filter.OverdueOnly || Model.Filter.CategoryId.HasValue || Model.Filter.PriorityId.HasValue || Model.Filter.Sort != StaffSortOrder.Default ? "open" : "")>
                 <summary>
                     <i class="bi bi-sliders" aria-hidden="true"></i>
                     More filters
@@ -76,6 +76,16 @@
                             }
                         </select>
                     </div>
+                    @if (!Model.IsAdmin)
+                    {
+                        <div>
+                            <label for="OverdueOnly">Due date</label>
+                            <select id="OverdueOnly" name="OverdueOnly" class="form-select">
+                                <option value="false" selected="@(!Model.Filter.OverdueOnly)">All due dates</option>
+                                <option value="true" selected="@Model.Filter.OverdueOnly">Overdue only</option>
+                            </select>
+                        </div>
+                    }
                     <div>
                         <label for="CategoryId">Category</label>
                         <select id="CategoryId" name="CategoryId" class="form-select">

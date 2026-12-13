@@ -3,6 +3,7 @@
 <div class="td-ticket-list">
     @foreach (var ticket in Model)
     {
+        var overdueNew = ticket.StatusId == HelpDesk.Models.TicketStatusIds.New && ticket.IsOverdue;
         <a class="td-ticket-row" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">
             <span class="td-ticket-leading" aria-hidden="true"><i class="bi bi-ticket-perforated"></i></span>
             <span class="td-ticket-main">
@@ -12,8 +13,8 @@
             </span>
             <span class="td-ticket-meta">
                 <span class="badge technician-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
-                <span class="badge technician-dashboard-status @BadgeStyles.Status(ticket.StatusId)">@ticket.StatusName</span>
-                @if (ticket.IsOverdue)
+                <span class="badge technician-dashboard-status @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(ticket.StatusId))">@(overdueNew ? "Overdue" : ticket.StatusName)</span>
+                @if (ticket.IsOverdue && !overdueNew)
                 {
                     <span class="td-overdue-label"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
                 }

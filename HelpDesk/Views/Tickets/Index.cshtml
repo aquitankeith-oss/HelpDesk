@@ -21,10 +21,13 @@
             <h1 id="my-tickets-title">My tickets</h1>
             <p>Track your support requests and see the latest updates from IT.</p>
         </div>
-        <a asp-action="Create" class="employee-tickets-new-ticket">
-            <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            Create a ticket
-        </a>
+        @if (!User.IsInRole(HelpDesk.Models.RoleNames.Technician))
+        {
+            <a asp-action="Create" class="employee-tickets-new-ticket">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                Create a ticket
+            </a>
+        }
     </header>
 
     <section class="employee-tickets-filter" aria-label="Find your tickets">
