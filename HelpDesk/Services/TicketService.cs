@@ -195,10 +195,10 @@ public class TicketService : ITicketService
         if (!await (from userRole in _db.UserRoles
                     join role in _db.Roles on userRole.RoleId equals role.Id
                     join user in _db.Users on userRole.UserId equals user.Id
-                    where user.Id == userId && user.IsActive && (role.Name == RoleNames.Employee || role.Name == RoleNames.Technician)
+                    where user.Id == userId && user.IsActive && (role.Name == RoleNames.Employee || role.Name == RoleNames.Technician || role.Name == RoleNames.Administrator)
                     select userRole).AnyAsync())
         {
-            return ServiceResult.Fail("Only employees and technicians may submit tickets.");
+            return ServiceResult.Fail("Only active employees, technicians, and administrators may submit tickets.");
         }
 
         if (!await _db.TicketCategories.AnyAsync(c => c.CategoryId == model.CategoryId && c.IsActive))
