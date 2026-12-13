@@ -128,3 +128,72 @@
 @media (prefers-reduced-motion:reduce) {
     .admin-users-page * { scroll-behavior:auto!important; transition:none!important; }
 }
+
+
+/* Admin user details — profile overview and structured information */
+.admin-user-details-page { max-width:1180px; }
+.admin-user-details-heading { margin-bottom:18px; }
+.admin-user-details-heading h1 { margin-top:7px; }
+.admin-user-details-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.admin-user-self-alert { margin-bottom:16px; border-radius:10px; font-size:12px; }
+.admin-user-profile-card { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:17px; padding:22px 24px; border:1px solid var(--users-border); border-radius:14px; background:linear-gradient(120deg,#fff 0%,#f9fbff 100%); box-shadow:0 3px 12px rgba(20,35,65,.035); }
+.admin-user-profile-main { display:flex; min-width:0; align-items:center; gap:16px; }
+.admin-user-profile-avatar { display:grid; width:62px; height:62px; flex:0 0 62px; place-items:center; border:1px solid #dfe8ff; border-radius:17px; background:#edf2ff; color:#315eea; font-size:25px; font-weight:750; text-transform:uppercase; }
+.admin-user-profile-copy { min-width:0; }
+.admin-user-profile-copy h2 { margin:0 0 5px; color:#24344d; font-size:20px; font-weight:700; letter-spacing:-.35px; overflow-wrap:anywhere; }
+.admin-user-profile-copy > p { display:flex; align-items:center; gap:7px; margin:0 0 10px; color:#7d899b; font-size:12px; overflow-wrap:anywhere; }
+.admin-user-profile-badges { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.admin-user-profile-badges .badge { padding:.42em .68em; border-radius:6px; font-size:11px; font-weight:700; }
+.admin-user-status-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid transparent; border-radius:20px; font-size:10px; font-weight:700; }
+.admin-user-status-pill > span { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.admin-user-status-pill.is-active { border-color:#d4eee1; background:#effaf4; color:#21845a; }
+.admin-user-status-pill.is-inactive { border-color:#e5e9ef; background:#f5f6f8; color:#7d899b; }
+.admin-user-profile-meta { display:flex; flex-wrap:wrap; gap:28px; padding-left:24px; border-left:1px solid #e8edf4; }
+.admin-user-profile-meta > div { display:flex; min-width:110px; flex-direction:column; gap:5px; }
+.admin-user-meta-label { color:#8995a6; font-size:10px; font-weight:700; letter-spacing:.045em; text-transform:uppercase; }
+.admin-user-profile-meta strong { color:#34445c; font-size:12px; font-weight:650; }
+.admin-user-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px; }
+.admin-user-detail-card { min-width:0; margin:0!important; }
+.admin-user-detail-card .card-header { display:flex; align-items:center; gap:11px; min-height:69px; padding:13px 17px; background:#fff; }
+.admin-user-section-icon { display:grid; width:35px; height:35px; flex:0 0 35px; place-items:center; border:1px solid #e5ebff; border-radius:10px; background:#f2f5ff; color:#315eea; font-size:15px; }
+.admin-user-detail-card .card-header h2 { margin:0 0 3px; color:#293950; font-size:13px; font-weight:700; }
+.admin-user-detail-card .card-header p { margin:0; color:#8995a6; font-size:10px; font-weight:400; }
+.admin-user-detail-card .card-body { padding:7px 18px 13px; }
+.admin-user-detail-list { margin:0; }
+.admin-user-detail-list > div { display:flex; justify-content:space-between; gap:18px; padding:11px 0; border-bottom:1px solid #f0f2f6; }
+.admin-user-detail-list > div:last-child { border-bottom:0; }
+.admin-user-detail-list dt { color:#8995a6; font-size:11px; font-weight:600; }
+.admin-user-detail-list dd { margin:0; color:#34445c; font-size:11px; font-weight:650; text-align:right; overflow-wrap:anywhere; }
+.admin-user-section-link { margin-left:auto; color:#315eea; font-size:10px; font-weight:650; text-decoration:none; white-space:nowrap; }
+.admin-user-section-link:hover { color:#244ed2; text-decoration:underline; }
+.admin-user-tickets-card { grid-column:1/-1; }
+.admin-user-ticket-counts { display:flex; flex-wrap:wrap; gap:7px; margin-left:auto; }
+.admin-user-ticket-counts span { padding:5px 8px; border:1px solid #e6ebf2; border-radius:7px; background:#f8fafc; color:#7d899b; font-size:10px; white-space:nowrap; }
+.admin-user-ticket-counts strong { color:#34445c; font-weight:750; }
+.admin-user-ticket-list .list-group-item { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:13px 18px; }
+.admin-user-ticket-info { display:flex; min-width:0; flex-direction:column; gap:4px; }
+.admin-user-ticket-info a { width:fit-content; color:#315eea; font-size:11px; font-weight:750; text-decoration:none; }
+.admin-user-ticket-info a:hover { text-decoration:underline; }
+.admin-user-ticket-info > span { color:#526278; font-size:11px; overflow-wrap:anywhere; }
+.admin-user-ticket-list .badge { flex:0 0 auto; padding:.42em .68em; border-radius:6px; font-size:10px; }
+.admin-user-no-tickets { display:flex; flex-direction:column; align-items:center; padding:30px 18px; text-align:center; }
+.admin-user-no-tickets > span { display:grid; width:42px; height:42px; place-items:center; margin-bottom:10px; border-radius:12px; background:#f1f5ff; color:#315eea; font-size:18px; }
+.admin-user-no-tickets strong { color:#34445c; font-size:12px; }
+.admin-user-no-tickets p { margin:5px 0 0; color:#8995a6; font-size:11px; }
+@media (max-width:800px) {
+    .admin-user-profile-card { align-items:flex-start; flex-direction:column; }
+    .admin-user-profile-meta { width:100%; padding:15px 0 0; border-top:1px solid #e8edf4; border-left:0; }
+}
+@media (max-width:650px) {
+    .admin-user-details-actions { width:100%; }
+    .admin-user-details-actions .btn { flex:1; }
+    .admin-user-details-grid { grid-template-columns:1fr; }
+    .admin-user-tickets-card { grid-column:auto; }
+    .admin-user-profile-card { padding:18px; }
+    .admin-user-profile-main { align-items:flex-start; }
+    .admin-user-profile-avatar { width:50px; height:50px; flex-basis:50px; border-radius:14px; font-size:21px; }
+    .admin-user-profile-meta { gap:18px; }
+    .admin-user-detail-card .card-header { flex-wrap:wrap; }
+    .admin-user-section-link { margin-left:auto; }
+    .admin-user-ticket-list .list-group-item { align-items:flex-start; }
+}
