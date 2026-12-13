@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "User details";
+    var avatarInitial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
 
 <section class="admin-users-page admin-user-details-page">
@@ -9,7 +10,7 @@
         <div>
             <span class="admin-users-eyebrow"><i class="bi bi-person-vcard" aria-hidden="true"></i> USER MANAGEMENT</span>
             <h1>User details</h1>
-            <p>Review account access, profile information, and activity.</p>
+            <p>Manage account information and review the user's activity and support workload.</p>
         </div>
         <div class="admin-user-details-actions">
             <a asp-action="Index" class="btn admin-users-clear"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to users</a>
@@ -24,7 +25,7 @@
 
     <section class="admin-user-profile-card" aria-label="User profile summary">
         <div class="admin-user-profile-main">
-            <span class="admin-user-profile-avatar" aria-hidden="true">@Model.FullName.Substring(0, 1).ToUpperInvariant()</span>
+            <span class="admin-user-profile-avatar" aria-hidden="true">@avatarInitial</span>
             <div class="admin-user-profile-copy">
                 <h2 id="user-name">@Model.FullName</h2>
                 <p id="user-email"><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
@@ -35,14 +36,7 @@
                                 : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
                         <span class="badge @css">@role</span>
                     }
-                    @if (Model.IsActive)
-                    {
-                        <span class="admin-user-status-pill is-active"><span></span> Active</span>
-                    }
-                    else
-                    {
-                        <span class="admin-user-status-pill is-inactive"><span></span> Inactive</span>
-                    }
+                    <span class="admin-user-status-pill @(Model.IsActive ? "is-active" : "is-inactive")"><span></span> @(Model.IsActive ? "Active" : "Inactive")</span>
                     @if (Model.IsLockedOut)
                     {
                         <span class="badge text-bg-warning">Locked out</span>
@@ -99,29 +93,99 @@
 
         @if (Model.IsTechnician)
         {
-            <section class="card admin-user-detail-card" id="technician-section">
+            <section class="card admin-user-detail-card admin-user-workload-card" id="technician-section">
                 <div class="card-header">
                     <span class="admin-user-section-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
-                    <div><h2>Technician profile</h2><p>Availability and assigned workload</p></div>
-                    <a asp-controller="AdminTechnicians" asp-action="Details" asp-route-id="@Model.Id" class="admin-user-section-link">Open workload <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                    <div><h2>Technician workload</h2><p>Current assignments and resolution activity</p></div>
                 </div>
                 <div class="card-body">
-                    <dl class="admin-user-detail-list">
+                    <div class="admin-user-workload-stats">
+                        <div><span class="admin-user-workload-stat-icon"><i class="bi bi-inboxes" aria-hidden="true"></i></span><span><strong>@Model.OpenAssignedTickets</strong><small>Open tickets</small></span></div>
+                        <div class="is-warning"><span class="admin-user-workload-stat-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span><span><strong>@Model.OverdueAssignedTickets</strong><small>Overdue</small></span></div>
+                        <div><span class="admin-user-workload-stat-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span><span><strong>@Model.TotalAssignedTickets</strong><small>Total assigned</small></span></div>
+                        <div class="is-success"><span class="admin-user-workload-stat-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span><strong>@Model.ResolutionsRecorded</strong><small>Resolutions recorded</small></span></div>
+                    </div>
+                    <dl class="admin-user-detail-list admin-user-technician-meta">
                         <div><dt>Specialization</dt><dd>@(string.IsNullOrWhiteSpace(Model.Specialization) ? "Not set" : Model.Specialization)</dd></div>
                         <div><dt>Accepting tickets</dt><dd>@(Model.IsAvailable ? "Yes" : "No")</dd></div>
-                        <div><dt>Open tickets assigned</dt><dd>@Model.OpenAssignedTickets</dd></div>
+                        <div><dt>Technician since</dt><dd>
+                            @if (Model.TechnicianMemberSince is DateTime memberSince)
+                            {
+                                <partial name="_LocalTime" model="memberSince" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not available</span>
+                            }
+                        </dd></div>
                     </dl>
                 </div>
+            </section>
+
+            <section class="card admin-user-detail-card admin-user-assigned-tickets-card">
+                <div class="card-header">
+                    <span class="admin-user-section-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+                    <div><h2>Currently assigned tickets</h2><p>Open tickets this technician is responsible for</p></div>
+                    <span class="admin-user-ticket-counts"><strong>@Model.OpenAssignedTickets</strong> open</span>
+                </div>
+                @if (!Model.RecentAssignedTickets.Any())
+                {
+                    <div class="admin-user-no-tickets">
+                        <span><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                        <strong>No open assignments</strong>
+                        <p>This technician currently has no open tickets assigned.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0 admin-user-assigned-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ticket</th>
+                                    <th scope="col">Priority</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Due</th>
+                                    <th scope="col">Workload</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ticket in Model.RecentAssignedTickets)
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">@ticket.TicketNumber</a>
+                                            <small>@ticket.Title</small>
+                                        </td>
+                                        <td><span class="badge @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span></td>
+                                        <td><span class="badge @BadgeStyles.Status(ticket.StatusId)">@ticket.StatusName</span></td>
+                                        <td>
+                                            <partial name="_LocalTime" model="ticket.DueAt" />
+                                        </td>
+                                        <td>
+                                            @if (ticket.IsOverdue)
+                                            {
+                                                <span class="admin-user-overdue-label"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> Overdue</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="admin-user-ontrack-label"><i class="bi bi-check-circle" aria-hidden="true"></i> On track</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="admin-user-workload-note">Overdue tickets are identified using the ticket's priority resolution target, measured from its creation time.</p>
+                }
             </section>
         }
 
         <section class="card admin-user-detail-card admin-user-tickets-card">
             <div class="card-header">
                 <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                <div>
-                    <h2>Submitted tickets</h2>
-                    <p>Recent requests submitted by this user</p>
-                </div>
+                <div><h2>Submitted tickets</h2><p>Recent requests submitted by this user</p></div>
                 <div class="admin-user-ticket-counts">
                     <span><strong>@Model.TicketsRequested</strong> total</span>
                     <span><strong>@Model.OpenTicketsRequested</strong> open</span>
@@ -150,6 +214,6 @@
                     }
                 </ul>
             }
-        </section>
+        }
     </div>
 </section>
