@@ -5,29 +5,26 @@
     var initials = string.Join("", (Model.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0])).ToUpperInvariant();
 }
 
-<section class="admin-users-page admin-user-form-page admin-user-edit-page">
+<section class="admin-users-page admin-user-edit-page">
     <div class="admin-user-form-heading">
-        <span class="admin-users-eyebrow"><i class="bi bi-person-gear" aria-hidden="true"></i> USER MANAGEMENT</span>
+        <span class="admin-users-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> USER MANAGEMENT</span>
         <h1>Edit user</h1>
-        <p>Manage this account's profile, department, role, and availability.</p>
     </div>
 
     <div class="admin-user-edit-card">
         <div class="admin-user-edit-profile">
             <div class="admin-user-edit-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(initials) ? "U" : initials)</div>
             <div class="admin-user-edit-profile-copy">
-                <span class="admin-user-edit-overline">ACCOUNT PROFILE</span>
                 <h2>@Model.FullName</h2>
                 <p><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
             </div>
-            <span class="admin-user-edit-profile-tag"><i class="bi bi-pencil-square" aria-hidden="true"></i> Editing account</span>
         </div>
 
         @if (Model.IsSelf)
         {
             <div class="alert alert-info admin-user-self-alert">
                 <i class="bi bi-info-circle" aria-hidden="true"></i>
-                You are editing your own account. You cannot deactivate it or remove your own Administrator role.
+                You cannot deactivate your own account or remove your Administrator role.
             </div>
         }
 
@@ -35,90 +32,77 @@
             <div asp-validation-summary="ModelOnly" class="text-danger admin-user-edit-validation"></div>
             <input type="hidden" asp-for="Email" />
 
-            <section class="admin-user-edit-section" aria-labelledby="edit-profile-heading">
-                <div class="admin-user-edit-section-heading">
-                    <span class="admin-user-edit-section-icon"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>
-                    <div>
-                        <h3 id="edit-profile-heading">Personal information</h3>
-                        <p>Update the user's name and department.</p>
+            <div class="admin-user-edit-grid">
+                <section class="admin-user-edit-section" aria-labelledby="edit-profile-heading">
+                    <div class="admin-user-edit-section-heading">
+                        <span class="admin-user-edit-section-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
+                        <h3 id="edit-profile-heading">Personal details</h3>
                     </div>
-                </div>
-
-                <div class="admin-user-edit-fields">
-                    <div class="admin-user-edit-field">
-                        <label asp-for="FullName" class="form-label"></label>
-                        <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" />
-                        <span asp-validation-for="FullName" class="text-danger"></span>
-                    </div>
-
-                    <div class="admin-user-edit-field">
-                        <label asp-for="DepartmentId" class="form-label"></label>
-                        <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select"></select>
-                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
-                    </div>
-                </div>
-            </section>
-
-            <section class="admin-user-edit-section" aria-labelledby="edit-access-heading">
-                <div class="admin-user-edit-section-heading">
-                    <span class="admin-user-edit-section-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
-                    <div>
-                        <h3 id="edit-access-heading">Access and account status</h3>
-                        <p>Control the user's role and whether the account can sign in.</p>
-                    </div>
-                </div>
-
-                <div class="admin-user-edit-fields">
-                    <div class="admin-user-edit-field">
-                        <label asp-for="SelectedRole" class="form-label"></label>
-                        <select asp-for="SelectedRole" class="form-select" id="roleSelect">
-                            @foreach (var role in AdminRoleOptions.All)
-                            {
-                                <option value="@role">@role</option>
-                            }
-                        </select>
-                        <span asp-validation-for="SelectedRole" class="text-danger"></span>
-                    </div>
-
-                    <div class="admin-user-edit-setting">
-                        <div>
-                            <label asp-for="IsActive" class="form-check-label"></label>
-                            <p>Inactive users cannot sign in. Their tickets and history are retained.</p>
+                    <div class="admin-user-edit-fields">
+                        <div class="admin-user-edit-field">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
                         </div>
-                        <div class="form-check form-switch">
-                            <input asp-for="IsActive" class="form-check-input" />
+                        <div class="admin-user-edit-field">
+                            <label asp-for="DepartmentId" class="form-label"></label>
+                            <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select"></select>
+                            <span asp-validation-for="DepartmentId" class="text-danger"></span>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="admin-user-edit-section" aria-labelledby="edit-technician-heading">
-                <div class="admin-user-edit-section-heading">
-                    <span class="admin-user-edit-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
-                    <div>
+                <section class="admin-user-edit-section" aria-labelledby="edit-access-heading">
+                    <div class="admin-user-edit-section-heading">
+                        <span class="admin-user-edit-section-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                        <h3 id="edit-access-heading">Account access</h3>
+                    </div>
+                    <div class="admin-user-edit-fields">
+                        <div class="admin-user-edit-field">
+                            <label asp-for="SelectedRole" class="form-label"></label>
+                            <select asp-for="SelectedRole" class="form-select" id="roleSelect">
+                                @foreach (var role in AdminRoleOptions.All)
+                                {
+                                    <option value="@role">@role</option>
+                                }
+                            </select>
+                            <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                        </div>
+                        <div class="admin-user-edit-setting">
+                            <div>
+                                <label asp-for="IsActive" class="form-check-label"></label>
+                                <span>Active / inactive</span>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-user-edit-section admin-user-edit-technician" aria-labelledby="edit-technician-heading">
+                    <div class="admin-user-edit-section-heading">
+                        <span class="admin-user-edit-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
                         <h3 id="edit-technician-heading">Technician settings</h3>
-                        <p>Maintain the technician's specialization and ticket availability.</p>
                     </div>
-                </div>
-
-                <div class="admin-user-edit-fields">
-                    <div class="admin-user-edit-field">
-                        <label asp-for="Specialization" class="form-label"></label>
-                        <input asp-for="Specialization" class="form-control" maxlength="100" />
-                        <span asp-validation-for="Specialization" class="text-danger"></span>
-                    </div>
-
-                    <div class="admin-user-edit-setting">
-                        <div>
-                            <label asp-for="IsAvailable" class="form-check-label"></label>
-                            <p>Indicates whether this technician can be assigned new tickets.</p>
+                    <div class="admin-user-edit-fields">
+                        <div class="admin-user-edit-field">
+                            <label asp-for="Specialization" class="form-label"></label>
+                            <input asp-for="Specialization" class="form-control" maxlength="100" />
+                            <span asp-validation-for="Specialization" class="text-danger"></span>
                         </div>
-                        <div class="form-check">
-                            <input asp-for="IsAvailable" class="form-check-input" />
+                        <div class="admin-user-edit-setting">
+                            <div>
+                                <label asp-for="IsAvailable" class="form-check-label"></label>
+                                <span>Available for new tickets</span>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="IsAvailable" class="form-check-input" />
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
 
             <div class="admin-user-edit-actions">
                 <a asp-action="Index" class="btn admin-users-clear">Cancel</a>
