@@ -28,7 +28,9 @@ public class AdminCategoriesController : Controller
             var term = search.Trim();
             filtered = filtered.Where(category =>
                 category.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                (category.Description?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false));
+                (category.Description?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (category.IsActive ? "active" : "inactive").Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                category.TicketCount.ToString().Contains(term, StringComparison.OrdinalIgnoreCase));
         }
 
         if (string.Equals(status, "active", StringComparison.OrdinalIgnoreCase))
