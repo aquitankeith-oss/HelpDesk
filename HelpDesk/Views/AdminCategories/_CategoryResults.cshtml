@@ -1,0 +1,81 @@
+@model List<CategoryListItemViewModel>
+
+@{
+    var resultCount = (int)(ViewBag.ResultCount ?? Model.Count);
+    var currentPage = (int)(ViewBag.CurrentPage ?? 1);
+    var totalPages = (int)(ViewBag.TotalPages ?? 1);
+    var pageSize = (int)(ViewBag.PageSize ?? 10);
+    var firstResult = resultCount == 0 ? 0 : (currentPage - 1) * pageSize + 1;
+    var lastResult = Math.Min(currentPage * pageSize, resultCount);
+}
+
+@if (!Model.Any())
+{
+    <div class="admin-categories-empty-state">
+        <span><i class="bi bi-search" aria-hidden="true"></i></span>
+        <h3>No matching categories</h3>
+        <p>Try another search term or adjust your filters.</p>
+    </div>
+}
+else
+{
+    <div class="admin-categories-results-heading">
+        <span>Showing <strong>@firstResult–@lastResult</strong> of <strong>@resultCount</strong> categories</span>
+    </div>
+    <div class="admin-categories-table-wrap" tabindex="0" role="region" aria-label="Ticket categories">
+        <table class="admin-categories-table">
+            <thead>
+                <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Tickets</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="admin-category-actions-heading">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td><div class="admin-category-name-cell"><span class="admin-category-row-icon"><i class="bi bi-tag" aria-hidden="true"></i></span><strong>@category.Name</strong></div></td>
+                        <td class="admin-category-description">@(string.IsNullOrWhiteSpace(category.Description) ? "No description" : category.Description)</td>
+                        <td><span class="admin-category-ticket-count">@category.TicketCount</span></td>
+                        <td>
+                            @if (category.IsActive)
+                            {
+                                <span class="admin-category-status is-active"><span></span>Active</span>
+                            }
+                            else
+                            {
+                                <span class="admin-category-status is-inactive"><span></span>Inactive</span>
+                            }
+                        </td>
+                        <td class="admin-category-actions-cell">
+                            <div class="admin-category-actions">
+                                <a asp-action="Edit" asp-route-id="@category.CategoryId" class="admin-category-icon-action" aria-label="Edit @category.Name" title="Edit category"><i class="bi bi-pencil-square" aria-hidden="true"></i></a>
+                                <form asp-action="Delete" asp-route-id="@category.CategoryId" method="post" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
+                                    <button type="submit" class="admin-category-icon-action is-danger" aria-label="Delete @category.Name" title="Delete category"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (totalPages > 1)
+{
+    <footer class="admin-categories-pagination">
+        <span class="admin-categories-pagination-count">Page <strong>@currentPage</strong> of <strong>@totalPages</strong></span>
+        <nav aria-label="Category pages">
+            <button type="button" data-page="@(currentPage - 1)" aria-label="Previous page" disabled="@(currentPage <= 1)"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            @for (var i = 1; i <= totalPages; i++)
+            {
+                <button type="button" data-page="@i" aria-current="@(i == currentPage ? "page" : null)">@i</button>
+            }
+            <button type="button" data-page="@(currentPage + 1)" aria-label="Next page" disabled="@(currentPage >= totalPages)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </nav>
+    </footer>
+}

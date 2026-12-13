@@ -4,18 +4,33 @@
     ViewData["Title"] = "New category";
 }
 
-<link rel="stylesheet" href="~/css/admin-support-refinement.css" asp-append-version="true" />
-<section class="support-refinement">
-    <nav class="sr-breadcrumb" aria-label="Breadcrumb"><a asp-action="Index">Categories</a><span aria-hidden="true">/</span><span aria-current="page">New Category</span></nav>
-    <header class="sr-heading"><div><h1>New Category</h1><p>Create a category for new support requests.</p></div></header>
-    <div class="sr-card sr-form-card">
+<section class="admin-categories-page admin-category-form-page">
+    <nav class="admin-category-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i> Categories</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">New category</span>
+    </nav>
+
+    <header class="admin-categories-heading admin-category-form-heading">
+        <div>
+            <span class="admin-categories-eyebrow">CATEGORY MANAGEMENT</span>
+            <h1>Create category</h1>
+            <p>Add a category employees can select when submitting a ticket.</p>
+        </div>
+    </header>
+
+    <div class="admin-category-form-card">
         <form asp-action="Create" method="post" data-confirm="Create this ticket category?" data-confirm-title="Create category?" data-confirm-button="Create category" data-confirm-style="primary">
-                    <partial name="_CategoryFormFields" model="Model" />
-                    <div class="sr-form-actions">
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Create category</button>
-                    </div>
-                </form>
+            <div class="admin-category-form-section-heading">
+                <span class="admin-category-form-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
+                <h2>Category details</h2>
+            </div>
+            <partial name="_CategoryFormFields" model="Model" />
+            <div class="admin-category-form-actions">
+                <a asp-action="Index" class="btn admin-categories-secondary">Cancel</a>
+                <button type="submit" class="btn admin-categories-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create category</button>
+            </div>
+        </form>
     </div>
 </section>
 
