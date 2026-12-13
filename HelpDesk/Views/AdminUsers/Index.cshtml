@@ -108,25 +108,66 @@ else
 
     @if (Model.TotalPages > 1)
     {
+        const int windowSize = 5;
+        var currentPage = Model.Filter.Page;
+        var totalPages = Model.TotalPages;
+
+        var startPage = Math.Max(1, currentPage - windowSize / 2);
+        var endPage = Math.Min(totalPages, startPage + windowSize - 1);
+        startPage = Math.Max(1, endPage - windowSize + 1);
+
         <nav aria-label="User pages">
             <ul class="pagination">
-                <li class="page-item @(Model.Filter.Page <= 1 ? "disabled" : "")">
+                <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
                     <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
                        asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                       asp-route-Page="@(Model.Filter.Page - 1)">Previous</a>
+                       asp-route-Page="@(currentPage - 1)">Previous</a>
                 </li>
-                @for (var i = 1; i <= Model.TotalPages; i++)
+
+                @if (startPage > 1)
                 {
-                    <li class="page-item @(i == Model.Filter.Page ? "active" : "")">
+                    <li class="page-item">
                         <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
                            asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                           asp-route-Page="@i">@i</a>
+                           asp-route-Page="1">1</a>
+                    </li>
+                    if (startPage > 2)
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link" aria-hidden="true">&hellip;</span>
+                        </li>
+                    }
+                }
+
+                @for (var i = startPage; i <= endPage; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
+                           asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
+                           asp-route-Page="@i"
+                           aria-current="@(i == currentPage ? "page" : null)">@i</a>
                     </li>
                 }
-                <li class="page-item @(Model.Filter.Page >= Model.TotalPages ? "disabled" : "")">
+
+                @if (endPage < totalPages)
+                {
+                    if (endPage < totalPages - 1)
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link" aria-hidden="true">&hellip;</span>
+                        </li>
+                    }
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
+                           asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
+                           asp-route-Page="@totalPages">@totalPages</a>
+                    </li>
+                }
+
+                <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
                     <a class="page-link" asp-action="Index" asp-route-Search="@Model.Filter.Search"
                        asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status"
-                       asp-route-Page="@(Model.Filter.Page + 1)">Next</a>
+                       asp-route-Page="@(currentPage + 1)">Next</a>
                 </li>
             </ul>
         </nav>

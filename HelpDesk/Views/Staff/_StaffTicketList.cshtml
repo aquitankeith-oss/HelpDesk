@@ -69,40 +69,84 @@ else
         </table>
     </div>
 
-        @if (Model.TotalPages > 1)
-        {
-            <footer class="queue-pagination">
-                <span>Page <strong>@Model.Filter.Page</strong> of <strong>@Model.TotalPages</strong></span>
-                <nav aria-label="Ticket pages">
-                    <ul class="pagination mb-0">
-                        <li class="page-item @(Model.Filter.Page <= 1 ? "disabled" : "")">
-                            <a class="page-link" data-page="@(Model.Filter.Page - 1)" asp-action="Index"
+    @if (Model.TotalPages > 1)
+    {
+        const int windowSize = 5;
+        var currentPage = Model.Filter.Page;
+        var totalPages = Model.TotalPages;
+
+        var startPage = Math.Max(1, currentPage - windowSize / 2);
+        var endPage = Math.Min(totalPages, startPage + windowSize - 1);
+        startPage = Math.Max(1, endPage - windowSize + 1);
+
+        <footer class="queue-pagination">
+            <span>Page <strong>@currentPage</strong> of <strong>@totalPages</strong></span>
+            <nav aria-label="Ticket pages">
+                <ul class="pagination mb-0">
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link" data-page="@(currentPage - 1)" asp-action="Index"
+                           asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
+                           asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                           asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
+                           asp-route-Page="@(currentPage - 1)" aria-label="Previous page">Previous</a>
+                    </li>
+
+                    @if (startPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" data-page="1" asp-action="Index"
                                asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                                asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                                asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                               asp-route-Page="@(Model.Filter.Page - 1)" aria-label="Previous page">Previous</a>
+                               asp-route-Page="1" aria-label="Page 1">1</a>
                         </li>
-                        @for (var i = 1; i <= Model.TotalPages; i++)
+                        if (startPage > 2)
                         {
-                            <li class="page-item @(i == Model.Filter.Page ? "active" : "")">
-                                <a class="page-link" data-page="@i" asp-action="Index"
-                                   asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                                   asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
-                                   asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                                   asp-route-Page="@i" aria-label="Page @i"
-                                   aria-current="@(i == Model.Filter.Page ? "page" : null)">@i</a>
+                            <li class="page-item disabled">
+                                <span class="page-link" aria-hidden="true">&hellip;</span>
                             </li>
                         }
-                        <li class="page-item @(Model.Filter.Page >= Model.TotalPages ? "disabled" : "")">
-                            <a class="page-link" data-page="@(Model.Filter.Page + 1)" asp-action="Index"
+                    }
+
+                    @for (var i = startPage; i <= endPage; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" data-page="@i" asp-action="Index"
                                asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
                                asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
                                asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                               asp-route-Page="@(Model.Filter.Page + 1)" aria-label="Next page">Next</a>
+                               asp-route-Page="@i" aria-label="Page @i"
+                               aria-current="@(i == currentPage ? "page" : null)">@i</a>
                         </li>
-                    </ul>
-                </nav>
-            </footer>
-        }
+                    }
+
+                    @if (endPage < totalPages)
+                    {
+                        if (endPage < totalPages - 1)
+                        {
+                            <li class="page-item disabled">
+                                <span class="page-link" aria-hidden="true">&hellip;</span>
+                            </li>
+                        }
+                        <li class="page-item">
+                            <a class="page-link" data-page="@totalPages" asp-action="Index"
+                               asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
+                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                               asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
+                               asp-route-Page="@totalPages" aria-label="Page @totalPages">@totalPages</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                        <a class="page-link" data-page="@(currentPage + 1)" asp-action="Index"
+                           asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
+                           asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                           asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
+                           asp-route-Page="@(currentPage + 1)" aria-label="Next page">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </footer>
+    }
     </section>
 }
