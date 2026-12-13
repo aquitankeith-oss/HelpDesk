@@ -13,7 +13,7 @@ public class F02_TicketSubmissionTests : BaseTest
 
         await TicketCreatePage.NavigateAsync();
         await TicketCreatePage.FillAsync(title, "Hardware", "Medium", "The printer on floor 2 jams on every page.");
-        await TicketCreatePage.ClickSubmitAsync();
+        await TicketCreatePage.ClickSubmitAndConfirmAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"/Tickets/Details/\d+"));
         await Expect(TicketDetailsPage.Status).ToHaveTextAsync("New");

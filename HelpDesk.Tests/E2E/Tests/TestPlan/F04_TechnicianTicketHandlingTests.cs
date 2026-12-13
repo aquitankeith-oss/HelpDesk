@@ -33,7 +33,7 @@ public class F04_TechnicianTicketHandlingTests : BaseTest
         await staff.NavigateAsync(id);
         await staff.MarkWaitingForUserAsync("Please send a screenshot of the error.");
 
-        await Expect(staff.Status).ToHaveTextAsync("Waiting for User");
+        await Expect(staff.Status).ToHaveTextAsync("Awaiting User Response");
 
         var requester = await OpenLoggedInPageAsync(TestConfig.EmployeeEmail);
         var details = new TicketDetailsPage(requester);

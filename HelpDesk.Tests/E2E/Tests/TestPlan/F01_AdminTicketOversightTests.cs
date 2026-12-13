@@ -77,7 +77,7 @@ public class F01_AdminTicketOversightTests : BaseTest
         var deletedRow = admin.Locator("#deleted-table tbody tr", new() { HasText = title });
         await Expect(deletedRow).ToBeVisibleAsync();
 
-        await deletedRow.GetByRole(AriaRole.Button, new() { Name = "Restore", Exact = true }).ClickAsync();
+        await BasePage.ClickAndConfirmAsync(admin, deletedRow.GetByRole(AriaRole.Button, new() { Name = "Restore", Exact = true }));
         await Expect(deletedRow).ToHaveCountAsync(0);
 
         await staff.NavigateAsync(id);
