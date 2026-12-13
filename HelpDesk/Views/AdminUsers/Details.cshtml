@@ -351,28 +351,96 @@
     }
     else
     {
-        <section class="card admin-user-detail-card admin-user-admin-account-card">
-            <div class="card-header">
-                <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
-                <div><h2>Account information</h2><p>Administrator account and contact details</p></div>
+        <section class="admin-user-activity-section" aria-label="Administrator activity">
+            <div class="admin-user-activity-heading">
+                <div>
+                    <h2>Administrator activity</h2>
+                    <p>View submitted tickets and account information.</p>
+                </div>
+                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
-            <div class="card-body">
-                <dl class="admin-user-detail-list">
-                    <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
-                    <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
-                    <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
-                    <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
-                    <div><dt>Last login</dt><dd>
-                        @if (Model.LastLoginAt is DateTime last)
+
+            <ul class="nav nav-tabs admin-user-activity-tabs" id="adminUserActivityTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="admin-submitted-tab" data-bs-toggle="tab" data-bs-target="#admin-submitted-panel" type="button" role="tab" aria-controls="admin-submitted-panel" aria-selected="true">
+                        <i class="bi bi-ticket-perforated" aria-hidden="true"></i> Submitted tickets <span class="admin-user-tab-count">@Model.TicketsRequested</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="admin-account-tab" data-bs-toggle="tab" data-bs-target="#admin-account-panel" type="button" role="tab" aria-controls="admin-account-panel" aria-selected="false">
+                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i> Account information
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content admin-user-activity-content" id="adminUserActivityTabContent">
+                <div class="tab-pane fade show active" id="admin-submitted-panel" role="tabpanel" aria-labelledby="admin-submitted-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-tickets-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                            <div><h2>Submitted tickets</h2><p>Recent requests submitted by this administrator</p></div>
+                            <div class="admin-user-ticket-counts">
+                                <span><strong>@Model.TicketsRequested</strong> total</span>
+                                <span><strong>@Model.OpenTicketsRequested</strong> open</span>
+                            </div>
+                        </div>
+                        @if (!Model.RecentTickets.Any())
                         {
-                            <partial name="_LocalTime" model="last" />
+                            <div class="admin-user-no-tickets">
+                                <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
+                                <strong>No submitted tickets</strong>
+                                <p>This user has not submitted any tickets yet.</p>
+                            </div>
                         }
                         else
                         {
-                            <span class="text-muted">Never</span>
+                            <div class="admin-user-ticket-list-heading">
+                                <span>Most recent requests</span>
+                                <span>Showing @Model.RecentTickets.Count of @Model.TicketsRequested</span>
+                            </div>
+                            <ul class="list-group list-group-flush admin-user-ticket-list">
+                                @foreach (var t in Model.RecentTickets)
+                                {
+                                    <li class="list-group-item">
+                                        <div class="admin-user-ticket-info">
+                                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                                            <span>@t.Title</span>
+                                        </div>
+                                        <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
+                                    </li>
+                                }
+                            </ul>
+                            <p class="admin-user-ticket-footnote">The list shows the five most recent submitted tickets.</p>
                         }
-                    </dd></div>
-                </dl>
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="admin-account-panel" role="tabpanel" aria-labelledby="admin-account-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-admin-account-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+                            <div><h2>Account information</h2><p>Administrator account and contact details</p></div>
+                        </div>
+                        <div class="card-body">
+                            <dl class="admin-user-detail-list">
+                                <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
+                                <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
+                                <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
+                                <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
+                                <div><dt>Last login</dt><dd>
+                                    @if (Model.LastLoginAt is DateTime last)
+                                    {
+                                        <partial name="_LocalTime" model="last" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Never</span>
+                                    }
+                                </dd></div>
+                            </dl>
+                        </div>
+                    </section>
+                </div>
             </div>
         </section>
     }
