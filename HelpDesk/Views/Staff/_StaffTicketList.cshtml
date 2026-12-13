@@ -44,6 +44,7 @@ else
             <tbody>
             @foreach (var t in Model.Tickets)
             {
+                var overdueNew = !Model.IsAdmin && t.StatusId == HelpDesk.Models.TicketStatusIds.New && t.IsOverdue;
                 <tr data-ticket-row>
                     <td><div class="hd-ticket-identity"><span class="hd-ticket-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span><div class="hd-ticket-copy">
                         <span class="hd-ticket-secondary">@t.TicketNumber</span>
@@ -52,8 +53,8 @@ else
                     </div></div></td>
                     <td>@t.CategoryName</td>
                     <td><span class="badge hd-ticket-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                    <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                        @if (t.IsOverdue)
+                    <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(t.StatusId))">@(overdueNew ? "Overdue" : t.StatusName)</span>
+                        @if (t.IsOverdue && !overdueNew)
                         {
                             <span class="hd-ticket-overdue"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
                         }
@@ -78,7 +79,7 @@ else
                         <li class="page-item @(Model.Filter.Page <= 1 ? "disabled" : "")">
                             <a class="page-link" data-page="@(Model.Filter.Page - 1)" asp-action="Index"
                                asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
                                asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
                                asp-route-Page="@(Model.Filter.Page - 1)" aria-label="Previous page">Previous</a>
                         </li>
@@ -87,7 +88,7 @@ else
                             <li class="page-item @(i == Model.Filter.Page ? "active" : "")">
                                 <a class="page-link" data-page="@i" asp-action="Index"
                                    asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                                   asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                                   asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
                                    asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
                                    asp-route-Page="@i" aria-label="Page @i"
                                    aria-current="@(i == Model.Filter.Page ? "page" : null)">@i</a>
@@ -96,7 +97,7 @@ else
                         <li class="page-item @(Model.Filter.Page >= Model.TotalPages ? "disabled" : "")">
                             <a class="page-link" data-page="@(Model.Filter.Page + 1)" asp-action="Index"
                                asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-CategoryId="@Model.Filter.CategoryId"
+                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
                                asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
                                asp-route-Page="@(Model.Filter.Page + 1)" aria-label="Next page">Next</a>
                         </li>

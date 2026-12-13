@@ -31,6 +31,7 @@ public class StaffTicketFilter
 
     [Range(1, int.MaxValue)]
     public int? StatusId { get; set; }
+    public bool OverdueOnly { get; set; }
     [Range(1, int.MaxValue)]
     public int? CategoryId { get; set; }
     [Range(1, int.MaxValue)]
@@ -82,7 +83,7 @@ public class StaffTicketListViewModel
 
     public bool HasActiveFilter =>
         !string.IsNullOrWhiteSpace(Filter.Search) ||
-        Filter.StatusId.HasValue || Filter.CategoryId.HasValue || Filter.PriorityId.HasValue;
+        Filter.StatusId.HasValue || Filter.OverdueOnly || Filter.CategoryId.HasValue || Filter.PriorityId.HasValue;
 }
 
 // ---------- Ticket details for staff ----------

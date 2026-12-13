@@ -18,9 +18,12 @@
         {
             <h3>Your support requests will appear here</h3>
             <p>You haven't submitted a ticket yet. Create one whenever you need help from IT.</p>
-            <a asp-action="Create" class="employee-tickets-empty-link">
-                <i class="bi bi-plus-lg" aria-hidden="true"></i> Create your first ticket
-            </a>
+            @if (!User.IsInRole(HelpDesk.Models.RoleNames.Technician))
+            {
+                <a asp-action="Create" class="employee-tickets-empty-link">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Create your first ticket
+                </a>
+            }
         }
     </div>
 }
@@ -37,6 +40,8 @@ else
             <tbody>
             @foreach (var t in Model.Tickets)
             {
+                var overdueNew = User.IsInRole(HelpDesk.Models.RoleNames.Technician) &&
+                    t.StatusId == HelpDesk.Models.TicketStatusIds.New && t.IsOverdue;
                 <tr data-ticket-row>
                     <td><div class="hd-ticket-identity"><span class="hd-ticket-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span><div class="hd-ticket-copy">
                         <span class="hd-ticket-secondary">@t.TicketNumber</span>
@@ -45,8 +50,8 @@ else
                     </div></div></td>
                     <td>@t.CategoryName</td>
                     <td><span class="badge hd-ticket-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                    <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                        @if (t.IsOverdue)
+                    <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(t.StatusId))">@(overdueNew ? "Overdue" : t.StatusName)</span>
+                        @if (t.IsOverdue && !overdueNew)
                         {
                             <span class="hd-ticket-overdue"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
                         }
