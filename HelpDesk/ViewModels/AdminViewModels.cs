@@ -179,6 +179,11 @@ public class UserDetailsViewModel
     public string? Specialization { get; set; }
     public bool IsAvailable { get; set; }
     public int OpenAssignedTickets { get; set; }
+    public int OverdueAssignedTickets { get; set; }
+    public int TotalAssignedTickets { get; set; }
+    public int ResolutionsRecorded { get; set; }
+    public DateTime? TechnicianMemberSince { get; set; }
+    public IReadOnlyList<TechnicianTicketViewModel> RecentAssignedTickets { get; set; } = Array.Empty<TechnicianTicketViewModel>();
 
     // Tickets this user submitted
     public int TicketsRequested { get; set; }
