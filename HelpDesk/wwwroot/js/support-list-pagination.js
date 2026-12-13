@@ -5,6 +5,9 @@
         if (!table) return;
         const rows = Array.from(table.tBodies[0].rows);
         const input = root.querySelector('[data-sr-search]');
+        const statusFilter = root.querySelector('[data-sr-filter-status]');
+        const ticketFilter = root.querySelector('[data-sr-filter-tickets]');
+        const clearFilters = root.querySelector('[data-sr-filter-clear]');
         const tools = root.querySelector('[data-sr-tools]');
         const footer = root.querySelector('[data-sr-pagination]');
         const count = root.querySelector('[data-sr-count]');
@@ -14,7 +17,16 @@
         let page = 1;
         function render(focusLabel) {
             const term = input.value.trim().toLowerCase();
-            const filtered = rows.filter(row => Array.from(row.cells).slice(0,-1).some(cell => cell.textContent.toLowerCase().includes(term)));
+            const status = statusFilter?.value || 'all';
+            const tickets = ticketFilter?.value || 'all';
+            const filtered = rows.filter(row => {
+                const matchesSearch = Array.from(row.cells).slice(0,-1).some(cell => cell.textContent.toLowerCase().includes(term));
+                const rowStatus = row.cells[3]?.textContent.trim().toLowerCase() || '';
+                const ticketCount = Number(row.cells[2]?.textContent.trim() || 0);
+                const matchesStatus = status === 'all' || rowStatus.includes(status);
+                const matchesTickets = tickets === 'all' || (tickets === 'with' ? ticketCount > 0 : ticketCount === 0);
+                return matchesSearch && matchesStatus && matchesTickets;
+            });
             const pages = Math.max(1, Math.ceil(filtered.length / size));
             page = Math.max(1, Math.min(page, pages));
             const start = (page - 1) * size;
@@ -47,6 +59,15 @@
             }
         }
         input.addEventListener('input', () => { page = 1; render(); });
+        statusFilter?.addEventListener('change', () => { page = 1; render(); });
+        ticketFilter?.addEventListener('change', () => { page = 1; render(); });
+        clearFilters?.addEventListener('click', () => {
+            input.value = '';
+            if (statusFilter) statusFilter.value = 'all';
+            if (ticketFilter) ticketFilter.value = 'all';
+            page = 1;
+            render();
+        });
         tools.hidden = false;
         render();
     });
