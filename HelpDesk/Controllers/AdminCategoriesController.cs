@@ -50,7 +50,10 @@ public class AdminCategoriesController : Controller
             return PartialView("_CategoryResults", results);
         }
 
-        return View(categories);
+        ViewBag.TotalCategories = categories.Count;
+        ViewBag.ActiveCategories = categories.Count(category => category.IsActive);
+        ViewBag.TicketTotal = categories.Sum(category => category.TicketCount);
+        return View(results);
     }
 
     [HttpGet]
