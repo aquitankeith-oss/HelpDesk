@@ -436,6 +436,170 @@
 }
 
 
+/* AdminUsers/ResetPassword — focused account-security workflow */
+.admin-reset-password-page {
+    max-width: 1120px;
+}
+.admin-reset-password-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    align-items: start;
+}
+.admin-reset-password-main {
+    min-width: 0;
+    border: 1px solid var(--users-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(20,35,65,.035);
+}
+.admin-reset-password-card {
+    padding: 25px;
+}
+.admin-reset-password-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+.admin-reset-password-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+    border: 1px solid #e1e9ff;
+    border-radius: 12px;
+    background: #f1f5ff;
+    color: #315eea;
+    font-size: 18px;
+}
+.admin-reset-password-card-heading h2 {
+    margin: 0 0 4px;
+    color: #26364e;
+    font-size: 16px;
+    font-weight: 700;
+}
+.admin-reset-password-card-heading p {
+    margin: 0;
+    color: #8995a6;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.admin-reset-password-account {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 23px;
+    padding: 13px 14px;
+    border: 1px solid #e8edf5;
+    border-radius: 10px;
+    background: #f9fbfe;
+}
+.admin-reset-password-avatar {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    place-items: center;
+    border-radius: 11px;
+    background: #eaf0ff;
+    color: #315eea;
+    font-size: 13px;
+    font-weight: 750;
+}
+.admin-reset-password-account-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+.admin-reset-password-account-copy small {
+    color: #8995a6;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .06em;
+}
+.admin-reset-password-account-copy strong {
+    overflow-wrap: anywhere;
+    color: #293950;
+    font-size: 13px;
+    font-weight: 700;
+}
+.admin-reset-password-account-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    padding: 5px 8px;
+    border: 1px solid #dce7ff;
+    border-radius: 20px;
+    background: #f2f6ff;
+    color: #315eea;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.admin-reset-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+.admin-reset-field .form-label {
+    margin-bottom: 7px;
+}
+.admin-reset-field .form-control {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dfe6ef;
+    border-radius: 9px;
+    color: #34445c;
+    font-size: 13px;
+    box-shadow: none;
+}
+.admin-reset-field .form-control::placeholder {
+    color: #a0aaba;
+}
+.admin-reset-field .form-control:focus {
+    border-color: #9bb7fb;
+    box-shadow: 0 0 0 3px rgba(49,94,234,.1);
+}
+.admin-reset-field .text-danger,
+.admin-reset-validation {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+}
+.admin-reset-field-hint {
+    display: block;
+    margin-top: 6px;
+    color: #8995a6;
+    font-size: 10px;
+}
+.admin-reset-password-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+}
+@media (max-width: 600px) {
+    .admin-reset-password-card {
+        padding: 18px;
+    }
+    .admin-reset-password-account {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .admin-reset-password-account-tag {
+        margin-left: 50px;
+    }
+    .admin-reset-password-actions .btn {
+        flex: 1;
+    }
+}
+
+
 /* AdminUsers/Edit — structured account editing */
 .admin-user-edit-page {
     max-width: 920px;
