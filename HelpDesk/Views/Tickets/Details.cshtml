@@ -2,9 +2,11 @@
 
 @{
     ViewData["Title"] = Model.TicketNumber;
+    var isAdmin = User.IsInRole(HelpDesk.Models.RoleNames.Administrator);
     var isTechnician = User.IsInRole(HelpDesk.Models.RoleNames.Technician);
-    var homeController = isTechnician ? "Staff" : "Dashboard";
-    var homeAction = isTechnician ? "Dashboard" : "Index";
+    var homeController = isAdmin ? "AdminDashboard" : isTechnician ? "Staff" : "Dashboard";
+    var homeAction = isAdmin ? "Index" : isTechnician ? "Dashboard" : "Index";
+    var ticketsLabel = isAdmin ? "Tickets" : "My tickets";
 }
 
 <link rel="stylesheet" href="~/css/ticket-details-simplified.css" asp-append-version="true" />
@@ -16,7 +18,7 @@
             <span>Dashboard</span>
         </a>
         <span class="ticket-nav-divider" aria-hidden="true">/</span>
-        <a asp-controller="Tickets" asp-action="Index" class="ticket-back-link">My tickets</a>
+        <a asp-controller="Tickets" asp-action="Index" class="ticket-back-link">@ticketsLabel</a>
         <span class="ticket-nav-divider" aria-hidden="true">/</span>
         <span class="ticket-nav-current">@Model.TicketNumber</span>
     </nav>
