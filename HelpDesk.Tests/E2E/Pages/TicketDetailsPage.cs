@@ -14,8 +14,8 @@ public class TicketDetailsPage : BasePage
     public new ILocator SuccessMessage => Page.Locator("#status-success");
     public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Submit a new ticket", Exact = true });
     public ILocator CancelButton => Page.GetByRole(AriaRole.Button, new() { Name = "Cancel ticket", Exact = true });
-    public ILocator CommentInput => Page.GetByLabel("Add a comment", new() { Exact = true });
-    public ILocator PostCommentButton => Page.GetByRole(AriaRole.Button, new() { Name = "Post comment", Exact = true });
+    public ILocator CommentInput => Page.Locator(".ticket-comment-form textarea");
+    public ILocator PostCommentButton => Page.Locator(".ticket-comment-form button[type='submit']");
     public ILocator SaveChangesButton => Page.GetByRole(AriaRole.Button, new() { Name = "Save changes", Exact = true });
     public ILocator EditTitleInput => Page.GetByLabel("Title", new() { Exact = true });
     public ILocator EditDescriptionInput => Page.GetByLabel("Describe the problem", new() { Exact = true });
@@ -24,7 +24,7 @@ public class TicketDetailsPage : BasePage
     public new ILocator ErrorMessage => Page.Locator("#status-error");
     public ILocator TimelineEntries => Page.Locator("#timeline .timeline-entry");
     public ILocator CommentValidationError => Page.GetByText("Please enter a comment.", new() { Exact = true });
-    public ILocator CommentInputValidation => Page.GetByLabel("Add a comment", new() { Exact = true });
+    public ILocator CommentInputValidation => CommentInput;
 
     public async Task AssertEmptyCommentRejectedAsync()
     {
@@ -45,13 +45,13 @@ public class TicketDetailsPage : BasePage
         await EditDescriptionInput.FillAsync(description);
         await EditCategoryInput.SelectOptionAsync(new SelectOptionValue { Label = category });
         await EditPriorityInput.SelectOptionAsync(new SelectOptionValue { Label = priority });
-        await SaveChangesButton.ClickAsync();
+        await BasePage.ClickAndConfirmAsync(Page, SaveChangesButton);
     }
 
     public async Task ChangePriorityAsync(string priority)
     {
         await EditPriorityInput.SelectOptionAsync(new SelectOptionValue { Label = priority });
-        await SaveChangesButton.ClickAsync();
+        await BasePage.ClickAndConfirmAsync(Page, SaveChangesButton);
     }
 
     public async Task<int> TimelineEntryCountAsync() => await TimelineEntries.CountAsync();
@@ -80,28 +80,25 @@ public class TicketDetailsPage : BasePage
 
     public async Task AddCommentAsync(string comment)
     {
-        await Page.GetByLabel("Add a comment").FillAsync(comment);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Post comment" }).ClickAsync();
+        await CommentInput.FillAsync(comment);
+        await PostCommentButton.ClickAsync();
     }
 
     public async Task EditTitleAsync(string newTitle)
     {
         await EditLink.ClickAsync();
         await Page.GetByLabel("Title", new() { Exact = true }).FillAsync(newTitle);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Save changes" }).ClickAsync();
+        await BasePage.ClickAndConfirmAsync(Page, SaveChangesButton);
     }
 
-    public async Task CancelTicketAsync()
-    {
-        Page.Dialog += async (_, dialog) => await dialog.AcceptAsync();   // the confirm() prompt
-        await CancelButton.ClickAsync();
-    }
+    public Task CancelTicketAsync() =>
+        BasePage.ClickAndConfirmAsync(Page, CancelButton);
 
     public async Task SaveEditAsync(string title, string description)
     {
         await EditTitleInput.FillAsync(title);
         await EditDescriptionInput.FillAsync(description);
-        await SaveChangesButton.ClickAsync();
+        await BasePage.ClickAndConfirmAsync(Page, SaveChangesButton);
     }
 
 

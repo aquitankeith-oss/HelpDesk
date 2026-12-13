@@ -17,9 +17,7 @@ public class AdminUsersPage : BasePage
     public ILocator UserEmail => Page.Locator("#user-email");
     public ILocator UserRoles => Page.Locator("#user-roles");
     public ILocator TechnicianSection => Page.Locator("#technician-section");
-    public ILocator RoleCheckbox(string role) => Page.GetByLabel(role, new() { Exact = true });
-
-    public ILocator PageLabelRoleUnchecked(string role) => RoleCheckbox(role);
+    public ILocator RoleSelect => Page.Locator("#roleSelect");
 
 
     public async Task DeactivateAsync(string email)
@@ -36,7 +34,7 @@ public class AdminUsersPage : BasePage
     public Task NavigateToCreateAsync() => GotoAsync("/AdminUsers/Create");
 
     public Task ClickCreateAsync() =>
-        Page.GetByRole(AriaRole.Button, new() { Name = "Create user" }).ClickAsync();
+        BasePage.ClickAndConfirmAsync(Page, Page.GetByRole(AriaRole.Button, new() { Name = "Create user" }));
 
     public async Task FillCreateFormAsync(string email, string department, string fullName)
     {
@@ -57,7 +55,7 @@ public class AdminUsersPage : BasePage
             .SelectOptionAsync(new SelectOptionValue { Label = department });
         await Page.GetByLabel("Temporary Password", new() { Exact = true }).FillAsync(password);
         await Page.GetByLabel("Confirm Password", new() { Exact = true }).FillAsync(password);
-        await RoleCheckbox("Employee").CheckAsync();
+        await RoleSelect.SelectOptionAsync(new SelectOptionValue { Label = "Employee" });
         await ClickCreateAsync();
     }
 
@@ -66,9 +64,8 @@ public class AdminUsersPage : BasePage
     {
         await NavigateToCreateAsync();
         await FillCreateFormAsync(email, department, fullName ?? "QA " + email[..8]);
-        if (role != "Employee")   // Employee is ticked by default
+        if (role != "Employee")
         {
-            await SetRoleAsync("Employee", false);
             await SetRoleAsync(role, true);
         }
         await ClickCreateAsync();
@@ -76,8 +73,7 @@ public class AdminUsersPage : BasePage
 
     public async Task SetRoleAsync(string role, bool selected)
     {
-        var box = Page.GetByLabel(role, new() { Exact = true });
-        if (selected) await box.CheckAsync(); else await box.UncheckAsync();
+        await RoleSelect.SelectOptionAsync(new SelectOptionValue { Label = selected ? role : "Employee" });
     }
 
     public async Task OpenEditAsync(string email)
@@ -93,7 +89,7 @@ public class AdminUsersPage : BasePage
     }
 
     public Task SaveChangesAsync() =>
-        Page.GetByRole(AriaRole.Button, new() { Name = "Save changes", Exact = true }).ClickAsync();
+        BasePage.ClickAndConfirmAsync(Page, Page.GetByRole(AriaRole.Button, new() { Name = "Save changes", Exact = true }));
 
     public async Task FillEditAsync(string fullName, string department)
     {
@@ -117,7 +113,6 @@ public class AdminUsersPage : BasePage
     {
         await NavigateToCreateAsync();
         await FillCreateFormAsync(email, department, fullName);
-        await SetRoleAsync("Employee", false);
         await SetRoleAsync("Technician", true);
         await FillSpecializationAsync(specialization);
         await ClickCreateAsync();

@@ -30,6 +30,9 @@ public class TicketCreatePage : BasePage
     public Task ClickSubmitAsync() =>
         SubmitButton.ClickAsync();
 
+    public Task ClickSubmitAndConfirmAsync() =>
+        BasePage.ClickAndConfirmAsync(Page, SubmitButton);
+
     // Submits through the real form and returns the new ticket's ID.
     public async Task<int> SubmitAsync(
         string title, string category = "Hardware", string priority = "Medium")
@@ -43,7 +46,7 @@ public class TicketCreatePage : BasePage
     {
         await NavigateAsync();
         await FillAsync(title, category, priority, description);
-        await ClickSubmitAsync();
+        await ClickSubmitAndConfirmAsync();
         await Page.WaitForURLAsync(new Regex(@"/Tickets/Details/\d+"));
         return int.Parse(Regex.Match(Page.Url, @"/Tickets/Details/(\d+)").Groups[1].Value);
     }
