@@ -93,33 +93,65 @@
         <div class="recent-heading">
             <div>
                 <h3 id="recent-tickets-title">Recent tickets</h3>
-                <p>The latest requests received during this period.</p>
+                <p>Latest requests received in the selected reporting period.</p>
             </div>
             <a asp-controller="Staff" asp-action="Index" asp-route-View="All" class="dashboard-text-link">
                 View all tickets <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
-        <div class="table-responsive">
-            <table class="table dashboard-table align-middle">
-                <thead>
-                    <tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Created</th></tr>
-                </thead>
-                <tbody>
-                    @foreach (string[] row in ViewBag.Recent)
-                    {
+
+        <div class="recent-table-wrap">
+            <div class="table-responsive">
+                <table class="table dashboard-table align-middle">
+                    <thead>
                         <tr>
-                            @foreach (var cell in row)
-                            {
-                                <td>@cell</td>
-                            }
+                            <th scope="col">Ticket ID</th>
+                            <th scope="col">Subject</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Date created</th>
                         </tr>
-                    }
-                    @if (ViewBag.Recent.Count == 0)
-                    {
-                        <tr><td colspan="5" class="dashboard-empty">No tickets were created during this period.</td></tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (string[] row in ViewBag.Recent)
+                        {
+                            var statusClass = row[3] switch
+                            {
+                                "New" => "status-new",
+                                "In Progress" => "status-progress",
+                                "Awaiting User Response" => "status-waiting",
+                                "Resolved" => "status-resolved",
+                                "Closed" => "status-closed",
+                                "Cancelled" => "status-cancelled",
+                                _ => "status-default"
+                            };
+                            <tr>
+                                <td><span class="recent-ticket-id">@row[0]</span></td>
+                                <td><span class="recent-ticket-subject" title="@row[1]">@row[1]</span></td>
+                                <td><span class="recent-ticket-category">@row[2]</span></td>
+                                <td><span class="recent-status @statusClass">@row[3]</span></td>
+                                <td><span class="recent-ticket-date">@row[4]</span></td>
+                            </tr>
+                        }
+                        @if (ViewBag.Recent.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5">
+                                    <div class="recent-empty-state">
+                                        <span class="recent-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+                                        <strong>No recent tickets</strong>
+                                        <span>There are no tickets in this reporting period.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="recent-card-footer">
+            <span><i class="bi bi-info-circle" aria-hidden="true"></i> Showing the 8 most recent tickets</span>
+            <a asp-controller="Staff" asp-action="Index" asp-route-View="All">Open ticket list</a>
         </div>
     </section>
 
