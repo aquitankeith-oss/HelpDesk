@@ -1,0 +1,65 @@
+// Live search for User management: results update while typing, without pressing Enter.
+(() => {
+    const form = document.getElementById('user-filter-form');
+    const results = document.getElementById('user-results');
+    const feedback = document.getElementById('user-search-feedback');
+    const clear = document.getElementById('clear-user-filters');
+    if (!(form instanceof HTMLFormElement) || !results || !feedback || !window.fetch || !window.AbortController) return;
+
+    let timer = 0;
+    let active = null;
+
+    function cancel() {
+        window.clearTimeout(timer);
+        active?.abort();
+        active = null;
+    }
+
+    async function load() {
+        cancel();
+        const request = new AbortController();
+        active = request;
+
+        const url = new URL(form.action, window.location.href);
+        new FormData(form).forEach((value, key) => {
+            if (typeof value === 'string' && value.trim() !== '') url.searchParams.set(key, value);
+        });
+
+        results.setAttribute('aria-busy', 'true');
+        results.classList.add('opacity-50');
+        try {
+            const response = await fetch(url, { signal: request.signal, credentials: 'same-origin', cache: 'no-store' });
+            if (response.redirected || !response.ok) throw new Error('Could not load users. Reload the page and try again.');
+
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const next = page.getElementById('user-results');
+            if (!next) throw new Error('Could not load users. Reload the page and try again.');
+            if (active !== request) return;
+
+            results.innerHTML = next.innerHTML;
+            window.localizeTimes?.(results);
+            window.history.replaceState(null, '', url);
+            if (clear) clear.hidden = url.search === '';
+            feedback.className = 'visually-hidden';
+            feedback.textContent = 'Results updated.';
+        } catch (error) {
+            if (active !== request) return;
+            feedback.className = 'small mt-2 text-danger';
+            feedback.textContent = error.message;
+        } finally {
+            if (active === request) {
+                active = null;
+                results.classList.remove('opacity-50');
+                results.setAttribute('aria-busy', 'false');
+            }
+        }
+    }
+
+    form.querySelector('[name="Search"]')?.addEventListener('input', () => {
+        cancel();
+        results.setAttribute('aria-busy', 'true');
+        timer = window.setTimeout(load, 350);
+    });
+    form.querySelectorAll('select').forEach(select => select.addEventListener('change', load));
+    form.addEventListener('submit', event => { event.preventDefault(); load(); });
+})();
