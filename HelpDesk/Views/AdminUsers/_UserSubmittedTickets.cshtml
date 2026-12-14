@@ -11,22 +11,30 @@
     }
     else
     {
-        <div class="admin-user-ticket-list-heading">
-            <span>Most recent requests</span>
-            <span>Showing @Model.TicketFirstShown–@Model.TicketLastShown of @Model.TicketsRequested</span>
+        <div class="hd-table-wrap">
+            <table class="hd-table admin-user-assigned-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.RecentTickets)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                                <small>@t.Title</small>
+                            </td>
+                            <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                            <td><partial name="_LocalTime" model="t.CreatedAt" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
-        <ul class="list-group list-group-flush admin-user-ticket-list">
-            @foreach (var t in Model.RecentTickets)
-            {
-                <li class="list-group-item">
-                    <div class="admin-user-ticket-info">
-                        <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                        <span>@t.Title</span>
-                    </div>
-                    <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                </li>
-            }
-        </ul>
         @if (Model.TicketTotalPages > 1)
         {
             <partial name="_ListPager" model="@(new PagerModel

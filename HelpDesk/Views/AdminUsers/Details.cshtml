@@ -81,7 +81,6 @@
                     <h2>Technician activity</h2>
                     <p>Switch between submitted requests and workload without scrolling through long lists.</p>
                 </div>
-                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
 
             <ul class="nav nav-tabs admin-user-activity-tabs" id="technicianActivityTabs" role="tablist">
@@ -174,7 +173,6 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="admin-user-workload-note">Showing @Model.WorkloadFirstShown–@Model.WorkloadLastShown of @Model.OpenAssignedTickets open tickets. Overdue is based on each ticket's priority resolution target, measured from its creation time.</p>
                             @if (Model.WorkloadTotalPages > 1)
                             {
                                 <partial name="_ListPager" model="@(new PagerModel
@@ -195,24 +193,7 @@
                             <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
                             <div><h2>Account information</h2><p>Personal and account details</p></div>
                         </div>
-                        <div class="card-body">
-                            <dl class="admin-user-detail-list">
-                                <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
-                                <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
-                                <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
-                                <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
-                                <div><dt>Last login</dt><dd>
-                                    @if (Model.LastLoginAt is DateTime last)
-                                    {
-                                        <partial name="_LocalTime" model="last" />
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">Never</span>
-                                    }
-                                </dd></div>
-                            </dl>
-                        </div>
+                        <partial name="_UserAccountInfo" model="Model" />
                     </section>
                 </div>
             </div>
@@ -226,7 +207,6 @@
                     <h2>@(Model.Roles.Contains(RoleNames.Administrator) ? "Administrator activity" : "Employee activity")</h2>
                     <p>View submitted requests and account information in separate tabs.</p>
                 </div>
-                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
 
             <ul class="nav nav-tabs admin-user-activity-tabs" id="userActivityTabs" role="tablist">
@@ -263,24 +243,7 @@
                             <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
                             <div><h2>Account information</h2><p>Personal and account details</p></div>
                         </div>
-                        <div class="card-body">
-                            <dl class="admin-user-detail-list">
-                                <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
-                                <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
-                                <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
-                                <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
-                                <div><dt>Last login</dt><dd>
-                                    @if (Model.LastLoginAt is DateTime last)
-                                    {
-                                        <partial name="_LocalTime" model="last" />
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">Never</span>
-                                    }
-                                </dd></div>
-                            </dl>
-                        </div>
+                        <partial name="_UserAccountInfo" model="Model" />
                     </section>
                 </div>
             </div>
@@ -294,7 +257,6 @@
                     <h2>Administrator activity</h2>
                     <p>View submitted tickets and account information.</p>
                 </div>
-                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
 
             <ul class="nav nav-tabs admin-user-activity-tabs" id="adminUserActivityTabs" role="tablist">
@@ -331,24 +293,7 @@
                             <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
                             <div><h2>Account information</h2><p>Administrator account and contact details</p></div>
                         </div>
-                        <div class="card-body">
-                            <dl class="admin-user-detail-list">
-                                <div><dt>Account status</dt><dd id="user-status">@(Model.IsActive ? "Active" : "Inactive")</dd></div>
-                                <div><dt>Phone number</dt><dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd></div>
-                                <div><dt>Department</dt><dd>@Model.DepartmentName</dd></div>
-                                <div><dt>Account created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
-                                <div><dt>Last login</dt><dd>
-                                    @if (Model.LastLoginAt is DateTime last)
-                                    {
-                                        <partial name="_LocalTime" model="last" />
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">Never</span>
-                                    }
-                                </dd></div>
-                            </dl>
-                        </div>
+                        <partial name="_UserAccountInfo" model="Model" />
                     </section>
                 </div>
             </div>

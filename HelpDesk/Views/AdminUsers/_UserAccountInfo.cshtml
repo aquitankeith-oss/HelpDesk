@@ -1,0 +1,25 @@
+@model UserDetailsViewModel
+
+<div class="hd-table-wrap">
+    <table class="hd-table admin-user-assigned-table admin-user-info-table">
+        <tbody>
+            <tr><th scope="row">Account status</th><td id="user-status">@(Model.IsActive ? "Active" : "Inactive")</td></tr>
+            <tr><th scope="row">Phone number</th><td>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</td></tr>
+            <tr><th scope="row">Department</th><td>@Model.DepartmentName</td></tr>
+            <tr><th scope="row">Account created</th><td><partial name="_LocalTime" model="Model.CreatedAt" /></td></tr>
+            <tr>
+                <th scope="row">Last login</th>
+                <td>
+                    @if (Model.LastLoginAt is DateTime last)
+                    {
+                        <partial name="_LocalTime" model="last" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Never</span>
+                    }
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
