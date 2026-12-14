@@ -287,3 +287,86 @@
     .staff-queue-page *, #ticket-list { transition: none !important; }
 }
 
+
+
+/* Match the staff queue search panel to the My Tickets filter panel. */
+.staff-queue-page .queue-search-panel {
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 17px;
+    border: 1px solid #e7edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(20,35,65,.035);
+}
+.staff-queue-page .queue-search-main {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border: 1px solid #dfe6f0;
+    border-radius: 9px;
+    background: #fbfcfe;
+}
+.staff-queue-page .queue-search-main > i { flex: 0 0 auto; margin: 0; color: #8b98ab; font-size: 14px; }
+.staff-queue-page .queue-search-main input {
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #26354e;
+    font-size: 15px;
+}
+.staff-queue-page .queue-search-main input::placeholder { color: #98a3b3; }
+.staff-queue-page .queue-search-main:focus-within {
+    border-color: #9bb7fb;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(49,94,234,.1);
+}
+.staff-queue-page .queue-search-button {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 36px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #315eea;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.staff-queue-page .queue-search-button:hover { background: #244ed2; }
+.staff-queue-page .queue-filter-details { margin-top: 13px; }
+.staff-queue-page .queue-filter-details summary { gap: 8px; color: #64748b; font-size: 14px; font-weight: 500; }
+.staff-queue-page .queue-filter-grid {
+    gap: 12px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eef1f6;
+}
+.staff-queue-page .queue-filter-grid label { margin-bottom: 6px; color: #65738a; font-size: 14px; font-weight: 500; }
+.staff-queue-page .queue-filter-grid .form-select {
+    min-height: 36px;
+    border-color: #dfe6f0;
+    border-radius: 8px;
+    color: #43516a;
+    font-size: 15px;
+}
+.staff-queue-page .queue-reset-button { min-height: 36px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+@media (max-width: 680px) {
+    .staff-queue-page .queue-search-panel { padding: 13px; }
+    .staff-queue-page .queue-search-main { gap: 7px; }
+    .staff-queue-page .queue-search-button { padding: 0 12px; }
+}
+@media (max-width: 420px) {
+    .staff-queue-page .queue-search-main { flex-wrap: nowrap; }
+    .staff-queue-page .queue-search-main input { flex-basis: 0; }
+    .staff-queue-page .queue-search-button { width: auto; }
+}
