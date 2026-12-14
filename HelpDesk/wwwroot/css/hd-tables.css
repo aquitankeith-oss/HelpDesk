@@ -206,3 +206,36 @@
 @media (prefers-reduced-motion: reduce) {
     .hd-page-content table.hd-table tbody td { transition: none; }
 }
+
+
+/* Shared icon-only action control used by every admin data table. */
+.hd-page-content table.hd-table .hd-table-icon-action {
+    display: inline-grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #e5eaf1;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+.hd-page-content table.hd-table .hd-table-icon-action:is(:hover, :focus-visible) {
+    border-color: #c9d7f7;
+    background: #edf2ff;
+    color: var(--hd-table-accent);
+}
+.hd-page-content table.hd-table .hd-table-icon-action.is-danger:is(:hover, :focus-visible) {
+    border-color: #f1d5d5;
+    background: #fff3f3;
+    color: #c24141;
+}
+.hd-page-content table.hd-table .hd-table-icon-action.is-success:is(:hover, :focus-visible) {
+    border-color: #d4eee1;
+    background: #effaf4;
+    color: #21845a;
+}
