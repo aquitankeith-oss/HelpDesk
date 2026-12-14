@@ -28,7 +28,7 @@
                     <td>@p.TicketCount</td>
                     <td>@p.OpenCount</td>
                     <td class="hd-table-actions">
-                        <a asp-action="Edit" asp-route-id="@p.PriorityId" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Edit" asp-route-id="@p.PriorityId" class="hd-table-icon-action" aria-label="Edit @p.Name" title="Edit priority"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                     </td>
                 </tr>
             }
