@@ -109,49 +109,50 @@
             </a>
         </div>
 
-        <div class="recent-table-wrap hd-table-wrap" tabindex="0" role="region" aria-label="Recent ticket list">
-            <table class="recent-ticket-table hd-table">
+        <div class="recent-table-wrap hd-table-wrap employee-dashboard-table-wrap" tabindex="0" role="region" aria-label="Recent ticket list">
+            <table class="hd-table employee-dashboard-table employee-dashboard-table--wide">
                 <thead>
                     <tr>
                         <th scope="col">Ticket</th>
+                        <th scope="col">Request</th>
                         <th scope="col">Category</th>
                         <th scope="col">Priority</th>
                         <th scope="col">Status</th>
-                        <th scope="col">Assigned To</th>
+                        <th scope="col">Assigned to</th>
                         <th scope="col">Submitted</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var ticket in ViewBag.Recent)
                     {
-                        <tr>
+                        <tr class="employee-dashboard-clickable-row">
                             <td>
-                                <div class="recent-ticket-identity">
-                                    <span class="recent-ticket-number">@ticket.TicketNumber</span>
-                                    <a class="recent-ticket-title" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId" asp-route-View="All">@ticket.Title</a>
-                                    <span class="recent-ticket-requester"><i class="bi bi-person" aria-hidden="true"></i> @ticket.RequesterName · @ticket.DepartmentName</span>
-                                </div>
+                                <a class="employee-dashboard-table-ticket" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId" asp-route-View="All">@ticket.TicketNumber</a>
+                            </td>
+                            <td>
+                                <span class="employee-dashboard-table-title">@ticket.Title</span>
+                                <span class="employee-dashboard-table-sub">@ticket.RequesterName · @ticket.DepartmentName</span>
                             </td>
                             <td>@ticket.Category</td>
-                            <td><span class="badge @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.Priority</span></td>
-                            <td><span class="badge @BadgeStyles.Status(ticket.StatusId)">@ticket.Status</span></td>
+                            <td><span class="badge employee-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.Priority</span></td>
+                            <td><span class="badge employee-dashboard-status @BadgeStyles.Status(ticket.StatusId)">@ticket.Status</span></td>
                             <td>
                                 @if (string.IsNullOrWhiteSpace((string)ticket.TechnicianName))
                                 {
-                                    <span class="recent-ticket-muted"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span>
+                                    <span class="employee-dashboard-unassigned"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span>
                                 }
                                 else
                                 {
-                                    <span class="recent-ticket-assignee"><i class="bi bi-person-circle" aria-hidden="true"></i> @ticket.TechnicianName</span>
+                                    <span class="employee-dashboard-assignee"><span class="employee-dashboard-assignee-avatar"><i class="bi bi-person-fill" aria-hidden="true"></i></span>@ticket.TechnicianName</span>
                                 }
                             </td>
-                            <td><span class="recent-ticket-date">@(((DateTime)ticket.CreatedAt).AddHours(8).ToString("MMM d, yyyy"))</span></td>
+                            <td class="employee-dashboard-date">@(((DateTime)ticket.CreatedAt).AddHours(8).ToString("MMM d, yyyy"))</td>
                         </tr>
                     }
                     @if (ViewBag.Recent.Count == 0)
                     {
                         <tr>
-                            <td colspan="6">
+                            <td colspan="7">
                                 <div class="recent-empty-state">
                                     <span class="recent-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
                                     <strong>No recent tickets</strong>
@@ -163,6 +164,18 @@
                 </tbody>
             </table>
         </div>
+        <script>
+            (() => {
+                const table = document.currentScript.previousElementSibling;
+                table.addEventListener('click', event => {
+                    if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+                        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                        event.target.closest('a, button, input, select, textarea') || window.getSelection()?.toString()) return;
+                    const link = event.target.closest('.employee-dashboard-clickable-row')?.querySelector('.employee-dashboard-table-ticket');
+                    if (link) window.location.assign(link.href);
+                });
+            })();
+        </script>
         <div class="recent-card-footer">
             <span><i class="bi bi-info-circle" aria-hidden="true"></i> Showing the latest 8 tickets</span>
             <a asp-controller="Staff" asp-action="Index" asp-route-View="All">Open ticket list</a>
