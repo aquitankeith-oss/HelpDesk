@@ -13,6 +13,22 @@
         </div>
     </header>
 
+    @if (Model.Any())
+    {
+            <div class="hd-list-card hd-list-search" data-sr-tools hidden>
+                <form class="hd-list-searchform" aria-label="Search deleted tickets" data-sr-form>
+                    <div class="hd-list-search-row">
+                        <label class="visually-hidden" for="deletedSearch">Search deleted tickets</label>
+                        <div class="hd-list-search-input">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="deletedSearch" class="form-control" type="search" data-sr-search placeholder="Search by ticket number, title or requester" autocomplete="off" />
+                        </div>
+                        <button type="submit" class="btn hd-list-primary"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+                    </div>
+                </form>
+            </div>
+    }
+
     <div class="hd-list-card">
         <div class="hd-list-card-heading">
             <div>
@@ -32,15 +48,6 @@
         }
         else
         {
-            <div class="hd-list-toolbar" data-sr-tools hidden>
-                <div class="hd-list-field hd-list-field--search">
-                    <label for="deletedSearch">Search deleted tickets</label>
-                    <div class="hd-list-search-input">
-                        <i class="bi bi-search" aria-hidden="true"></i>
-                        <input id="deletedSearch" class="form-control" type="search" data-sr-search placeholder="Ticket number, title or requester" />
-                    </div>
-                </div>
-            </div>
             <div class="hd-table-wrap" tabindex="0" role="region" aria-label="Deleted tickets">
                 <table class="hd-table" id="deleted-table">
                     <thead>
