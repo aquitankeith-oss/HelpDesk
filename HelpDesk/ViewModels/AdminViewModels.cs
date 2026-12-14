@@ -246,3 +246,21 @@ public class DeletedTicketItemViewModel
     public DateTime? DeletedAt { get; set; }
     public string? DeletedByName { get; set; }
 }
+
+public class DeletedTicketDetailsViewModel : DeletedTicketItemViewModel
+{
+    public string Description { get; set; } = string.Empty;
+    public string CategoryName { get; set; } = string.Empty;
+    public string PriorityName { get; set; } = string.Empty;
+    public int PriorityLevel { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public List<DeletedTicketUpdateViewModel> Updates { get; set; } = new();
+}
+
+public class DeletedTicketUpdateViewModel
+{
+    public TicketUpdateType UpdateType { get; set; }
+    public string AuthorName { get; set; } = string.Empty;
+    public string? Message { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
