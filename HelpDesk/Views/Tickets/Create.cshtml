@@ -5,12 +5,14 @@
 }
 
 <div class="role-workspace employee-ticket-create">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-action="Index">My tickets</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">Create a ticket</span>
+    </nav>
+
     <header class="ticket-create-header">
         <h1>Create a ticket</h1>
-        <a asp-action="Index" class="ticket-create-back">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            My tickets
-        </a>
     </header>
 
     <section class="ticket-create-card" aria-label="New support ticket">
