@@ -1,0 +1,34 @@
+@model CategoryListItemViewModel
+
+@{
+    ViewData["Title"] = "Category details";
+}
+
+<section class="hd-list-page">
+    <header class="hd-list-heading">
+        <div>
+            <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
+            <h1>Category details</h1>
+            <p>Review this category, then edit or delete it.</p>
+        </div>
+        <div class="hd-detail-actions">
+            <a asp-action="Index" class="btn hd-list-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to categories</a>
+            <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="btn hd-list-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit category</a>
+            <form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
+                <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash3" aria-hidden="true"></i> Delete category</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="hd-list-card">
+        <div class="hd-list-card-heading">
+            <h2>@Model.Name</h2>
+            <span class="hd-list-chip">@(Model.IsActive ? "Active" : "Inactive")</span>
+        </div>
+        <dl class="hd-detail-list">
+            <div><dt>Description</dt><dd>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description" : Model.Description)</dd></div>
+            <div><dt>Tickets</dt><dd>@Model.TicketCount</dd></div>
+        </dl>
+    </div>
+    <p class="hd-list-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Categories linked to existing tickets cannot be deleted. Deactivate them instead.</p>
+</section>
