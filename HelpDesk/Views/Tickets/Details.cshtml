@@ -4,8 +4,6 @@
     ViewData["Title"] = Model.TicketNumber;
     var isAdmin = User.IsInRole(HelpDesk.Models.RoleNames.Administrator);
     var isTechnician = User.IsInRole(HelpDesk.Models.RoleNames.Technician);
-    var homeController = isAdmin ? "AdminDashboard" : isTechnician ? "Staff" : "Dashboard";
-    var homeAction = isAdmin ? "Index" : isTechnician ? "Dashboard" : "Index";
     var ticketsLabel = isAdmin ? "Tickets" : "My tickets";
 }
 
@@ -13,11 +11,6 @@
 
 <div class="role-workspace ticket-details-page td-simple">
     <nav class="ticket-details-topnav" aria-label="Ticket navigation">
-        <a asp-controller="@homeController" asp-action="@homeAction" class="ticket-back-link">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            <span>Dashboard</span>
-        </a>
-        <span class="ticket-nav-divider" aria-hidden="true">/</span>
         <a asp-controller="Tickets" asp-action="Index" class="ticket-back-link">@ticketsLabel</a>
         <span class="ticket-nav-divider" aria-hidden="true">/</span>
         <span class="ticket-nav-current">@Model.TicketNumber</span>
