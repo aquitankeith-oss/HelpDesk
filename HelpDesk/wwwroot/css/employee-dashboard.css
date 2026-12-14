@@ -70,7 +70,14 @@
 .employee-dashboard-panel-heading h2 { margin: 0; color: #1d2a40; font-size: 17px; font-weight: 600; }
 .employee-dashboard-panel-heading p { margin: 4px 0 0; color: #526176; font-size: 13px; }
 .employee-dashboard-count { padding: 6px 10px; border-radius: 20px; background: #fff6e9; color: #a76a19; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.employee-dashboard-attention-list { padding: 0 22px; }
+.employee-dashboard-attention-list {
+    max-height: 26rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 22px;
+    scrollbar-gutter: stable;
+}
+.employee-dashboard-attention-list:focus-visible { outline: 3px solid rgba(49,94,234,.3); outline-offset: -3px; }
 .employee-dashboard-attention-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; border-bottom: 1px solid #f0f2f6; }
 .employee-dashboard-attention-item:last-child { border-bottom: 0; }
 .employee-dashboard-attention-main { min-width: 0; }

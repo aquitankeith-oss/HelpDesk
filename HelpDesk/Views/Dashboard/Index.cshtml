@@ -70,7 +70,7 @@
                 <span class="employee-dashboard-count">@Model.NeedsAttention.Count item(s)</span>
             </div>
 
-            <div class="employee-dashboard-attention-list">
+            <div class="employee-dashboard-attention-list" role="region" aria-label="Tickets needing your attention" tabindex="0">
                 @foreach (var t in Model.NeedsAttention)
                 {
                     <article class="employee-dashboard-attention-item">

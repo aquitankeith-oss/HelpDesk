@@ -38,7 +38,7 @@
                     <p>Employees have provided the requested information. Review their replies to continue working on these tickets.</p>
                 </div>
             </div>
-            <div class="td-response-list">
+            <div class="td-response-list" role="region" aria-label="Employee responses received" tabindex="0">
                 @foreach (var ticket in Model.InformationResponses)
                 {
                     <a class="td-response-row" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId" asp-route-view="@StaffListView.Mine">
