@@ -1,16 +1,11 @@
 ﻿@model EditUserViewModel
 
 @{
-    ViewData["Title"] = "Edit user";
+    ViewData["Title"] = Model.FullName;
     var initials = string.Join("", (Model.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0])).ToUpperInvariant();
 }
 
 <section class="admin-users-page admin-user-edit-page">
-    <div class="admin-user-form-heading">
-        <span class="admin-users-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> USER MANAGEMENT</span>
-        <h1>Edit user</h1>
-    </div>
-
     <div class="admin-user-edit-card">
         <div class="admin-user-edit-profile">
             <div class="admin-user-edit-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(initials) ? "U" : initials)</div>
