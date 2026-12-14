@@ -404,17 +404,13 @@
     font-weight: 700;
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions > .card-header::before {
-    content: "\\f4c9";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: #eaf1ff;
-    color: #315eea;
-    font-family: "bootstrap-icons";
-    font-size: 15px;
+    content: "";
+    display: inline-block;
+    flex: 0 0 5px;
+    width: 5px;
+    height: 22px;
+    border-radius: 99px;
+    background: #315eea;
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions > .card-body {
     padding: 14px;
