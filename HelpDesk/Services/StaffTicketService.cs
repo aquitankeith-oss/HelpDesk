@@ -341,12 +341,13 @@ public class StaffTicketService : IStaffTicketService
             ResolutionTargetHours = t.ResolutionTargetHours,
             ActiveTechnicianName = active?.TechnicianName,
             IsAssignedToMe = assignedToMe,
+            Assign = new AssignViewModel { TechnicianId = active?.TechnicianId ?? 0 },
 
             CanClaim = canClaim,
             CanAssign = isAdmin && open,
             CanWork = canWork,
-            CanResolve = canWork && t.StatusId == TicketStatusIds.InProgress,
-            CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
+            CanResolve = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
+            CanSetWaiting = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
             CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
             CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
             CanDelete = isAdmin,
@@ -358,10 +359,11 @@ public class StaffTicketService : IStaffTicketService
         };
     }
 
-    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync()
+    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync(int? selectedTechnicianId = null)
     {
+        // Keep the current assignee in the list even if they are unavailable for new assignments.
         var rows = await _db.TechnicianProfiles.AsNoTracking()
-            .Where(p => p.IsAvailable && p.User.IsActive)
+            .Where(p => (p.IsAvailable && p.User.IsActive) || p.UserId == selectedTechnicianId)
             .OrderBy(p => p.User.FullName)
             .Select(p => new { p.UserId, p.User.FullName })
             .ToListAsync();
@@ -543,6 +545,14 @@ public class StaffTicketService : IStaffTicketService
 
         var (ticket, active) = loaded.Value;
 
+        // Only the currently assigned technician may request information from the requester.
+        // Administrators may still resume work or perform other permitted ticket-management actions.
+        if (newStatusId == TicketStatusIds.WaitingForUser &&
+            (active is null || active.TechnicianId != userId))
+        {
+            return ServiceResult.Fail("Only the technician currently assigned to this ticket can request information.");
+        }
+
         var error = CheckCanWork(ticket, active, userId, isAdmin);
         if (error is not null)
         {
@@ -660,10 +670,22 @@ public class StaffTicketService : IStaffTicketService
 
         var (ticket, active) = loaded.Value;
 
-        var error = CheckCanWork(ticket, active, userId, isAdmin);
-        if (error is not null)
+        // Only the currently assigned technician may submit a resolution.
+        // Administrators can assign/reassign tickets and close resolved tickets, but
+        // cannot record a resolution on behalf of the assigned technician.
+        if (active is null)
         {
-            return ServiceResult.Fail(error);
+            return ServiceResult.Fail("This ticket must be assigned before it can be resolved.");
+        }
+
+        if (active.TechnicianId != userId)
+        {
+            return ServiceResult.Fail("Only the technician currently assigned to this ticket can resolve it.");
+        }
+
+        if (!TicketRules.IsOpenForWork(ticket.StatusId))
+        {
+            return ServiceResult.Fail("This ticket is no longer open for work.");
         }
 
         if (ticket.StatusId != TicketStatusIds.InProgress)
