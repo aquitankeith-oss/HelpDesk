@@ -48,7 +48,7 @@
                         </td>
                         <td class="sr-action-cell hd-table-actions">
                             <form asp-action="Restore" asp-route-id="@t.TicketId" method="post" data-confirm="Restore this ticket to the active ticket list?" data-confirm-title="Restore ticket?" data-confirm-button="Restore ticket" data-confirm-style="primary">
-                                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restore</button>
+                                <button type="submit" class="hd-table-icon-action is-success" aria-label="Restore ticket @t.TicketNumber" title="Restore ticket"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
                             </form>
                         </td>
                     </tr>
