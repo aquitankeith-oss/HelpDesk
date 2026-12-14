@@ -5,11 +5,9 @@
     ViewData["Title"] = categoryTitle;
 }
 
-<section class="admin-categories-page admin-category-form-page">
-    <nav class="admin-category-breadcrumb" aria-label="Breadcrumb">
-        <a asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i> Categories</a>
-        <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        <span aria-current="page">@categoryTitle</span>
+<section class="hd-list-page admin-detail-page admin-categories-page admin-category-form-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <span class="hd-topnav-current" aria-current="page">@categoryTitle</span>
     </nav>
 
     <header class="admin-categories-heading admin-category-form-heading">
