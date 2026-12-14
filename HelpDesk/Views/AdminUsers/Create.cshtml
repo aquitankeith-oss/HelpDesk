@@ -4,7 +4,13 @@
     ViewData["Title"] = "Create user";
 }
 
-<section class="admin-users-page admin-user-create-page">
+<section class="admin-users-page admin-user-create-page admin-detail-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-action="Index">Users</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">Create user</span>
+    </nav>
+
     <div class="admin-user-form-heading">
         <span class="admin-users-eyebrow"><i class="bi bi-person-plus" aria-hidden="true"></i> USER MANAGEMENT</span>
         <h1>Create a user</h1>
