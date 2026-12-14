@@ -21,6 +21,13 @@ public class AdminTicketsController : Controller
     [HttpGet]
     public async Task<IActionResult> Deleted() => View(await _staff.GetDeletedTicketsAsync());
 
+    [HttpGet]
+    public async Task<IActionResult> Details(int id)
+    {
+        var model = await _staff.GetDeletedTicketAsync(id);
+        return model is null ? NotFound() : View(model);
+    }
+
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Restore(int id)
     {
