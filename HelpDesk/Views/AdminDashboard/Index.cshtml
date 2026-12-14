@@ -12,6 +12,15 @@
 <link rel="stylesheet" href="~/css/admin-analytics.css" asp-append-version="true" />
 
 <div class="admin-dashboard">
+    <section class="employee-dashboard-hero admin-dashboard-hero" aria-labelledby="admin-welcome-title">
+        <div class="employee-dashboard-hero-copy">
+            <span class="employee-dashboard-eyebrow"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> ADMIN WORKSPACE</span>
+            <h1 id="admin-welcome-title">Welcome back, @ViewBag.AdminName</h1>
+            <p>Manage your IT support operations and keep track of system activity.</p>
+        </div>
+        <div class="employee-dashboard-hero-mark" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+    </section>
+
     <section class="dashboard-heading" aria-labelledby="dashboard-title">
         <div>
             <p class="dashboard-eyebrow">ADMINISTRATION</p>

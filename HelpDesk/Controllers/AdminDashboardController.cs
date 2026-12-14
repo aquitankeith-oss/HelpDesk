@@ -1,6 +1,7 @@
 using HelpDesk.Data;
 using HelpDesk.Models;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -19,6 +20,12 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
     public async Task<IActionResult> Index(int days = 30)
     {
         days = Period(days);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        ViewBag.AdminName = await db.Users.AsNoTracking()
+            .Where(u => u.Id == userId)
+            .Select(u => u.FullName)
+            .FirstOrDefaultAsync() ?? "Administrator";
+
         var today = LocalDay;
         var start = today.AddDays(1 - days).AddHours(-8);
         var end = today.AddDays(1).AddHours(-8);
