@@ -209,6 +209,26 @@
 .hd-page-content .hd-list-search-input .form-control { padding-left: 36px; }
 .hd-list-toolbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
+/* Search panel (Users, Categories): same look as the ticket search */
+.hd-list-search { margin-bottom: 20px; padding: 17px; border-radius: 14px; }
+.hd-list-searchform { margin: 0; }
+.hd-list-search-row { display: flex; gap: 10px; }
+.hd-list-search-row .hd-list-search-input { flex: 1; min-width: 0; }
+.hd-page-content .hd-list-search-row .form-control {
+    height: 36px; min-height: 36px; padding-left: 40px;
+    border: 1px solid #dfe6f0; border-radius: 9px; background: #fbfcfe;
+}
+.hd-page-content .hd-list-search-row .form-control:focus { border-color: #9bb7fb; background: #fff; box-shadow: 0 0 0 3px rgba(49,94,234,.1); }
+.hd-list-more { margin-top: 13px; }
+.hd-list-more summary { display: inline-flex; align-items: center; gap: 8px; color: #64748b; cursor: pointer; font-size: 14px; font-weight: 500; list-style: none; user-select: none; }
+.hd-list-more summary::-webkit-details-marker { display: none; }
+.hd-list-more summary:hover { color: #315eea; }
+.hd-list-more-chevron { font-size: 13px; transition: transform .15s ease; }
+.hd-list-more[open] .hd-list-more-chevron { transform: rotate(180deg); }
+.hd-list-filter-grid { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eef1f6; }
+.hd-list-filter-grid .hd-list-field { flex: 1 1 200px; max-width: 320px; }
+.hd-list-filter-grid > .btn { margin-left: auto; }
+
 /* Live status line used by the AJAX-filtered Categories list */
 .hd-list-feedback { padding: 0 18px; }
 .hd-list-feedback > div { margin: 0; font-size: 13px; }
