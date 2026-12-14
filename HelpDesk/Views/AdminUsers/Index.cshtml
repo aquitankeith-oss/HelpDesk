@@ -7,22 +7,16 @@
     var lastItem = Math.Min(Model.Filter.Page * UserListFilter.PageSize, Model.TotalCount);
 }
 
+<link rel="stylesheet" href="~/css/admin-list-polish.css" asp-append-version="true" />
+
 <section class="admin-users-page">
-    <header class="admin-users-heading">
-        <div>
-            <span class="admin-users-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> ADMINISTRATION</span>
-            <h1>User management</h1>
-            <p>Manage accounts, roles, departments, and access to HelpDesk.</p>
-        </div>
-        <a asp-action="Create" class="btn admin-users-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add user</a>
-    </header>
 
     <section class="admin-users-filter-card" aria-label="Search and filter users">
         <div class="admin-users-filter-heading">
             <div class="admin-users-filter-title">
                 <span class="admin-users-filter-icon" aria-hidden="true"><i class="bi bi-sliders"></i></span>
                 <div>
-                    <h2>Find users</h2>
+                    <h2>Find Users</h2>
                     <p>Search accounts or narrow the list by role and status.</p>
                 </div>
             </div>
@@ -60,7 +54,7 @@
                     </select>
                 </div>
                 <div class="admin-users-filter-actions">
-                    <button type="submit" class="btn admin-users-primary">Apply filters</button>
+                    <button type="submit" class="btn admin-users-apply"><i class="bi bi-funnel" aria-hidden="true"></i> Apply Filters</button>
                     @if (hasFilters)
                     {
                         <a asp-action="Index" class="btn admin-users-clear">Clear</a>
@@ -73,20 +67,23 @@
     <section class="admin-users-results">
         <div class="admin-users-results-heading">
             <div>
-                <h2>All users</h2>
+                <h2>All Users</h2>
                 <p>@Model.TotalCount user@(Model.TotalCount == 1 ? "" : "s") found</p>
             </div>
-            @if (Model.TotalCount > 0)
-            {
-                <span class="admin-users-range">Showing @firstItem–@lastItem of @Model.TotalCount</span>
-            }
+            <div class="admin-users-results-actions">
+                @if (Model.TotalCount > 0)
+                {
+                    <span class="admin-users-range">Showing @firstItem–@lastItem of @Model.TotalCount</span>
+                }
+                <a asp-action="Create" class="btn admin-users-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add User</a>
+            </div>
         </div>
 
         @if (!Model.Users.Any())
         {
             <div class="admin-users-empty">
                 <span class="admin-users-empty-icon"><i class="bi @(hasFilters ? "bi-search" : "bi-people")" aria-hidden="true"></i></span>
-                <h3>@(hasFilters ? "No matching users" : "No users yet")</h3>
+                <h3>@(hasFilters ? "No Matching Users" : "No Users Yet")</h3>
                 <p>@(hasFilters ? "Try adjusting your search or filters." : "Create a user account to get started.")</p>
                 @if (hasFilters)
                 {
@@ -94,7 +91,7 @@
                 }
                 else
                 {
-                    <a asp-action="Create" class="btn admin-users-primary">Add user</a>
+                    <a asp-action="Create" class="btn admin-users-primary">Add User</a>
                 }
             </div>
         }
@@ -109,7 +106,7 @@
                             <th scope="col">Role</th>
                             <th scope="col">Status</th>
                             <th scope="col">Last login</th>
-                            <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            <th scope="col" class="admin-user-action-heading">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -162,7 +159,7 @@
                                     <span>Never</span>
                                 }
                             </td>
-                            <td>
+                            <td class="admin-user-action-cell">
                                 <div class="admin-user-actions">
                                     <a asp-action="Details" asp-route-id="@u.Id" class="admin-user-action" aria-label="View @u.FullName" title="View details"><i class="bi bi-eye" aria-hidden="true"></i></a>
                                     <a asp-action="Edit" asp-route-id="@u.Id" class="admin-user-action" aria-label="Edit @u.FullName" title="Edit user"><i class="bi bi-pencil" aria-hidden="true"></i></a>

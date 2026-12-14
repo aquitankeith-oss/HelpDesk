@@ -1,36 +1,35 @@
 @model CategoryFormViewModel
 
 @{
-    ViewData["Title"] = "New category";
+    ViewData["Title"] = "Create Category";
 }
 
-<section class="admin-categories-page admin-category-form-page">
+<link rel="stylesheet" href="~/css/profile-details.css" asp-append-version="true" />
+
+<section class="admin-categories-page admin-category-form-page profile-detail change-password-page">
     <nav class="admin-category-breadcrumb" aria-label="Breadcrumb">
         <a asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i> Categories</a>
         <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        <span aria-current="page">New category</span>
+        <span aria-current="page">Create Category</span>
     </nav>
 
-    <header class="admin-categories-heading admin-category-form-heading">
-        <div>
-            <span class="admin-categories-eyebrow">CATEGORY MANAGEMENT</span>
-            <h1>Create category</h1>
-            <p>Add a category employees can select when submitting a ticket.</p>
+    <div class="profile-card change-password-card category-form-card">
+        <header class="change-password-heading">
+            <div class="profile-heading-icon category-heading-icon"><i class="bi bi-tag" aria-hidden="true"></i></div>
+            <div>
+                <h1>Create Category</h1>
+                <p>Add a category employees can select when submitting a ticket.</p>
+            </div>
+        </header>
+        <div class="profile-card-body">
+            <form asp-action="Create" method="post" data-confirm="Create this ticket category?" data-confirm-title="Create Category?" data-confirm-button="Create Category" data-confirm-style="primary">
+                <partial name="_CategoryFormFields" model="Model" />
+                <div class="admin-category-form-actions change-password-form-footer">
+                    <a asp-action="Index" class="change-password-cancel">Cancel</a>
+                    <button type="submit" class="btn admin-categories-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create Category</button>
+                </div>
+            </form>
         </div>
-    </header>
-
-    <div class="admin-category-form-card">
-        <form asp-action="Create" method="post" data-confirm="Create this ticket category?" data-confirm-title="Create category?" data-confirm-button="Create category" data-confirm-style="primary">
-            <div class="admin-category-form-section-heading">
-                <span class="admin-category-form-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
-                <h2>Category details</h2>
-            </div>
-            <partial name="_CategoryFormFields" model="Model" />
-            <div class="admin-category-form-actions">
-                <a asp-action="Index" class="btn admin-categories-secondary">Cancel</a>
-                <button type="submit" class="btn admin-categories-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create category</button>
-            </div>
-        </form>
     </div>
 </section>
 

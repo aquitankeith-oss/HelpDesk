@@ -1,14 +1,14 @@
 ﻿@model PriorityFormViewModel
 
 @{
-    ViewData["Title"] = "Edit priority";
+    ViewData["Title"] = "Edit Priority";
 }
 
 <div class="row justify-content-center">
     <div class="col-lg-6">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h1 class="h3 mb-4">Edit priority</h1>
+                <h1 class="h3 mb-4">Edit Priority</h1>
 
                 <form asp-action="Edit" asp-route-id="@Model.PriorityId" method="post" data-confirm="Save the changes to this ticket priority?" data-confirm-title="Save priority changes?" data-confirm-button="Save changes" data-confirm-style="primary">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>

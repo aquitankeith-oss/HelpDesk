@@ -287,3 +287,7 @@
     .staff-queue-page *, #ticket-list { transition: none !important; }
 }
 
+
+
+/* Simplified queue page header */
+.staff-queue-page > .visually-hidden + .queue-view-nav { margin-top: 2px; }

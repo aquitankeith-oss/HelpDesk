@@ -1,14 +1,14 @@
 ﻿@model EditUserViewModel
 
 @{
-    ViewData["Title"] = "Edit user";
+    ViewData["Title"] = "Edit User";
     var initials = string.Join("", (Model.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0])).ToUpperInvariant();
 }
 
 <section class="admin-users-page admin-user-edit-page">
     <div class="admin-user-form-heading">
         <span class="admin-users-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> USER MANAGEMENT</span>
-        <h1>Edit user</h1>
+        <h1>Edit User</h1>
     </div>
 
     <div class="admin-user-edit-card">
@@ -36,7 +36,7 @@
                 <section class="admin-user-edit-section" aria-labelledby="edit-profile-heading">
                     <div class="admin-user-edit-section-heading">
                         <span class="admin-user-edit-section-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
-                        <h3 id="edit-profile-heading">Personal details</h3>
+                        <h3 id="edit-profile-heading">Personal Details</h3>
                     </div>
                     <div class="admin-user-edit-fields">
                         <div class="admin-user-edit-field">
@@ -55,7 +55,7 @@
                 <section class="admin-user-edit-section" aria-labelledby="edit-access-heading">
                     <div class="admin-user-edit-section-heading">
                         <span class="admin-user-edit-section-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
-                        <h3 id="edit-access-heading">Account access</h3>
+                        <h3 id="edit-access-heading">Account Access</h3>
                     </div>
                     <div class="admin-user-edit-fields">
                         <div class="admin-user-edit-field">
@@ -83,7 +83,7 @@
                 <section id="technicianSettings" class="admin-user-edit-section admin-user-edit-technician" aria-labelledby="edit-technician-heading" hidden="@(Model.SelectedRole != RoleNames.Technician)">
                     <div class="admin-user-edit-section-heading">
                         <span class="admin-user-edit-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
-                        <h3 id="edit-technician-heading">Technician settings</h3>
+                        <h3 id="edit-technician-heading">Technician Settings</h3>
                     </div>
                     <div class="admin-user-edit-fields">
                         <div class="admin-user-edit-field">

@@ -1195,3 +1195,9 @@
         width: 100%;
     }
 }
+
+
+/* Admin users: action button moved beside section heading */
+.admin-users-results-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+.admin-users-results-actions .admin-users-primary { white-space:nowrap; }
+@media (max-width:600px) { .admin-users-results-actions { width:100%; justify-content:flex-start; } .admin-users-results-actions .admin-users-primary { width:100%; } }

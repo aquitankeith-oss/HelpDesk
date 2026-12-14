@@ -5,7 +5,7 @@
 .confirmation-modal-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:#fff1f0;color:#dc3545;font-size:1.7rem}
 .confirmation-modal-icon.warning{background:#fff7e6;color:#b7791f}
 .confirmation-modal-icon.primary{background:#edf4ff;color:#2563eb}
-.confirmation-modal-title{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:#172033;margin:0 0 9px}
+.confirmation-modal-title{font-size: var(--hd-type-lg);font-weight: var(--hd-weight-semibold);letter-spacing:-.02em;color:#172033;margin:0 0 9px}
 .confirmation-modal-message{font-size:.95rem;line-height:1.6;color:#64748b;margin:0}
 .confirmation-modal .modal-footer{border:0;padding:12px 32px 28px;display:flex;gap:10px;justify-content:center}
 .confirmation-modal .modal-footer .btn{min-width:120px;border-radius:11px;padding:.65rem 1rem;font-weight:600}

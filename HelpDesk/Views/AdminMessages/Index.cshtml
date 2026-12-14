@@ -1,11 +1,11 @@
 ﻿@model MessageListViewModel
 
 @{
-    ViewData["Title"] = "Contact messages";
+    ViewData["Title"] = "Contact Messages";
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Contact messages <span class="badge text-bg-primary">@Model.UnreadCount unread</span></h1>
+    <h1 class="h3 mb-0">Contact Messages <span class="badge text-bg-primary">@Model.UnreadCount unread</span></h1>
     <div class="btn-group" role="group" aria-label="Filter messages">
         <a asp-action="Index" asp-route-unreadOnly="false"
            class="btn btn-outline-secondary @(Model.UnreadOnly ? "" : "active")">All</a>

@@ -11,34 +11,28 @@
 }
 <link rel="stylesheet" href="~/css/admin-analytics.css" asp-append-version="true" />
 
-<div class="admin-dashboard">
-    <section class="dashboard-heading" aria-labelledby="dashboard-title">
-        <div>
-            <p class="dashboard-eyebrow">ADMINISTRATION</p>
-            <h2 id="dashboard-title">System overview</h2>
-            <p class="dashboard-subtitle">A clear snapshot of support activity and ticket progress.</p>
-        </div>
-        <form id="analyticsFilter" method="get" asp-action="Index" class="dashboard-controls">
-            <label for="days">Reporting period</label>
-            <select id="days" name="days" class="form-select" onchange="this.form.requestSubmit()">
-                @foreach (var n in new[] { 7, 30, 90 })
-                {
-                    <option value="@n" selected="@(days == n)">Last @n days</option>
-                }
-            </select>
-            <a asp-action="Export" asp-route-days="@days" class="btn btn-outline-primary">
-                <i class="bi bi-download" aria-hidden="true"></i>
-                Export report
-            </a>
-        </form>
-    </section>
+<link rel="stylesheet" href="~/css/admin-list-polish.css" asp-append-version="true" />
 
-    <section class="dashboard-section" aria-labelledby="ticket-summary-title">
-        <div class="section-heading">
+<div class="admin-dashboard">
+    <section class="dashboard-section dashboard-summary-section" aria-labelledby="ticket-summary-title">
+        <div class="dashboard-summary-header">
             <div>
-                <h3 id="ticket-summary-title">Ticket summary</h3>
+                <h2 id="ticket-summary-title">Ticket Summary</h2>
                 <p>Tickets created during the selected reporting period.</p>
             </div>
+            <form id="analyticsFilter" method="get" asp-action="Index" class="dashboard-controls">
+                <label for="days">Reporting period</label>
+                <select id="days" name="days" class="form-select" onchange="this.form.requestSubmit()">
+                    @foreach (var n in new[] { 7, 30, 90 })
+                    {
+                        <option value="@n" selected="@(days == n)">Last @n days</option>
+                    }
+                </select>
+                <a asp-action="Export" asp-route-days="@days" class="btn btn-outline-primary">
+                    <i class="bi bi-download" aria-hidden="true"></i>
+                    Export report
+                </a>
+            </form>
         </div>
         <div class="dashboard-stats">
             @foreach (var stat in stats)
@@ -46,9 +40,9 @@
                 <article class="dashboard-card stat-card">
                     <div class="stat-icon" aria-hidden="true"><i class="bi bi-@stat.Icon"></i></div>
                     <div class="stat-content">
-                        <p>@stat.Label</p>
-                        <strong>@stat.Value</strong>
-                        <span>@stat.Description</span>
+                        <p class="stat-label">@stat.Label</p>
+                        <strong class="stat-value">@stat.Value</strong>
+                        <span class="stat-description">@stat.Description</span>
                     </div>
                 </article>
             }
@@ -58,7 +52,7 @@
     <section class="dashboard-section" aria-labelledby="activity-title">
         <div class="section-heading">
             <div>
-                <h3 id="activity-title">Support activity</h3>
+                <h3 id="activity-title">Support Activity</h3>
                 <p>See how ticket submissions and resolutions change over time.</p>
             </div>
         </div>
@@ -66,7 +60,7 @@
             <article class="dashboard-card chart-card">
                 <div class="card-heading">
                     <div>
-                        <h4>Ticket activity</h4>
+                        <h4>Ticket Activity</h4>
                         <p>Daily submissions compared with recorded resolutions.</p>
                     </div>
                 </div>
@@ -92,7 +86,7 @@
     <section class="dashboard-section dashboard-card recent-card" aria-labelledby="recent-tickets-title">
         <div class="recent-heading">
             <div>
-                <h3 id="recent-tickets-title">Recent tickets</h3>
+                <h3 id="recent-tickets-title">Recent Tickets</h3>
                 <p>Latest requests received in the selected reporting period.</p>
             </div>
             <a asp-controller="Staff" asp-action="Index" asp-route-View="All" class="dashboard-text-link">
@@ -115,7 +109,7 @@
                 <tbody>
                     @foreach (var ticket in ViewBag.Recent)
                     {
-                        <tr>
+                        <tr class="recent-ticket-clickable">
                             <td>
                                 <div class="recent-ticket-identity">
                                     <span class="recent-ticket-number">@ticket.TicketNumber</span>
@@ -153,10 +147,6 @@
                     }
                 </tbody>
             </table>
-        </div>
-        <div class="recent-card-footer">
-            <span><i class="bi bi-info-circle" aria-hidden="true"></i> Showing the latest 8 tickets</span>
-            <a asp-controller="Staff" asp-action="Index" asp-route-View="All">Open ticket list</a>
         </div>
     </section>
 

@@ -20,7 +20,7 @@ public static class AdminRoleOptions
 
 public class UserListFilter
 {
-    public const int PageSize = 10;
+    public const int PageSize = 5;
 
     [StringLength(100, ErrorMessage = "Search text cannot exceed {1} characters.")]
     public string? Search { get; set; }

@@ -14,6 +14,10 @@
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 
+    // Follow the sidebar section, not the signed-in user's role.
+    var isWorkspacePage = currentController is "AdminDashboard" or "Dashboard" or "Staff" or "Tickets";
+    var topbarLabel = isAdmin && !isWorkspacePage ? "Administration" : "Workspace";
+
     var dashboardController = isAdmin ? "AdminDashboard"
     : isTechnician ? "Staff"
     : "Dashboard";
@@ -157,6 +161,10 @@
     </script>
 
     <link rel="stylesheet" href="~/css/button-consistency.css" asp-append-version="true" />
+    @if (isAuthenticated)
+    {
+        <link rel="stylesheet" href="~/css/workspace-compact.css" asp-append-version="true" />
+    }
 </head>
 
 <body class="@(isLandingPage ? "landing-layout" : "")">
@@ -257,13 +265,13 @@
                     <a asp-controller="Tickets"
                        asp-action="Index"
                        class="sidebar-link @ticketsActive"
-                       title="Tickets"
-                       aria-label="Tickets">
+                       title="My Tickets"
+                       aria-label="My Tickets">
 
                         <i class="bi bi-ticket-perforated"></i>
 
                         <span class="sidebar-label">
-                            Tickets
+                            My Tickets
                         </span>
 
                     </a>
@@ -442,10 +450,10 @@
 
                 <div class="topbar-divider"></div>
 
-                <!-- CURRENT PAGE TITLE -->
-<h1 class="topbar-title mb-0">
-    @ViewData["Title"]
-</h1>
+                <!-- WORKSPACE LABEL -->
+<div class="topbar-title mb-0">
+    @topbarLabel
+</div>
 
             </div>
 
@@ -457,6 +465,10 @@
 
         <main role="main" class="hd-page-content">
 
+            @if ((currentAction == "Index" && (currentController == "AdminDashboard" || currentController == "AdminUsers" || currentController == "AdminCategories" || currentController == "Staff" || currentController == "Tickets")) || (currentController == "AdminTickets" && currentAction == "Deleted"))
+            {
+                <h1 class="hd-workspace-page-title">@(currentController == "AdminUsers" ? "User Management" : ViewData["Title"]?.ToString())</h1>
+            }
             <partial name="_StatusMessage" />
 
             @RenderBody()
@@ -484,7 +496,7 @@
             <div class="modal-content">
                 <div class="modal-body">
                     <div class="confirmation-modal-icon" id="appConfirmationIcon"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></div>
-                    <h2 class="confirmation-modal-title" id="appConfirmationTitle">Are you sure?</h2>
+                    <h2 class="confirmation-modal-title" id="appConfirmationTitle">Are You Sure?</h2>
                     <p class="confirmation-modal-message" id="appConfirmationMessage">Please confirm that you want to continue.</p>
                 </div>
                 <div class="modal-footer">

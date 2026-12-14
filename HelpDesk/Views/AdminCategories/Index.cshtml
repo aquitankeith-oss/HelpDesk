@@ -9,14 +9,6 @@
 }
 
 <section class="admin-categories-page">
-    <header class="admin-categories-heading">
-        <div>
-            <span class="admin-categories-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
-            <h1>Categories</h1>
-            <p>Organize the types of support requests employees can submit.</p>
-        </div>
-        <a asp-action="Create" class="btn admin-categories-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add category</a>
-    </header>
 
     <div class="admin-categories-stats" aria-label="Category overview">
         <article class="admin-category-stat">
@@ -40,10 +32,13 @@
     <div class="admin-categories-card">
         <div class="admin-categories-card-heading">
             <div>
-                <h2>All categories</h2>
+                <h2>All Categories</h2>
                 <p>View and manage your ticket categories.</p>
             </div>
-            <span class="admin-categories-count">@totalCategories total</span>
+            <div class="admin-categories-card-actions">
+                <span class="admin-categories-count">@totalCategories total</span>
+                <a asp-action="Create" class="btn admin-categories-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add category</a>
+            </div>
         </div>
 
         <form id="category-filter-form" class="admin-categories-tools" action="@Url.Action("Index")" method="get" data-category-filter-form>

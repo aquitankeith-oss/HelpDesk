@@ -1,7 +1,7 @@
 @model UserDetailsViewModel
 
 @{
-    ViewData["Title"] = "User details";
+    ViewData["Title"] = "User Details";
     var avatarInitial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
 
@@ -9,7 +9,7 @@
     <header class="admin-user-details-heading">
         <div>
             <span class="admin-users-eyebrow"><i class="bi bi-person-vcard" aria-hidden="true"></i> USER MANAGEMENT</span>
-            <h1>User details</h1>
+            <h1>User Details</h1>
             <p>@(Model.Roles.Contains(RoleNames.Administrator) ? "Review administrator account information and access details." : "Review account information and submitted requests, with workload details for technicians.")</p>
         </div>
         <div class="admin-user-details-actions">
@@ -70,10 +70,9 @@
         <section class="admin-user-activity-section" aria-label="Technician activity">
             <div class="admin-user-activity-heading">
                 <div>
-                    <h2>Technician activity</h2>
+                    <h2>Technician Activity</h2>
                     <p>Switch between submitted requests and workload without scrolling through long lists.</p>
                 </div>
-                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
 
             <ul class="nav nav-tabs admin-user-activity-tabs" id="technicianActivityTabs" role="tablist">
@@ -99,7 +98,7 @@
                     <section class="card admin-user-detail-card admin-user-tickets-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                            <div><h2>Submitted tickets</h2><p>Requests this technician has submitted as a user</p></div>
+                            <div><h2>Submitted Tickets</h2><p>Requests this technician has submitted as a user</p></div>
                             <div class="admin-user-ticket-counts">
                                 <span><strong>@Model.TicketsRequested</strong> total</span>
                                 <span><strong>@Model.OpenTicketsRequested</strong> open</span>
@@ -140,7 +139,7 @@
                     <section class="card admin-user-detail-card admin-user-workload-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
-                            <div><h2>Technician workload</h2><p>Current assignments and resolution activity</p></div>
+                            <div><h2>Technician Workload</h2><p>Current assignments and resolution activity</p></div>
                             <span class="admin-user-availability @(Model.IsAvailable ? "is-available" : "is-unavailable")"><span></span>@(Model.IsAvailable ? "Accepting tickets" : "Not accepting tickets")</span>
                         </div>
                         <div class="card-body">
@@ -170,7 +169,7 @@
                     <section class="card admin-user-detail-card admin-user-assigned-tickets-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
-                            <div><h2>Currently assigned tickets</h2><p>Open tickets this technician is responsible for</p></div>
+                            <div><h2>Currently Assigned Tickets</h2><p>Open tickets this technician is responsible for</p></div>
                             <span class="admin-user-ticket-counts"><strong>@Model.OpenAssignedTickets</strong> open</span>
                         </div>
                         @if (!Model.RecentAssignedTickets.Any())
@@ -229,7 +228,7 @@
                     <section class="card admin-user-detail-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
-                            <div><h2>Account information</h2><p>Personal and account details</p></div>
+                            <div><h2>Account Information</h2><p>Personal and Account Details</p></div>
                         </div>
                         <div class="card-body">
                             <dl class="admin-user-detail-list">
@@ -259,10 +258,9 @@
         <section class="admin-user-activity-section" aria-label="User activity">
             <div class="admin-user-activity-heading">
                 <div>
-                    <h2>@(Model.Roles.Contains(RoleNames.Administrator) ? "Administrator activity" : "Employee activity")</h2>
+                    <h2>@(Model.Roles.Contains(RoleNames.Administrator) ? "Administrator Activity" : "Employee Activity")</h2>
                     <p>View submitted requests and account information in separate tabs.</p>
                 </div>
-                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
 
             <ul class="nav nav-tabs admin-user-activity-tabs" id="userActivityTabs" role="tablist">
@@ -283,7 +281,7 @@
                     <section class="card admin-user-detail-card admin-user-tickets-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                            <div><h2>Submitted tickets</h2><p>Recent requests submitted by this user</p></div>
+                            <div><h2>Submitted Tickets</h2><p>Recent requests submitted by this user</p></div>
                             <div class="admin-user-ticket-counts">
                                 <span><strong>@Model.TicketsRequested</strong> total</span>
                                 <span><strong>@Model.OpenTicketsRequested</strong> open</span>
@@ -324,7 +322,7 @@
                     <section class="card admin-user-detail-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
-                            <div><h2>Account information</h2><p>Personal and account details</p></div>
+                            <div><h2>Account Information</h2><p>Personal and account details</p></div>
                         </div>
                         <div class="card-body">
                             <dl class="admin-user-detail-list">
@@ -354,10 +352,9 @@
         <section class="admin-user-activity-section" aria-label="Administrator activity">
             <div class="admin-user-activity-heading">
                 <div>
-                    <h2>Administrator activity</h2>
+                    <h2>Administrator Activity</h2>
                     <p>View submitted tickets and account information.</p>
                 </div>
-                <span class="admin-user-activity-hint"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Quick access</span>
             </div>
 
             <ul class="nav nav-tabs admin-user-activity-tabs" id="adminUserActivityTabs" role="tablist">
@@ -378,7 +375,7 @@
                     <section class="card admin-user-detail-card admin-user-tickets-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
-                            <div><h2>Submitted tickets</h2><p>Recent requests submitted by this administrator</p></div>
+                            <div><h2>Submitted Tickets</h2><p>Recent requests submitted by this administrator</p></div>
                             <div class="admin-user-ticket-counts">
                                 <span><strong>@Model.TicketsRequested</strong> total</span>
                                 <span><strong>@Model.OpenTicketsRequested</strong> open</span>
@@ -419,7 +416,7 @@
                     <section class="card admin-user-detail-card admin-user-admin-account-card">
                         <div class="card-header">
                             <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
-                            <div><h2>Account information</h2><p>Administrator account and contact details</p></div>
+                            <div><h2>Account Information</h2><p>Administrator account and contact details</p></div>
                         </div>
                         <div class="card-body">
                             <dl class="admin-user-detail-list">

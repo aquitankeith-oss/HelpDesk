@@ -57,6 +57,7 @@ public class UserAdminService : IUserAdminService
         var users = await query
             .OrderByDescending(u => u.Id == currentUserId)
             .ThenBy(u => u.FullName)
+            .ThenBy(u => u.Id)
             .Skip((filter.Page - 1) * UserListFilter.PageSize)
             .Take(UserListFilter.PageSize)
             .Select(u => new UserListItemViewModel

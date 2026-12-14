@@ -1,13 +1,13 @@
 ﻿@model CreateUserViewModel
 
 @{
-    ViewData["Title"] = "Create user";
+    ViewData["Title"] = "Create User";
 }
 
 <section class="admin-users-page admin-user-create-page">
     <div class="admin-user-form-heading">
         <span class="admin-users-eyebrow"><i class="bi bi-person-plus" aria-hidden="true"></i> USER MANAGEMENT</span>
-        <h1>Create a user</h1>
+        <h1>Create User</h1>
     </div>
 
     <div class="admin-user-create-card">
@@ -22,7 +22,7 @@
             <section class="admin-user-create-section">
                 <div class="admin-user-create-section-heading">
                     <span class="admin-user-create-section-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
-                    <h2>User details</h2>
+                    <h2>User Details</h2>
                 </div>
 
                 <div class="admin-user-create-field">
@@ -49,7 +49,7 @@
             <section class="admin-user-create-section">
                 <div class="admin-user-create-section-heading">
                     <span class="admin-user-create-section-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
-                    <h2>Account access</h2>
+                    <h2>Account Access</h2>
                 </div>
 
                 <div class="admin-user-create-field">
@@ -82,7 +82,7 @@
                      hidden="@(Model.SelectedRole != RoleNames.Technician)">
                 <div class="admin-user-create-section-heading">
                     <span class="admin-user-create-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
-                    <h2>Technician details</h2>
+                    <h2>Technician Details</h2>
                 </div>
                 <div class="admin-user-create-field">
                     <label asp-for="Specialization" class="form-label"></label>

@@ -9,21 +9,21 @@
 .staff-queue-page .queue-search-button, .employee-tickets .employee-tickets-search-button {
     box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
     flex: 0 0 auto; width: auto; min-width: 0; height: 36px; min-height: 36px;
-    padding: 0 12px; gap: 6px; font-size: 14px; font-weight: 500; line-height: 1;
+    padding: 0 12px; gap: 6px; font-size: var(--hd-type-base); font-weight: var(--hd-weight-medium); line-height: 1;
     border: 1px solid #315eea; border-radius: 6px; background: #315eea; color: white;
 }
 .queue-search-button i, .employee-tickets-search-button i { font-size: 16px; }
 .queue-search-main input:focus-visible { outline: 2px solid #315eea; outline-offset: 2px; }
 .hd-page-content .btn[hidden], .hd-page-content button[hidden] { display: none; }
-.hd-page-content .table { font-size: 15px; }
-.hd-page-content .table th { font-size: 14px; font-weight: 600; }
+.hd-page-content .table { font-size: var(--hd-type-base); }
+.hd-page-content .table th { font-size: var(--hd-type-sm); font-weight: var(--hd-weight-semibold); }
 .hd-page-content .table td, .hd-page-content .table th { vertical-align: middle; }
-.hd-page-content .form-label { font-size: 14px; }
-.hd-page-content .form-control, .hd-page-content .form-select { font-size: 15px; }
-.hd-page-content .badge { font-size: 13px; }
+.hd-page-content .form-label { font-size: var(--hd-type-base); }
+.hd-page-content .form-control, .hd-page-content .form-select { font-size: var(--hd-type-base); }
+.hd-page-content .badge { font-size: var(--hd-type-xs); }
 .hd-ticket-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
-.hd-ticket-table { width: 100%; min-width: 740px; border-collapse: collapse; table-layout: fixed; color: #334155; font-size: 15px; line-height: 1.45; }
-.hd-ticket-table th { text-align: left; background: #f8fafc; color: #475569; font-size: 14px; font-weight: 600;  text-transform: none; letter-spacing: normal;}
+.hd-ticket-table { width: 100%; min-width: 740px; border-collapse: collapse; table-layout: fixed; color: #334155; font-size: var(--hd-type-base); line-height: 1.45; }
+.hd-ticket-table th { text-align: left; background: #f8fafc; color: #475569; font-size: var(--hd-type-sm); font-weight: var(--hd-weight-semibold);  text-transform: none; letter-spacing: normal;}
 .hd-ticket-table th, .hd-ticket-table td { padding: 14px 12px; border-bottom: 1px solid #e7edf4; vertical-align: middle; overflow-wrap: anywhere; }
 .hd-ticket-table th:nth-child(1) { width: 29%; } .hd-ticket-table th:nth-child(2) { width: 13%; }
 .hd-ticket-table th:nth-child(3) { width: 11%; } .hd-ticket-table th:nth-child(4) { width: 17%; }
@@ -34,13 +34,13 @@
 .hd-ticket-identity { display: flex; align-items: center; gap: 10px; }
 .hd-ticket-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: #edf2ff; color: #315eea; font-size: 17px; }
 .hd-ticket-copy, .hd-ticket-status { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
-.hd-ticket-secondary { color: #52647c; font-size: 14px; }
-.hd-ticket-link { color: #17243b; font-size: 16px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.hd-ticket-secondary { color: #52647c; font-size: var(--hd-type-base); }
+.hd-ticket-link { color: #17243b; font-size: var(--hd-type-base); font-weight: var(--hd-weight-semibold); text-decoration: none; overflow-wrap: anywhere; }
 .hd-ticket-link:hover { color: #315eea; text-decoration: underline; }
 .hd-ticket-link:focus-visible, .hd-ticket-table-wrap:focus-visible { outline: 2px solid #315eea; outline-offset: 2px; }
-.hd-ticket-table .hd-ticket-badge { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.3; padding: 5px 8px; border-radius: 6px; }
-.hd-ticket-overdue { color: #a82c21; font-size: 14px; font-weight: 500; }
-.hd-ticket-table time { white-space: normal;  font-size: 14px;}
+.hd-ticket-table .hd-ticket-badge { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: var(--hd-type-xs); line-height: 1.3; padding: 5px 8px; border-radius: 6px; }
+.hd-ticket-overdue { color: #a82c21; font-size: var(--hd-type-base); font-weight: 500; }
+.hd-ticket-table time { white-space: normal;  font-size: var(--hd-type-sm);}
 @media (max-width: 600px) { .hd-ticket-table th,.hd-ticket-table td { padding: 12px 10px; } }
 
 /* Shared ticket badges: deliberately scoped to BadgeStyles output.
@@ -57,8 +57,8 @@ body .badge.hd-unified-ticket-badge {
     border: 0 !important;
     border-radius: 6px !important;
     font-family: inherit !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
+    font-size: var(--hd-type-xs) !important;
+    font-weight: var(--hd-weight-semibold) !important;
     line-height: 16px !important;
     letter-spacing: normal !important;
     text-transform: none !important;

@@ -1,0 +1,24 @@
+/* Scoped dashboard and user-list refinements. */
+.admin-dashboard .recent-ticket-table tbody tr.recent-ticket-clickable { cursor: pointer; }
+.admin-dashboard .recent-ticket-table tbody tr.recent-ticket-clickable:hover,
+.admin-dashboard .recent-ticket-table tbody tr.recent-ticket-clickable:focus-within { background: #f0f5ff; }
+.admin-dashboard .recent-ticket-clickable:hover .recent-ticket-title { color: #315eea; text-decoration: underline; }
+.hd-page-content .admin-users-page .admin-users-filter-actions .admin-users-apply {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 36px; padding: 0 13px; border: 1px solid #cbd7e8;
+    border-radius: 8px; background: #f5f8fc; color: #435875;
+    font-size: 13.5px; font-weight: 600; white-space: nowrap; box-shadow: none;
+}
+.hd-page-content .admin-users-page .admin-users-filter-actions .admin-users-apply:hover { background: #eaf0f9; border-color: #9eb4d3; color: #244b86; }
+.hd-page-content .admin-users-page .admin-users-filter-actions .admin-users-apply:focus-visible { outline: 2px solid #315eea; outline-offset: 2px; }
+.admin-users-page .admin-users-results-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.admin-users-page .admin-users-results-actions .admin-users-primary { white-space: nowrap; }
+.admin-users-page .admin-users-table thead th.admin-user-action-heading { text-align: center; text-transform: none; letter-spacing: normal; }
+.admin-users-page .admin-users-table td.admin-user-action-cell { text-align: center; }
+.admin-users-page .admin-users-table .admin-user-actions { justify-content: center; }
+.admin-users-page .admin-users-table .admin-user-action .bi { font-size: 14px; }
+.admin-users-page .admin-users-table .admin-user-action .bi::before { -webkit-text-stroke: .35px currentColor; }
+@media (max-width: 600px) {
+    .admin-users-page .admin-users-results-actions { width: 100%; justify-content: flex-start; }
+    .admin-users-page .admin-users-results-actions .admin-users-primary { width: 100%; }
+}

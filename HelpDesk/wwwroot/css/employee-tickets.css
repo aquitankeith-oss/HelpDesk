@@ -271,3 +271,7 @@
     .employee-tickets-new-ticket, .employee-ticket-card, .employee-tickets #ticket-list[aria-busy="true"] { transition: none; }
 }
 .employee-tickets :is(.employee-tickets-new-ticket,.employee-tickets-search-button,.employee-tickets-empty-link,.employee-tickets-clear-button) > i { font-size: 16px; line-height: 1; }
+
+
+/* Simplified My Tickets page without hero actions */
+.employee-tickets > .visually-hidden + .employee-tickets-filter { margin-top: 2px; }

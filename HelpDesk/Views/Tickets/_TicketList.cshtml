@@ -8,7 +8,7 @@
         </span>
         @if (Model.HasActiveFilter)
         {
-            <h3>No tickets found</h3>
+            <h3>No Tickets Found</h3>
             <p>Try a different search or clear your filters to see all your support requests.</p>
             <a asp-action="Index" class="employee-tickets-empty-link">
                 <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear search
@@ -16,7 +16,7 @@
         }
         else
         {
-            <h3>Your support requests will appear here</h3>
+            <h3>Your Support Requests Will Appear Here</h3>
             <p>You haven't submitted a ticket yet. Create one whenever you need help from IT.</p>
             @if (!User.IsInRole(HelpDesk.Models.RoleNames.Technician))
             {

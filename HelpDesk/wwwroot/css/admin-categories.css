@@ -745,3 +745,9 @@
     cursor: progress;
     pointer-events: none;
 }
+
+
+/* Admin categories: action button moved beside section heading */
+.admin-categories-card-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+.admin-categories-card-actions .admin-categories-primary { white-space:nowrap; }
+@media (max-width:600px) { .admin-categories-card-actions { width:100%; justify-content:flex-start; } .admin-categories-card-actions .admin-categories-primary { width:100%; } }

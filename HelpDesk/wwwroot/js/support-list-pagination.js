@@ -59,6 +59,8 @@
             }
         }
         input.addEventListener('input', () => { page = 1; render(); });
+        root.querySelector('[data-sr-search-button]')?.addEventListener('click', () => { page = 1; render(); });
+        input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); page = 1; render(); } });
         statusFilter?.addEventListener('change', () => { page = 1; render(); });
         ticketFilter?.addEventListener('change', () => { page = 1; render(); });
         clearFilters?.addEventListener('click', () => {

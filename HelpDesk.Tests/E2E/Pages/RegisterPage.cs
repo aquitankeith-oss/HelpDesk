@@ -12,7 +12,7 @@ public class RegisterPage : BasePage
     public ILocator CreateAccountButton => Page.GetByRole(AriaRole.Button, new() { Name = "Create account", Exact = true });
 
     public ILocator Form => Page.Locator("main form");
-    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Create your employee account", Exact = true });
+    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Create Account", Exact = true });
     public ILocator SubmitButton => CreateAccountButton;
     public ILocator LengthError => Page.GetByText("Password must be at least 8 characters long.", new() { Exact = true });
     public ILocator SymbolError => Page.GetByText("Passwords must have at least one non alphanumeric character.", new() { Exact = true });

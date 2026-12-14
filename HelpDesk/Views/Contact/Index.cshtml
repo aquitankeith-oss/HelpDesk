@@ -1,7 +1,7 @@
 @model ContactViewModel
 
 @{
-    ViewData["Title"] = "Contact us";
+    ViewData["Title"] = "Contact Us";
 }
 
 <h1 class="h3 mb-4">Contact the IT Help Desk</h1>
@@ -10,7 +10,7 @@
     <div class="col-lg-5">
         <div class="card shadow-sm h-100">
             <div class="card-body">
-                <h2 class="h5">Get in touch</h2>
+                <h2 class="h5">Get in Touch</h2>
                 <p>For urgent problems that stop your work, please also call the help desk line.</p>
                 <dl class="mb-0">
                     <dt>Email</dt>
@@ -32,7 +32,7 @@
     <div class="col-lg-7">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h2 class="h5 mb-3">Send us a message</h2>
+                <h2 class="h5 mb-3">Send Us a Message</h2>
                 @if (User.IsInRole(HelpDesk.Models.RoleNames.Employee))
                 {
                     <p class="text-muted small">

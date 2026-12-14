@@ -9,7 +9,7 @@ public class LoginPage : BasePage
     private ILocator LoginButton => Page.GetByRole(AriaRole.Button, new() { Name = "Log in", Exact = true });
 
     public ILocator ValidationSummary => Page.Locator(".validation-summary-errors");
-    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Log in to the Help Desk", Exact = true });
+    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Welcome Back", Exact = true });
     public ILocator ShowPasswordButton => Page.GetByRole(AriaRole.Button, new() { Name = "Show password" });
     public ILocator SubmitButton => LoginButton;
 

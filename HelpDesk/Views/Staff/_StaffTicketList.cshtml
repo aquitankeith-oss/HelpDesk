@@ -6,24 +6,24 @@
         <span class="queue-empty-icon"><i class="bi @(Model.HasActiveFilter ? "bi-search" : "bi-inbox")" aria-hidden="true"></i></span>
         @if (Model.HasActiveFilter)
         {
-            <h2>No matching tickets</h2>
+            <h2>No Matching Tickets</h2>
             <p>Try changing your search or filters to find the request you're looking for.</p>
             <a asp-action="Index" asp-route-View="@Model.Filter.View" class="queue-empty-reset">Clear search and filters</a>
         }
         else if (Model.Filter.View == StaffListView.Queue)
         {
-            <h2>The queue is clear</h2>
+            <h2>The Queue Is Clear</h2>
             <p>There are no unassigned tickets right now. New requests will appear here.</p>
         }
         else if (Model.Filter.View == StaffListView.Mine)
         {
-            <h2>No tickets assigned to you</h2>
+            <h2>No Tickets Assigned to You</h2>
             <p>When you claim a request, it will appear in this list.</p>
             <a asp-action="Index" asp-route-View="@StaffListView.Queue" class="queue-empty-reset">Browse unassigned tickets</a>
         }
         else
         {
-            <h2>No tickets to show</h2>
+            <h2>No Tickets to Show</h2>
             <p>New support requests will appear here when they are submitted.</p>
         }
     </section>
@@ -33,7 +33,7 @@ else
     <section class="queue-results-panel">
         <header class="queue-results-header">
             <div>
-                <h2>@(Model.Filter.View == StaffListView.Queue ? "Unassigned requests" : Model.Filter.View == StaffListView.Mine ? "Your Assigned Tickets" : "All support tickets")</h2>
+                <h2>@(Model.Filter.View == StaffListView.Queue ? "Unassigned Requests" : Model.Filter.View == StaffListView.Mine ? "Your Assigned Tickets" : "All Support Tickets")</h2>
                 <p id="ticket-count">Showing <strong>@Model.Tickets.Count</strong> of <strong>@Model.TotalCount</strong> tickets</p>
             </div>
         </header>

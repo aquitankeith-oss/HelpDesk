@@ -12,7 +12,7 @@ public class TicketDetailsPage : BasePage
     public ILocator Category => Page.Locator("dt", new() { HasText = "Category" }).Locator("+ dd");
     public ILocator AssignedTo => Page.Locator("dt", new() { HasText = "Assigned to" }).Locator("+ dd");
     public new ILocator SuccessMessage => Page.Locator("#status-success");
-    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Submit a new ticket", Exact = true });
+    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "New Ticket", Exact = true });
     public ILocator CancelButton => Page.GetByRole(AriaRole.Button, new() { Name = "Cancel ticket", Exact = true });
     public ILocator CommentInput => Page.Locator(".ticket-comment-form textarea");
     public ILocator PostCommentButton => Page.Locator(".ticket-comment-form button[type='submit']");

@@ -1,7 +1,7 @@
 @model LoginViewModel
 
 @{
-    ViewData["Title"] = "Log in";
+    ViewData["Title"] = "Log In";
     Layout = "_AuthLayout";
     var returnUrl = ViewData["ReturnUrl"] as string;
 }
@@ -9,7 +9,7 @@
 <section class="auth-form-panel" aria-labelledby="auth-heading">
     <header class="auth-form-heading">
         <span class="auth-eyebrow">YOUR SUPPORT WORKSPACE</span>
-        <h1 id="auth-heading">Welcome back</h1>
+        <h1 id="auth-heading">Welcome Back</h1>
         <p>Sign in to your workspace to manage or track support requests.</p>
     </header>
     <form asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" data-loading>

@@ -2,13 +2,13 @@
 
 <div asp-validation-summary="ModelOnly" class="text-danger admin-category-validation" role="alert"></div>
 
-<div class="admin-category-form-field">
+<div class="admin-category-form-field profile-field">
     <label asp-for="Name" class="form-label"></label>
     <input asp-for="Name" class="form-control" maxlength="100" placeholder="e.g. Hardware, Software, Network" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
-<div class="admin-category-form-field">
+<div class="admin-category-form-field profile-field">
     <label asp-for="Description" class="form-label"></label>
     <textarea asp-for="Description" class="form-control" rows="3" maxlength="255" placeholder="Briefly describe the type of support request..."></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
@@ -16,7 +16,7 @@
 
 <div class="admin-category-active-setting">
     <div>
-        <strong>Active category</strong>
+        <strong>Active Category</strong>
         <p>Allow employees to select this category when creating tickets.</p>
     </div>
     <div class="form-check form-switch">

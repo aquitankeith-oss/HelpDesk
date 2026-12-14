@@ -13,7 +13,7 @@
 {
     <div class="admin-categories-empty-state">
         <span><i class="bi bi-search" aria-hidden="true"></i></span>
-        <h3>No matching categories</h3>
+        <h3>No Matching Categories</h3>
         <p>Try another search term or adjust your filters.</p>
     </div>
 }
@@ -28,8 +28,8 @@ else
                 <tr>
                     <th scope="col">Category</th>
                     <th scope="col">Description</th>
-                    <th scope="col">Tickets</th>
-                    <th scope="col">Status</th>
+                    <th scope="col" class="admin-category-centered">Tickets</th>
+                    <th scope="col" class="admin-category-centered">Status</th>
                     <th scope="col" class="admin-category-actions-heading">Actions</th>
                 </tr>
             </thead>
@@ -39,8 +39,8 @@ else
                     <tr>
                         <td><div class="admin-category-name-cell"><span class="admin-category-row-icon"><i class="bi bi-tag" aria-hidden="true"></i></span><strong>@category.Name</strong></div></td>
                         <td class="admin-category-description">@(string.IsNullOrWhiteSpace(category.Description) ? "No description" : category.Description)</td>
-                        <td><span class="admin-category-ticket-count">@category.TicketCount</span></td>
-                        <td>
+                        <td class="admin-category-centered"><span class="admin-category-ticket-count">@category.TicketCount</span></td>
+                        <td class="admin-category-centered">
                             @if (category.IsActive)
                             {
                                 <span class="admin-category-status is-active"><span></span>Active</span>

@@ -1,4 +1,16 @@
 (() => {
+    // Keep the real ticket link keyboard-accessible; extend normal clicks to its row.
+    document.querySelectorAll(".recent-ticket-table .recent-ticket-clickable").forEach(row => {
+        row.addEventListener("click", event => {
+            if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            if (event.target.closest("a, button, input, select, textarea, label, [role='button']")) return;
+            if (window.getSelection()?.toString()) return;
+            const link = row.querySelector("a.recent-ticket-title");
+            if (link) link.click();
+        });
+    });
+
+
     const dataElement = document.getElementById("analytics-data");
     const errorElement = document.getElementById("analytics-chart-error");
     const activityCanvas = document.getElementById("activityChart");

@@ -1,7 +1,7 @@
 @model TicketListViewModel
 
 @{
-    ViewData["Title"] = "My tickets";
+    ViewData["Title"] = "My Tickets";
 
     var sortOptions = new (string Value, string Label)[]
     {
@@ -15,17 +15,6 @@
 }
 
 <div class="role-workspace employee-tickets">
-    <header class="employee-tickets-header">
-        <div>
-            <span class="employee-tickets-eyebrow"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> SUPPORT CENTER</span>
-            <h1 id="my-tickets-title">My tickets</h1>
-            <p>Track your support requests and see the latest updates from IT.</p>
-        </div>
-        <a asp-action="Create" class="employee-tickets-new-ticket">
-            <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            Create a ticket
-        </a>
-    </header>
 
     <section class="employee-tickets-filter" aria-label="Find your tickets">
         <form id="ticket-filter-form" asp-action="Index" method="get">

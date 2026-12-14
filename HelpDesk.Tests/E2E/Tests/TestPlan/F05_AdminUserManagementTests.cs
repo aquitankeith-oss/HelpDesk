@@ -72,8 +72,8 @@ public class F05_AdminUserManagementTests : BaseTest
         await technician.GotoAsync($"{TestConfig.BaseUrl}/AdminUsers");
         await Expect(technician).ToHaveURLAsync(new Regex("AccessDenied"));
 
-        await Expect(employee.Locator("main").GetByRole(AriaRole.Heading, new() { Name = "Access denied", Exact = true })).ToBeVisibleAsync();
-        await Expect(technician.Locator("main").GetByRole(AriaRole.Heading, new() { Name = "Access denied", Exact = true })).ToBeVisibleAsync();
+        await Expect(employee.Locator("main").GetByRole(AriaRole.Heading, new() { Name = "Access Denied", Exact = true })).ToBeVisibleAsync();
+        await Expect(technician.Locator("main").GetByRole(AriaRole.Heading, new() { Name = "Access Denied", Exact = true })).ToBeVisibleAsync();
     }
 
     [Test]
