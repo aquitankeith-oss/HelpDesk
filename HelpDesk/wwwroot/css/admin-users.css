@@ -1182,3 +1182,10 @@
 .admin-user-assigned-table tbody tr.admin-user-ticket-row { cursor: pointer; }
 .admin-user-assigned-table tbody tr.admin-user-ticket-row:hover > td { background-color: #f4f7ff; }
 .admin-user-assigned-table tbody tr.admin-user-ticket-row:hover td:first-child a { text-decoration: underline; }
+
+
+/* Keyboard focus for clickable submitted and assigned ticket rows. */
+.admin-user-details-page .admin-user-ticket-row[data-href]:focus-visible > td {
+    outline: 2px solid #7898ef;
+    outline-offset: -2px;
+}
