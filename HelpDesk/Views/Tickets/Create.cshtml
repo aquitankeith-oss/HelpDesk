@@ -1,26 +1,32 @@
 ﻿@model CreateTicketViewModel
 
 @{
-    ViewData["Title"] = "New ticket";
+    ViewData["Title"] = "Create a ticket";
 }
 
 <div class="role-workspace employee-ticket-create">
-    <div class="row justify-content-center">
-    <div class="col-lg-8">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">Submit a new ticket</h1>
+    <header class="ticket-create-header">
+        <h1>Create a ticket</h1>
+        <a asp-action="Index" class="ticket-create-back">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            My tickets
+        </a>
+    </header>
 
-                <form asp-action="Create" method="post" data-confirm="Submit this support request to the IT team?" data-confirm-title="Submit ticket?" data-confirm-button="Submit ticket" data-confirm-style="primary">
-                    <partial name="_TicketFormFields" model="Model" />
+    <section class="ticket-create-card" aria-label="New support ticket">
+        <form asp-action="Create" method="post" class="ticket-create-form"
+              data-confirm="Submit this support request to the IT team?" data-confirm-title="Submit ticket?" data-confirm-button="Submit ticket" data-confirm-style="primary">
+            <partial name="_TicketFormFields" model="Model" />
 
-                    <button type="submit" class="btn btn-primary">Submit ticket</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Back to my tickets</a>
-                </form>
+            <div class="ticket-create-actions">
+                <a asp-action="Index" class="ticket-create-cancel">Cancel</a>
+                <button type="submit" class="ticket-create-submit">
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    Submit ticket
+                </button>
             </div>
-        </div>
-    </div>
-</div>
+        </form>
+    </section>
 </div>
 
 @section Scripts {
