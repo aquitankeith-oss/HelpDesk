@@ -1,30 +1,25 @@
 @model CategoryFormViewModel
 
 @{
-    ViewData["Title"] = "Edit category";
+    var categoryTitle = string.IsNullOrWhiteSpace(Model.Name) ? "Edit category" : Model.Name.Trim();
+    ViewData["Title"] = categoryTitle;
 }
 
 <section class="admin-categories-page admin-category-form-page">
     <nav class="admin-category-breadcrumb" aria-label="Breadcrumb">
         <a asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i> Categories</a>
         <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        <span aria-current="page">Edit category</span>
+        <span aria-current="page">@categoryTitle</span>
     </nav>
 
     <header class="admin-categories-heading admin-category-form-heading">
         <div>
-            <span class="admin-categories-eyebrow">CATEGORY MANAGEMENT</span>
-            <h1>Edit category</h1>
-            <p>Update the category name, description, or availability.</p>
+            <h1>@categoryTitle</h1>
         </div>
     </header>
 
     <div class="admin-category-form-card">
         <form asp-action="Edit" asp-route-id="@Model.CategoryId" method="post" data-confirm="Save the changes to this ticket category?" data-confirm-title="Save category changes?" data-confirm-button="Save changes" data-confirm-style="primary">
-            <div class="admin-category-form-section-heading">
-                <span class="admin-category-form-icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
-                <h2>Category details</h2>
-            </div>
             <partial name="_CategoryFormFields" model="Model" />
             <div class="admin-category-form-actions">
                 <a asp-action="Index" class="btn admin-categories-secondary">Cancel</a>

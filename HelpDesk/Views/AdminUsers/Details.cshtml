@@ -1,7 +1,7 @@
 @model UserDetailsViewModel
 
 @{
-    ViewData["Title"] = "User details";
+    ViewData["Title"] = Model.FullName;
     var avatarInitial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
 
@@ -17,7 +17,7 @@
     <header class="hd-list-heading">
         <div>
             <span class="hd-list-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> ADMINISTRATION</span>
-            <h1>User details</h1>
+            <h1>@Model.FullName</h1>
             <p>@(Model.Roles.Contains(RoleNames.Administrator) ? "Review administrator account information and access details." : "Review account information and submitted requests, with workload details for technicians.")</p>
         </div>
         <div class="admin-user-details-actions">
