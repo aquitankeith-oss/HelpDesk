@@ -30,14 +30,13 @@ else
                     <th scope="col">Description</th>
                     <th scope="col">Tickets</th>
                     <th scope="col">Status</th>
-                    <th scope="col" class="hd-table-actions">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var category in Model)
                 {
-                    <tr>
-                        <td><div class="admin-category-name-cell"><span class="admin-category-row-icon"><i class="bi bi-tag" aria-hidden="true"></i></span><strong>@category.Name</strong></div></td>
+                    <tr data-row-link>
+                        <td><div class="admin-category-name-cell"><span class="admin-category-row-icon"><i class="bi bi-tag" aria-hidden="true"></i></span><a asp-action="Details" asp-route-id="@category.CategoryId" class="hd-table-link" data-row-target>@category.Name</a></div></td>
                         <td class="admin-category-description">@(string.IsNullOrWhiteSpace(category.Description) ? "No description" : category.Description)</td>
                         <td><span class="admin-category-ticket-count">@category.TicketCount</span></td>
                         <td>
@@ -50,15 +49,7 @@ else
                                 <span class="admin-category-status is-inactive"><span></span>Inactive</span>
                             }
                         </td>
-                        <td class="hd-table-actions">
-                            <div class="admin-category-actions">
-                                <a asp-action="Edit" asp-route-id="@category.CategoryId" class="admin-category-icon-action hd-table-icon-action" aria-label="Edit @category.Name" title="Edit category"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-                                <form asp-action="Delete" asp-route-id="@category.CategoryId" method="post" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
-                                    <button type="submit" class="admin-category-icon-action hd-table-icon-action is-danger" aria-label="Delete @category.Name" title="Delete category"><i class="bi bi-trash3" aria-hidden="true"></i></button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
+category actions removal                    </tr>
                 }
             </tbody>
         </table>
