@@ -97,7 +97,7 @@ public class StaffController : Controller
 
         if (model.CanAssign)
         {
-            model.Technicians = await _staff.GetTechnicianOptionsAsync();
+            model.Technicians = await _staff.GetTechnicianOptionsAsync(model.Assign.TechnicianId);
         }
 
         return View(model);
