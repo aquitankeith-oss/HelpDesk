@@ -389,7 +389,6 @@
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions {
     border-color: #dce5f1;
     border-radius: 12px;
-    box-shadow: 0 5px 18px rgba(15, 23, 42, .045);
     overflow: hidden;
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions > .card-header {
@@ -428,12 +427,10 @@
     border: 1px solid #e1e8f2;
     border-radius: 10px;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, .025);
-    transition: border-color .18s ease, box-shadow .18s ease;
+    transition: border-color .18s ease;
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .td-action-item:hover {
     border-color: #c8d6eb;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, .045);
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .td-action-item > summary {
     min-height: 48px;
