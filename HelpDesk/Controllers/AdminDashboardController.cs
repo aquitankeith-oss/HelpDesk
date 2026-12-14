@@ -21,10 +21,13 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
     {
         days = Period(days);
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        ViewBag.AdminName = await db.Users.AsNoTracking()
-            .Where(u => u.Id == userId)
-            .Select(u => u.FullName)
-            .FirstOrDefaultAsync() ?? "Administrator";
+
+        ViewBag.AdminName = int.TryParse(userId, out int parsedUserId)
+            ? await db.Users.AsNoTracking()
+                .Where(u => u.Id == parsedUserId)
+                .Select(u => u.FullName)
+                .FirstOrDefaultAsync() ?? "Administrator"
+            : "Administrator";
 
         var today = LocalDay;
         var start = today.AddDays(1 - days).AddHours(-8);
