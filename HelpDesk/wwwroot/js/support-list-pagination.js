@@ -59,6 +59,7 @@
                 (buttons.find(b => b.textContent === focusLabel && !b.disabled) || buttons.find(b => b.getAttribute('aria-current') === 'page'))?.focus();
             }
         }
+        root.querySelector('[data-sr-form]')?.addEventListener('submit', event => { event.preventDefault(); page = 1; render(); });
         input?.addEventListener('input', () => { page = 1; render(); });
         statusFilter?.addEventListener('change', () => { page = 1; render(); });
         ticketFilter?.addEventListener('change', () => { page = 1; render(); });
