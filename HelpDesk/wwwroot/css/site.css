@@ -1,3 +1,25 @@
+/* Compact typography scale, based on the browser default root size (normally 16px).
+   Keep the root independent of the body text token to preserve rem-based layout. */
+:root {
+    --hd-font-family: 'Inter', 'Segoe UI', sans-serif;
+    --hd-type-xs: 0.75rem; /* 12px */
+    --hd-type-sm: 0.78125rem; /* 12.5px */
+    --hd-type-base: 0.84375rem; /* 13.5px */
+    --hd-type-md: 0.9375rem; /* 15px */
+    --hd-type-lg: 1.0625rem; /* 17px */
+    --hd-type-xl: 1.1875rem; /* 19px */
+    --hd-type-2xl: 1.375rem; /* 22px */
+    --hd-type-stat: 1.625rem; /* 26px */
+    --hd-type-3xl: 1.875rem; /* 30px */
+    --hd-weight-regular: 400;
+    --hd-weight-medium: 500;
+    --hd-weight-semibold: 600;
+    --hd-weight-bold: 700;
+    --hd-leading-normal: 1.5;
+}
+
+
+
 
 /* ========================================
    HELPDESK - COLLAPSIBLE SIDEBAR
