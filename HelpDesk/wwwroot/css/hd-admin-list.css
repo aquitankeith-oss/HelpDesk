@@ -34,6 +34,9 @@
     color: var(--hd-list-ink);
 }
 
+/* Keep progressive-enhancement controls hidden until their script initializes. */
+.hd-list-page [hidden] { display: none !important; }
+
 /* ---------- Heading ---------- */
 .hd-list-heading {
     display: flex;
