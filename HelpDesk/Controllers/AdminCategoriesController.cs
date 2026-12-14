@@ -71,6 +71,13 @@ public class AdminCategoriesController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> Details(int id)
+    {
+        var model = (await _categories.GetAllAsync()).FirstOrDefault(c => c.CategoryId == id);
+        return model is null ? NotFound() : View(model);
+    }
+
+    [HttpGet]
     public IActionResult Create() => View(new CategoryFormViewModel());
 
     [HttpPost, ValidateAntiForgeryToken]
