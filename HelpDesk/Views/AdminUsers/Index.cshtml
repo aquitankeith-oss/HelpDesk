@@ -18,7 +18,7 @@
     </header>
 
     <div class="hd-list-card hd-list-search">
-        <form asp-action="Index" method="get" class="hd-list-searchform" aria-label="Search and filter users">
+        <form asp-action="Index" method="get" class="hd-list-searchform" id="user-filter-form" aria-label="Search and filter users">
             <div class="hd-list-search-row">
                 <label class="visually-hidden" for="Search">Search users</label>
                 <div class="hd-list-search-input">
@@ -49,16 +49,14 @@
                             <option value="inactive" selected="@(Model.Filter.Status == "inactive")">Inactive</option>
                         </select>
                     </div>
-                    @if (hasFilters)
-                    {
-                        <a asp-action="Index" class="btn hd-list-secondary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear filters</a>
-                    }
+                    <a id="clear-user-filters" asp-action="Index" hidden="@(!hasFilters)" class="btn hd-list-secondary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear filters</a>
                 </div>
             </details>
         </form>
+        <div id="user-search-feedback" class="small" role="status" aria-live="polite"></div>
     </div>
 
-    <div class="hd-list-card">
+    <div class="hd-list-card" id="user-results" aria-busy="false">
         <div class="hd-list-card-heading">
             <div>
                 <h2>All users</h2>
@@ -219,3 +217,7 @@
         }
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/admin-users-search.js" asp-append-version="true"></script>
+}
