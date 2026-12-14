@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
     var nav = document.querySelector(".landing-navbar");
     if (!nav) return;
 
@@ -73,4 +73,20 @@
     window.addEventListener("resize", schedule);
     window.addEventListener("hashchange", schedule);
     schedule();
+});
+
+// Reveal each below-the-fold section once; content remains visible without JS.
+document.addEventListener("DOMContentLoaded", function () {
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("hd-scroll-reveal");
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.05 });
+    document.querySelectorAll(".landing-page .landing-section, .landing-page .landing-cta").forEach(function (section) {
+        if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section);
+    });
 });
