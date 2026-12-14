@@ -7,6 +7,9 @@
     let restored = false;
     let saveFrame = 0;
 
+    // Disable smooth scrolling so restoring a saved position never animates across the page.
+    document.documentElement.style.scrollBehavior = "auto";
+
     // Use our per-page saved positions instead of the browser's single history position.
     if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "manual";
@@ -64,20 +67,11 @@
             return;
         }
 
-        const targetX = Math.max(0, position.x);
-        const targetY = Math.max(0, position.y);
-
-        function applyPosition() {
-            window.scrollTo(targetX, targetY);
-        }
-
-        // Restore after the page is laid out, then retry after load in case images or
-        // other page resources change the document height.
-        applyPosition();
-        window.requestAnimationFrame(function () {
-            applyPosition();
-            window.setTimeout(applyPosition, 100);
-            window.setTimeout(applyPosition, 400);
+        // Restore once, immediately, without smooth scrolling or delayed corrective jumps.
+        window.scrollTo({
+            left: Math.max(0, position.x),
+            top: Math.max(0, position.y),
+            behavior: "instant"
         });
     }
 
@@ -90,10 +84,4 @@
     } else {
         restorePosition();
     }
-
-    window.addEventListener("load", function () {
-        if (restored) {
-            restorePosition();
-        }
-    }, { once: true });
 })();
