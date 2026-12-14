@@ -1154,3 +1154,15 @@
         width: 100%;
     }
 }
+
+
+/* Whole row opens the user */
+.admin-users-table tbody tr[data-user-row] { cursor: pointer; }
+
+/* User details: same type scale as the other pages */
+.hd-page-content .admin-user-details-page .admin-user-details-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hd-page-content .admin-user-details-page .admin-user-profile-copy h2 { font-size: 20px; }
+.hd-page-content .admin-user-details-page .admin-user-activity-heading h2, .hd-page-content .admin-user-details-page .admin-user-detail-card .card-header h2 { font-size: 17px; font-weight: 650; }
+.hd-page-content .admin-user-details-page .admin-user-profile-copy > p, .hd-page-content .admin-user-details-page .admin-user-profile-meta strong, .hd-page-content .admin-user-details-page .admin-user-detail-list dd, .hd-page-content .admin-user-details-page .admin-user-ticket-info a, .hd-page-content .admin-user-details-page .admin-user-ticket-info > span, .hd-page-content .admin-user-details-page .admin-user-activity-tabs .nav-link, .hd-page-content .admin-user-details-page .admin-user-no-tickets strong, .hd-page-content .admin-user-details-page .list-group-item, .hd-page-content .admin-user-details-page .admin-user-self-alert { font-size: 15px; }
+.hd-page-content .admin-user-details-page .admin-user-activity-heading p, .hd-page-content .admin-user-details-page .admin-user-detail-list dt, .hd-page-content .admin-user-details-page .admin-user-meta-label, .hd-page-content .admin-user-details-page .admin-user-no-tickets p, .hd-page-content .admin-user-details-page .admin-user-workload-stats small { font-size: 14px; }
+.hd-page-content .admin-user-details-page .admin-user-detail-card .card-header p, .hd-page-content .admin-user-details-page .admin-user-activity-hint, .hd-page-content .admin-user-details-page .admin-user-section-link, .hd-page-content .admin-user-details-page .admin-user-ticket-counts span, .hd-page-content .admin-user-details-page .admin-user-ticket-counts > strong, .hd-page-content .admin-user-details-page .admin-user-ticket-list-heading, .hd-page-content .admin-user-details-page .admin-user-ticket-footnote, .hd-page-content .admin-user-details-page .admin-user-workload-note, .hd-page-content .admin-user-details-page .admin-user-availability, .hd-page-content .admin-user-details-page .admin-user-overdue-label, .hd-page-content .admin-user-details-page .admin-user-ontrack-label, .hd-page-content .admin-user-details-page .admin-user-tab-count, .hd-page-content .admin-user-details-page .admin-user-status-pill, .hd-page-content .admin-user-details-page .badge { font-size: 13px; }
