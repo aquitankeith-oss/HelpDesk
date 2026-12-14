@@ -22,15 +22,15 @@ else
     <div class="admin-categories-results-heading">
         <span>Showing <strong>@firstResult–@lastResult</strong> of <strong>@resultCount</strong> categories</span>
     </div>
-    <div class="admin-categories-table-wrap" tabindex="0" role="region" aria-label="Ticket categories">
-        <table class="admin-categories-table">
+    <div class="admin-categories-table-wrap hd-table-wrap" tabindex="0" role="region" aria-label="Ticket categories">
+        <table class="admin-categories-table hd-table">
             <thead>
                 <tr>
                     <th scope="col">Category</th>
                     <th scope="col">Description</th>
                     <th scope="col">Tickets</th>
                     <th scope="col">Status</th>
-                    <th scope="col" class="admin-category-actions-heading">Actions</th>
+                    <th scope="col" class="admin-category-actions-heading hd-table-actions">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,7 +50,7 @@ else
                                 <span class="admin-category-status is-inactive"><span></span>Inactive</span>
                             }
                         </td>
-                        <td class="admin-category-actions-cell">
+                        <td class="admin-category-actions-cell hd-table-actions">
                             <div class="admin-category-actions">
                                 <a asp-action="Edit" asp-route-id="@category.CategoryId" class="admin-category-icon-action" aria-label="Edit @category.Name" title="Edit category"><i class="bi bi-pencil-square" aria-hidden="true"></i></a>
                                 <form asp-action="Delete" asp-route-id="@category.CategoryId" method="post" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">

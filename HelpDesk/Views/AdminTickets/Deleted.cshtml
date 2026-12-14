@@ -16,8 +16,8 @@
         else
         {
             <div class="sr-list-tools" data-sr-tools hidden><label for="deletedSearch">Search deleted tickets</label><input id="deletedSearch" class="form-control" type="search" data-sr-search placeholder="Ticket number, title or requester" /></div>
-            <div class="sr-table-wrap" tabindex="0" role="region" aria-label="Deleted tickets">
-                <table class="sr-table" id="deleted-table">
+            <div class="sr-table-wrap hd-table-wrap" tabindex="0" role="region" aria-label="Deleted tickets">
+                <table class="sr-table hd-table" id="deleted-table">
             <thead>
                 <tr>
                     <th scope="col">Ticket</th>
@@ -25,7 +25,7 @@
                     <th scope="col">Requester</th>
                     <th scope="col">Status</th>
                     <th scope="col">Deleted</th>
-                    <th scope="col" class="sr-action-cell">Actions</th>
+                    <th scope="col" class="sr-action-cell hd-table-actions">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,9 +46,9 @@
                                 <div class="small text-muted">by @t.DeletedByName</div>
                             }
                         </td>
-                        <td class="sr-action-cell">
+                        <td class="sr-action-cell hd-table-actions">
                             <form asp-action="Restore" asp-route-id="@t.TicketId" method="post" data-confirm="Restore this ticket to the active ticket list?" data-confirm-title="Restore ticket?" data-confirm-button="Restore ticket" data-confirm-style="primary">
-                                <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restore</button>
+                                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restore</button>
                             </form>
                         </td>
                     </tr>
