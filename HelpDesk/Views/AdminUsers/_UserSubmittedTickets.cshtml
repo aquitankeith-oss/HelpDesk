@@ -23,7 +23,7 @@
                 <tbody>
                     @foreach (var t in Model.RecentTickets)
                     {
-                        <tr>
+                        <tr class="admin-user-ticket-row" data-href="@Url.Action("Details", "Staff", new { id = t.TicketId })" tabindex="0">
                             <td>
                                 <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
                                 <small>@t.Title</small>
