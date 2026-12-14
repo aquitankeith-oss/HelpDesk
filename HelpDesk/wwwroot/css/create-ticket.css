@@ -2,7 +2,9 @@
 .employee-ticket-create {
     --tc-ink: #17243a;
     --tc-blue: #315eea;
-    max-width: 1040px;
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
     color: var(--tc-ink);
 }
 .ticket-create-header {
