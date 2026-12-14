@@ -345,7 +345,7 @@ public class StaffTicketService : IStaffTicketService
             CanClaim = canClaim,
             CanAssign = isAdmin && open,
             CanWork = canWork,
-            CanResolve = canWork && t.StatusId == TicketStatusIds.InProgress,
+            CanResolve = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
             CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
             CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
             CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
@@ -660,10 +660,22 @@ public class StaffTicketService : IStaffTicketService
 
         var (ticket, active) = loaded.Value;
 
-        var error = CheckCanWork(ticket, active, userId, isAdmin);
-        if (error is not null)
+        // Only the currently assigned technician may submit a resolution.
+        // Administrators can assign/reassign tickets and close resolved tickets, but
+        // cannot record a resolution on behalf of the assigned technician.
+        if (active is null)
         {
-            return ServiceResult.Fail(error);
+            return ServiceResult.Fail("This ticket must be assigned before it can be resolved.");
+        }
+
+        if (active.TechnicianId != userId)
+        {
+            return ServiceResult.Fail("Only the technician currently assigned to this ticket can resolve it.");
+        }
+
+        if (!TicketRules.IsOpenForWork(ticket.StatusId))
+        {
+            return ServiceResult.Fail("This ticket is no longer open for work.");
         }
 
         if (ticket.StatusId != TicketStatusIds.InProgress)
