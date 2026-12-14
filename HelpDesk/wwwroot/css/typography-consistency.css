@@ -1,0 +1,133 @@
+:root {
+    --hd-size-page-title: 26px;
+    --hd-size-section-title: 18px;
+    --hd-size-body: 15px;
+    --hd-size-table-header: 14px;
+    --hd-size-table-cell: 15px;
+    --hd-size-label: 14px;
+    --hd-size-control: 15px;
+    --hd-size-button: 14px;
+    --hd-size-navigation: 15px;
+    --hd-size-small: 13px;
+    --hd-size-modal-title: 20px;
+    --hd-size-modal-message: 15px;
+}
+
+h1,
+.role-page-header h1,
+.ticket-details-page #ticket-title,
+.staff-queue-page .queue-page-heading h1,
+.employee-tickets-page .page-header h1,
+.technician-dashboard .td-welcome-copy h1,
+.landing-page .hero h1 {
+    font-size: var(--hd-size-page-title) !important;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6,
+.ticket-panel-heading h2,
+.ticket-request-header h2,
+.td-section-heading h2,
+.td-panel-heading h2,
+.queue-results-header h2,
+.hd-list-card-heading h2,
+.hd-list-empty h3 {
+    font-size: var(--hd-size-section-title) !important;
+}
+
+body,
+p,
+.hd-page-content,
+.hd-page-content .table,
+.hd-ticket-table,
+.hd-page-content .ticket-details-page,
+.ticket-details-page .ticket-panel .card-body,
+.ticket-details-page .ticket-information-request .ticket-request-question p,
+.staff-detail.ticket-details-page .sd-panel .card-body {
+    font-size: var(--hd-size-body) !important;
+}
+
+table th,
+.hd-page-content .table th,
+.hd-ticket-table th {
+    font-size: var(--hd-size-table-header) !important;
+}
+
+table td,
+.hd-page-content .table td,
+.hd-ticket-table td {
+    font-size: var(--hd-size-table-cell) !important;
+}
+
+label,
+.form-label,
+.form-check-label,
+.queue-filter-grid label,
+.hd-list-field label {
+    font-size: var(--hd-size-label) !important;
+}
+
+.form-control,
+.form-select,
+textarea,
+input,
+select {
+    font-size: var(--hd-size-control) !important;
+}
+
+button,
+.btn,
+[role="button"],
+.queue-empty-reset,
+.ticket-all-requests-link,
+.hd-page-content .page-link {
+    font-size: var(--hd-size-button) !important;
+}
+
+.hd-sidebar .sidebar-link,
+.landing-nav-link,
+.hd-topnav,
+.breadcrumb {
+    font-size: var(--hd-size-navigation) !important;
+}
+
+small,
+.small,
+.badge,
+.form-text,
+.invalid-feedback,
+.valid-feedback,
+.text-danger,
+.text-success,
+.validation-summary-errors,
+.field-validation-error,
+.alert,
+.queue-feedback,
+.queue-results-header p,
+.queue-results-hint,
+.queue-pagination,
+time,
+[class*="meta"],
+[class*="hint"],
+[class*="caption"],
+[class*="kicker"],
+.status-label,
+.ticket-status-label,
+.queue-status-label,
+.ticket-details-page .ticket-details-subtitle,
+.ticket-panel-heading p,
+.ticket-information-request .ticket-request-header p,
+.ticket-information-request .ticket-request-byline {
+    font-size: var(--hd-size-small) !important;
+}
+
+.confirmation-modal-message {
+    font-size: var(--hd-size-modal-message) !important;
+}
+
+.confirmation-modal-title {
+    font-size: var(--hd-size-modal-title) !important;
+}
