@@ -5,7 +5,9 @@
     var avatarInitial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
 
-<section class="hd-list-page admin-users-page admin-user-details-page">
+<link rel="stylesheet" href="~/css/admin-details-consistent.css" asp-append-version="true" />
+
+<section class="hd-list-page admin-detail-page admin-users-page admin-user-details-page">
     <nav class="hd-topnav" aria-label="Breadcrumb">
         <a asp-action="Index">Users</a>
         <span aria-hidden="true">/</span>
