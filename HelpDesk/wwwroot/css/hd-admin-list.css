@@ -245,7 +245,11 @@
 }
 
 /* ---------- Pagination (links on Users, buttons on Categories) ---------- */
+/* The pager is shared with pages outside .hd-list-page (Staff, Tickets, Messages), so it defines its own colour tokens. */
 .hd-list-pagination {
+    --hd-list-muted: #52647c;
+    --hd-list-divider: #edf0f5;
+    --hd-list-blue: #315eea;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
