@@ -346,7 +346,7 @@ public class StaffTicketService : IStaffTicketService
             CanAssign = isAdmin && open,
             CanWork = canWork,
             CanResolve = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
-            CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
+            CanSetWaiting = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
             CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
             CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
             CanDelete = isAdmin,
@@ -542,6 +542,14 @@ public class StaffTicketService : IStaffTicketService
         }
 
         var (ticket, active) = loaded.Value;
+
+        // Only the currently assigned technician may request information from the requester.
+        // Administrators may still resume work or perform other permitted ticket-management actions.
+        if (newStatusId == TicketStatusIds.WaitingForUser &&
+            (active is null || active.TechnicianId != userId))
+        {
+            return ServiceResult.Fail("Only the technician currently assigned to this ticket can request information.");
+        }
 
         var error = CheckCanWork(ticket, active, userId, isAdmin);
         if (error is not null)
