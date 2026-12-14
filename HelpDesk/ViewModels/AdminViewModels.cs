@@ -197,6 +197,16 @@ public class UserDetailsViewModel
     public int TicketTotalPages => Math.Max(1, (int)Math.Ceiling(TicketsRequested / (double)TicketPageSize));
     public int TicketFirstShown => TicketsRequested == 0 ? 0 : (TicketPage - 1) * TicketPageSize + 1;
     public int TicketLastShown => TicketsRequested == 0 ? 0 : TicketFirstShown + RecentTickets.Count - 1;
+
+    // Pagination of the technician's assigned workload table
+    public const int WorkloadPageSize = 5;
+    public int WorkloadPage { get; set; } = 1;
+    public int WorkloadTotalPages => Math.Max(1, (int)Math.Ceiling(OpenAssignedTickets / (double)WorkloadPageSize));
+    public int WorkloadFirstShown => OpenAssignedTickets == 0 ? 0 : (WorkloadPage - 1) * WorkloadPageSize + 1;
+    public int WorkloadLastShown => OpenAssignedTickets == 0 ? 0 : WorkloadFirstShown + RecentAssignedTickets.Count - 1;
+
+    /// <summary>Tab to show on load: "submitted" (default) or "workload" (technicians only).</summary>
+    public string ActiveTab { get; set; } = "submitted";
 }
 
 // ---------- Categories ----------

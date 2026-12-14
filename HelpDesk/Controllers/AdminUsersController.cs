@@ -35,7 +35,7 @@ public class AdminUsersController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id, int ticketPage = 1)
+    public async Task<IActionResult> Details(int id, int ticketPage = 1, int workloadPage = 1, string? tab = null)
     {
         var model = await _users.GetDetailsAsync(id, ticketPage);
         if (model is null)
@@ -56,7 +56,14 @@ public class AdminUsersController : Controller
                 model.ResolutionsRecorded = workload.ResolutionsRecorded;
                 model.OpenAssignedTickets = workload.OpenTickets.Count;
                 model.OverdueAssignedTickets = workload.OverdueCount;
-                model.RecentAssignedTickets = workload.OpenTickets;
+
+                // Only one page of the workload table is rendered at a time.
+                model.WorkloadPage = Math.Clamp(workloadPage, 1, model.WorkloadTotalPages);
+                model.RecentAssignedTickets = workload.OpenTickets
+                    .Skip((model.WorkloadPage - 1) * UserDetailsViewModel.WorkloadPageSize)
+                    .Take(UserDetailsViewModel.WorkloadPageSize)
+                    .ToList();
+                model.ActiveTab = string.Equals(tab, "workload", StringComparison.OrdinalIgnoreCase) ? "workload" : "submitted";
             }
         }
 
