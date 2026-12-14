@@ -34,8 +34,8 @@ else
         <span>Page @Model.Filter.Page of @Model.TotalPages</span>
     </div>
 
-    <div class="hd-ticket-table-wrap" id="ticket-table" tabindex="0" role="region" aria-label="Ticket list">
-        <table class="hd-ticket-table">
+    <div class="hd-ticket-table-wrap hd-table-wrap" id="ticket-table" tabindex="0" role="region" aria-label="Ticket list">
+        <table class="hd-ticket-table hd-table">
             <thead><tr><th scope="col">Ticket</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assigned To</th><th scope="col">Submitted</th></tr></thead>
             <tbody>
             @foreach (var t in Model.Tickets)

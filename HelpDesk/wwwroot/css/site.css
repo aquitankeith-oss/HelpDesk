@@ -3160,44 +3160,7 @@ employee-ticket-create .card-body {
     border-radius: 0;
 }
 
-#ticket-table {
-    min-width: 0;
-    margin: 0;
-    border-collapse: separate;
-    border-spacing: 0;
-}
-
-#ticket-table thead th {
-    padding: 12px 14px;
-    border-bottom: 1px solid #e8edf4;
-    background: #f8fafc;
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: normal;
-    text-transform: none;
-    white-space: normal;
-}
-
-#ticket-table tbody td {
-    padding: 14px;
-    border-bottom: 1px solid #f0f3f7;
-    color: #475569;
-    font-size: 15px;
-    vertical-align: middle;
- font-weight: 400;}
-
-#ticket-table tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-#ticket-table tbody tr {
-    transition: background-color .15s ease;
-}
-
-#ticket-table tbody tr:hover {
-    background: #f8fbff;
-}
+/* Ticket table styling now lives in hd-tables.css (shared across all tables). */
 
 .staff-queue-ticket-number {
     color: #2563eb;

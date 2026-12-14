@@ -79,9 +79,9 @@
     <div class="col-lg-6">
         <div class="card shadow-sm h-100" id="report-resolution-by-priority">
             <div class="card-header">Resolution time against target</div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
-                    <thead class="table-light">
+            <div class="hd-table-wrap" tabindex="0" role="region" aria-label="Resolution time against target">
+                <table class="hd-table">
+                    <thead>
                         <tr>
                             <th scope="col">Priority</th>
                             <th scope="col">Target</th>
@@ -126,9 +126,9 @@
     }
     else
     {
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+        <div class="hd-table-wrap" tabindex="0" role="region" aria-label="Technician workload">
+            <table class="hd-table">
+                <thead>
                     <tr>
                         <th scope="col">Technician</th>
                         <th scope="col">Open now</th>
@@ -142,7 +142,7 @@
                     {
                         <tr>
                             <td>
-                                <a asp-controller="AdminUsers" asp-action="Details" asp-route-id="@t.UserId">@t.FullName</a>
+                                <a class="hd-table-link" asp-controller="AdminUsers" asp-action="Details" asp-route-id="@t.UserId">@t.FullName</a>
                                 @if (!t.IsActive)
                                 {
                                     <span class="badge text-bg-dark">Inactive</span>

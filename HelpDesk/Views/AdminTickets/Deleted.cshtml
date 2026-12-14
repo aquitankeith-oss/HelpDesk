@@ -1,65 +1,106 @@
-@model IReadOnlyList<DeletedTicketItemViewModel>
+﻿@model IReadOnlyList<DeletedTicketItemViewModel>
 
 @{
     ViewData["Title"] = "Deleted tickets";
 }
 
-<link rel="stylesheet" href="~/css/admin-support-refinement.css" asp-append-version="true" />
-<section class="support-refinement" data-sr-list>
-    <header class="sr-heading"><div><h1>Deleted Tickets</h1><p>Review and restore tickets that were removed from the active queue.</p></div></header>
-    <div class="sr-card">
-        <div class="sr-list-heading"><h2>Deleted Ticket Records</h2><span class="sr-muted">@Model.Count tickets</span></div>
+<section class="hd-list-page" data-sr-list>
+    <header class="hd-list-heading">
+        <div>
+            <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
+            <h1>Deleted Tickets</h1>
+            <p>Review and restore tickets that were removed from the active queue.</p>
+        </div>
+    </header>
+
+    @if (Model.Any())
+    {
+            <div class="hd-list-card hd-list-search" data-sr-tools hidden>
+                <form class="hd-list-searchform" aria-label="Search deleted tickets" data-sr-form>
+                    <div class="hd-list-search-row">
+                        <label class="visually-hidden" for="deletedSearch">Search deleted tickets</label>
+                        <div class="hd-list-search-input">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="deletedSearch" class="form-control" type="search" data-sr-search placeholder="Search by ticket number, title or requester" autocomplete="off" />
+                        </div>
+                        <button type="submit" class="btn hd-list-primary"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+                    </div>
+                </form>
+            </div>
+    }
+
+    <div class="hd-list-card">
+        <div class="hd-list-card-heading">
+            <div>
+                <h2>Deleted ticket records</h2>
+                <p>View and restore deleted tickets.</p>
+            </div>
+            <span class="hd-list-chip">@Model.Count total</span>
+        </div>
+
         @if (!Model.Any())
         {
-            <div class="sr-empty"><i class="bi bi-trash3" aria-hidden="true"></i><h2>No deleted tickets</h2><p>Deleted tickets will appear here when available.</p></div>
+            <div class="hd-list-empty">
+                <span class="hd-list-empty-icon"><i class="bi bi-trash3" aria-hidden="true"></i></span>
+                <h3>No deleted tickets</h3>
+                <p>Deleted tickets will appear here when available.</p>
+            </div>
         }
         else
         {
-            <div class="sr-list-tools" data-sr-tools hidden><label for="deletedSearch">Search deleted tickets</label><input id="deletedSearch" class="form-control" type="search" data-sr-search placeholder="Ticket number, title or requester" /></div>
-            <div class="sr-table-wrap" tabindex="0" role="region" aria-label="Deleted tickets">
-                <table class="sr-table" id="deleted-table">
-            <thead>
-                <tr>
-                    <th scope="col">Ticket</th>
-                    <th scope="col">Title</th>
-                    <th scope="col">Requester</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Deleted</th>
-                    <th scope="col" class="sr-action-cell">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var t in Model)
-                {
-                    <tr>
-                        <td class="sr-name sr-ticket-number">@t.TicketNumber</td>
-                        <td>@t.Title</td>
-                        <td>@t.RequesterName</td>
-                        <td><span class="sr-status sr-inactive">@t.StatusName</span></td>
-                        <td class="sr-date">
-                            @if (t.DeletedAt is DateTime deletedAt)
-                            {
-                                <partial name="_LocalTime" model="deletedAt" />
-                            }
-                            @if (t.DeletedByName is not null)
-                            {
-                                <div class="small text-muted">by @t.DeletedByName</div>
-                            }
-                        </td>
-                        <td class="sr-action-cell">
-                            <form asp-action="Restore" asp-route-id="@t.TicketId" method="post" data-confirm="Restore this ticket to the active ticket list?" data-confirm-title="Restore ticket?" data-confirm-button="Restore ticket" data-confirm-style="primary">
-                                <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restore</button>
-                            </form>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+            <div class="hd-table-wrap" tabindex="0" role="region" aria-label="Deleted tickets">
+                <table class="hd-table" id="deleted-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ticket</th>
+                            <th scope="col">Requester</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Deleted</th>
+                            <th scope="col" class="hd-table-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="admin-category-name-cell">
+                                        <span class="admin-category-row-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                                        <span>
+                                            <strong>@t.Title</strong>
+                                            <span class="d-block hd-ticket-secondary">@t.TicketNumber</span>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>@t.RequesterName</td>
+                                <td><span class="badge hd-unified-ticket-badge text-bg-secondary">@t.StatusName</span></td>
+                                <td>
+                                    @if (t.DeletedAt is DateTime deletedAt)
+                                    {
+                                        <partial name="_LocalTime" model="deletedAt" />
+                                    }
+                                    @if (t.DeletedByName is not null)
+                                    {
+                                        <div class="hd-ticket-secondary">by @t.DeletedByName</div>
+                                    }
+                                </td>
+                                <td class="hd-table-actions">
+                                    <form asp-action="Restore" asp-route-id="@t.TicketId" method="post" data-confirm="Restore this ticket to the active ticket list?" data-confirm-title="Restore ticket?" data-confirm-button="Restore ticket" data-confirm-style="primary">
+                                        <button type="submit" class="hd-table-icon-action is-success" aria-label="Restore" title="Restore ticket @t.TicketNumber"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
             </div>
-            <div class="sr-empty" data-sr-empty hidden>No matching tickets.</div>
-            <div class="sr-pagination" data-sr-pagination hidden><span class="sr-muted" data-sr-count role="status"></span><nav aria-label="Deleted ticket pages" data-sr-nav></nav></div>
+            <div class="hd-list-empty" data-sr-empty hidden><h3>No matching tickets</h3><p>Try another search term.</p></div>
+            <footer class="hd-list-pagination" data-sr-pagination hidden>
+                <span data-sr-count role="status"></span>
+                <nav class="hd-list-pages" aria-label="Deleted ticket pages" data-sr-nav></nav>
+            </footer>
         }
     </div>
-    <p class="sr-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Deleted tickets are retained, not permanently erased. Restoring returns a ticket to its previous state.</p>
+    <p class="hd-list-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Deleted tickets are retained, not permanently erased. Restoring returns a ticket to its previous state.</p>
 </section>
 @section Scripts { <script src="~/js/support-list-pagination.js" asp-append-version="true"></script> }

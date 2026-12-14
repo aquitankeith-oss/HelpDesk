@@ -1,7 +1,7 @@
 /* Progressive enhancement: existing server-rendered records and forms remain intact. */
 (() => {
     document.querySelectorAll('[data-sr-list]').forEach(root => {
-        const table = root.querySelector('.sr-table');
+        const table = root.querySelector('.hd-table');
         if (!table) return;
         const rows = Array.from(table.tBodies[0].rows);
         const input = root.querySelector('[data-sr-search]');
@@ -13,14 +13,14 @@
         const count = root.querySelector('[data-sr-count]');
         const nav = root.querySelector('[data-sr-nav]');
         const empty = root.querySelector('[data-sr-empty]');
-        const size = 5;
+        const size = 10;
         let page = 1;
         function render(focusLabel) {
-            const term = input.value.trim().toLowerCase();
+            const term = input?.value.trim().toLowerCase() || '';
             const status = statusFilter?.value || 'all';
             const tickets = ticketFilter?.value || 'all';
             const filtered = rows.filter(row => {
-                const matchesSearch = Array.from(row.cells).slice(0,-1).some(cell => cell.textContent.toLowerCase().includes(term));
+                const matchesSearch = Array.from(row.cells).slice(0, -1).some(cell => cell.textContent.toLowerCase().includes(term));
                 const rowStatus = row.cells[3]?.textContent.trim().toLowerCase() || '';
                 const ticketCount = Number(row.cells[2]?.textContent.trim() || 0);
                 const matchesStatus = status === 'all' || rowStatus.includes(status);
@@ -32,14 +32,15 @@
             const start = (page - 1) * size;
             const shown = new Set(filtered.slice(start, start + size));
             rows.forEach(row => { row.hidden = !shown.has(row); });
-            empty.hidden = filtered.length !== 0;
-            footer.hidden = false;
-            nav.hidden = pages <= 1;
-            count.textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + size, filtered.length)} of ${filtered.length}`;
+            if (empty) empty.hidden = filtered.length !== 0;
+            if (footer) footer.hidden = false;
+            if (nav) nav.hidden = pages <= 1;
+            if (count) count.textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + size, filtered.length)} of ${filtered.length}`;
+            if (!nav) return;
             nav.replaceChildren();
             function add(label, target, disabled, current) {
                 const button = document.createElement('button');
-                button.type = 'button'; button.textContent = label; button.disabled = disabled;
+                button.type = 'button'; button.className = 'hd-list-page-btn'; button.textContent = label; button.disabled = disabled;
                 if (current) button.setAttribute('aria-current', 'page');
                 button.addEventListener('click', () => { page = target; render(label); });
                 nav.append(button);
@@ -58,17 +59,18 @@
                 (buttons.find(b => b.textContent === focusLabel && !b.disabled) || buttons.find(b => b.getAttribute('aria-current') === 'page'))?.focus();
             }
         }
-        input.addEventListener('input', () => { page = 1; render(); });
+        root.querySelector('[data-sr-form]')?.addEventListener('submit', event => { event.preventDefault(); page = 1; render(); });
+        input?.addEventListener('input', () => { page = 1; render(); });
         statusFilter?.addEventListener('change', () => { page = 1; render(); });
         ticketFilter?.addEventListener('change', () => { page = 1; render(); });
         clearFilters?.addEventListener('click', () => {
-            input.value = '';
+            if (input) input.value = '';
             if (statusFilter) statusFilter.value = 'all';
             if (ticketFilter) ticketFilter.value = 'all';
             page = 1;
             render();
         });
-        tools.hidden = false;
+        if (tools) tools.hidden = false;
         render();
     });
 })();
