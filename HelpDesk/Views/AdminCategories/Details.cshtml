@@ -1,7 +1,7 @@
 @model CategoryListItemViewModel
 
 @{
-    ViewData["Title"] = "Category details";
+    ViewData["Title"] = Model.Name;
 }
 
 <link rel="stylesheet" href="~/css/admin-details-consistent.css" asp-append-version="true" />
@@ -16,7 +16,7 @@
     <header class="hd-list-heading">
         <div>
             <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
-            <h1>Category details</h1>
+            <h1>@Model.Name</h1>
             <p>Review this category, then edit or delete it.</p>
         </div>
         <div class="hd-detail-actions">

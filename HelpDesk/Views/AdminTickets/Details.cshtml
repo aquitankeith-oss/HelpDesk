@@ -1,7 +1,7 @@
 @model DeletedTicketDetailsViewModel
 
 @{
-    ViewData["Title"] = "Deleted ticket details";
+    ViewData["Title"] = Model.TicketNumber;
 }
 
 <link rel="stylesheet" href="~/css/admin-details-consistent.css" asp-append-version="true" />
@@ -16,8 +16,8 @@
     <header class="hd-list-heading">
         <div>
             <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
-            <h1>Deleted ticket details</h1>
-            <p>@Model.TicketNumber was removed from the active queue.</p>
+            <h1>@Model.TicketNumber</h1>
+            <p>This ticket was removed from the active queue.</p>
         </div>
         <div class="hd-detail-actions">
             <form asp-action="Restore" asp-route-id="@Model.TicketId" method="post" data-confirm="Restore this ticket to the active ticket list?" data-confirm-title="Restore ticket?" data-confirm-button="Restore ticket" data-confirm-style="primary">
