@@ -1,0 +1,175 @@
+/* Create Ticket — modern employee support request form */
+.employee-ticket-create {
+    --tc-ink: #17243a;
+    --tc-muted: #718096;
+    --tc-border: #e7edf4;
+    --tc-blue: #315eea;
+    max-width: 1320px;
+    color: var(--tc-ink);
+}
+.ticket-create-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 4px 0 25px;
+}
+.ticket-create-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #6479b3;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+.ticket-create-header h1 {
+    margin: 8px 0 5px;
+    color: var(--tc-ink);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -.7px;
+}
+.ticket-create-header p { margin: 0; color: var(--tc-muted); font-size: 14px; line-height: 1.6; }
+.ticket-create-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #53647d;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.ticket-create-back:hover { color: var(--tc-blue); }
+.ticket-create-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-items: start;
+    gap: 20px;
+}
+.ticket-create-card,
+.ticket-create-help-card,
+.ticket-create-note {
+    border: 1px solid var(--tc-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(20,35,65,.04);
+}
+.ticket-create-card { overflow: hidden; }
+.ticket-create-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f5;
+}
+.ticket-create-heading-icon,
+.ticket-create-help-icon {
+    display: grid;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: #edf2ff;
+    color: var(--tc-blue);
+    font-size: 19px;
+}
+.ticket-create-card-heading h2 { margin: 0; color: #1e2d44; font-size: 17px; font-weight: 700; }
+.ticket-create-card-heading p { margin: 4px 0 0; color: var(--tc-muted); font-size: 12px; }
+.ticket-create-form { padding: 23px 24px 20px; }
+.ticket-create-form .form-label {
+    margin-bottom: 7px;
+    color: #34445d;
+    font-size: 13px;
+    font-weight: 600;
+}
+.ticket-create-form .form-control,
+.ticket-create-form .form-select {
+    min-height: 43px;
+    border: 1px solid #dfe6f0;
+    border-radius: 8px;
+    background-color: #fbfcfe;
+    color: #26354e;
+    font-size: 13px;
+    box-shadow: none;
+}
+.ticket-create-form textarea.form-control { min-height: 145px; resize: vertical; }
+.ticket-create-form .form-control:focus,
+.ticket-create-form .form-select:focus {
+    border-color: #9bb7fb;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(49,94,234,.10);
+}
+.ticket-create-form .form-control::placeholder { color: #98a3b3; }
+.ticket-create-form .form-text {
+    margin: -1px 0 18px !important;
+    padding: 12px 14px;
+    border: 1px solid #e8edf7;
+    border-radius: 9px;
+    background: #f7f9ff;
+    color: #65738a;
+    font-size: 11px;
+    line-height: 1.8;
+}
+.ticket-create-form .form-text strong { color: #43516a; }
+.ticket-create-form .text-danger { font-size: 12px; }
+.ticket-create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+}
+.ticket-create-cancel,
+.ticket-create-submit {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.ticket-create-cancel { border: 1px solid #dfe6f0; background: #fff; color: #53647d; }
+.ticket-create-cancel:hover { border-color: #cbd7e8; background: #f8fafc; color: #26354e; }
+.ticket-create-submit { border: 1px solid var(--tc-blue); background: var(--tc-blue); color: #fff; }
+.ticket-create-submit:hover { transform: translateY(-1px); background: #244ed2; color: #fff; }
+.ticket-create-aside { display: grid; gap: 14px; }
+.ticket-create-help-card { padding: 20px; }
+.ticket-create-help-icon { width: 38px; height: 38px; margin-bottom: 14px; font-size: 17px; }
+.ticket-create-help-card h2 { margin: 0 0 15px; color: #1e2d44; font-size: 15px; font-weight: 700; }
+.ticket-create-help-card ul { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+.ticket-create-help-card li { display: flex; align-items: flex-start; gap: 9px; color: #64748b; font-size: 12px; line-height: 1.55; }
+.ticket-create-help-card li i { margin-top: 1px; color: #2e9b69; font-size: 14px; }
+.ticket-create-note { display: flex; align-items: flex-start; gap: 11px; padding: 16px; background: #f7f9ff; }
+.ticket-create-note > i { margin-top: 2px; color: var(--tc-blue); font-size: 17px; }
+.ticket-create-note h3 { margin: 0 0 5px; color: #34445d; font-size: 12px; font-weight: 700; }
+.ticket-create-note p { margin: 0; color: #718096; font-size: 11px; line-height: 1.6; }
+@media (max-width: 900px) {
+    .ticket-create-layout { grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; }
+    .ticket-create-form { padding: 20px; }
+}
+@media (max-width: 700px) {
+    .ticket-create-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .ticket-create-header h1 { font-size: 26px; }
+    .ticket-create-layout { grid-template-columns: 1fr; }
+    .ticket-create-aside { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+    .ticket-create-card-heading { padding: 16px; }
+    .ticket-create-form { padding: 16px; }
+    .ticket-create-aside { grid-template-columns: 1fr; }
+    .ticket-create-actions { flex-direction: column-reverse; align-items: stretch; }
+    .ticket-create-cancel, .ticket-create-submit { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ticket-create-cancel, .ticket-create-submit { transition: none; }
+}
