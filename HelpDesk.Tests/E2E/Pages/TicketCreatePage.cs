@@ -4,7 +4,7 @@ public class TicketCreatePage : BasePage
 {
     public TicketCreatePage(IPage page) : base(page) { }
 
-    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Submit a new ticket", Exact = true });
+    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Create a ticket", Exact = true });
     public ILocator Title => Page.GetByLabel("Title", new() { Exact = true });
     public ILocator Category => Page.GetByLabel("Category", new() { Exact = true });
     public ILocator Priority => Page.GetByLabel("Priority", new() { Exact = true });
