@@ -371,3 +371,9 @@
 .hd-detail-list dd { margin: 0; overflow-wrap: anywhere; }
 .hd-detail-text { white-space: pre-line; }
 @media (max-width: 600px) { .hd-detail-list > div { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Top navigation on detail pages (matches the ticket details topnav) */
+.hd-topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 16px; color: #596b82; font-size: 14px; font-weight: 500; }
+.hd-topnav a { display: inline-flex; align-items: center; gap: 6px; color: #596b82; text-decoration: none; }
+.hd-topnav a:hover { color: #315eea; text-decoration: underline; }
+.hd-topnav-current { color: #1d2b41; overflow-wrap: anywhere; }
