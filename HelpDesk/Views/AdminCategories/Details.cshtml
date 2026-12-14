@@ -5,6 +5,14 @@
 }
 
 <section class="hd-list-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-controller="AdminDashboard" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <a asp-action="Index">Categories</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">@Model.Name</span>
+    </nav>
+
     <header class="hd-list-heading">
         <div>
             <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
@@ -12,7 +20,6 @@
             <p>Review this category, then edit or delete it.</p>
         </div>
         <div class="hd-detail-actions">
-            <a asp-action="Index" class="btn hd-list-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to categories</a>
             <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="btn hd-list-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit category</a>
             <form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post" data-confirm="Delete this category? Existing tickets may prevent deletion." data-confirm-title="Delete category?" data-confirm-button="Delete category" data-confirm-style="danger">
                 <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash3" aria-hidden="true"></i> Delete category</button>
