@@ -26,7 +26,10 @@
     <link rel="stylesheet" href="~/css/auth-pages.css" asp-append-version="true" />
 </head>
 
-<body class="auth-page">
+@{
+    var isRegistration = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Register", System.StringComparison.OrdinalIgnoreCase);
+}
+<body class="auth-page @(isRegistration ? "auth-register-page" : "auth-login-page")">
 
     <main class="auth-shell">
         <aside class="auth-hero" aria-label="About HelpDesk">
@@ -36,7 +39,7 @@
             </a>
             <div class="auth-hero-main">
                 <span class="auth-hero-kicker"><span></span> YOUR IT SUPPORT HUB</span>
-                <h2>Support made<br />simpler.</h2>
+                <h2>Support Made<br />Simpler.</h2>
                 <p>One workspace to connect employees and IT support, from the first request to the final resolution.</p>
                 <div class="auth-hero-preview" aria-hidden="true">
                     <div class="auth-preview-top"><span><i class="bi bi-ticket-detailed"></i> Support request</span><span class="auth-preview-dots">•••</span></div>
@@ -51,7 +54,10 @@
                     <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Stay connected</span>
                 </div>
             </div>
-            <div class="auth-hero-footer">A better way to get IT support.</div>
+            <div class="auth-hero-footer">
+                <span>A better way to get IT support.</span>
+
+            </div>
         </aside>
         <div class="auth-workspace">
             <div class="auth-workspace-top">
