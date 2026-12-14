@@ -244,7 +244,16 @@ a.td-summary-card:hover { transform: translateY(-2px); border-color: #cbd7f2; bo
 .technician-dashboard .td-response-heading h2 { margin: 0 0 4px; color: #244b39; font-size: 18px; font-weight: 650; line-height: 1.4; }
 .technician-dashboard .td-response-heading p { margin: 0; color: #536b5e; font-size: 14px; line-height: 1.5; }
 .technician-dashboard .td-response-count { display: inline-block; margin-left: 5px; padding: 1px 8px; border-radius: 20px; background: #dcefe3; color: #236243; font-size: 13px; vertical-align: middle; }
-.technician-dashboard .td-response-list { border: 1px solid #dce9e1; border-radius: 10px; background: #fff; overflow: hidden; }
+.technician-dashboard .td-response-list {
+    max-height: 26rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #dce9e1;
+    border-radius: 10px;
+    background: #fff;
+    scrollbar-gutter: stable;
+}
+.technician-dashboard .td-response-list:focus-visible { outline: 3px solid rgba(39,132,86,.3); outline-offset: 2px; }
 .technician-dashboard .td-response-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 16px; color: #26364e; text-decoration: none; }
 .technician-dashboard .td-response-row + .td-response-row { border-top: 1px solid #e6eee8; }
 .technician-dashboard .td-response-row:hover, .technician-dashboard .td-response-row:focus-visible { background: #edf8f1; color: #26364e; }
