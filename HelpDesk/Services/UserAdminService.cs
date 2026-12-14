@@ -116,7 +116,7 @@ public class UserAdminService : IUserAdminService
         };
     }
 
-    public async Task<UserDetailsViewModel?> GetDetailsAsync(int userId)
+    public async Task<UserDetailsViewModel?> GetDetailsAsync(int userId, int ticketPage = 1)
     {
         var model = await _db.Users.AsNoTracking()
             .Where(u => u.Id == userId)
@@ -167,10 +167,13 @@ public class UserAdminService : IUserAdminService
         model.OpenTicketsRequested = await _db.SupportTickets
             .CountAsync(t => t.RequesterId == userId && !t.IsDeleted && OpenStatusIds.Contains(t.StatusId));
 
+        model.TicketPage = Math.Clamp(ticketPage, 1, model.TicketTotalPages);
+
         model.RecentTickets = await _db.SupportTickets.AsNoTracking()
             .Where(t => t.RequesterId == userId && !t.IsDeleted)
             .OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.TicketId)
-            .Take(5)
+            .Skip((model.TicketPage - 1) * UserDetailsViewModel.TicketPageSize)
+            .Take(UserDetailsViewModel.TicketPageSize)
             .Select(t => new UserTicketViewModel
             {
                 TicketId = t.TicketId,

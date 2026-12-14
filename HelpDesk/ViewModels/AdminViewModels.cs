@@ -190,6 +190,13 @@ public class UserDetailsViewModel
     public int TicketsRequested { get; set; }
     public int OpenTicketsRequested { get; set; }
     public IReadOnlyList<UserTicketViewModel> RecentTickets { get; set; } = Array.Empty<UserTicketViewModel>();
+
+    // Pagination of the submitted tickets list
+    public const int TicketPageSize = 5;
+    public int TicketPage { get; set; } = 1;
+    public int TicketTotalPages => Math.Max(1, (int)Math.Ceiling(TicketsRequested / (double)TicketPageSize));
+    public int TicketFirstShown => TicketsRequested == 0 ? 0 : (TicketPage - 1) * TicketPageSize + 1;
+    public int TicketLastShown => TicketsRequested == 0 ? 0 : TicketFirstShown + RecentTickets.Count - 1;
 }
 
 // ---------- Categories ----------

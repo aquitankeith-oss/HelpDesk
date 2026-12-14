@@ -113,34 +113,7 @@
                                 <span><strong>@Model.OpenTicketsRequested</strong> open</span>
                             </div>
                         </div>
-                        @if (!Model.RecentTickets.Any())
-                        {
-                            <div class="admin-user-no-tickets">
-                                <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
-                                <strong>No submitted tickets</strong>
-                                <p>This user has not submitted any tickets yet.</p>
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="admin-user-ticket-list-heading">
-                                <span>Most recent requests</span>
-                                <span>Showing @Model.RecentTickets.Count of @Model.TicketsRequested</span>
-                            </div>
-                            <ul class="list-group list-group-flush admin-user-ticket-list">
-                                @foreach (var t in Model.RecentTickets)
-                                {
-                                    <li class="list-group-item">
-                                        <div class="admin-user-ticket-info">
-                                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                                            <span>@t.Title</span>
-                                        </div>
-                                        <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                                    </li>
-                                }
-                            </ul>
-                            <p class="admin-user-ticket-footnote">The list shows the five most recent submitted tickets.</p>
-                        }
+                        <partial name="_UserSubmittedTickets" model="Model" />
                     </section>
                 </div>
 
@@ -297,34 +270,7 @@
                                 <span><strong>@Model.OpenTicketsRequested</strong> open</span>
                             </div>
                         </div>
-                        @if (!Model.RecentTickets.Any())
-                        {
-                            <div class="admin-user-no-tickets">
-                                <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
-                                <strong>No submitted tickets</strong>
-                                <p>This user has not submitted any tickets yet.</p>
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="admin-user-ticket-list-heading">
-                                <span>Most recent requests</span>
-                                <span>Showing @Model.RecentTickets.Count of @Model.TicketsRequested</span>
-                            </div>
-                            <ul class="list-group list-group-flush admin-user-ticket-list">
-                                @foreach (var t in Model.RecentTickets)
-                                {
-                                    <li class="list-group-item">
-                                        <div class="admin-user-ticket-info">
-                                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                                            <span>@t.Title</span>
-                                        </div>
-                                        <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                                    </li>
-                                }
-                            </ul>
-                            <p class="admin-user-ticket-footnote">The list shows the five most recent submitted tickets.</p>
-                        }
+                        <partial name="_UserSubmittedTickets" model="Model" />
                     </section>
                 </div>
 
@@ -392,34 +338,7 @@
                                 <span><strong>@Model.OpenTicketsRequested</strong> open</span>
                             </div>
                         </div>
-                        @if (!Model.RecentTickets.Any())
-                        {
-                            <div class="admin-user-no-tickets">
-                                <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
-                                <strong>No submitted tickets</strong>
-                                <p>This user has not submitted any tickets yet.</p>
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="admin-user-ticket-list-heading">
-                                <span>Most recent requests</span>
-                                <span>Showing @Model.RecentTickets.Count of @Model.TicketsRequested</span>
-                            </div>
-                            <ul class="list-group list-group-flush admin-user-ticket-list">
-                                @foreach (var t in Model.RecentTickets)
-                                {
-                                    <li class="list-group-item">
-                                        <div class="admin-user-ticket-info">
-                                            <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                                            <span>@t.Title</span>
-                                        </div>
-                                        <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                                    </li>
-                                }
-                            </ul>
-                            <p class="admin-user-ticket-footnote">The list shows the five most recent submitted tickets.</p>
-                        }
+                        <partial name="_UserSubmittedTickets" model="Model" />
                     </section>
                 </div>
 

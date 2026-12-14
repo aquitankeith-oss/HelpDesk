@@ -35,9 +35,9 @@ public class AdminUsersController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, int ticketPage = 1)
     {
-        var model = await _users.GetDetailsAsync(id);
+        var model = await _users.GetDetailsAsync(id, ticketPage);
         if (model is null)
         {
             return NotFound();
