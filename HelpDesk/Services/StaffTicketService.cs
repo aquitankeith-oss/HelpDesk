@@ -341,6 +341,7 @@ public class StaffTicketService : IStaffTicketService
             ResolutionTargetHours = t.ResolutionTargetHours,
             ActiveTechnicianName = active?.TechnicianName,
             IsAssignedToMe = assignedToMe,
+            Assign = new AssignViewModel { TechnicianId = active?.TechnicianId ?? 0 },
 
             CanClaim = canClaim,
             CanAssign = isAdmin && open,
@@ -358,10 +359,11 @@ public class StaffTicketService : IStaffTicketService
         };
     }
 
-    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync()
+    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync(int? selectedTechnicianId = null)
     {
+        // Keep the current assignee in the list even if they are unavailable for new assignments.
         var rows = await _db.TechnicianProfiles.AsNoTracking()
-            .Where(p => p.IsAvailable && p.User.IsActive)
+            .Where(p => (p.IsAvailable && p.User.IsActive) || p.UserId == selectedTechnicianId)
             .OrderBy(p => p.User.FullName)
             .Select(p => new { p.UserId, p.User.FullName })
             .ToListAsync();
