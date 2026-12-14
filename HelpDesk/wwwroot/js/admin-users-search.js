@@ -63,3 +63,13 @@
     form.querySelectorAll('select').forEach(select => select.addEventListener('change', load));
     form.addEventListener('submit', event => { event.preventDefault(); load(); });
 })();
+
+
+// The whole row opens the user. The name stays a real link for keyboard users.
+document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const row = event.target instanceof Element ? event.target.closest('[data-user-row]') : null;
+    if (!row || event.target.closest('a,button,input,select,textarea') || window.getSelection()?.toString()) return;
+    const link = row.querySelector('.admin-user-name');
+    if (link) window.location.assign(link.href);
+});
