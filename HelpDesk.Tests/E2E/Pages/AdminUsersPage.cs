@@ -78,14 +78,15 @@ public class AdminUsersPage : BasePage
 
     public async Task OpenEditAsync(string email)
     {
-        await NavigateAsync(email);
-        await Row(email).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        await OpenDetailsAsync(email);
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Edit user", Exact = true }).ClickAsync();
     }
 
+    // Clicks a non-link cell, so this also exercises the clickable row.
     public async Task OpenDetailsAsync(string email)
     {
         await NavigateAsync(email);
-        await Row(email).GetByRole(AriaRole.Link, new() { Name = "View", Exact = true }).ClickAsync();
+        await Row(email).Locator("td").Nth(1).ClickAsync();
     }
 
     public Task SaveChangesAsync() =>
@@ -129,8 +130,8 @@ public class AdminUsersPage : BasePage
 
     public async Task ResetPasswordAsync(string email, string newPassword)
     {
-        await NavigateAsync(email);
-        await Row(email).GetByRole(AriaRole.Link, new() { Name = "Reset password" }).ClickAsync();
+        await OpenDetailsAsync(email);
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Reset password", Exact = true }).ClickAsync();
         await Page.GetByLabel("New Password").FillAsync(newPassword);
         await Page.GetByLabel("Confirm Password").FillAsync(newPassword);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Reset password" }).ClickAsync();

@@ -62,12 +62,12 @@
                     <tbody>
                         @foreach (var t in Model)
                         {
-                            <tr>
+                            <tr data-row-link>
                                 <td>
                                     <div class="admin-category-name-cell">
                                         <span class="admin-category-row-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
                                         <span>
-                                            <strong>@t.Title</strong>
+                                            <a asp-action="Details" asp-route-id="@t.TicketId" class="hd-table-link" data-row-target>@t.Title</a>
                                             <span class="d-block hd-ticket-secondary">@t.TicketNumber</span>
                                         </span>
                                     </div>

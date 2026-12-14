@@ -65,3 +65,12 @@ window.addEventListener('pageshow', function (event) {
         button.disabled = false;
     });
 });
+
+// A click anywhere on a [data-row-link] row opens its [data-row-target] link.
+document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const row = event.target instanceof Element ? event.target.closest('[data-row-link]') : null;
+    if (!row || event.target.closest('a,button,input,select,textarea,form') || window.getSelection()?.toString()) return;
+    const link = row.querySelector('[data-row-target]');
+    if (link) window.location.assign(link.href);
+});

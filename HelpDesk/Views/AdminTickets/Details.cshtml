@@ -1,0 +1,80 @@
+@model DeletedTicketDetailsViewModel
+
+@{
+    ViewData["Title"] = "Deleted ticket details";
+}
+
+<section class="hd-list-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-controller="AdminDashboard" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <a asp-action="Deleted">Deleted tickets</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">@Model.TicketNumber</span>
+    </nav>
+
+    <header class="hd-list-heading">
+        <div>
+            <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
+            <h1>Deleted ticket details</h1>
+            <p>@Model.TicketNumber was removed from the active queue.</p>
+        </div>
+        <div class="hd-detail-actions">
+            <form asp-action="Restore" asp-route-id="@Model.TicketId" method="post" data-confirm="Restore this ticket to the active ticket list?" data-confirm-title="Restore ticket?" data-confirm-button="Restore ticket" data-confirm-style="primary">
+                <button type="submit" class="btn hd-list-primary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restore ticket</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="hd-list-card mb-3">
+        <div class="hd-list-card-heading">
+            <h2>@Model.Title</h2>
+            <span class="badge hd-unified-ticket-badge text-bg-secondary">@Model.StatusName</span>
+        </div>
+        <dl class="hd-detail-list">
+            <div><dt>Description</dt><dd class="hd-detail-text">@Model.Description</dd></div>
+            <div><dt>Requester</dt><dd>@Model.RequesterName</dd></div>
+            <div><dt>Category</dt><dd>@Model.CategoryName</dd></div>
+            <div><dt>Priority</dt><dd><span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd></div>
+            <div><dt>Created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
+            <div>
+                <dt>Deleted</dt>
+                <dd>
+                    @if (Model.DeletedAt is DateTime deletedAt)
+                    {
+                        <partial name="_LocalTime" model="deletedAt" />
+                    }
+                    @if (Model.DeletedByName is not null)
+                    {
+                        <span> by @Model.DeletedByName</span>
+                    }
+                </dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="hd-list-card">
+        <div class="hd-list-card-heading">
+            <h2>Ticket history</h2>
+        </div>
+        <dl class="hd-detail-list">
+            @foreach (var update in Model.Updates)
+            {
+                var label = update.UpdateType switch
+                {
+                    TicketUpdateType.InternalNote => "Internal note",
+                    TicketUpdateType.StatusChange => "Status change",
+                    _ => update.UpdateType.ToString()
+                };
+                <div>
+                    <dt>@label<br /><partial name="_LocalTime" model="update.CreatedAt" /></dt>
+                    <dd class="hd-detail-text"><strong>@update.AuthorName</strong><br />@update.Message</dd>
+                </div>
+            }
+            @if (!Model.Updates.Any())
+            {
+                <div><dt>History</dt><dd>No activity recorded.</dd></div>
+            }
+        </dl>
+    </div>
+</section>

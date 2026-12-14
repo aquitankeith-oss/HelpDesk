@@ -5,16 +5,24 @@
     var avatarInitial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
 
-<section class="admin-users-page admin-user-details-page">
-    <header class="admin-user-details-heading">
+<section class="hd-list-page admin-users-page admin-user-details-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-controller="AdminDashboard" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <a asp-action="Index">Users</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">@Model.FullName</span>
+    </nav>
+
+    <header class="hd-list-heading">
         <div>
-            <span class="admin-users-eyebrow"><i class="bi bi-person-vcard" aria-hidden="true"></i> USER MANAGEMENT</span>
+            <span class="hd-list-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> ADMINISTRATION</span>
             <h1>User details</h1>
             <p>@(Model.Roles.Contains(RoleNames.Administrator) ? "Review administrator account information and access details." : "Review account information and submitted requests, with workload details for technicians.")</p>
         </div>
         <div class="admin-user-details-actions">
-            <a asp-action="Index" class="btn admin-users-clear"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to users</a>
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn admin-users-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit user</a>
+            <a asp-action="ResetPassword" asp-route-id="@Model.Id" class="btn hd-list-secondary"><i class="bi bi-key" aria-hidden="true"></i> Reset password</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn hd-list-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit user</a>
         </div>
     </header>
 

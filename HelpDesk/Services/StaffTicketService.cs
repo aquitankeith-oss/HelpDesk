@@ -848,6 +848,35 @@ public class StaffTicketService : IStaffTicketService
             })
             .ToListAsync();
 
+    public Task<DeletedTicketDetailsViewModel?> GetDeletedTicketAsync(int ticketId) =>
+        _db.SupportTickets.AsNoTracking()
+            .Where(t => t.TicketId == ticketId && t.IsDeleted)
+            .Select(t => new DeletedTicketDetailsViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                Description = t.Description,
+                RequesterName = t.Requester.FullName,
+                CategoryName = t.Category.Name,
+                PriorityName = t.Priority.Name,
+                PriorityLevel = t.Priority.Level,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                CreatedAt = t.CreatedAt,
+                DeletedAt = t.DeletedAt,
+                DeletedByName = t.DeletedBy != null ? t.DeletedBy.FullName : null,
+                Updates = t.Updates
+                    .OrderBy(u => u.CreatedAt).ThenBy(u => u.UpdateId)
+                    .Select(u => new DeletedTicketUpdateViewModel
+                    {
+                        UpdateType = u.UpdateType,
+                        AuthorName = u.Author.FullName,
+                        Message = u.Message,
+                        CreatedAt = u.CreatedAt
+                    })
+                    .ToList()
+            })
+            .FirstOrDefaultAsync();
+
     // ---------- Helpers ----------
 
     // Loads the ticket (tracked) and its active assignment, but only if this user may see it.
