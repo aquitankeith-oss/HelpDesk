@@ -72,38 +72,18 @@ else
 
         @if (Model.TotalPages > 1)
         {
-            <footer class="queue-pagination">
-                <span>Page <strong>@Model.Filter.Page</strong> of <strong>@Model.TotalPages</strong></span>
-                <nav aria-label="Ticket pages">
-                    <ul class="pagination mb-0">
-                        <li class="page-item @(Model.Filter.Page <= 1 ? "disabled" : "")">
-                            <a class="page-link" data-page="@(Model.Filter.Page - 1)" asp-action="Index"
-                               asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
-                               asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                               asp-route-Page="@(Model.Filter.Page - 1)" aria-label="Previous page">Previous</a>
-                        </li>
-                        @for (var i = 1; i <= Model.TotalPages; i++)
-                        {
-                            <li class="page-item @(i == Model.Filter.Page ? "active" : "")">
-                                <a class="page-link" data-page="@i" asp-action="Index"
-                                   asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                                   asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
-                                   asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                                   asp-route-Page="@i" aria-label="Page @i"
-                                   aria-current="@(i == Model.Filter.Page ? "page" : null)">@i</a>
-                            </li>
-                        }
-                        <li class="page-item @(Model.Filter.Page >= Model.TotalPages ? "disabled" : "")">
-                            <a class="page-link" data-page="@(Model.Filter.Page + 1)" asp-action="Index"
-                               asp-route-View="@Model.Filter.View" asp-route-Search="@Model.Filter.Search"
-                               asp-route-StatusId="@Model.Filter.StatusId" asp-route-OverdueOnly="@Model.Filter.OverdueOnly" asp-route-CategoryId="@Model.Filter.CategoryId"
-                               asp-route-PriorityId="@Model.Filter.PriorityId" asp-route-Sort="@Model.Filter.Sort"
-                               asp-route-Page="@(Model.Filter.Page + 1)" aria-label="Next page">Next</a>
-                        </li>
-                    </ul>
-                </nav>
-            </footer>
+            <partial name="_ListPager" model="@(new PagerModel
+            {
+                CurrentPage = Model.Filter.Page,
+                TotalPages = Model.TotalPages,
+                Label = "Ticket pages",
+                Href = p => Url.Action("Index", new
+                {
+                    View = Model.Filter.View, Search = Model.Filter.Search, StatusId = Model.Filter.StatusId,
+                    OverdueOnly = Model.Filter.OverdueOnly, CategoryId = Model.Filter.CategoryId,
+                    PriorityId = Model.Filter.PriorityId, Sort = Model.Filter.Sort, Page = p
+                })
+            })" />
         }
     </section>
 }

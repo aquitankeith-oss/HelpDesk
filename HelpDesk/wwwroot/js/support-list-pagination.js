@@ -35,28 +35,43 @@
             if (empty) empty.hidden = filtered.length !== 0;
             if (footer) footer.hidden = false;
             if (nav) nav.hidden = pages <= 1;
-            if (count) count.textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + size, filtered.length)} of ${filtered.length}`;
+            if (count) count.innerHTML = `Page <strong>${page}</strong> of <strong>${pages}</strong>`;
             if (!nav) return;
             nav.replaceChildren();
-            function add(label, target, disabled, current) {
+            function add(label, target, disabled, current, icon) {
                 const button = document.createElement('button');
-                button.type = 'button'; button.className = 'hd-list-page-btn'; button.textContent = label; button.disabled = disabled;
+                button.type = 'button'; button.className = 'hd-list-page-btn'; button.disabled = disabled;
+                if (icon) {
+                    const glyph = document.createElement('i');
+                    glyph.className = `bi bi-chevron-${icon}`; glyph.setAttribute('aria-hidden', 'true');
+                    button.append(glyph);
+                    button.setAttribute('aria-label', label);
+                } else {
+                    button.textContent = label;
+                    button.setAttribute('aria-label', `Page ${label}`);
+                }
                 if (current) button.setAttribute('aria-current', 'page');
                 button.addEventListener('click', () => { page = target; render(label); });
                 nav.append(button);
             }
-            add('Previous', page - 1, page === 1, false);
-            const first = Math.max(1, Math.min(page - 2, pages - 4));
-            const last = Math.min(pages, first + 4);
-            if (first > 1) add('1', 1, false, false);
-            if (first > 2) { const span = document.createElement('span'); span.textContent = '…'; nav.append(span); }
+            function gap() {
+                const span = document.createElement('span');
+                span.className = 'hd-list-page-gap'; span.setAttribute('aria-hidden', 'true'); span.textContent = '…';
+                nav.append(span);
+            }
+            // Same window as the server-rendered lists: 5 consecutive pages plus first/last with ellipses.
+            const windowSize = 5;
+            let first = Math.max(1, page - Math.floor(windowSize / 2));
+            const last = Math.min(pages, first + windowSize - 1);
+            first = Math.max(1, last - windowSize + 1);
+            add('Previous page', page - 1, page === 1, false, 'left');
+            if (first > 1) { add('1', 1, false, false); if (first > 2) gap(); }
             for (let p = first; p <= last; p++) add(String(p), p, false, p === page);
-            if (last < pages - 1) { const span = document.createElement('span'); span.textContent = '…'; nav.append(span); }
-            if (last < pages) add(String(pages), pages, false, false);
-            add('Next', page + 1, page === pages, false);
+            if (last < pages) { if (last < pages - 1) gap(); add(String(pages), pages, false, false); }
+            add('Next page', page + 1, page === pages, false, 'right');
             if (focusLabel) {
                 const buttons = Array.from(nav.querySelectorAll('button'));
-                (buttons.find(b => b.textContent === focusLabel && !b.disabled) || buttons.find(b => b.getAttribute('aria-current') === 'page'))?.focus();
+                (buttons.find(b => (b.textContent === focusLabel || b.getAttribute('aria-label') === focusLabel) && !b.disabled) || buttons.find(b => b.getAttribute('aria-current') === 'page'))?.focus();
             }
         }
         root.querySelector('[data-sr-form]')?.addEventListener('submit', event => { event.preventDefault(); page = 1; render(); });

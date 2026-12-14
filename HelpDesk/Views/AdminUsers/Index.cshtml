@@ -163,48 +163,16 @@
 
             @if (Model.TotalPages > 1)
             {
-                const int windowSize = 5;
-                var currentPage = Model.Filter.Page;
-                var totalPages = Model.TotalPages;
-                var startPage = Math.Max(1, currentPage - windowSize / 2);
-                var endPage = Math.Min(totalPages, startPage + windowSize - 1);
-                startPage = Math.Max(1, endPage - windowSize + 1);
-
-                <footer class="hd-list-pagination">
-                    <span>Page <strong>@currentPage</strong> of <strong>@totalPages</strong></span>
-                    <nav class="hd-list-pages" aria-label="User pages">
-                        @if (currentPage <= 1)
-                        {
-                            <span class="hd-list-page-btn is-disabled" aria-disabled="true" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></span>
-                        }
-                        else
-                        {
-                            <a class="hd-list-page-btn" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@(currentPage - 1)" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
-                        }
-                        @if (startPage > 1)
-                        {
-                            <a class="hd-list-page-btn" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="1">1</a>
-                            @if (startPage > 2) { <span class="hd-list-page-gap" aria-hidden="true">…</span> }
-                        }
-                        @for (var i = startPage; i <= endPage; i++)
-                        {
-                            <a class="hd-list-page-btn" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@i" aria-current="@(i == currentPage ? "page" : null)">@i</a>
-                        }
-                        @if (endPage < totalPages)
-                        {
-                            @if (endPage < totalPages - 1) { <span class="hd-list-page-gap" aria-hidden="true">…</span> }
-                            <a class="hd-list-page-btn" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@totalPages">@totalPages</a>
-                        }
-                        @if (currentPage >= totalPages)
-                        {
-                            <span class="hd-list-page-btn is-disabled" aria-disabled="true" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
-                        }
-                        else
-                        {
-                            <a class="hd-list-page-btn" asp-action="Index" asp-route-Search="@Model.Filter.Search" asp-route-Role="@Model.Filter.Role" asp-route-Status="@Model.Filter.Status" asp-route-Page="@(currentPage + 1)" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-                        }
-                    </nav>
-                </footer>
+                <partial name="_ListPager" model="@(new PagerModel
+                {
+                    CurrentPage = Model.Filter.Page,
+                    TotalPages = Model.TotalPages,
+                    Label = "User pages",
+                    Href = p => Url.Action("Index", new
+                    {
+                        Search = Model.Filter.Search, Role = Model.Filter.Role, Status = Model.Filter.Status, Page = p
+                    })
+                })" />
             }
         }
     </div>

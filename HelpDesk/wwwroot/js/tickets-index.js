@@ -71,7 +71,7 @@
         const link = event.target.closest('a[data-page]');
         if (!(link instanceof HTMLAnchorElement)) return;
         event.preventDefault();
-        if (link.closest('.disabled, .active') || active || list.getAttribute('aria-busy') === 'true') return;
+        if (link.closest('.disabled, .active, .is-disabled') || link.getAttribute('aria-current') === 'page' || active || list.getAttribute('aria-busy') === 'true') return;
         const page = Number(link.dataset.page);
         if (Number.isInteger(page) && page > 0) load(urlFor(page));
     });

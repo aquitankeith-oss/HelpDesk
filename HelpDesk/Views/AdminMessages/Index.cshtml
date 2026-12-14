@@ -65,15 +65,12 @@ else
 
     @if (Model.TotalPages > 1)
     {
-        <nav aria-label="Message pages">
-            <ul class="pagination">
-                @for (var i = 1; i <= Model.TotalPages; i++)
-                {
-                    <li class="page-item @(i == Model.Page ? "active" : "")">
-                        <a class="page-link" asp-action="Index" asp-route-unreadOnly="@Model.UnreadOnly" asp-route-page="@i">@i</a>
-                    </li>
-                }
-            </ul>
-        </nav>
+        <partial name="_ListPager" model="@(new PagerModel
+        {
+            CurrentPage = Model.Page,
+            TotalPages = Model.TotalPages,
+            Label = "Message pages",
+            Href = p => Url.Action("Index", new { unreadOnly = Model.UnreadOnly, page = p })
+        })" />
     }
 }
