@@ -1,0 +1,49 @@
+@model UserDetailsViewModel
+
+<div id="submitted-tickets">
+    @if (!Model.RecentTickets.Any())
+    {
+        <div class="admin-user-no-tickets">
+            <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
+            <strong>No submitted tickets</strong>
+            <p>This user has not submitted any tickets yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="hd-table-wrap">
+            <table class="hd-table admin-user-assigned-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.RecentTickets)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
+                                <small>@t.Title</small>
+                            </td>
+                            <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
+                            <td><partial name="_LocalTime" model="t.CreatedAt" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.TicketTotalPages > 1)
+        {
+            <partial name="_ListPager" model="@(new PagerModel
+            {
+                CurrentPage = Model.TicketPage,
+                TotalPages = Model.TicketTotalPages,
+                Label = "Submitted ticket pages",
+                Href = p => Url.Action("Details", "AdminUsers", new { id = Model.Id, ticketPage = p }, null, null, "submitted-tickets")
+            })" />
+        }
+    }
+</div>

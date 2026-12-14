@@ -1166,3 +1166,15 @@
 .hd-page-content .admin-user-details-page .admin-user-profile-copy > p, .hd-page-content .admin-user-details-page .admin-user-profile-meta strong, .hd-page-content .admin-user-details-page .admin-user-detail-list dd, .hd-page-content .admin-user-details-page .admin-user-ticket-info a, .hd-page-content .admin-user-details-page .admin-user-ticket-info > span, .hd-page-content .admin-user-details-page .admin-user-activity-tabs .nav-link, .hd-page-content .admin-user-details-page .admin-user-no-tickets strong, .hd-page-content .admin-user-details-page .list-group-item, .hd-page-content .admin-user-details-page .admin-user-self-alert { font-size: 15px; }
 .hd-page-content .admin-user-details-page .admin-user-activity-heading p, .hd-page-content .admin-user-details-page .admin-user-detail-list dt, .hd-page-content .admin-user-details-page .admin-user-meta-label, .hd-page-content .admin-user-details-page .admin-user-no-tickets p, .hd-page-content .admin-user-details-page .admin-user-workload-stats small { font-size: 14px; }
 .hd-page-content .admin-user-details-page .admin-user-detail-card .card-header p, .hd-page-content .admin-user-details-page .admin-user-activity-hint, .hd-page-content .admin-user-details-page .admin-user-section-link, .hd-page-content .admin-user-details-page .admin-user-ticket-counts span, .hd-page-content .admin-user-details-page .admin-user-ticket-counts > strong, .hd-page-content .admin-user-details-page .admin-user-ticket-list-heading, .hd-page-content .admin-user-details-page .admin-user-ticket-footnote, .hd-page-content .admin-user-details-page .admin-user-workload-note, .hd-page-content .admin-user-details-page .admin-user-availability, .hd-page-content .admin-user-details-page .admin-user-overdue-label, .hd-page-content .admin-user-details-page .admin-user-ontrack-label, .hd-page-content .admin-user-details-page .admin-user-tab-count, .hd-page-content .admin-user-details-page .admin-user-status-pill, .hd-page-content .admin-user-details-page .badge { font-size: 13px; }
+
+/* Submitted tickets, assigned workload and account information share one table design. */
+.admin-user-activity-content .admin-user-assigned-table { min-width: 0; }
+.admin-user-activity-content .admin-user-assigned-table td:first-child { min-width: 0; }
+.admin-user-info-table tbody th {
+    width: 240px; padding: 12px 15px; border-color: #f0f2f6; background: transparent;
+    color: #8793a5; font-size: 11px; font-weight: 600; vertical-align: middle;
+}
+.admin-user-info-table tbody td { color: #34445c; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 575.98px) {
+    .admin-user-info-table tbody th { width: 40%; }
+}
