@@ -1178,3 +1178,7 @@
 @media (max-width: 575.98px) {
     .admin-user-info-table tbody th { width: 40%; }
 }
+
+.admin-user-assigned-table tbody tr.admin-user-ticket-row { cursor: pointer; }
+.admin-user-assigned-table tbody tr.admin-user-ticket-row:hover > td { background-color: #f4f7ff; }
+.admin-user-assigned-table tbody tr.admin-user-ticket-row:hover td:first-child a { text-decoration: underline; }

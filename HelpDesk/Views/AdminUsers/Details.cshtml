@@ -150,7 +150,7 @@
                                     <tbody>
                                         @foreach (var ticket in Model.RecentAssignedTickets)
                                         {
-                                            <tr>
+                                            <tr class="admin-user-ticket-row" data-href="@Url.Action("Details", "Staff", new { id = ticket.TicketId })">
                                                 <td>
                                                     <a asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">@ticket.TicketNumber</a>
                                                     <small>@ticket.Title</small>
@@ -300,3 +300,7 @@
         </section>
     }
 </section>
+
+@section Scripts {
+    <script src="~/js/admin-user-ticket-rows.js" asp-append-version="true"></script>
+}
