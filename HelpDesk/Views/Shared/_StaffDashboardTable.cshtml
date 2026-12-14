@@ -1,30 +1,53 @@
 @model IReadOnlyList<StaffDashboardTicketViewModel>
 
-<div class="td-ticket-list">
-    @foreach (var ticket in Model)
-    {
-        var overdueNew = ticket.StatusId == HelpDesk.Models.TicketStatusIds.New && ticket.IsOverdue;
-        <a class="td-ticket-row" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">
-            <span class="td-ticket-leading" aria-hidden="true"><i class="bi bi-ticket-perforated"></i></span>
-            <span class="td-ticket-main">
-                <span class="td-ticket-number">@ticket.TicketNumber</span>
-                <strong class="td-ticket-title">@ticket.Title</strong>
-                <span class="td-ticket-requester">Requested by @ticket.RequesterName</span>
-            </span>
-            <span class="td-ticket-meta">
-                <span class="badge technician-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
-                <span class="badge technician-dashboard-status @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(ticket.StatusId))">@(overdueNew ? "Overdue" : ticket.StatusName)</span>
-                @if (ticket.IsOverdue && !overdueNew)
-                {
-                    <span class="td-overdue-label"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
-                }
-                else
-                {
-                    <span class="td-overdue-label td-overdue-placeholder" aria-hidden="true"></span>
-                }
-                <span class="td-ticket-updated"><span>Updated</span> <partial name="_LocalTime" model="ticket.LastActivityAt" /></span>
-            </span>
-            <i class="bi bi-chevron-right td-ticket-chevron" aria-hidden="true"></i>
-        </a>
-    }
+<div class="hd-table-wrap employee-dashboard-table-wrap">
+    <table class="hd-table employee-dashboard-table employee-dashboard-table--wide">
+        <thead>
+            <tr>
+                <th scope="col">Ticket</th>
+                <th scope="col">Request</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Status</th>
+                <th scope="col">Last activity</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model)
+            {
+                var overdueNew = ticket.StatusId == HelpDesk.Models.TicketStatusIds.New && ticket.IsOverdue;
+                <tr class="employee-dashboard-clickable-row">
+                    <td>
+                        <a class="employee-dashboard-table-ticket" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">@ticket.TicketNumber</a>
+                    </td>
+                    <td>
+                        <span class="employee-dashboard-table-title">@ticket.Title</span>
+                        <span class="employee-dashboard-table-sub">Requested by @ticket.RequesterName</span>
+                    </td>
+                    <td>
+                        <span class="badge employee-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
+                    </td>
+                    <td>
+                        <span class="badge employee-dashboard-status @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(ticket.StatusId))">@(overdueNew ? "Overdue" : ticket.StatusName)</span>
+                        @if (ticket.IsOverdue && !overdueNew)
+                        {
+                            <span class="td-overdue-label"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
+                        }
+                    </td>
+                    <td class="employee-dashboard-date"><partial name="_LocalTime" model="ticket.LastActivityAt" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </div>
+<script>
+    (() => {
+        const table = document.currentScript.previousElementSibling;
+        table.addEventListener('click', event => {
+            if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+                event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                event.target.closest('a, button, input, select, textarea') || window.getSelection()?.toString()) return;
+            const link = event.target.closest('.employee-dashboard-clickable-row')?.querySelector('.employee-dashboard-table-ticket');
+            if (link) window.location.assign(link.href);
+        });
+    })();
+</script>

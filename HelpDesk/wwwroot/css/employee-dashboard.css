@@ -168,3 +168,8 @@
 .employee-dashboard-table tbody .employee-dashboard-clickable-row { cursor: pointer; }
 .employee-dashboard-table tbody .employee-dashboard-clickable-row:hover > td,
 .employee-dashboard-table tbody .employee-dashboard-clickable-row:focus-within > td { background-color: #f4f7ff; }
+
+/* Shared dashboard table extensions (admin and technician dashboards reuse the employee table design) */
+.employee-dashboard-table--wide { min-width: 900px; }
+.employee-dashboard-table-sub { display: block; max-width: 270px; margin-top: 3px; overflow: hidden; color: #718096; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.employee-dashboard-table .td-overdue-label { margin-left: 8px; }
