@@ -2114,7 +2114,7 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
 
 /* Authentication pages: use the white logo backing as a visible inset border. */
 .auth-page .auth-hero-logo {
-    padding: 4px !important;
+    padding: 2px !important;
     box-sizing: border-box !important;
     background: #ffffff !important;
     border-radius: 12px !important;
@@ -2125,13 +2125,13 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
-    border-radius: 8px !important;
+    border-radius: 10px !important;
 }
 
 /* Shared workspace sidebar and public landing navbar logo backing. */
 .hd-sidebar .sidebar-logo-icon,
 .landing-page .landing-navbar .landing-brand-icon {
-    padding: 4px !important;
+    padding: 2px !important;
     box-sizing: border-box !important;
     background: #ffffff !important;
     border-radius: 10px !important;
@@ -2143,5 +2143,5 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
 }
