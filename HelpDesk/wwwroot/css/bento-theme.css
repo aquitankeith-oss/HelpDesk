@@ -107,17 +107,17 @@ body {
     font-size: var(--bento-sm) !important;
 }
 
-/* ==========================================================================
-   2. CONSISTENT BRAND LOGO ICON COLOR ACROSS ALL VIEWS
-   ========================================================================== */
-.sidebar-logo-icon,
-.auth-hero-logo,
-.landing-brand-icon,
-.window-logo,
-.landing-footer-brand .landing-brand-icon {
-    background: var(--bento-primary-gradient) !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32) !important;
+/* ==========================================================================
+   2. CONSISTENT BRAND LOGO ICON ACROSS ALL VIEWS (no background box behind the logo image)
+   ========================================================================== */
+.sidebar-logo-icon,
+.auth-hero-logo,
+.landing-brand-icon,
+.window-logo,
+.landing-footer-brand .landing-brand-icon {
+    background: transparent !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
 }
 
 /* ==========================================================================
