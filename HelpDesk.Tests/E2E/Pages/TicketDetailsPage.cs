@@ -1,4 +1,4 @@
-namespace HelpDesk.Tests.E2E.Pages;
+﻿namespace HelpDesk.Tests.E2E.Pages;
 
 public class TicketDetailsPage : BasePage
 {
@@ -8,11 +8,11 @@ public class TicketDetailsPage : BasePage
     public ILocator Status => Page.Locator("#ticket-status");
     public ILocator Number => Page.Locator("#ticket-number");
     public ILocator Description => Page.Locator("#ticket-description");
-    public ILocator Priority => Page.Locator(".td-overview-fact", new() { HasText = "Priority" }).Locator(".td-fact-value");
-    public ILocator Category => Page.Locator("#ticket-information dt", new() { HasText = "Category" }).Locator("+ dd");
-    public ILocator AssignedTo => Page.Locator(".td-overview-fact", new() { HasText = "Assigned technician" }).Locator(".td-fact-value");
+    public ILocator Priority => Page.Locator("dt", new() { HasText = "Priority" }).Locator("+ dd");
+    public ILocator Category => Page.Locator("dt", new() { HasText = "Category" }).Locator("+ dd");
+    public ILocator AssignedTo => Page.Locator("dt", new() { HasText = "Assigned to" }).Locator("+ dd");
     public new ILocator SuccessMessage => Page.Locator("#status-success");
-    public ILocator FormHeading => Page.Locator("main h1").First;
+    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Submit a new ticket", Exact = true });
     public ILocator CancelButton => Page.GetByRole(AriaRole.Button, new() { Name = "Cancel ticket", Exact = true });
     public ILocator CommentInput => Page.Locator(".ticket-comment-form textarea");
     public ILocator PostCommentButton => Page.Locator(".ticket-comment-form button[type='submit']");
@@ -22,12 +22,15 @@ public class TicketDetailsPage : BasePage
     public ILocator EditCategoryInput => Page.GetByLabel("Category", new() { Exact = true });
     public ILocator EditPriorityInput => Page.GetByLabel("Priority", new() { Exact = true });
     public new ILocator ErrorMessage => Page.Locator("#status-error");
-    public ILocator TimelineEntries => Page.Locator("#timeline .ticket-timeline-entry");
+    public ILocator TimelineEntries => Page.Locator("#timeline .timeline-entry");
     public ILocator CommentValidationError => Page.GetByText("Please enter a comment.", new() { Exact = true });
     public ILocator CommentInputValidation => CommentInput;
 
-    public async Task AssertEmptyCommentRejectedAsync() =>
+    public async Task AssertEmptyCommentRejectedAsync()
+    {
         await Assertions.Expect(CommentValidationError).ToBeVisibleAsync();
+    }
+
 
     public async Task OpenEditAsync(int id)
     {
@@ -57,13 +60,15 @@ public class TicketDetailsPage : BasePage
     {
         await Assertions.Expect(Title).ToHaveTextAsync(title);
         await Assertions.Expect(Description).ToHaveTextAsync(description);
-        await Assertions.Expect(Category).ToContainTextAsync(category);
+        await Assertions.Expect(Category).ToHaveTextAsync(category);
         await Assertions.Expect(Priority).ToContainTextAsync(priority);
         await Assertions.Expect(Status).ToHaveTextAsync(status);
     }
 
-    public async Task AssertUnassignedAsync() =>
-        await Assertions.Expect(AssignedTo).ToHaveTextAsync("Awaiting assignment");
+    public async Task AssertUnassignedAsync()
+    {
+        await Assertions.Expect(AssignedTo).ToHaveTextAsync("Not yet assigned");
+    }
 
     public ILocator Timeline => Page.Locator("#timeline");
     public ILocator ResolutionPanel => Page.Locator("#resolution-panel");
@@ -95,6 +100,7 @@ public class TicketDetailsPage : BasePage
         await EditDescriptionInput.FillAsync(description);
         await BasePage.ClickAndConfirmAsync(Page, SaveChangesButton);
     }
+
 
     public Task ConfirmFixedAsync() =>
         Page.GetByRole(AriaRole.Button, new() { Name = "Yes, it is fixed" }).ClickAsync();
