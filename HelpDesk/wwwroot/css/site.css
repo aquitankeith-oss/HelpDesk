@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/Outfit-Variable.woff2') format('woff2');
+}
+
 /* Compact typography scale, based on the browser default root size (normally 16px).
    Keep the root independent of the body text token to preserve rem-based layout. */
 :root {
