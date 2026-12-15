@@ -1103,14 +1103,16 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 }
 
 
-/* Visible glassmorphism for the public landing-page navigation.
-   Keep the surface translucent so the shared blue/teal page texture is visible
-   through the navbar instead of reading as a solid white bar. */
+/* Subtle frosted-glass navigation.
+   Keep the tint neutral and the highlights restrained so the page texture
+   shows through without the navbar looking glossy or washed out. */
 .landing-page {
     background: transparent !important;
 }
 
-.landing-page .landing-navbar {
+.landing-page .landing-navbar,
+body.landing-layout .landing-page nav.landing-navbar,
+body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
     position: sticky;
     top: 12px;
     z-index: 1000;
@@ -1118,22 +1120,21 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     width: min(100%, 1440px);
     margin: 12px auto 0;
     overflow: visible;
-    border: 1px solid rgba(255, 255, 255, .72) !important;
+    border: 1px solid rgba(255, 255, 255, .38) !important;
     border-radius: 20px;
     background:
         linear-gradient(115deg,
-            rgba(42, 62, 88, .25) 0%,
-            rgba(55, 79, 108, .20) 38%,
-            rgba(38, 59, 84, .23) 72%,
-            rgba(48, 75, 105, .20) 100%) !important;
-    background-color: rgba(48, 70, 98, .22) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(220%) contrast(112%);
-    backdrop-filter: blur(26px) saturate(220%) contrast(112%);
+            rgba(231, 237, 245, .25) 0%,
+            rgba(205, 218, 233, .19) 42%,
+            rgba(226, 233, 242, .22) 100%) !important;
+    background-color: rgba(213, 224, 237, .20) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(145%);
     box-shadow:
-        0 18px 44px rgba(31, 55, 86, .16),
-        0 5px 14px rgba(31, 55, 86, .07),
-        inset 0 1.5px 0 rgba(255, 255, 255, .88),
-        inset 0 -1px 0 rgba(255, 255, 255, .26);
+        0 10px 28px rgba(27, 43, 64, .10),
+        0 2px 8px rgba(27, 43, 64, .05),
+        inset 0 1px 0 rgba(255, 255, 255, .38),
+        inset 0 -1px 0 rgba(39, 57, 79, .06) !important;
 }
 
 .landing-page .landing-navbar::before {
@@ -1144,8 +1145,14 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     overflow: hidden;
     border-radius: inherit;
     background:
-        linear-gradient(105deg, rgba(255, 255, 255, .24), transparent 34%, rgba(255, 255, 255, .07) 68%, transparent),
-        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .58), transparent 48%);
+        linear-gradient(105deg,
+            rgba(255, 255, 255, .12),
+            transparent 38%,
+            rgba(255, 255, 255, .035) 72%,
+            transparent),
+        radial-gradient(ellipse at 18% 0%,
+            rgba(255, 255, 255, .20),
+            transparent 52%);
     pointer-events: none;
 }
 
@@ -1158,7 +1165,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 .landing-page .landing-brand,
 .landing-page .landing-nav-link,
 .landing-page .landing-nav-login {
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    text-shadow: none;
 }
 
 .landing-page .landing-nav-link,
@@ -1172,26 +1179,53 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     color: var(--landing-blue);
 }
 
+.landing-page .landing-navbar.is-scrolled,
+.landing-page .landing-navbar.is-scrolled:hover,
+.landing-page .landing-navbar.is-scrolled:focus-within {
+    background:
+        linear-gradient(115deg,
+            rgba(231, 237, 245, .25) 0%,
+            rgba(205, 218, 233, .19) 42%,
+            rgba(226, 233, 242, .22) 100%) !important;
+    background-color: rgba(213, 224, 237, .20) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+}
+
+.landing-page .landing-navbar.is-scrolled::before {
+    background:
+        linear-gradient(105deg,
+            rgba(255, 255, 255, .12),
+            transparent 38%,
+            rgba(255, 255, 255, .035) 72%,
+            transparent),
+        radial-gradient(ellipse at 18% 0%,
+            rgba(255, 255, 255, .20),
+            transparent 52%);
+}
+
 .landing-page .landing-nav-toggle {
-    border-color: rgba(255, 255, 255, .72);
-    background: rgba(255, 255, 255, .22);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+    border-color: rgba(255, 255, 255, .42);
+    background: rgba(220, 229, 239, .22);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32);
 }
 
 @media (max-width: 900px) {
     .landing-page .landing-nav-links {
-        border: 1px solid rgba(255, 255, 255, .72);
+        border: 1px solid rgba(255, 255, 255, .38);
         border-top: 0;
         border-radius: 0 0 17px 17px;
         background:
-            linear-gradient(135deg, rgba(255, 255, 255, .42), rgba(218, 235, 255, .24)) !important;
-        -webkit-backdrop-filter: blur(24px) saturate(200%);
-        backdrop-filter: blur(24px) saturate(200%);
+            linear-gradient(135deg,
+                rgba(225, 233, 243, .34),
+                rgba(204, 218, 234, .25)) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(145%);
+        backdrop-filter: blur(20px) saturate(145%);
         box-shadow:
-            0 18px 34px rgba(21, 37, 58, .14),
-            inset 0 1px 0 rgba(255, 255, 255, .76);
+            0 12px 26px rgba(21, 37, 58, .10),
+            inset 0 1px 0 rgba(255, 255, 255, .28);
     }
 }
 
@@ -1205,61 +1239,4 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     .landing-page .landing-nav-inner {
         padding-inline: 12px;
     }
-}
-
-/* Preserve the glass surface after the landing-page scroll handler adds
-   .is-scrolled. Do not let scroll-state styles replace it with an opaque bar. */
-.landing-page .landing-navbar.is-scrolled,
-.landing-page .landing-navbar.is-scrolled:hover,
-.landing-page .landing-navbar.is-scrolled:focus-within {
-    background:
-        linear-gradient(115deg,
-            rgba(42, 62, 88, .25) 0%,
-            rgba(55, 79, 108, .20) 38%,
-            rgba(38, 59, 84, .23) 72%,
-            rgba(48, 75, 105, .20) 100%) !important;
-    background-color: rgba(48, 70, 98, .22) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(220%) contrast(112%) !important;
-    backdrop-filter: blur(26px) saturate(220%) contrast(112%) !important;
-    border-color: rgba(255, 255, 255, .72) !important;
-    box-shadow:
-        0 18px 44px rgba(31, 55, 86, .16),
-        0 5px 14px rgba(31, 55, 86, .07),
-        inset 0 1.5px 0 rgba(255, 255, 255, .88),
-        inset 0 -1px 0 rgba(255, 255, 255, .26) !important;
-}
-
-.landing-page .landing-navbar.is-scrolled::before {
-    background:
-        linear-gradient(105deg, rgba(255, 255, 255, .24), transparent 34%, rgba(255, 255, 255, .07) 68%, transparent),
-        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .54), transparent 48%);
-}
-
-
-/* Lock the translucent glass treatment while the scroll script toggles
-   .is-scrolled. This higher-specificity rule prevents generic navbar scroll
-   styles from painting an opaque white surface over the landing navigation. */
-body.landing-layout .landing-page nav.landing-navbar,
-body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
-    background:
-        linear-gradient(115deg,
-            rgba(42, 62, 88, .25) 0%,
-            rgba(55, 79, 108, .20) 38%,
-            rgba(38, 59, 84, .23) 72%,
-            rgba(48, 75, 105, .20) 100%) !important;
-    background-color: rgba(48, 70, 98, .22) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(225%) contrast(112%) !important;
-    backdrop-filter: blur(28px) saturate(225%) contrast(112%) !important;
-    border: 1px solid rgba(255, 255, 255, .76) !important;
-    box-shadow:
-        0 18px 44px rgba(31, 55, 86, .17),
-        0 5px 14px rgba(31, 55, 86, .07),
-        inset 0 1.5px 0 rgba(255, 255, 255, .90),
-        inset 0 -1px 0 rgba(255, 255, 255, .24) !important;
-}
-
-body.landing-layout .landing-page nav.landing-navbar.is-scrolled::before {
-    background:
-        linear-gradient(105deg, rgba(255, 255, 255, .24), transparent 34%, rgba(255, 255, 255, .07) 68%, transparent),
-        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .56), transparent 48%) !important;
 }
