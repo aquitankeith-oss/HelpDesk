@@ -1101,3 +1101,47 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
         radial-gradient(ellipse at 18% 24%, rgba(251, 191, 36, .14), transparent 43%),
         radial-gradient(ellipse at 82% 76%, rgba(234, 145, 91, .12), transparent 45%);
 }
+
+
+/* Glassmorphism treatment for the public landing-page navigation. */
+.landing-page .landing-navbar {
+    top: 12px;
+    width: min(100%, 1440px);
+    margin: 12px auto 0;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .58);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    backdrop-filter: blur(22px) saturate(165%);
+    box-shadow:
+        0 10px 30px rgba(21, 37, 58, .07),
+        inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+
+.landing-page .landing-nav-inner {
+    padding-inline: clamp(14px, 2.2vw, 30px);
+}
+
+@media (max-width: 900px) {
+    .landing-page .landing-nav-links {
+        border: 1px solid rgba(255, 255, 255, .72);
+        border-top: 0;
+        border-radius: 0 0 16px 16px;
+        background: rgba(248, 251, 255, .82);
+        -webkit-backdrop-filter: blur(22px) saturate(165%);
+        backdrop-filter: blur(22px) saturate(165%);
+        box-shadow: 0 14px 28px rgba(21, 37, 58, .09);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .landing-page .landing-navbar {
+        top: 8px;
+        margin-top: 8px;
+        border-radius: 15px;
+    }
+
+    .landing-page .landing-nav-inner {
+        padding-inline: 12px;
+    }
+}
