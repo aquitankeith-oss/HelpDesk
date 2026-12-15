@@ -32,7 +32,7 @@ public abstract class BasePage
             });
             await confirmButton.ClickAsync();
         }
-        catch (Microsoft.Playwright.TimeoutException)
+        catch (PlaywrightException ex) when (ex.Message.Contains("Timeout", StringComparison.OrdinalIgnoreCase))
         {
             // No modal was opened. Allow the native form submission to complete.
         }
