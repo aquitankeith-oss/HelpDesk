@@ -2747,9 +2747,10 @@ employee-ticket-create .card-body {
 .role-stat-label {
     color: #64748b;
     font-size: var(--hd-type-xs);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.3;
-    text-transform: uppercase;
+
+    letter-spacing: 0.02em;
 }
 
 .role-stat-value {

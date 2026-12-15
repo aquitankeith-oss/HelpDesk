@@ -28,7 +28,7 @@
 .admin-user-form-page .form-control:focus, .admin-user-form-page .form-select:focus { border-color:#9bb7fb; box-shadow:0 0 0 3px rgba(49,94,234,.1); }
 .admin-users-table { min-width:790px; }
 .admin-user-identity { display:flex; min-width:220px; align-items:center; gap:11px; }
-.admin-user-avatar { display:grid; width:36px; height:36px; flex:0 0 36px; place-items:center; border-radius:11px; background:#edf2ff; color:#315eea; font-size:var(--hd-type-sm); font-weight:700; text-transform:uppercase; }
+.admin-user-avatar { display:grid; width:36px; height:36px; flex:0 0 36px; place-items:center; border-radius:11px; background:#edf2ff; color:#315eea; font-size:var(--hd-type-sm); font-weight:600; letter-spacing: 0.02em; }
 .admin-user-copy { display:flex; min-width:0; flex-direction:column; gap:3px; }
 .admin-user-name { overflow:hidden; color:#26364e; font-size:var(--hd-type-xs); font-weight:700; text-decoration:none; text-overflow:ellipsis; }
 .admin-user-name:hover { color:#315eea; text-decoration:underline; }
@@ -97,7 +97,7 @@
 .admin-user-self-alert { margin-bottom:16px; border-radius:10px; font-size:var(--hd-type-xs); }
 .admin-user-profile-card { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:17px; padding:22px 24px; border:1px solid var(--users-border); border-radius:14px; background:linear-gradient(120deg,#fff 0%,#f9fbff 100%); box-shadow:0 3px 12px rgba(20,35,65,.035); }
 .admin-user-profile-main { display:flex; min-width:0; align-items:center; gap:16px; }
-.admin-user-profile-avatar { display:grid; width:62px; height:62px; flex:0 0 62px; place-items:center; border:1px solid #dfe8ff; border-radius:17px; background:#edf2ff; color:#315eea; font-size:var(--hd-type-stat); font-weight:700; text-transform:uppercase; }
+.admin-user-profile-avatar { display:grid; width:62px; height:62px; flex:0 0 62px; place-items:center; border:1px solid #dfe8ff; border-radius:17px; background:#edf2ff; color:#315eea; font-size:var(--hd-type-stat); font-weight:600; letter-spacing: 0.02em; }
 .admin-user-profile-copy { min-width:0; }
 .admin-user-profile-copy h2 { margin:0 0 5px; color:#24344d; font-size:var(--hd-type-xl); font-weight:700; letter-spacing:-.35px; overflow-wrap:anywhere; }
 .admin-user-profile-copy > p { display:flex; align-items:center; gap:7px; margin:0 0 10px; color:#7d899b; font-size:var(--hd-type-xs); overflow-wrap:anywhere; }
@@ -109,7 +109,7 @@
 .admin-user-status-pill.is-inactive { border-color:#e5e9ef; background:#f5f6f8; color:#7d899b; }
 .admin-user-profile-meta { display:flex; flex-wrap:wrap; gap:28px; padding-left:24px; border-left:1px solid #e8edf4; }
 .admin-user-profile-meta > div { display:flex; min-width:110px; flex-direction:column; gap:5px; }
-.admin-user-meta-label { color:#8995a6; font-size:var(--hd-type-xs); font-weight:700; letter-spacing:.045em; text-transform:uppercase; }
+.admin-user-meta-label { color:#8995a6; font-size:var(--hd-type-xs); font-weight:600; letter-spacing:0.02em; }
 .admin-user-profile-meta strong { color:#34445c; font-size:var(--hd-type-xs); font-weight:600; }
 .admin-user-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px; }
 .admin-user-detail-card { min-width:0; margin:0!important; }
@@ -174,7 +174,7 @@
 .admin-user-assigned-tickets-card .card-header > .admin-user-ticket-counts { margin-left:auto; }
 .admin-user-ticket-counts > strong { padding:5px 9px; border:1px solid #dce7ff; border-radius:7px; background:#f3f7ff; color:#315eea; font-size:var(--hd-type-xs); }
 .admin-user-assigned-table { min-width:700px; font-size:var(--hd-type-sm); }
-.admin-user-assigned-table thead th { padding:11px 15px; border-bottom:1px solid #edf1f5; background:#f8fafc; color:var(--bento-muted); font-size:var(--hd-type-xs); font-weight:700; letter-spacing:.045em; text-transform:uppercase; white-space:nowrap; }
+.admin-user-assigned-table thead th { padding:11px 15px; border-bottom:1px solid #edf1f5; background:#f8fafc; color:var(--bento-muted); font-size:var(--hd-type-xs); font-weight:600; letter-spacing:0.02em; white-space:nowrap; }
 .admin-user-assigned-table tbody td { padding:12px 15px; border-color:#f0f2f6; color:#526278; vertical-align:middle; }
 .admin-user-assigned-table tbody tr:last-child td { border-bottom:0; }
 .admin-user-assigned-table td:first-child { min-width:190px; }

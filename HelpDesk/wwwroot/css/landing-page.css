@@ -65,9 +65,9 @@ body.landing-layout .hd-page-footer {
   display: inline-block;
   color: #2677a1;
   font-size: var(--hd-type-sm);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
 }
 
 .hero-copy h1 {
@@ -222,8 +222,9 @@ body.landing-layout .hd-page-footer {
 .window-kicker {
   color: var(--bento-muted);
   font-size: var(--hd-type-sm);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
+
+  letter-spacing: 0.02em;
 }
 
 .window-heading h2 {

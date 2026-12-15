@@ -383,9 +383,9 @@
     border-bottom: 1px solid var(--dashboard-border);
     color: #64748b;
     font-size: var(--hd-type-xs);
-    font-weight: 700;
-    letter-spacing: .055em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+
 }
 
 .dashboard-table thead th:nth-child(1) { width: 15%; }
@@ -596,10 +596,10 @@
     background: #f8fafc;
     color: #64748b;
     font-size: var(--hd-type-xs);
-    font-weight: 700;
-    letter-spacing: .055em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     text-align: left;
-    text-transform: uppercase;
+
     white-space: nowrap;
 }
 .recent-ticket-table tbody td {
