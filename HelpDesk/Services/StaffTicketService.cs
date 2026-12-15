@@ -514,6 +514,7 @@ public class StaffTicketService : IStaffTicketService
             TechnicianId = technicianId,
             AssignedById = assignedById,
             AssignedAt = now,
+            UnassignedAt = null,
             Note = note
         });
 
