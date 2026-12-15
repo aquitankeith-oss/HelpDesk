@@ -401,28 +401,9 @@ public class StaffTicketService : IStaffTicketService
         var name = await GetUserNameAsync(userId);
         var now = DateTime.UtcNow;
 
-        _db.TicketAssignments.Add(new TicketAssignment
-        {
-            TicketId = ticket.TicketId,
-            TechnicianId = userId,
-            AssignedById = userId,
-            AssignedAt = now,
-            Note = "Self-claimed from queue"
-        });
-
-        _db.TicketUpdates.Add(new TicketUpdate
-        {
-            TicketId = ticket.TicketId,
-            AuthorId = userId,
-            UpdateType = TicketUpdateType.Assignment,
-            Message = $"Assigned to {name} (self-claimed). Work started.",
-            OldStatusId = TicketStatusIds.New,
-            NewStatusId = TicketStatusIds.InProgress,
-            CreatedAt = now
-        });
-
-        ticket.StatusId = TicketStatusIds.InProgress;
-        ticket.UpdatedAt = now;
+        AddAssignment(
+            ticket, userId, userId, "Self-claimed from queue",
+            $"Assigned to {name} (self-claimed). Work started.", now);
 
         try
         {
@@ -491,25 +472,37 @@ public class StaffTicketService : IStaffTicketService
             await _db.SaveChangesAsync();
         }
 
+        AddAssignment(
+            ticket, technicianId, adminId,
+            string.IsNullOrWhiteSpace(note) ? null : note.Trim(), message, now);
+
+        await _db.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    private void AddAssignment(
+        SupportTicket ticket, int technicianId, int assignedById, string? note, string message, DateTime now)
+    {
         _db.TicketAssignments.Add(new TicketAssignment
         {
             TicketId = ticket.TicketId,
             TechnicianId = technicianId,
-            AssignedById = adminId,
+            AssignedById = assignedById,
             AssignedAt = now,
-            Note = string.IsNullOrWhiteSpace(note) ? null : note.Trim()
+            Note = note
         });
 
         var update = new TicketUpdate
         {
             TicketId = ticket.TicketId,
-            AuthorId = adminId,
+            AuthorId = assignedById,
             UpdateType = TicketUpdateType.Assignment,
             Message = message,
             CreatedAt = now
         };
 
-        // Assigning a brand-new ticket starts the work.
         if (ticket.StatusId == TicketStatusIds.New)
         {
             update.OldStatusId = TicketStatusIds.New;
@@ -519,11 +512,6 @@ public class StaffTicketService : IStaffTicketService
 
         ticket.UpdatedAt = now;
         _db.TicketUpdates.Add(update);
-
-        await _db.SaveChangesAsync();
-        await transaction.CommitAsync();
-
-        return ServiceResult.Ok(ticket.TicketId);
     }
 
     public async Task<ServiceResult> SetStatusAsync(
