@@ -1,0 +1,14 @@
+/* Smooth motion and scroll-performance adjustments. */
+body:not(.landing-layout):not(.auth-layout) .hd-main-wrapper { overscroll-behavior: contain; scrollbar-gutter: stable; }
+.hd-topbar, body:not(.landing-layout):not(.auth-layout) .hd-topbar { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; background:rgba(255,255,255,.97)!important; }
+.bento-interactive.bento-interactive { transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .24s cubic-bezier(.22,1,.36,1),border-color .24s ease!important; }
+.bento-is-dragging.bento-is-dragging { transition:box-shadow .24s ease,border-color .24s ease!important; }
+@media (hover:hover) and (pointer:fine) { .bento-interactive:hover { will-change:transform; } }
+html.is-scrolling .bento-interactive { pointer-events:none; }
+@media (prefers-reduced-motion:no-preference) {
+ @view-transition { navigation:auto; }
+ .hd-sidebar { view-transition-name:hd-sidebar; }
+ ::view-transition-group(hd-sidebar) { animation:none; }
+ ::view-transition-old(root),::view-transition-new(root) { animation-duration:.16s;animation-timing-function:ease-out; }
+}
+@media (prefers-reduced-motion:reduce) { .bento-interactive.bento-interactive { transition:box-shadow .01ms,border-color .01ms!important; } }
