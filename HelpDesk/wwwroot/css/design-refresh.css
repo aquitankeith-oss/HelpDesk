@@ -1,0 +1,113 @@
+/* ==========================================================================
+   DESIGN REFRESH - shared layer for the signed-in workspace and auth pages
+   Loaded LAST (after bento-theme.css), so it intentionally wins ties.
+
+   1. Typography   Bricolage Grotesque for headings/numbers, Outfit for body
+   2. Color system 60% canvas, 30% surfaces + ink, 10% single blue accent
+   3. Contrast     body text >= 4.5:1 (see the colour sweep in each page sheet)
+   4. Whitespace   a little more air around pages, cards and page headers
+
+   Dense data views (tables, the ticket queue) keep their density on purpose:
+   spacing is balanced against usability.
+   ========================================================================== */
+
+:root {
+    --dr-heading-font: 'Bricolage Grotesque', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* 60% - dominant canvas */
+    --dr-canvas: #f6f8fc;
+    /* 30% - cards, navigation, dividers, ink */
+    --dr-surface: #ffffff;
+    --dr-ink: #162033;
+    --dr-ink-soft: #566579;          /* 5.9:1 on white, 5.6:1 on canvas */
+    --dr-line: #e3e9f3;
+    /* 10% - the only accent: CTAs, active states, links, key highlights */
+    --dr-accent: #2563eb;
+    --dr-accent-strong: #1d4ed8;
+    --dr-accent-tint: #eff4ff;
+
+    /* Re-point the older tokens so existing rules inherit the new system. */
+    --bento-muted: var(--dr-ink-soft);
+    --bento-primary: var(--dr-accent);
+    --bento-gap: 24px;
+}
+
+.hd-main-wrapper {
+    --workspace-muted: var(--dr-ink-soft);
+    --workspace-primary: var(--dr-accent);
+}
+
+/* ---- 1. Typography ------------------------------------------------------ */
+/* bento-theme.css forces Outfit with !important, hence the stacked specificity. */
+html body .hd-main-wrapper.hd-main-wrapper :is(h1, h2, h3, h4, .topbar-title, .role-stat-value, .card-header),
+html body .auth-workspace.auth-workspace :is(h1, h2, h3),
+html body .auth-hero.auth-hero :is(h1, h2, h3),
+html body .hd-sidebar.hd-sidebar .brand-name,
+html body .auth-hero-brand.auth-hero-brand > span:last-child {
+    font-family: var(--dr-heading-font) !important;
+    font-optical-sizing: auto;
+}
+
+/* Page titles: bigger, tighter, clearly the top of the hierarchy. */
+.hd-page-content .role-page-header h1,
+.hd-page-content > h1,
+.hd-page-content > .container > h1 {
+    font-size: clamp(1.75rem, 2.7vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+}
+
+.hd-page-content .role-page-header p {
+    color: var(--dr-ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 62ch;
+}
+
+.hd-page-content h2,
+.hd-page-content .h2 { letter-spacing: -0.03em; font-weight: 700; }
+
+.hd-page-content h3,
+.hd-page-content .h3 { letter-spacing: -0.02em; font-weight: 650; }
+
+.hd-page-content .card-header { font-weight: 650 !important; letter-spacing: -0.015em; }
+
+.hd-sidebar .brand-name { letter-spacing: -0.02em; }
+
+/* Stat numbers read as the headline of each card. */
+.role-stat-value { font-weight: 700; letter-spacing: -0.03em; }
+
+/* Small tracked-out section labels give headings something to contrast against. */
+.hd-sidebar .sidebar-section-label,
+.role-stat-label { letter-spacing: 0.08em; }
+
+/* ---- 2. Color system ---------------------------------------------------- */
+a:not(.btn):not(.sidebar-link):not(.nav-link):not(.page-link) { text-underline-offset: 3px; }
+
+.hd-main-wrapper :is(a, button, [tabindex]):focus-visible,
+.auth-workspace :is(a, button, [tabindex]):focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---- 4. Whitespace ------------------------------------------------------ */
+body:not(.landing-layout) .hd-page-content {
+    padding: clamp(24px, 3vw, 44px) !important;
+}
+
+body:not(.landing-layout) .hd-page-content .role-page-header {
+    padding: 4px 0 14px;
+    margin-bottom: 8px;
+}
+
+body:not(.landing-layout) .hd-page-content .card-header { padding: 18px 26px !important; }
+body:not(.landing-layout) .hd-page-content .card-body { padding: 26px !important; }
+
+body:not(.landing-layout) .hd-page-footer { padding: 20px clamp(24px, 3vw, 44px) !important; }
+
+@media (max-width: 767.98px) {
+    body:not(.landing-layout) .hd-page-content { padding: 18px !important; }
+    body:not(.landing-layout) .hd-page-content .card-header { padding: 14px 18px !important; }
+    body:not(.landing-layout) .hd-page-content .card-body { padding: 18px !important; }
+}
