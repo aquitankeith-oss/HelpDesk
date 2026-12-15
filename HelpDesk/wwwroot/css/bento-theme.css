@@ -1913,11 +1913,13 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
 }
 
 
-/* Authentication: aligned home navigation and stationary hover surfaces. */
+/* Authentication: aligned home navigation and stationary hover surfaces.
+   The Back to Home link sits on the workspace's own left edge (full-width header row),
+   not on the centered form column, so it never floats awkwardly above the form. */
 .auth-page .auth-workspace-top {
     width: 100%;
-    max-width: 490px;
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
     justify-content: flex-start;
 }
 .auth-page .auth-home-link {
