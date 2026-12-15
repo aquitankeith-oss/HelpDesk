@@ -1083,3 +1083,54 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     .landing-page .sample-ticket { padding: 12px; }
     .landing-page .hero-actions .btn { min-height: 38px; padding: 8px 14px; }
 }
+
+
+/* Landing page frame: separate the navigation from the page edge and hero.
+   Keep the navbar and its inner row inside one rounded, self-contained surface. */
+body.landing-layout .landing-page {
+    box-sizing: border-box;
+    padding-top: clamp(14px, 2.2vw, 28px);
+}
+
+.landing-page .landing-navbar {
+    position: sticky;
+    top: clamp(10px, 1.5vw, 18px);
+    z-index: 1000;
+    box-sizing: border-box;
+    border: 1px solid rgba(221, 229, 240, .95);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 10px 28px rgba(28, 48, 78, .07);
+}
+
+.landing-page .landing-nav-inner {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: clamp(16px, 2.4vw, 34px);
+    border-radius: inherit;
+}
+
+.landing-page .landing-hero {
+    margin-top: clamp(20px, 2.6vw, 34px);
+    border-radius: 24px;
+}
+
+@media (max-width: 767.98px) {
+    body.landing-layout .landing-page {
+        padding-top: 12px;
+    }
+
+    .landing-page .landing-navbar {
+        top: 8px;
+        border-radius: 14px;
+    }
+
+    .landing-page .landing-nav-inner {
+        padding-inline: 14px;
+    }
+
+    .landing-page .landing-hero {
+        margin-top: 18px;
+        border-radius: 18px;
+    }
+}
