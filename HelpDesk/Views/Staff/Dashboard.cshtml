@@ -105,12 +105,11 @@
     <section class="td-tickets-panel" aria-labelledby="focus-title">
         <div class="td-panel-heading">
             <div>
-                <span class="td-panel-kicker">YOUR CURRENT WORKLOAD</span>
                 <h2 id="focus-title">Active Tickets</h2>
                 <p>Select a ticket to review its details and take action.</p>
             </div>
             <a asp-controller="Staff" asp-action="Index" asp-route-View="@StaffListView.Mine"
-               class="td-text-link">View All Assigned Tickets <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+               class="td-text-link hd-view-tickets">View All Assigned Tickets <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
 
         @if (!Model.PriorityTickets.Any())
@@ -128,9 +127,6 @@
         else
         {
             <partial name="_StaffDashboardTable" model="Model.PriorityTickets" />
-            <div class="td-panel-footer">
-                <span>Showing up to 5 highest-priority active tickets</span>
-            </div>
         }
     </section>
 </div>

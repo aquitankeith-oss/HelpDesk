@@ -93,7 +93,7 @@
                         @foreach (var p in Model.ResolutionByPriority)
                         {
                             <tr>
-                                <td><span class="badge @BadgeStyles.Priority(p.Level)">@p.PriorityName</span></td>
+                                <td><span class="badge hd-priority-label @BadgeStyles.Priority(p.Level)">@p.PriorityName</span></td>
                                 <td>@p.TargetHours h</td>
                                 <td>@p.ResolvedCount</td>
                                 <td>

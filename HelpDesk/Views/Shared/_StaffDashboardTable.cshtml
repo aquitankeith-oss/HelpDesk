@@ -24,7 +24,7 @@
                         <span class="employee-dashboard-table-sub">Requested by @ticket.RequesterName</span>
                     </td>
                     <td>
-                        <span class="badge employee-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
+                        <span class="badge employee-dashboard-status hd-priority-label @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
                     </td>
                     <td>
                         <span class="badge employee-dashboard-status @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(ticket.StatusId))">@(overdueNew ? "Overdue" : ticket.StatusName)</span>

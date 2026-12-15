@@ -49,7 +49,7 @@ else
                         
                     </div></div></td>
                     <td>@t.CategoryName</td>
-                    <td><span class="badge hd-ticket-badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
+                    <td><span class="badge hd-ticket-badge hd-priority-label @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
                     <td><div class="hd-ticket-status"><span class="badge hd-ticket-badge @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(t.StatusId))">@(overdueNew ? "Overdue" : t.StatusName)</span>
                         @if (t.IsOverdue && !overdueNew)
                         {

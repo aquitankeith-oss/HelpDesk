@@ -104,7 +104,7 @@
                 <h3 id="recent-tickets-title">Recent tickets</h3>
                 <p>Latest requests received in the selected reporting period.</p>
             </div>
-            <a asp-controller="Staff" asp-action="Index" asp-route-View="All" class="dashboard-text-link">
+            <a asp-controller="Staff" asp-action="Index" asp-route-View="All" class="dashboard-text-link hd-view-tickets">
                 View all tickets <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
@@ -134,7 +134,7 @@
                                 <span class="employee-dashboard-table-sub">@ticket.RequesterName · @ticket.DepartmentName</span>
                             </td>
                             <td>@ticket.Category</td>
-                            <td><span class="badge employee-dashboard-status @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.Priority</span></td>
+                            <td><span class="badge employee-dashboard-status hd-priority-label @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.Priority</span></td>
                             <td><span class="badge employee-dashboard-status @BadgeStyles.Status(ticket.StatusId)">@ticket.Status</span></td>
                             <td>
                                 @if (string.IsNullOrWhiteSpace((string)ticket.TechnicianName))
@@ -176,10 +176,6 @@
                 });
             })();
         </script>
-        <div class="recent-card-footer">
-            <span><i class="bi bi-info-circle" aria-hidden="true"></i> Showing the latest 8 tickets</span>
-            <a asp-controller="Staff" asp-action="Index" asp-route-View="All">Open ticket list</a>
-        </div>
     </section>
 
     <p id="analytics-chart-error" class="dashboard-chart-error" hidden>Charts are temporarily unavailable. Your ticket summary and recent tickets are still available.</p>

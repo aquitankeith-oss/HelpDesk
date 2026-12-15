@@ -1789,3 +1789,234 @@ body:not(.landing-layout):not(.auth-layout) {
     background: rgba(255, 255, 255, 0.22) !important;
     color: #ffffff !important;
 }
+
+
+/* Workspace UI corrections: filter sizing and informational icon alignment. */
+.hd-page-content .hd-list-note {
+    align-items: flex-start;
+    line-height: 1.5;
+}
+.hd-page-content .hd-list-note > i,
+.profile-detail .profile-help-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 1.5em;
+    line-height: 1;
+    margin: 0;
+}
+.hd-page-content .hd-list-note > i::before,
+.profile-detail .profile-help-icon > i::before,
+.profile-detail .profile-email > i::before {
+    vertical-align: 0;
+}
+.hd-page-content select.form-select {
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 40px !important;
+    line-height: 1.5 !important;
+    padding: 8px 36px 8px 14px !important;
+    background-position: right 12px center;
+}
+.hd-page-content select.form-select.form-select-sm {
+    min-height: 34px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+}
+
+
+/* Dashboard toolbar and priority-specific presentation. */
+body .hd-page-content .admin-dashboard .dashboard-heading { align-items: center; }
+body .hd-page-content .admin-dashboard .dashboard-controls { gap: 10px; align-items: center; margin: 0; }
+body .hd-page-content .admin-dashboard .dashboard-controls label { margin: 0; font-size: 13px !important; font-weight: 500 !important; white-space: nowrap; }
+body .hd-page-content .admin-dashboard .dashboard-controls .form-select,
+body .hd-page-content .admin-dashboard .dashboard-controls .btn { box-sizing: border-box; height: 40px !important; min-height: 40px !important; font-size: 14px !important; font-weight: 500 !important; line-height: 20px !important; border-radius: 8px !important; margin: 0; }
+body .hd-page-content .admin-dashboard .dashboard-controls .form-select { padding: 0 34px 0 12px !important; min-width: 136px; }
+body .hd-page-content .admin-dashboard .dashboard-controls .btn { padding: 0 14px !important; white-space: nowrap; gap: 7px; }
+body .hd-page-content .admin-dashboard .dashboard-controls .btn i,
+body .hd-page-content .hd-view-tickets i { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+body .hd-page-content .hd-view-tickets { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px !important; min-height: 36px; border: 1px solid #cbdaf3; border-radius: 8px !important; background: #fff !important; color: #2457a7 !important; font-size: 13px !important; font-weight: 600 !important; line-height: 1.4; text-decoration: none !important; white-space: nowrap; flex-shrink: 0; }
+body .hd-page-content .hd-view-tickets:hover { background: #edf4ff !important; border-color: #90b3ec; }
+body .hd-page-content .hd-view-tickets:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+/* Separate priority badges from status badges, retaining existing level mapping. */
+body .hd-page-content .badge.hd-unified-ticket-badge.hd-priority-label.text-bg-danger { background: #b91c1c !important; color: #fff !important; }
+body .hd-page-content .badge.hd-unified-ticket-badge.hd-priority-label.text-bg-warning { background: #c2410c !important; color: #fff !important; }
+body .hd-page-content .badge.hd-unified-ticket-badge.hd-priority-label.text-bg-primary { background: #f59e0b !important; color: #422006 !important; }
+body .hd-page-content .badge.hd-unified-ticket-badge.hd-priority-label.text-bg-secondary { background: #fde047 !important; color: #594509 !important; }
+@media (max-width: 767px) {
+ body .hd-page-content .admin-dashboard .dashboard-heading { align-items: flex-start; flex-wrap: wrap; }
+ body .hd-page-content .admin-dashboard .dashboard-controls { justify-content: flex-start; }
+}
+
+
+/* Workspace footer: quiet, compact attribution for every authenticated role. */
+body:not(.landing-layout):not(.auth-layout) .hd-page-footer {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    padding: 8px 24px !important;
+    color: #64748b !important;
+    background: transparent !important;
+    border-top-color: rgba(100, 116, 139, .10) !important;
+}
+body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    opacity: .78;
+}
+
+/* Ticket record accordion: one outline, flat rows and clean separators. */
+.hd-page-content .ticket-details-page.td-simple .td-records {
+    border: 1px solid #dfe6ef !important;
+    border-radius: 12px !important;
+    gap: 0 !important;
+    overflow: hidden;
+    background: #fff !important;
+    box-shadow: none !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records > :is(.sd-panel,.ticket-detail-panel) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records > :is(.sd-panel,.ticket-detail-panel) + :is(.sd-panel,.ticket-detail-panel) {
+    border-top: 1px solid #e5eaf0 !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records :is(.td-disclosure,.sd-secondary-details) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records :is(.td-disclosure,.sd-secondary-details) > summary {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #f8fafc !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records :is(.td-disclosure,.sd-secondary-details)[open] > summary {
+    border-bottom: 1px solid #e5eaf0 !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records :is(.td-disclosure,.sd-secondary-details) > summary:hover {
+    background: #f0f4f9 !important;
+}
+.hd-page-content .ticket-details-page.td-simple .td-records summary:focus-visible {
+    outline-offset: -3px;
+}
+
+
+/* Authentication: aligned home navigation and stationary hover surfaces. */
+.auth-page .auth-workspace-top {
+    width: 100%;
+    max-width: 490px;
+    margin-inline: auto;
+    justify-content: flex-start;
+}
+.auth-page .auth-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 13px;
+    border: 1px solid #cbd9ee;
+    border-radius: 9px;
+    background: #fff;
+    color: #2457a7 !important;
+    font-size: var(--bento-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none !important;
+    box-sizing: border-box;
+}
+.auth-page .auth-home-link i {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1;
+}
+.auth-page .auth-home-link:hover { background: #edf3fd; border-color: #a9bfdf; }
+.auth-page .auth-home-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.auth-page .auth-form-panel,
+.auth-page .auth-form-panel.bento-interactive,
+.auth-page .auth-form-panel.bento-is-dragging,
+.auth-page .auth-form-panel:hover,
+.auth-page .auth-workspace :is(a, button, .btn, .form-control, .form-select) {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+.auth-page .auth-form-panel.bento-interactive:hover {
+    box-shadow: var(--bento-shadow-md) !important;
+}
+.auth-login-page .auth-form-heading { margin-bottom: 22px; }
+.auth-login-page .auth-workspace-content .auth-form-heading h1 { margin: 0; }
+
+
+/* Authentication: matching headings and secondary navigation buttons. */
+.auth-page .auth-workspace-content .auth-form-heading h1 {
+    margin: 0 !important;
+}
+.auth-page .auth-form-panel .auth-switch {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    text-align: center;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+    color: #64748b;
+    font-size: 11px !important;
+    font-weight: 400;
+}
+.auth-page .auth-form-panel .auth-switch > span {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
+}
+.auth-page .auth-form-panel .auth-submit {
+    min-height: 42px !important;
+    font-size: 14px !important;
+    border-radius: 9px !important;
+}
+.auth-page .auth-form-panel .auth-switch > .auth-switch-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 9px 16px;
+    border: 1px solid #cbd9ee;
+    border-radius: 9px;
+    background: #fff;
+    color: #2457a7 !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none !important;
+    box-shadow: none;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+.auth-page .auth-form-panel .auth-switch > .auth-switch-button:hover {
+    background: #edf3fd;
+    border-color: #a9bfdf;
+    text-decoration: none !important;
+}
+.auth-page .auth-form-panel .auth-switch > .auth-switch-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+.auth-page .auth-switch-button > i {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    font-size: 15px;
+}

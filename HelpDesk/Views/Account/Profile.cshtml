@@ -67,13 +67,16 @@
                 </div>
             </section>
 
-            <section class="profile-help-note">
-                <div class="profile-help-icon"><i class="bi bi-info-circle" aria-hidden="true"></i></div>
-                <div>
-                    <h3>Need to update your account details?</h3>
-                    <p>Your email address, department, and assigned roles are managed by an administrator. Contact your system administrator if any of these details need to be changed.</p>
-                </div>
-            </section>
+            @if (!User.IsInRole(RoleNames.Administrator))
+            {
+                <section class="profile-help-note">
+                    <div class="profile-help-icon"><i class="bi bi-info-circle" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Need to update your account details?</h3>
+                        <p>Contact a technician or administrator for assistance with updating your account details. Changes to your email address, department, or assigned roles must be made by an administrator.</p>
+                    </div>
+                </section>
+            }
         </main>
 
         <aside class="profile-side-column" aria-label="Account overview and security">

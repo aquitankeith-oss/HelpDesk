@@ -19,14 +19,40 @@
 
     <div class="col-md-6 mb-3">
         <label asp-for="PriorityId" class="form-label"></label>
-        <select asp-for="PriorityId" asp-items="Model.Priorities" class="form-select"></select>
+        @if (ViewData["IsNewTicketForm"] is true)
+        {
+            var priorityOptions = Model.Priorities.Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+            {
+                Value = item.Value,
+                Text = item.Value switch
+                {
+                    "1" => "Critical — Department unable to work",
+                    "2" => "High — Employee unable to work",
+                    "3" => "Medium — Workaround available",
+                    "4" => "Low — Minor issue or question",
+                    _ => item.Text
+                },
+                Disabled = item.Disabled,
+                Group = item.Group
+            });
+            <select asp-for="PriorityId" asp-items="priorityOptions" class="form-select">
+                <option value="0">Select priority</option>
+            </select>
+        }
+        else
+        {
+            <select asp-for="PriorityId" asp-items="Model.Priorities" class="form-select"></select>
+        }
         <span asp-validation-for="PriorityId" class="text-danger"></span>
     </div>
 </div>
 
-<div class="form-text mb-3">
+@if (ViewData["IsNewTicketForm"] is not true)
+{
+    <div class="form-text mb-3">
     <strong>Critical</strong> department blocked · <strong>High</strong> person blocked · <strong>Medium</strong> workaround available · <strong>Low</strong> minor issue or question.
 </div>
+}
 
 <div class="mb-3">
     <label asp-for="Description" class="form-label"></label>
