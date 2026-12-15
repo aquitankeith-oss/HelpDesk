@@ -3492,3 +3492,19 @@ body.auth-page { background: radial-gradient(ellipse at 12% 8%, #dbeafe 0, trans
 .hd-page-content { min-width: 0; font-size: 15px; line-height: 1.5; }
 .hd-page-content .breadcrumb { font-size: 14px; }
 .hd-page-content .form-text, .hd-page-content .invalid-feedback { font-size: 13px; }
+
+
+/* HelpDesk brand logo asset */
+.sidebar-logo-icon {
+    overflow: visible;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.sidebar-logo-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

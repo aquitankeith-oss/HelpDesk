@@ -107,17 +107,11 @@ body {
     font-size: var(--bento-sm) !important;
 }
 
-/* ==========================================================================
-   2. CONSISTENT BRAND LOGO ICON COLOR ACROSS ALL VIEWS
-   ========================================================================== */
-.sidebar-logo-icon,
-.auth-hero-logo,
-.landing-brand-icon,
-.window-logo,
-.landing-footer-brand .landing-brand-icon {
-    background: var(--bento-primary-gradient) !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32) !important;
+/* ==========================================================================   2. CONSISTENT BRAND LOGO ICON ACROSS ALL VIEWS (no background box behind the logo image)
+   ========================================================================== */.sidebar-logo-icon,.auth-hero-logo,.landing-brand-icon,.window-logo,.landing-footer-brand .landing-brand-icon {    background: #ffffff !important;
+    color: #ffffff !important;    border: 0 !important;
+    box-shadow: none !important;
+    background-clip: padding-box !important;
 }
 
 /* ==========================================================================
@@ -2108,6 +2102,40 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     html.sidebar-collapsed .hd-sidebar .sidebar-logout i {
         margin: 0 !important;
     }
+}
+
+/* Authentication pages: use the white logo backing as a visible inset border. */
+.auth-page .auth-hero-logo {
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+.auth-page .auth-hero-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
+}
+
+/* Shared workspace sidebar and public landing navbar logo backing. */
+.hd-sidebar .sidebar-logo-icon,
+.landing-page .landing-navbar .landing-brand-icon {
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+.hd-sidebar .sidebar-logo-icon img,
+.landing-page .landing-navbar .landing-brand-icon img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
 }
 
 .hd-page-content .ticket-details-page :is(.card, .ticket-detail-panel, .sd-panel, .td-action-item),

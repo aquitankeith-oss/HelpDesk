@@ -1240,3 +1240,21 @@ body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
         padding-inline: 12px;
     }
 }
+
+
+/* HelpDesk brand logo asset */
+.landing-brand-icon,
+.window-logo {
+    overflow: visible;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.landing-brand-icon img,
+.window-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
