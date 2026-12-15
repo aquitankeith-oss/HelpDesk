@@ -116,7 +116,10 @@ public class StaffTicketService : IStaffTicketService
                 StatusId = t.StatusId,
                 StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 TechnicianName = t.Assignments
-                    .Where(a => a.UnassignedAt == null)
+                    .Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName)
                     .FirstOrDefault(),
                 CreatedAt = t.CreatedAt,
@@ -339,7 +342,7 @@ public class StaffTicketService : IStaffTicketService
             ResolvedAt = t.ResolvedAt,
             ClosedAt = t.ClosedAt,
             ResolutionTargetHours = t.ResolutionTargetHours,
-            ActiveTechnicianName = active?.TechnicianName,
+            ActiveTechnicianName = (active ?? (t.StatusId == TicketStatusIds.Closed ? assignments.LastOrDefault() : null))?.TechnicianName,
             IsAssignedToMe = assignedToMe,
             Assign = new AssignViewModel { TechnicianId = active?.TechnicianId ?? 0 },
 
@@ -407,6 +410,7 @@ public class StaffTicketService : IStaffTicketService
             TechnicianId = userId,
             AssignedById = userId,
             AssignedAt = now,
+            UnassignedAt = null,
             Note = "Self-claimed from queue"
         });
 
