@@ -151,7 +151,8 @@
 
                                 <a class="btn hd-message-reply-action"
                                    href="mailto:@m.Email?subject=@replySubject&amp;body=@replyBody"
-                                   title="Reply using your default email app">
+                                   data-reply-email="@m.Email"
+                                   title="Copy the sender's email and open your default email app">
                                     <i class="bi bi-reply-fill" aria-hidden="true"></i>
                                     Reply
                                 </a>
@@ -210,6 +211,21 @@
             const input = document.querySelector("[data-messages-search]");
             const list = document.querySelector("[data-messages-list]");
             const empty = document.querySelector("[data-messages-empty]");
+
+            document.querySelectorAll("[data-reply-email]").forEach(replyLink => {
+                replyLink.addEventListener("click", async () => {
+                    const email = replyLink.dataset.replyEmail;
+                    if (!email) return;
+
+                    try {
+                        await navigator.clipboard.writeText(email);
+                        replyLink.title = "Email address copied. Opening your email app...";
+                    } catch {
+                        // The mailto link still opens even when clipboard access is unavailable.
+                        replyLink.title = "Opening your default email app...";
+                    }
+                });
+            });
 
             if (!input || !list) return;
 
