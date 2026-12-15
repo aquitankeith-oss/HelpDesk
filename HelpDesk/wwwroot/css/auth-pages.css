@@ -1016,3 +1016,37 @@ body.auth-page {
         animation-duration: 1ms !important;
     }
 }
+
+
+/* Registration contains a taller form than Login. Let its content occupy
+   its natural grid row so the footer is laid out after the form instead of
+   sharing a constrained row and visually colliding with it. The workspace
+   itself remains the only scrollable column. */
+@media (min-width: 701px) {
+    .auth-register-page .auth-workspace {
+        grid-template-rows: auto auto auto;
+        align-content: start;
+        overflow-y: auto;
+    }
+
+    .auth-register-page .auth-workspace-content {
+        margin: 0 auto;
+    }
+
+    .auth-register-page .auth-workspace-footer {
+        margin-top: 12px;
+        padding-bottom: 4px;
+    }
+}
+
+@media (min-width: 901px) {
+    .auth-register-page .auth-workspace-content {
+        margin-left: clamp(0px, 1.2vw, 20px);
+        margin-right: auto;
+    }
+
+    .auth-register-page .auth-workspace-footer {
+        margin-left: clamp(0px, 1.2vw, 20px);
+        margin-right: auto;
+    }
+}
