@@ -760,3 +760,65 @@ body.auth-page {
         transition: none;
     }
 }
+
+
+/* Keep the authentication viewport fixed; scrolling belongs to the
+   workspace column only. The hero remains stationary on every screen size. */
+html:has(body.auth-page) {
+    height: 100%;
+    overflow: hidden;
+}
+
+body.auth-page {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.auth-page .auth-shell {
+    height: min(860px, calc(100dvh - 56px));
+    min-height: 0;
+    max-height: calc(100dvh - 56px);
+    overflow: hidden;
+}
+
+.auth-page .auth-hero {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.auth-page .auth-workspace {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-shell {
+        height: 100dvh;
+        min-height: 0;
+        max-height: 100dvh;
+    }
+
+    .auth-page .auth-hero {
+        height: auto;
+        flex: 0 0 auto;
+    }
+
+    .auth-page .auth-workspace {
+        height: 0;
+        min-height: 0;
+        max-height: none;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+}
