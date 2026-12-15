@@ -151,3 +151,124 @@ body.auth-register-page { overflow-y: auto; }
 @media (prefers-reduced-motion: reduce) {
     .auth-page *, .auth-page *::before, .auth-page *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* Auth workspace layout refinement.
+   Keep the existing auth hero untouched; constrain and align the form workspace. */
+.auth-page .auth-workspace {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: clamp(14px, 2.2vh, 22px);
+    padding: clamp(20px, 3.5vw, 44px) clamp(20px, 4vw, 56px) 18px;
+}
+
+.auth-page .auth-workspace-top {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+.auth-page .auth-workspace-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin: auto;
+}
+
+.auth-page .auth-form-panel {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 28px 30px 26px !important;
+    border-radius: 18px !important;
+}
+
+.auth-page .auth-form-heading {
+    margin-bottom: 18px !important;
+}
+
+.auth-page .auth-form-heading h1 {
+    line-height: 1.2;
+}
+
+.auth-page .auth-field {
+    margin-bottom: 13px !important;
+}
+
+.auth-page .auth-workspace-content .form-label {
+    margin-bottom: 5px !important;
+}
+
+.auth-page .auth-workspace-content .form-control,
+.auth-page .auth-workspace-content .form-select,
+.auth-page .auth-workspace-content .input-group .btn {
+    min-height: 43px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+.auth-page .auth-workspace-content .form-text {
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.auth-page .auth-remember {
+    margin: 3px 0 15px !important;
+}
+
+.auth-page .auth-form-panel .auth-switch {
+    margin-top: 12px !important;
+}
+
+.auth-page .auth-workspace-footer {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    line-height: 1.4;
+}
+
+.auth-register-page .auth-workspace {
+    align-items: start;
+}
+
+.auth-register-page .auth-workspace-content {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-workspace {
+        min-height: 0;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px 18px 20px;
+    }
+
+    .auth-page .auth-workspace-content {
+        margin: auto;
+    }
+
+    .auth-page .auth-form-panel {
+        padding: 24px 22px 22px !important;
+    }
+
+    .auth-page .auth-workspace-footer {
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 380px) {
+    .auth-page .auth-workspace {
+        padding-inline: 14px;
+    }
+
+    .auth-page .auth-form-panel {
+        padding: 21px 17px 19px !important;
+    }
+}
