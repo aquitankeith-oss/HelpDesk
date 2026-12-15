@@ -155,7 +155,7 @@
                                                     <a asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">@ticket.TicketNumber</a>
                                                     <small>@ticket.Title</small>
                                                 </td>
-                                                <td><span class="badge @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span></td>
+                                                <td><span class="badge hd-priority-label @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span></td>
                                                 <td><span class="badge @BadgeStyles.Status(ticket.StatusId)">@ticket.StatusName</span></td>
                                                 <td><partial name="_LocalTime" model="ticket.DueAt" /></td>
                                                 <td>

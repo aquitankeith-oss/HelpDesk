@@ -2,6 +2,12 @@
 
 @{
     ViewData["Title"] = "Create a ticket";
+    ViewData["IsNewTicketForm"] = true;
+    // Presentation-only initial selection; retain submitted values on POST.
+    if (Context.Request.Method == "GET")
+    {
+        Model.PriorityId = 0;
+    }
 }
 
 <div class="role-workspace employee-ticket-create">

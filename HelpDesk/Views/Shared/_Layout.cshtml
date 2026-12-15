@@ -50,6 +50,9 @@
     var deletedActive =
         currentController == "AdminTickets" ? "active" : "";
 
+    var messagesActive =
+        currentController == "AdminMessages" ? "active" : "";
+
     var profileActive =
         currentController == "Account" &&
         currentAction == "Profile" ? "active" : "";
@@ -79,6 +82,11 @@
     <title>@ViewData["Title"] - HelpDesk</title>
 
     <script type="importmap"></script>
+
+    <!-- UNIFIED TYPOGRAPHY: OUTFIT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- BOOTSTRAP -->
 
@@ -170,6 +178,7 @@
     <link rel="stylesheet" href="~/css/button-consistency.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/hd-admin-list.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/hd-tables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bento-theme.css" asp-append-version="true" />
 </head>
 
 <body class="@(isLandingPage ? "landing-layout" : "")">
@@ -357,6 +366,22 @@
 
                         <span class="sidebar-label">
                             Deleted Tickets
+                        </span>
+
+                    </a>
+
+                    <!-- MESSAGES -->
+
+                    <a asp-controller="AdminMessages"
+                       asp-action="Index"
+                       class="sidebar-link @messagesActive"
+                       title="Messages"
+                       aria-label="Messages">
+
+                        <i class="bi bi-envelope-paper"></i>
+
+                        <span class="sidebar-label">
+                            Messages
                         </span>
 
                     </a>
@@ -675,6 +700,8 @@
         });
 
     </script>
+
+    <script src="~/js/bento-motion.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

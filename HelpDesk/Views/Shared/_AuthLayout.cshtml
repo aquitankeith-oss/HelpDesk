@@ -10,6 +10,11 @@
 
     <title>@ViewData["Title"] - HelpDesk</title>
 
+    <!-- UNIFIED TYPOGRAPHY: OUTFIT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
@@ -24,6 +29,7 @@
           href="~/HelpDesk.styles.css"
           asp-append-version="true" />
     <link rel="stylesheet" href="~/css/auth-pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bento-theme.css" asp-append-version="true" />
 </head>
 
 @{
@@ -61,8 +67,8 @@
         </aside>
         <div class="auth-workspace">
             <div class="auth-workspace-top">
-                <a asp-controller="Home" asp-action="Index" class="auth-home-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to home</a>
-                <span class="auth-secure"><i class="bi bi-shield-lock" aria-hidden="true"></i> Account access</span>
+                <a asp-controller="Home" asp-action="Index" class="auth-home-link"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>Back to Home</span></a>
+
             </div>
             <div class="auth-content auth-workspace-content">
                 <partial name="_StatusMessage" />
@@ -88,6 +94,7 @@
 
     @await RenderSectionAsync("Scripts", required: false)
 
+    <script src="~/js/bento-motion.js" asp-append-version="true"></script>
 </body>
 
 </html>

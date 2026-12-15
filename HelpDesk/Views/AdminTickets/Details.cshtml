@@ -35,7 +35,7 @@
             <div><dt>Description</dt><dd class="hd-detail-text">@Model.Description</dd></div>
             <div><dt>Requester</dt><dd>@Model.RequesterName</dd></div>
             <div><dt>Category</dt><dd>@Model.CategoryName</dd></div>
-            <div><dt>Priority</dt><dd><span class="badge @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd></div>
+            <div><dt>Priority</dt><dd><span class="badge hd-priority-label @BadgeStyles.Priority(Model.PriorityLevel)">@Model.PriorityName</span></dd></div>
             <div><dt>Created</dt><dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd></div>
             <div>
                 <dt>Deleted</dt>

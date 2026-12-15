@@ -22,7 +22,7 @@
             @foreach (var p in Model)
             {
                 <tr>
-                    <td><span class="badge @BadgeStyles.Priority(p.Level)">@p.Name</span></td>
+                    <td><span class="badge hd-priority-label @BadgeStyles.Priority(p.Level)">@p.Name</span></td>
                     <td>@p.Level</td>
                     <td>@p.ResolutionTargetHours hours</td>
                     <td>@p.TicketCount</td>
