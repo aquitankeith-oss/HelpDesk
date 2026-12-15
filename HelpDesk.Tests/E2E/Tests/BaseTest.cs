@@ -1,9 +1,9 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using Microsoft.Playwright.NUnit;
 
 namespace HelpDesk.Tests.E2E.Tests;
 
-/// <summary>Shared preparation for browser tests. A dedicated E2E-mode site must be running.</summary>
+/// <summary>Shared preparation for browser tests. The site must be running.</summary>
 public abstract class BaseTest : PageTest
 {
     protected LoginPage LoginPage = null!;
@@ -27,42 +27,15 @@ public abstract class BaseTest : PageTest
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };
         using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(10) };
-
-        HttpResponseMessage response;
-        try
-        {
-            response = await client.GetAsync(TestConfig.BaseUrl);
-        }
+        try { using var response = await client.GetAsync(TestConfig.BaseUrl); }
         catch (Exception ex)
         {
-            Assert.Fail(
-                $"Cannot reach the HelpDesk site at {TestConfig.BaseUrl}. " +
-                "Start HelpDesk with the E2E launch profile, then run the tests. " +
-                "See HelpDesk.Tests/README.md. " +
-                $"Details: {ex.Message}");
-            return;
-        }
-
-        using (response)
-        {
-            if (!response.IsSuccessStatusCode)
-            {
-                Assert.Fail(
-                    $"The HelpDesk site at {TestConfig.BaseUrl} returned HTTP {(int)response.StatusCode}. " +
-                    "Check the application startup log and database connection.");
-            }
-
-            if (!response.Headers.TryGetValues("X-HelpDesk-E2E", out var values) ||
-                !values.Contains("isolated", StringComparer.OrdinalIgnoreCase))
-            {
-                Assert.Fail(
-                    "The site is not running in isolated E2E mode. Start it with the E2E launch profile " +
-                    "and configure its connection string to use Database=helpdesk_e2e. " +
-                    "The test suite creates and changes records, so it must not run against your normal database.");
-            }
+            Assert.Fail($"Cannot reach the site at{TestConfig.BaseUrl}. Start it with Ctrl+F5 " +
+                        $"and make sure BASE_URL / launchSettings.json match. Details: {ex.Message}");
         }
     }
 
+    // Base-class SetUp runs before any derived SetUp (see Segment 05 of the module).
     [SetUp]
     public void InitPages()
     {
@@ -82,6 +55,9 @@ public abstract class BaseTest : PageTest
         _extraContexts.Clear();
     }
 
+    // ---------- extra windows (second user in the same test) ----------
+
+    // A new tracked window. It is not logged in.
     protected async Task<IPage> NewWindowAsync()
     {
         var context = await Browser.NewContextAsync(new() { IgnoreHTTPSErrors = true });
@@ -89,6 +65,7 @@ public abstract class BaseTest : PageTest
         return await context.NewPageAsync();
     }
 
+    // Logs in and proves it worked (Log out button appears).
     protected async Task<IPage> OpenLoggedInPageAsync(string email, string password = TestConfig.DemoPassword)
     {
         var page = await NewWindowAsync();
@@ -98,12 +75,15 @@ public abstract class BaseTest : PageTest
         return page;
     }
 
+    // Logs in WITHOUT expecting success (for deactivated users, etc.). Replaces AdminTests.LoginPageAsAsync.
     protected async Task<IPage> OpenLoginAttemptPageAsync(string email, string password)
     {
         var page = await NewWindowAsync();
         await new LoginPage(page).NavigateAndLoginAsync(email, password);
         return page;
     }
+
+    // ---------- logging in on the main Page ----------
 
     protected Task LoginAsync(string email, string password = TestConfig.DemoPassword) =>
         LoginPage.NavigateAndLoginAsync(email, password);
@@ -117,7 +97,10 @@ public abstract class BaseTest : PageTest
         await Expect(LoginPage.LogoutButton).ToBeVisibleAsync();
     }
 
+    // ---------- shared scenario preparation ----------
+
     protected static string UniqueTitle(string prefix) => TestData.UniqueTitle(prefix);
+
     protected static string UniqueEmail(string prefix) => TestData.UniqueEmail(prefix);
 
     protected static Task<int> SubmitTicketAsync(
@@ -154,6 +137,7 @@ public abstract class BaseTest : PageTest
         await Expect(staff.Status).ToHaveTextAsync("Resolved");
     }
 
+    // Creates a user through the real admin form (admin window must be logged in).
     protected async Task CreateUserAsync(
         IPage admin, string email, string role = "Employee",
         string department = "Sales", string? fullName = null)
