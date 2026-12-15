@@ -2127,3 +2127,21 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     object-fit: contain !important;
     border-radius: 8px !important;
 }
+
+/* Shared workspace sidebar and public landing navbar logo backing. */
+.hd-sidebar .sidebar-logo-icon,
+.landing-page .landing-navbar .landing-brand-icon {
+    padding: 4px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+.hd-sidebar .sidebar-logo-icon img,
+.landing-page .landing-navbar .landing-brand-icon img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 6px !important;
+}
