@@ -2158,62 +2158,17 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
 }
 
 
-/* Sidebar toggle motion: smooth desktop collapse/expand without changing layout behavior. */
+/* Simple sidebar toggle animation. */
 @media (min-width: 769px) {
-    body:not(.landing-layout):not(.auth-layout) .hd-sidebar {
-        transition: width 280ms cubic-bezier(.22, 1, .36, 1) !important;
-        will-change: width;
-    }
-
+    body:not(.landing-layout):not(.auth-layout) .hd-sidebar,
     body:not(.landing-layout):not(.auth-layout) .hd-main-wrapper {
-        transition: margin-left 280ms cubic-bezier(.22, 1, .36, 1),
-                    left 280ms cubic-bezier(.22, 1, .36, 1) !important;
-        will-change: margin-left, left;
-    }
-
-    .hd-sidebar .sidebar-link,
-    .hd-sidebar .sidebar-account .sidebar-logout {
-        transition: padding 220ms ease, gap 220ms ease,
-                    background-color 180ms ease, color 180ms ease !important;
-    }
-
-    .hd-sidebar .sidebar-label,
-    .hd-sidebar .sidebar-brand-text,
-    .hd-sidebar .sidebar-section-label {
-        transition: opacity 160ms ease, transform 220ms ease,
-                    max-width 220ms ease !important;
-    }
-
-    html.sidebar-collapsed .hd-sidebar .sidebar-label,
-    html.sidebar-collapsed .hd-sidebar .sidebar-brand-text,
-    html.sidebar-collapsed .hd-sidebar .sidebar-section-label {
-        display: block !important;
-        max-width: 0 !important;
-        overflow: hidden !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
-        transform: translateX(-6px);
-        pointer-events: none;
-    }
-
-    html:not(.sidebar-collapsed) .hd-sidebar .sidebar-label,
-    html:not(.sidebar-collapsed) .hd-sidebar .sidebar-brand-text,
-    html:not(.sidebar-collapsed) .hd-sidebar .sidebar-section-label {
-        max-width: 190px;
-        opacity: 1;
-        visibility: visible;
-        transform: translateX(0);
+        transition: width 200ms ease, margin-left 200ms ease;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     body:not(.landing-layout):not(.auth-layout) .hd-sidebar,
-    body:not(.landing-layout):not(.auth-layout) .hd-main-wrapper,
-    .hd-sidebar .sidebar-link,
-    .hd-sidebar .sidebar-label,
-    .hd-sidebar .sidebar-brand-text,
-    .hd-sidebar .sidebar-section-label {
+    body:not(.landing-layout):not(.auth-layout) .hd-main-wrapper {
         transition: none !important;
-        will-change: auto !important;
     }
 }
