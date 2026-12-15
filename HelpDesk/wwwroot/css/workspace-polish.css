@@ -131,7 +131,7 @@
 .hd-page-content .form-label {
     margin-bottom: 6px;
     color: #475569;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 650;
 }
 
@@ -141,7 +141,7 @@
     border-color: #dce3ed;
     border-radius: 8px;
     color: #243247;
-    font-size: 14px;
+    font-size: var(--hd-type-base);
 }
 
 .hd-page-content textarea.form-control {
@@ -180,7 +180,7 @@
 .hd-page-content .table thead th {
     background: #f7f9fc;
     color: #64748b;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 600;
     letter-spacing: normal;
     text-transform: none;
@@ -203,18 +203,18 @@
 .hd-page-content .badge {
     padding: .42em .68em;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 700;
     letter-spacing: .01em;
 }
 
 .hd-page-content .alert {
     border-radius: 11px;
-    font-size: 14px;
+    font-size: var(--hd-type-base);
 }
 
 .hd-page-content .breadcrumb {
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
 }
 
 /* Pagination */
@@ -228,7 +228,7 @@
     border-color: #e2e8f0;
     border-radius: 7px !important;
     color: #475569;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     text-align: center;
 }
 
@@ -326,11 +326,11 @@
 
 
 /* Phase 14 — readability and layout */
-body:not(.landing-layout) .hd-page-content { font-size: 15px; line-height: 1.55; }
+body:not(.landing-layout) .hd-page-content { font-size: var(--hd-type-md); line-height: 1.55; }
 .hd-page-content .role-page-header h1 { font-size: clamp(24px,2.4vw,32px); }
-.hd-page-content .role-page-header p { font-size: 15px; }
-.hd-page-content .form-label { font-size: 14px; font-weight: 600; }
-.hd-page-content .form-control, .hd-page-content .form-select { font-size: 15px; }
-.hd-page-content .btn { font-size: 14px; }
+.hd-page-content .role-page-header p { font-size: var(--hd-type-md); }
+.hd-page-content .form-label { font-size: var(--hd-type-base); font-weight: 600; }
+.hd-page-content .form-control, .hd-page-content .form-select { font-size: var(--hd-type-md); }
+.hd-page-content .btn { font-size: var(--hd-type-base); }
 .hd-page-content .table-responsive { overflow-x: auto; }
 

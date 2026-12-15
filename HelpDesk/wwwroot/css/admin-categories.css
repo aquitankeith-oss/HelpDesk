@@ -34,7 +34,7 @@
 .admin-categories-heading p {
     margin: 0;
     color: var(--ac-muted);
-    font-size: 12px;
+    font-size: var(--hd-type-xs);
 }
 .admin-categories-primary,
 .admin-categories-secondary {
@@ -45,7 +45,7 @@
     gap: 7px;
     padding: 0 13px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: var(--hd-type-xs);
     font-weight: 650;
     text-decoration: none;
 }
@@ -189,7 +189,7 @@
 .admin-category-form-section-heading h2 {
     margin: 0;
     color: #293950;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 700;
 }
 .admin-category-form-field {
@@ -207,7 +207,7 @@
     border: 1px solid #dfe6ef;
     border-radius: 8px;
     color: #34445c;
-    font-size: 12px;
+    font-size: var(--hd-type-xs);
     box-shadow: none;
 }
 .admin-category-form-field textarea.form-control {

@@ -1053,7 +1053,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 .landing-page .landing-nav-inner { min-height: 54px; gap: 18px; }
 .landing-page .landing-brand-icon { width: 32px; height: 32px; border-radius: 8px; font-size: 17px; }
 .landing-page .landing-nav-register { min-height: 34px; padding: 5px 12px; }
-.landing-page .landing-nav-toggle { width: 36px; height: 36px; font-size: 20px; }
+.landing-page .landing-nav-toggle { width: 36px; height: 36px; font-size: var(--hd-type-xl); }
 .landing-page section[id] { scroll-margin-top: 66px; }
 .landing-page .landing-hero { margin-top: 12px; }
 @media (min-width: 901px) {

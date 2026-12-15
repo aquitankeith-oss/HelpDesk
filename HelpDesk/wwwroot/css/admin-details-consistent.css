@@ -7,7 +7,7 @@
     width: 100%;
     max-width: 1360px;
     color: var(--admin-detail-ink);
-    font-size: 14px;
+    font-size: var(--hd-type-base);
     line-height: 1.5;
 }
 
@@ -19,7 +19,7 @@
     gap: 8px;
     margin: 2px 0 16px;
     color: #64748b;
-    font-size: 14px;
+    font-size: var(--hd-type-base);
     font-weight: 500;
 }
 .admin-detail-page .hd-topnav a {
@@ -52,7 +52,7 @@
 .admin-detail-page .hd-list-heading p {
     margin: 0;
     color: var(--admin-detail-muted);
-    font-size: 14px;
+    font-size: var(--hd-type-base);
 }
 .admin-detail-page .hd-detail-actions,
 .admin-detail-page .admin-user-details-actions {
@@ -89,19 +89,19 @@
 .admin-detail-page .admin-user-detail-card > .card-header h2 {
     margin: 0;
     color: #26364e;
-    font-size: 16px;
+    font-size: var(--hd-type-md);
     font-weight: 650;
 }
 .admin-detail-page .admin-user-detail-card > .card-header p {
     margin: 3px 0 0;
     color: var(--admin-detail-muted);
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
 }
 .admin-detail-page .hd-detail-list {
     margin: 0;
     padding: 4px 18px;
     color: var(--admin-detail-ink);
-    font-size: 14px;
+    font-size: var(--hd-type-base);
 }
 .admin-detail-page .hd-detail-list > div {
     display: grid;
@@ -114,7 +114,7 @@
 .admin-detail-page .hd-detail-list dt {
     margin: 0;
     color: var(--admin-detail-muted);
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 600;
 }
 .admin-detail-page .hd-detail-list dd {
@@ -142,8 +142,8 @@
     gap: 18px 28px;
 }
 .admin-detail-page .admin-user-profile-meta > div { display: flex; min-width: 120px; flex-direction: column; gap: 3px; }
-.admin-detail-page .admin-user-meta-label { color: var(--admin-detail-muted); font-size: 12px; }
-.admin-detail-page .admin-user-profile-meta strong { color: var(--admin-detail-ink); font-size: 13px; font-weight: 600; }
+.admin-detail-page .admin-user-meta-label { color: var(--admin-detail-muted); font-size: var(--hd-type-xs); }
+.admin-detail-page .admin-user-profile-meta strong { color: var(--admin-detail-ink); font-size: var(--hd-type-sm); font-weight: 600; }
 
 /* Tabs and activity sections */
 .admin-detail-page .admin-user-activity-section { padding: 18px; margin-top: 18px; }
@@ -158,10 +158,10 @@
 .admin-detail-page .admin-user-activity-heading h2 {
     margin: 0 0 4px;
     color: #26364e;
-    font-size: 18px;
+    font-size: var(--hd-type-lg);
     font-weight: 650;
 }
-.admin-detail-page .admin-user-activity-heading p { margin: 0; color: var(--admin-detail-muted); font-size: 13px; }
+.admin-detail-page .admin-user-activity-heading p { margin: 0; color: var(--admin-detail-muted); font-size: var(--hd-type-sm); }
 .admin-detail-page .admin-user-activity-tabs {
     gap: 4px;
     border-bottom: 1px solid var(--admin-detail-border);
@@ -172,7 +172,7 @@
     border-bottom: 2px solid transparent;
     border-radius: 0;
     color: #526178;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 600;
 }
 .admin-detail-page .admin-user-activity-tabs .nav-link.active {
@@ -196,7 +196,7 @@
     border-bottom: 1px solid var(--admin-detail-border);
 }
 .admin-detail-page .admin-user-detail-list > div:last-child { border-bottom: 0; }
-.admin-detail-page .admin-user-detail-list dt { color: var(--admin-detail-muted); font-size: 13px; font-weight: 600; }
+.admin-detail-page .admin-user-detail-list dt { color: var(--admin-detail-muted); font-size: var(--hd-type-sm); font-weight: 600; }
 .admin-detail-page .admin-user-detail-list dd { margin: 0; overflow-wrap: anywhere; }
 .admin-detail-page .admin-user-ticket-list .list-group-item {
     display: flex;
@@ -212,7 +212,7 @@
 .admin-detail-page .admin-user-ticket-info a:hover { text-decoration: underline; }
 .admin-detail-page .admin-user-ticket-info span { color: var(--admin-detail-muted); overflow-wrap: anywhere; }
 .admin-detail-page .hd-table-wrap { overflow-x: auto; }
-.admin-detail-page .hd-list-note { margin-top: 12px; color: var(--admin-detail-muted); font-size: 13px; }
+.admin-detail-page .hd-list-note { margin-top: 12px; color: var(--admin-detail-muted); font-size: var(--hd-type-sm); }
 
 @media (max-width: 650px) {
     .admin-detail-page .hd-list-heading { align-items: flex-start; flex-direction: column; }

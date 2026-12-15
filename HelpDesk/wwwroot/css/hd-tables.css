@@ -40,7 +40,7 @@
     border-collapse: collapse;
     border-spacing: 0;
     color: var(--hd-table-text);
-    font-size: 15px;
+    font-size: var(--hd-type-md);
     line-height: 1.45;
 }
 
@@ -55,7 +55,7 @@
     border-bottom: 1px solid var(--hd-table-border);
     background-color: var(--hd-table-head-bg);
     color: var(--hd-table-head-text);
-    font-size: 14px;
+    font-size: var(--hd-type-base);
     font-weight: 600;
     letter-spacing: normal;
     line-height: 1.4;
@@ -69,7 +69,7 @@
     padding: var(--hd-table-pad-y) var(--hd-table-pad-x);
     border-bottom: 1px solid var(--hd-table-border);
     color: var(--hd-table-text);
-    font-size: 15px;
+    font-size: var(--hd-type-md);
     font-weight: 400;
     line-height: 1.45;
     vertical-align: middle;
@@ -100,7 +100,7 @@
     .employee-dashboard-table-title, .admin-category-name-cell strong
 ) {
     color: var(--hd-table-primary);
-    font-size: 16px;
+    font-size: var(--hd-type-md);
     font-weight: 600;
     line-height: 1.35;
     text-decoration: none;
@@ -119,14 +119,14 @@
     .admin-category-description, .admin-user-assigned-table td:first-child small, time
 ) {
     color: var(--hd-table-secondary);
-    font-size: 14px;
+    font-size: var(--hd-type-base);
     font-weight: 400;
 }
 
 /* Ticket-number links that sit beside a title keep the accent colour. */
 .hd-page-content table.hd-table :is(.employee-dashboard-table-ticket, .admin-user-assigned-table td:first-child a) {
     color: var(--hd-table-accent);
-    font-size: 14px;
+    font-size: var(--hd-type-base);
     font-weight: 600;
     text-decoration: none;
 }
@@ -142,7 +142,7 @@
     padding: 4px 10px;
     border: 1px solid transparent;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: var(--hd-type-sm);
     font-weight: 600;
     line-height: 1.3;
     white-space: nowrap;
@@ -165,10 +165,10 @@
 }
 
 /* Small count chip (tickets per category) */
-.hd-page-content table.hd-table .admin-category-ticket-count { font-size: 13px; font-weight: 600; }
+.hd-page-content table.hd-table .admin-category-ticket-count { font-size: var(--hd-type-sm); font-weight: 600; }
 
 /* Plain-text tag used for a ticket's status in the deleted list */
-.hd-page-content table.hd-table .sr-status { font-size: 13px; font-weight: 600; }
+.hd-page-content table.hd-table .sr-status { font-size: var(--hd-type-sm); font-weight: 600; }
 
 /* ---------- Row actions ---------- */
 .hd-page-content table.hd-table .hd-table-actions { width: 1%; text-align: right; white-space: nowrap; }
