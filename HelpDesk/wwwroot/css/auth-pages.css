@@ -352,3 +352,134 @@ body.auth-register-page { overflow-y: auto; }
         max-width: 560px;
     }
 }
+
+
+/* Unified authentication card: keep AuthHero and the form workspace inside
+   one centered surface instead of presenting them as two full-height pages. */
+body.auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 28px;
+    background:
+        radial-gradient(ellipse at 12% 12%, #dce9ff 0, transparent 38%),
+        radial-gradient(ellipse at 90% 88%, #e8efff 0, transparent 34%),
+        #f4f7fc;
+}
+
+.auth-page .auth-shell {
+    width: min(1380px, 100%);
+    min-height: min(860px, calc(100dvh - 56px));
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #e4eaf3;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 28px 80px #18345d18, 0 5px 18px #18345d0b;
+}
+
+.auth-page .auth-hero {
+    min-width: 0;
+    min-height: 100%;
+    padding: clamp(30px, 4vw, 58px);
+}
+
+.auth-page .auth-workspace {
+    min-height: 100%;
+    padding: clamp(26px, 3.5vw, 48px) clamp(28px, 4vw, 64px) 24px;
+    background: #fff;
+}
+
+.auth-page .auth-workspace-top,
+.auth-page .auth-workspace-content,
+.auth-page .auth-workspace-footer {
+    max-width: 580px;
+}
+
+.auth-page .auth-workspace-content {
+    max-width: 580px;
+}
+
+.auth-page .auth-form-panel {
+    border: 1px solid #edf1f7 !important;
+    box-shadow: 0 14px 38px #1e3a5f0c, 0 2px 8px #1e3a5f08;
+}
+
+/* Cross-document View Transitions animate the same unified card when the
+   user moves between Log In and Create Account (supported browsers). */
+@view-transition {
+    navigation: auto;
+}
+
+.auth-page .auth-shell {
+    view-transition-name: auth-shell;
+}
+
+::view-transition-old(auth-shell),
+::view-transition-new(auth-shell) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+::view-transition-old(auth-shell) {
+    animation-name: auth-shell-out;
+}
+
+::view-transition-new(auth-shell) {
+    animation-name: auth-shell-in;
+}
+
+@keyframes auth-shell-in {
+    from { opacity: .72; transform: translateY(12px) scale(.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes auth-shell-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: .72; transform: translateY(-8px) scale(.994); }
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+    body.auth-page { padding: 18px; }
+    .auth-page .auth-shell {
+        min-height: calc(100dvh - 36px);
+        grid-template-columns: minmax(270px, 40%) minmax(0, 1fr);
+        border-radius: 22px;
+    }
+    .auth-page .auth-hero { padding: 28px; }
+    .auth-page .auth-workspace { padding-inline: 24px; }
+}
+
+@media (max-width: 700px) {
+    body.auth-page {
+        padding: 0;
+        background: #fff;
+    }
+    .auth-page .auth-shell {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .auth-page .auth-hero {
+        min-height: 0;
+        border-radius: 0;
+        padding: 18px 22px;
+    }
+    .auth-page .auth-workspace {
+        min-height: 0;
+        padding: 22px 20px 24px;
+    }
+    .auth-page .auth-form-panel {
+        border-radius: 16px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(auth-shell),
+    ::view-transition-new(auth-shell) {
+        animation-duration: 1ms;
+    }
+}
