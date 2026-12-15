@@ -824,12 +824,11 @@ body.auth-page {
 }
 
 
-/* Give the Home link a deliberate utility position instead of aligning it
-   with the form edge. Keep it in the workspace header, opposite the form. */
+/* Keep the Home link at the left edge of the auth workspace header. */
 .auth-page .auth-workspace-top {
     width: 100%;
     max-width: none;
-    justify-content: flex-end;
+    justify-content: flex-start;
     margin-inline: 0;
     flex: 0 0 auto;
 }
@@ -854,7 +853,7 @@ body.auth-page {
 
 @media (max-width: 700px) {
     .auth-page .auth-workspace-top {
-        justify-content: flex-end;
+        justify-content: flex-start;
     }
 }
 
