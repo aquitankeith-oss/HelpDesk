@@ -2112,8 +2112,18 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     }
 }
 
-/* Authentication pages: round the white logo backing to match the brand mark. */
+/* Authentication pages: use the white logo backing as a visible inset border. */
 .auth-page .auth-hero-logo {
+    padding: 4px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
     border-radius: 12px !important;
     overflow: hidden !important;
+}
+
+.auth-page .auth-hero-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
 }
