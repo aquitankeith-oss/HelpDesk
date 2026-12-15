@@ -23,7 +23,19 @@ public class TicketCreatePage : BasePage
         await Category.SelectOptionAsync(category == "Select a category"
             ? new SelectOptionValue { Value = "0" }
             : new SelectOptionValue { Label = category });
-        await Priority.SelectOptionAsync(new SelectOptionValue { Label = priority });
+        // The create form intentionally uses descriptive labels (for example,
+        // "Medium — Workaround available"). Select by the stable seeded ID so
+        // tests can continue to pass the short priority names used by the test plan.
+        var priorityId = priority.Trim().ToLowerInvariant() switch
+        {
+            "critical" => "1",
+            "high" => "2",
+            "medium" => "3",
+            "low" => "4",
+            _ => throw new ArgumentOutOfRangeException(nameof(priority), priority,
+                "Priority must be Critical, High, Medium, or Low.")
+        };
+        await Priority.SelectOptionAsync(new SelectOptionValue { Value = priorityId });
         await Description.FillAsync(description);
     }
 
