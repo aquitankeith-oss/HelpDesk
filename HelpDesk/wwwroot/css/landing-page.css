@@ -1122,11 +1122,11 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     border-radius: 20px;
     background:
         linear-gradient(115deg,
-            rgba(255, 255, 255, .34) 0%,
-            rgba(226, 240, 255, .12) 38%,
-            rgba(255, 255, 255, .22) 72%,
-            rgba(210, 231, 255, .14) 100%) !important;
-    background-color: rgba(218, 235, 255, .12) !important;
+            rgba(42, 62, 88, .25) 0%,
+            rgba(55, 79, 108, .20) 38%,
+            rgba(38, 59, 84, .23) 72%,
+            rgba(48, 75, 105, .20) 100%) !important;
+    background-color: rgba(48, 70, 98, .22) !important;
     -webkit-backdrop-filter: blur(26px) saturate(220%) contrast(112%);
     backdrop-filter: blur(26px) saturate(220%) contrast(112%);
     box-shadow:
@@ -1144,7 +1144,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     overflow: hidden;
     border-radius: inherit;
     background:
-        linear-gradient(105deg, rgba(255, 255, 255, .34), transparent 34%, rgba(255, 255, 255, .10) 68%, transparent),
+        linear-gradient(105deg, rgba(255, 255, 255, .24), transparent 34%, rgba(255, 255, 255, .07) 68%, transparent),
         radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .58), transparent 48%);
     pointer-events: none;
 }
@@ -1214,11 +1214,11 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 .landing-page .landing-navbar.is-scrolled:focus-within {
     background:
         linear-gradient(115deg,
-            rgba(255, 255, 255, .30) 0%,
-            rgba(226, 240, 255, .10) 38%,
-            rgba(255, 255, 255, .19) 72%,
-            rgba(210, 231, 255, .12) 100%) !important;
-    background-color: rgba(218, 235, 255, .10) !important;
+            rgba(42, 62, 88, .25) 0%,
+            rgba(55, 79, 108, .20) 38%,
+            rgba(38, 59, 84, .23) 72%,
+            rgba(48, 75, 105, .20) 100%) !important;
+    background-color: rgba(48, 70, 98, .22) !important;
     -webkit-backdrop-filter: blur(26px) saturate(220%) contrast(112%) !important;
     backdrop-filter: blur(26px) saturate(220%) contrast(112%) !important;
     border-color: rgba(255, 255, 255, .72) !important;
@@ -1231,7 +1231,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 
 .landing-page .landing-navbar.is-scrolled::before {
     background:
-        linear-gradient(105deg, rgba(255, 255, 255, .32), transparent 34%, rgba(255, 255, 255, .09) 68%, transparent),
+        linear-gradient(105deg, rgba(255, 255, 255, .24), transparent 34%, rgba(255, 255, 255, .07) 68%, transparent),
         radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .54), transparent 48%);
 }
 
@@ -1243,11 +1243,11 @@ body.landing-layout .landing-page nav.landing-navbar,
 body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
     background:
         linear-gradient(115deg,
-            rgba(255, 255, 255, .30) 0%,
-            rgba(226, 240, 255, .10) 38%,
-            rgba(255, 255, 255, .18) 72%,
-            rgba(210, 231, 255, .12) 100%) !important;
-    background-color: rgba(205, 228, 255, .10) !important;
+            rgba(42, 62, 88, .25) 0%,
+            rgba(55, 79, 108, .20) 38%,
+            rgba(38, 59, 84, .23) 72%,
+            rgba(48, 75, 105, .20) 100%) !important;
+    background-color: rgba(48, 70, 98, .22) !important;
     -webkit-backdrop-filter: blur(28px) saturate(225%) contrast(112%) !important;
     backdrop-filter: blur(28px) saturate(225%) contrast(112%) !important;
     border: 1px solid rgba(255, 255, 255, .76) !important;
@@ -1260,6 +1260,6 @@ body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
 
 body.landing-layout .landing-page nav.landing-navbar.is-scrolled::before {
     background:
-        linear-gradient(105deg, rgba(255, 255, 255, .34), transparent 34%, rgba(255, 255, 255, .10) 68%, transparent),
+        linear-gradient(105deg, rgba(255, 255, 255, .24), transparent 34%, rgba(255, 255, 255, .07) 68%, transparent),
         radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .56), transparent 48%) !important;
 }
