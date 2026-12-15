@@ -101,7 +101,7 @@
 .employee-dashboard-table tbody tr:hover { background: #f9fbff; }
 .employee-dashboard-table-ticket { color: #315eea; font-size: var(--hd-type-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .employee-dashboard-table-ticket:hover { color: #1d46c5; text-decoration: underline; text-underline-offset: 3px; }
-.employee-dashboard-table-title { display: block; max-width: 270px; overflow: hidden; color: #2a3850; font-size: var(--hd-type-base); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.employee-dashboard-table-title { display: block; max-width: 270px; overflow: hidden; color: #2a3850; font-size: var(--hd-type-base); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .employee-dashboard-status { padding: 6px 9px; border-radius: 6px; font-size: var(--hd-type-sm); font-weight: 600; white-space: nowrap; }
 .employee-dashboard-assignee { display: inline-flex; align-items: center; gap: 7px; color: #526078; white-space: nowrap; }
 .employee-dashboard-assignee-avatar { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: #eef2f8; color: #64748b; font-size: var(--hd-type-base); }

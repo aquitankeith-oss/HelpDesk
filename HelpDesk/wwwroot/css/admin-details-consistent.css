@@ -46,7 +46,7 @@
     margin: 5px 0 4px;
     color: #1b2a41;
     font-size: clamp(25px, 3vw, 32px);
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -.6px;
 }
 .admin-detail-page .hd-list-heading p {
@@ -90,7 +90,7 @@
     margin: 0;
     color: #26364e;
     font-size: var(--hd-type-md);
-    font-weight: 650;
+    font-weight: 600;
 }
 .admin-detail-page .admin-user-detail-card > .card-header p {
     margin: 3px 0 0;
@@ -159,7 +159,7 @@
     margin: 0 0 4px;
     color: #26364e;
     font-size: var(--hd-type-lg);
-    font-weight: 650;
+    font-weight: 600;
 }
 .admin-detail-page .admin-user-activity-heading p { margin: 0; color: var(--admin-detail-muted); font-size: var(--hd-type-sm); }
 .admin-detail-page .admin-user-activity-tabs {

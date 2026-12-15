@@ -3486,7 +3486,7 @@ body.auth-page { background: radial-gradient(ellipse at 12% 8%, #dbeafe 0, trans
 .auth-content .form-label, .auth-content .form-check-label { font-size: var(--hd-type-md); color: #334155; }
 .auth-content .form-control, .auth-content .form-select, .auth-content .btn { min-height: 46px; font-size: var(--hd-type-md); border-radius: 9px; }
 .auth-content .form-text, .auth-content .text-danger, .auth-footer { font-size: var(--hd-type-sm); }
-.auth-content .btn-primary { font-weight: 650; }
+.auth-content .btn-primary { font-weight: 600; }
 .auth-content .input-group .btn { font-size: var(--hd-type-base); }
 :where(a,button,input,select,textarea):focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
 
