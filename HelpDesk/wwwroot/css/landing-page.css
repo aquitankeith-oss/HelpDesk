@@ -1083,3 +1083,222 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     .landing-page .sample-ticket { padding: 12px; }
     .landing-page .hero-actions .btn { min-height: 38px; padding: 8px 14px; }
 }
+
+
+/* ==========================================================================
+   DESIGN REFRESH
+   1. Typography   - Bricolage Grotesque headings, Outfit body, strong hierarchy
+   2. Color system - 60% canvas / 30% surfaces + ink / 10% accent (blue)
+   3. Whitespace   - generous section, card and paragraph spacing
+   4. Contrast     - body text >= 4.5:1, large text >= 3:1
+   Scoped to .landing-page so the signed-in workspace is untouched.
+   ========================================================================== */
+
+.landing-page {
+    /* 60% - dominant canvas */
+    --lp-canvas: #f7f9fc;
+    /* 30% - cards, navigation, dividers, text ink */
+    --lp-surface: #ffffff;
+    --lp-navy: #15253a;
+    --lp-ink-soft: #4a5a70;        /* ~7:1 on white - replaces the pale greys */
+    --lp-line: #e3e9f1;
+    /* 10% - accent: CTAs, active nav, hover, key highlights only */
+    --lp-accent: #246bfe;
+    --lp-accent-strong: #1558df;
+    --lp-accent-tint: #edf3ff;
+
+    --lp-heading-font: 'Bricolage Grotesque', 'Outfit', -apple-system, 'Segoe UI', sans-serif;
+    --lp-section-gap: clamp(72px, 9vw, 128px);
+
+    /* Re-point the older tokens so existing rules inherit the new system. */
+    --landing-navy: var(--lp-navy);
+    --landing-blue: var(--lp-accent);
+    --landing-cyan: var(--lp-accent);   /* one accent only - no second highlight hue */
+    --landing-muted: var(--lp-ink-soft);
+    --landing-border: var(--lp-line);
+
+    background: var(--lp-canvas);
+}
+
+/* ---- 1. Typography ------------------------------------------------------ */
+/* bento-theme.css forces Outfit with !important, so headings need extra specificity. */
+html body.landing-layout .landing-page.landing-page .hero-copy h1,
+html body.landing-layout .landing-page.landing-page .section-heading h2,
+html body.landing-layout .landing-page.landing-page .landing-cta h2,
+html body.landing-layout .landing-page.landing-page .workflow-copy h2,
+html body.landing-layout .landing-page.landing-page .bento-contact-info h2,
+html body.landing-layout .landing-page.landing-page .feature-card h3,
+html body.landing-layout .landing-page.landing-page .workflow-step h3,
+html body.landing-layout .landing-page.landing-page .about-detail-panel h3,
+html body.landing-layout .landing-page.landing-page .about-team-header h3,
+html body.landing-layout .landing-page.landing-page .landing-brand > span:last-child,
+html body.landing-layout .landing-page.landing-page .landing-footer-brand > span:last-child {
+    font-family: var(--lp-heading-font) !important;
+    font-optical-sizing: auto;
+}
+
+.landing-page .hero-copy h1 {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+}
+
+.landing-page .section-heading h2,
+.landing-page .landing-cta h2,
+.landing-page .workflow-copy h2,
+.landing-page .bento-contact-info h2 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+.landing-page .feature-card h3,
+.landing-page .workflow-step h3,
+.landing-page .about-detail-panel h3 {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+/* Kickers: small, tracked-out labels give the headings something to contrast with. */
+.landing-page .hero-eyebrow,
+.landing-page .section-kicker {
+    color: var(--lp-ink-soft);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+/* ---- 2. Color system ---------------------------------------------------- */
+.landing-page .landing-hero {
+    border-color: var(--lp-line);
+    background:
+        radial-gradient(circle at 88% 12%, rgba(36, 107, 254, 0.08), transparent 30%),
+        linear-gradient(135deg, var(--lp-surface) 0%, var(--lp-canvas) 100%);
+}
+
+.landing-page .landing-hero::before {
+    background: radial-gradient(ellipse at 20% 25%, rgba(36, 107, 254, 0.10), transparent 43%),
+                radial-gradient(ellipse at 80% 72%, rgba(36, 107, 254, 0.07), transparent 45%);
+}
+
+/* Accent is reserved for the one phrase that matters, CTAs, active nav and hover. */
+.landing-page .hero-copy h1 span { color: var(--lp-accent); }
+
+.landing-page .feature-card,
+.landing-page .workflow-step,
+.landing-page .about-detail-panel,
+.landing-page .dev-card { background: var(--lp-surface); border-color: var(--lp-line); }
+
+.landing-page .landing-workflow { background: var(--lp-surface); border-color: var(--lp-line); }
+
+.landing-page .feature-icon,
+.landing-page .workflow-number {
+    background: var(--lp-accent-tint);
+    color: var(--lp-accent-strong);
+}
+
+.landing-page .trust-dot {
+    background: var(--lp-accent);
+    box-shadow: 0 0 0 5px rgba(36, 107, 254, 0.14);
+}
+
+.landing-page .ticket-progress span { background: var(--lp-accent); }
+.landing-page .ticket-status { background: var(--lp-accent-tint); color: var(--lp-accent-strong); }
+.landing-page .stat-icon { background: var(--lp-accent-tint); color: var(--lp-accent-strong); }
+
+@keyframes hd-landing-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(36, 107, 254, 0.14); }
+    50%      { box-shadow: 0 0 0 7px rgba(36, 107, 254, 0.07); }
+}
+
+.landing-page .landing-primary-btn {
+    background: var(--lp-accent);
+    border-color: var(--lp-accent);
+}
+
+.landing-page .landing-primary-btn:hover,
+.landing-page .landing-primary-btn:focus-visible {
+    background: var(--lp-accent-strong);
+    border-color: var(--lp-accent-strong);
+}
+
+.landing-page .landing-secondary-btn { border-color: var(--lp-line); color: var(--lp-navy); }
+.landing-page .landing-secondary-btn:hover { border-color: var(--lp-accent); color: var(--lp-accent-strong); }
+
+/* Visible keyboard focus in the accent colour. */
+.landing-page a:focus-visible,
+.landing-page button:focus-visible {
+    outline: 3px solid rgba(36, 107, 254, 0.45);
+    outline-offset: 3px;
+}
+
+/* ---- 4. Contrast: lift the pale greys to the soft-ink colour ------------ */
+.landing-page .hero-trust,
+.landing-page .window-kicker,
+.landing-page .ticket-summary span,
+.landing-page .ticket-number,
+.landing-page .sample-ticket p,
+.landing-page .ticket-footer,
+.landing-page .floating-stat small,
+.landing-page .window-demo-note,
+.landing-page .hero-lead,
+.landing-page .section-heading p,
+.landing-page .feature-card p,
+.landing-page .workflow-copy > p,
+.landing-page .workflow-step p,
+.landing-page .landing-cta p {
+    color: var(--lp-ink-soft);
+}
+
+.landing-page .hero-trust { font-size: var(--hd-type-sm); }
+
+/* ---- 3. Whitespace ------------------------------------------------------ */
+.landing-page .hero-lead,
+.landing-page .section-heading p,
+.landing-page .feature-card p,
+.landing-page .workflow-copy > p {
+    line-height: 1.75;
+}
+
+.landing-page .hero-lead { max-width: 54ch; margin-bottom: 0; }
+
+.landing-page .landing-section { padding: var(--lp-section-gap) 20px calc(var(--lp-section-gap) * 0.6); }
+.landing-page .section-heading { max-width: 680px; margin: 0 auto clamp(44px, 6vw, 80px); }
+.landing-page .section-heading h2 { margin: 14px 0 18px; }
+
+.landing-page .feature-grid,
+.landing-page .about-role-grid { gap: clamp(20px, 2.4vw, 32px); }
+
+.landing-page .feature-card { padding: clamp(28px, 3vw, 44px); min-height: 250px; }
+.landing-page .feature-card h3 { margin: 22px 0 12px; }
+
+.landing-page .landing-workflow {
+    margin-bottom: var(--lp-section-gap);
+    padding: clamp(32px, 5vw, 72px);
+    gap: clamp(40px, 6vw, 88px);
+}
+
+.landing-page .workflow-steps { gap: 16px; }
+.landing-page .workflow-step { padding: 24px; gap: 20px; }
+
+.landing-page .landing-cta { margin-bottom: var(--lp-section-gap); }
+
+.landing-page .about-details,
+.landing-page .about-team-panel { margin-top: clamp(28px, 4vw, 56px); }
+
+@media (min-width: 992px) {
+    /* Keep the viewport-fitted hero, but give the longer headline and CTA more room. */
+    .landing-page .landing-hero {
+        padding: clamp(28px, 5vh, 60px) clamp(32px, 5vw, 80px);
+        gap: clamp(32px, 4vw, 72px);
+    }
+    .landing-page .hero-copy h1 { font-size: clamp(34px, min(4.4vw, 7vh), 68px); margin: 16px 0 20px; }
+    .landing-page .hero-actions { margin-top: 28px; }
+    .landing-page .hero-trust { margin-top: 24px; }
+}
+
+@media (max-width: 900px) {
+    .landing-page .landing-section { padding: 56px 8px 40px; }
+    .landing-page .landing-workflow { margin-bottom: 56px; }
+    .landing-page .landing-cta { margin-bottom: 56px; }
+}

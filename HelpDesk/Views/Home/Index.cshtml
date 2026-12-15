@@ -2,6 +2,8 @@
     ViewData["Title"] = "IT Support";
 }
 
+<!-- Heading typeface for the landing page (body text stays Outfit) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="~/css/landing-page.css" asp-append-version="true" />
 
 <div class="landing-page">
@@ -40,14 +42,14 @@
         <section id="home" class="landing-hero" aria-labelledby="landing-title">
             <div class="hero-copy">
                 <span class="hero-eyebrow"><i class="bi bi-life-preserver"></i> IT SUPPORT, MADE SIMPLE</span>
-                <h1 id="landing-title">Technology Problems Shouldn't <span>Slow You Down.</span></h1>
+                <h1 id="landing-title">Get your IT problem fixed, and <span>always know what happens next.</span></h1>
                 <p class="hero-lead">
-                    One place to report IT issues, follow every update, and stay connected with the people helping you get back to work.
+                    Submit a ticket, watch it move from New to Closed, and talk to your technician in the same place, so nothing gets lost in email.
                 </p>
 
                 <div class="hero-actions">
                     <a asp-controller="Account" asp-action="Register" class="btn landing-primary-btn">
-                        <span>Get started</span>
+                        <span>Submit your first ticket</span>
                     </a>
                     <a href="#how-it-works" class="btn landing-secondary-btn">
                         <i class="bi bi-play-circle"></i>
@@ -57,7 +59,7 @@
 
                 <div class="hero-trust">
                     <span class="trust-dot"></span>
-                    <span>A clearer way for employees and IT teams to work together</span>
+                    <span>Every ticket is tracked through five clear stages, from New to Closed</span>
                 </div>
             </div>
 
