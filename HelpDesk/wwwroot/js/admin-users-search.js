@@ -27,13 +27,15 @@
 
         results.setAttribute('aria-busy', 'true');
         results.classList.add('opacity-50');
+        feedback.className = 'small mt-2 text-muted';
+        feedback.textContent = 'Loading users…';
         try {
             const response = await fetch(url, { signal: request.signal, credentials: 'same-origin', cache: 'no-store' });
-            if (response.redirected || !response.ok) throw new Error('Could not load users. Reload the page and try again.');
+            if (response.redirected || !response.ok) throw new Error('Could not load users. Check your connection and try again. Previous results remain visible.');
 
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
             const next = page.getElementById('user-results');
-            if (!next) throw new Error('Could not load users. Reload the page and try again.');
+            if (!next) throw new Error('Could not load users. Check your connection and try again. Previous results remain visible.');
             if (active !== request) return;
 
             results.innerHTML = next.innerHTML;
@@ -42,10 +44,10 @@
             if (clear) clear.hidden = url.search === '';
             feedback.className = 'visually-hidden';
             feedback.textContent = 'Results updated.';
-        } catch (error) {
+        } catch {
             if (active !== request) return;
             feedback.className = 'small mt-2 text-danger';
-            feedback.textContent = error.message;
+            feedback.textContent = 'Could not load users. Check your connection and try again. Previous results remain visible.';
         } finally {
             if (active === request) {
                 active = null;
@@ -58,6 +60,8 @@
     form.querySelector('[name="Search"]')?.addEventListener('input', () => {
         cancel();
         results.setAttribute('aria-busy', 'true');
+        feedback.className = 'small mt-2 text-muted';
+        feedback.textContent = 'Loading users…';
         timer = window.setTimeout(load, 350);
     });
     form.querySelectorAll('select').forEach(select => select.addEventListener('change', load));

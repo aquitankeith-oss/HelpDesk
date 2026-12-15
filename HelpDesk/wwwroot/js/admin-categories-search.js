@@ -48,7 +48,7 @@
             if (response.redirected || response.status === 401 || response.status === 403)
                 throw new Error('Your session has expired or access is denied. Reload the page to continue.');
             if (!response.ok || response.headers.get('X-Category-Fragment') !== '1')
-                throw new Error('Could not load categories. Please try again.');
+                throw new Error('Could not load categories. Check your connection and try again. Previous results remain visible.');
 
             const html = await response.text();
             if (active !== request || request.signal.aborted) return;
@@ -59,7 +59,10 @@
             if (active !== request || request.signal.aborted) return;
             if (feedback) {
                 feedback.className = 'small mb-2 text-danger';
-                feedback.textContent = (error instanceof Error ? error.message : 'Could not load categories.') + ' Previous results remain visible.';
+                const message = error instanceof Error && error.message.startsWith('Your session has expired')
+                    ? error.message
+                    : 'Could not load categories. Check your connection and try again.';
+                feedback.textContent = message + ' Previous results remain visible.';
             }
         } finally {
             if (active === request) {
