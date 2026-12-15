@@ -249,8 +249,10 @@ public class MessageListViewModel
     public int Page { get; set; } = 1;
     public int TotalCount { get; set; }
     public int UnreadCount { get; set; }
+    public int ReadCount { get; set; }
+    public int FilteredCount { get; set; }
 
-    public int TotalPages => Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
+    public int TotalPages => Math.Max(1, (int)Math.Ceiling(FilteredCount / (double)PageSize));
 }
 
 public class DeletedTicketItemViewModel

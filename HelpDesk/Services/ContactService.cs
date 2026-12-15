@@ -32,14 +32,15 @@ public class ContactService : IContactService
 
     public async Task<MessageListViewModel> GetMessagesAsync(bool unreadOnly, int page)
     {
-        var query = _db.ContactMessages.AsNoTracking().AsQueryable();
+        var counts = await GetMessageCountsAsync();
+        var query = _db.ContactMessages.AsNoTracking();
         if (unreadOnly)
         {
             query = query.Where(m => !m.IsRead);
         }
 
-        var total = await query.CountAsync();
-        var pages = Math.Max(1, (int)Math.Ceiling(total / (double)MessageListViewModel.PageSize));
+        var filteredCount = unreadOnly ? counts.UnreadCount : counts.TotalCount;
+        var pages = Math.Max(1, (int)Math.Ceiling(filteredCount / (double)MessageListViewModel.PageSize));
         page = Math.Clamp(page, 1, pages);
 
         var items = await query
@@ -53,10 +54,27 @@ public class ContactService : IContactService
             Messages = items,
             UnreadOnly = unreadOnly,
             Page = page,
-            TotalCount = total,
-            UnreadCount = await _db.ContactMessages.CountAsync(m => !m.IsRead)
+            TotalCount = counts.TotalCount,
+            UnreadCount = counts.UnreadCount,
+            ReadCount = counts.ReadCount,
+            FilteredCount = filteredCount
         };
     }
+
+    private async Task<MessageCounts> GetMessageCountsAsync()
+    {
+        var countsByReadStatus = await _db.ContactMessages
+            .AsNoTracking()
+            .GroupBy(message => message.IsRead)
+            .Select(group => new { IsRead = group.Key, Count = group.Count() })
+            .ToDictionaryAsync(group => group.IsRead, group => group.Count);
+
+        var unreadCount = countsByReadStatus.GetValueOrDefault(false);
+        var readCount = countsByReadStatus.GetValueOrDefault(true);
+        return new MessageCounts(readCount + unreadCount, unreadCount, readCount);
+    }
+
+    private sealed record MessageCounts(int TotalCount, int UnreadCount, int ReadCount);
 
     public async Task<ServiceResult> SetReadAsync(int id, bool isRead)
     {

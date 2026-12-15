@@ -2,7 +2,6 @@
 
 @{
     ViewData["Title"] = "Messages";
-    var readCount = Math.Max(0, Model.TotalCount - Model.UnreadCount);
 }
 
 <section class="hd-list-page admin-messages-page" data-messages-page>
@@ -46,7 +45,7 @@
             <span class="hd-list-stat-icon is-active"><i class="bi bi-envelope-check" aria-hidden="true"></i></span>
             <div>
                 <span class="hd-list-stat-label">Read</span>
-                <strong>@readCount</strong>
+                <strong>@Model.ReadCount</strong>
             </div>
         </article>
         <article class="hd-list-stat">
