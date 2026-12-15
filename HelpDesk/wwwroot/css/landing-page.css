@@ -1086,3 +1086,18 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     .landing-page .sample-ticket { padding: 12px; }
     .landing-page .hero-actions .btn { min-height: 38px; padding: 8px 14px; }
 }
+
+
+/* Give the landing hero a warm, distinct surface against the cool shared page backdrop. */
+.landing-page .landing-hero {
+    border-color: rgba(224, 205, 174, .78);
+    background:
+        radial-gradient(circle at 86% 14%, rgba(245, 158, 11, .14), transparent 30%),
+        linear-gradient(135deg, #fffaf0 0%, #f6efe3 100%);
+}
+
+.landing-page .landing-hero::before {
+    background:
+        radial-gradient(ellipse at 18% 24%, rgba(251, 191, 36, .14), transparent 43%),
+        radial-gradient(ellipse at 82% 76%, rgba(234, 145, 91, .12), transparent 45%);
+}
