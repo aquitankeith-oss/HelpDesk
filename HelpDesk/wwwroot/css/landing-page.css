@@ -1055,7 +1055,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 .landing-page .landing-nav-register { min-height: 34px; padding: 5px 12px; }
 .landing-page .landing-nav-toggle { width: 36px; height: 36px; font-size: 20px; }
 .landing-page section[id] { scroll-margin-top: 66px; }
-.landing-page .landing-hero { margin-top: 12px; }
+.landing-page .landing-hero { margin-top: 4px; }
 @media (min-width: 901px) {
     .landing-page .landing-nav-link { min-height: 36px; padding-block: 5px; }
     .landing-page .landing-nav-links { gap: 22px; }
