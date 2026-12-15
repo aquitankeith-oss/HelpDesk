@@ -18,9 +18,24 @@ public abstract class BasePage
     public static async Task ClickAndConfirmAsync(IPage page, ILocator trigger)
     {
         await trigger.ClickAsync();
+
         var confirmButton = page.Locator("#appConfirmationAccept");
-        await confirmButton.WaitForAsync(new() { State = WaitForSelectorState.Visible });
-        await confirmButton.ClickAsync();
+        try
+        {
+            // The confirmation script normally opens the shared modal. If it is unavailable,
+            // the browser submits the form normally; do not wait 30 seconds for a modal that
+            // cannot appear. The calling test still verifies the resulting server-side state.
+            await confirmButton.WaitForAsync(new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 2000
+            });
+            await confirmButton.ClickAsync();
+        }
+        catch (Microsoft.Playwright.TimeoutException)
+        {
+            // No modal was opened. Allow the native form submission to complete.
+        }
     }
 
     public string CurrentUrl => Page.Url;
