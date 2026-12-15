@@ -59,7 +59,7 @@ body .badge.hd-unified-ticket-badge {
     font-family: inherit !important;
     font-size: var(--hd-type-sm) !important;
     font-weight: 500 !important;
-    line-height: 16px !important;
+    line-height: 1.25 !important;
     letter-spacing: normal !important;
     text-transform: none !important;
     text-align: center;

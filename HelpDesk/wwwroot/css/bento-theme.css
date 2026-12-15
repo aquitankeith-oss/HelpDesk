@@ -1829,7 +1829,7 @@ body .hd-page-content .admin-dashboard .dashboard-heading { align-items: center;
 body .hd-page-content .admin-dashboard .dashboard-controls { gap: 10px; align-items: center; margin: 0; }
 body .hd-page-content .admin-dashboard .dashboard-controls label { margin: 0; font-size: var(--hd-type-sm) !important; font-weight: 500 !important; white-space: nowrap; }
 body .hd-page-content .admin-dashboard .dashboard-controls .form-select,
-body .hd-page-content .admin-dashboard .dashboard-controls .btn { box-sizing: border-box; height: 40px !important; min-height: 40px !important; font-size: var(--hd-type-base) !important; font-weight: 500 !important; line-height: 20px !important; border-radius: 8px !important; margin: 0; }
+body .hd-page-content .admin-dashboard .dashboard-controls .btn { box-sizing: border-box; height: 40px !important; min-height: 40px !important; font-size: var(--hd-type-base) !important; font-weight: 500 !important; line-height: 1.25 !important; border-radius: 8px !important; margin: 0; }
 body .hd-page-content .admin-dashboard .dashboard-controls .form-select { padding: 0 34px 0 12px !important; min-width: 136px; }
 body .hd-page-content .admin-dashboard .dashboard-controls .btn { padding: 0 14px !important; white-space: nowrap; gap: 7px; }
 body .hd-page-content .admin-dashboard .dashboard-controls .btn i,
