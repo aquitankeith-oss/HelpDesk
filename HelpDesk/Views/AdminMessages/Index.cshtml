@@ -104,6 +104,8 @@
                     var senderDisplay = !string.IsNullOrWhiteSpace(m.Name) && m.Name != "Guest Visitor"
                         ? m.Name
                         : "Guest Visitor";
+                    var replySubject = Uri.EscapeDataString($"Re: {m.Subject}");
+                    var replyBody = Uri.EscapeDataString($"Hello {senderDisplay},\r\n\r\n");
                     <article class="hd-message-item @(m.IsRead ? "is-read" : "is-unread")"
                              data-message-item
                              data-search-text="@($"{m.Subject} {senderDisplay} {m.Email} {m.Message}".ToLowerInvariant())">
@@ -134,17 +136,25 @@
                                 </div>
                             </div>
 
-                            <div class="hd-message-actions">
+                            <div class="hd-message-actions" aria-label="Message actions">
                                 <form asp-action="SetRead" method="post" data-loading>
                                     <input type="hidden" name="id" value="@m.ContactMessageId" />
                                     <input type="hidden" name="isRead" value="@((!m.IsRead).ToString().ToLowerInvariant())" />
                                     <input type="hidden" name="unreadOnly" value="@Model.UnreadOnly.ToString().ToLowerInvariant()" />
                                     <input type="hidden" name="page" value="@Model.Page" />
-                                    <button type="submit" class="btn hd-list-secondary" data-loading-text="Updating...">
-                                        <i class="bi @(m.IsRead ? "bi-envelope" : "bi-check2-circle")" aria-hidden="true"></i>
-                                        @(m.IsRead ? "Mark unread" : "Mark read")
+                                    <button type="submit" class="btn hd-message-read-action" data-loading-text="Updating..."
+                                            title="@(m.IsRead ? "Mark as unread" : "Mark as read")">
+                                        <i class="bi @(m.IsRead ? "bi-envelope" : "bi-envelope-check")" aria-hidden="true"></i>
+                                        @(m.IsRead ? "Mark as unread" : "Mark as read")
                                     </button>
                                 </form>
+
+                                <a class="btn hd-message-reply-action"
+                                   href="mailto:@m.Email?subject=@replySubject&amp;body=@replyBody"
+                                   title="Reply using your default email app">
+                                    <i class="bi bi-reply-fill" aria-hidden="true"></i>
+                                    Reply
+                                </a>
 
                                 <form asp-action="Delete" method="post"
                                       data-confirm="Delete this visitor message? This action cannot be undone."
@@ -154,7 +164,7 @@
                                     <input type="hidden" name="id" value="@m.ContactMessageId" />
                                     <input type="hidden" name="unreadOnly" value="@Model.UnreadOnly.ToString().ToLowerInvariant()" />
                                     <input type="hidden" name="page" value="@Model.Page" />
-                                    <button type="submit" class="hd-table-icon-action is-danger" aria-label="Delete message" title="Delete message">
+                                    <button type="submit" class="hd-message-delete-action" aria-label="Delete message" title="Delete message">
                                         <i class="bi bi-trash3" aria-hidden="true"></i>
                                     </button>
                                 </form>
