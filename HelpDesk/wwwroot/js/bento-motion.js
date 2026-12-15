@@ -38,16 +38,34 @@
         if(!btn||btn.classList.contains("is-processing")||btn.disabled)return;
         if(btn.hasAttribute("data-bs-dismiss")||btn.hasAttribute("data-toggle-password"))return;
         btn.dataset.bentoOrigHtml=btn.innerHTML;btn.classList.add("is-processing");btn.disabled=true;btn.setAttribute("aria-busy","true");document.body.classList.add("is-submitting");
+        if(btn.form){btn.form.dataset.bentoBusy="true";btn.form.setAttribute("aria-busy","true");}
         const loadingLabel=btn.getAttribute("data-loading-text")||"Processing...";
-        btn.innerHTML='<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span>'+loadingLabel+'</span>';
+        if(btn instanceof HTMLInputElement){btn.dataset.bentoOrigValue=btn.value;btn.value=loadingLabel;return;}
+        const spinner=document.createElement("span");spinner.className="spinner-border spinner-border-sm";spinner.setAttribute("aria-hidden","true");
+        const label=document.createElement("span");label.textContent=loadingLabel;
+        btn.replaceChildren(spinner,label);
     }
     function initGlobalProcessingFeedback() {
         document.addEventListener("submit",function(event){
-            const form=event.target;if(!form||!(form instanceof HTMLFormElement))return;
-            setTimeout(function(){if(event.defaultPrevented)return;const submitter=(event.submitter instanceof HTMLElement?event.submitter:null)||form.querySelector('button[type="submit"], input[type="submit"]');if(submitter)markButtonProcessing(submitter);},0);
+            const form=event.target;if(!(form instanceof HTMLFormElement)||event.defaultPrevented)return;
+            if(form.dataset.bentoSubmitting==="true"){event.preventDefault();return;}
+            form.dataset.bentoSubmitting="true";
+            setTimeout(function(){
+                if(event.defaultPrevented){delete form.dataset.bentoSubmitting;return;}
+                const submitter=(event.submitter instanceof HTMLElement?event.submitter:null)||form.querySelector('button[type="submit"], input[type="submit"]');
+                if(submitter)markButtonProcessing(submitter);
+            },0);
         });
         document.addEventListener("click",function(event){const btn=event.target.closest("[data-processing-button]");if(!btn)return;setTimeout(function(){if(!event.defaultPrevented)markButtonProcessing(btn);},0);});
-        window.addEventListener("pageshow",function(){document.body.classList.remove("is-submitting");document.querySelectorAll(".btn.is-processing, button.is-processing").forEach(function(btn){if(btn.dataset.bentoOrigHtml){btn.innerHTML=btn.dataset.bentoOrigHtml;delete btn.dataset.bentoOrigHtml;}btn.classList.remove("is-processing");btn.disabled=false;btn.removeAttribute("aria-busy");});});
+        window.addEventListener("pageshow",function(){
+            document.body.classList.remove("is-submitting");
+            document.querySelectorAll("form[data-bento-busy]").forEach(function(form){form.removeAttribute("aria-busy");delete form.dataset.bentoBusy;delete form.dataset.bentoSubmitting;});
+            document.querySelectorAll(".btn.is-processing, button.is-processing, input.is-processing").forEach(function(btn){
+                if(btn instanceof HTMLInputElement&&btn.dataset.bentoOrigValue){btn.value=btn.dataset.bentoOrigValue;delete btn.dataset.bentoOrigValue;}
+                else if(btn.dataset.bentoOrigHtml){btn.innerHTML=btn.dataset.bentoOrigHtml;delete btn.dataset.bentoOrigHtml;}
+                btn.classList.remove("is-processing");btn.disabled=false;btn.removeAttribute("aria-busy");
+            });
+        });
     }
     document.addEventListener("DOMContentLoaded",function(){initScrollingFlag();initBentoCardMotion();initGlobalProcessingFeedback();});
 })();

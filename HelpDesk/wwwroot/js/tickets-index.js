@@ -44,7 +44,10 @@
         } catch (error) {
             if (active !== request || request.signal.aborted) return;
             feedback.className = 'small mb-2 text-danger';
-            feedback.textContent = (error instanceof Error ? error.message : 'Could not load tickets.') + ' Previous results remain visible.';
+            const message = error instanceof Error && (error.message.startsWith('Your session has expired') || error.message.startsWith('Invalid filters.'))
+                ? error.message
+                : 'Could not load tickets. Check your connection and try again.';
+            feedback.textContent = message + ' Previous results remain visible.';
         } finally {
             if (active === request) {
                 active = null; pending = '';
