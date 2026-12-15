@@ -87,7 +87,10 @@ public class TicketService : ITicketService
                 StatusId = t.StatusId,
                 StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 TechnicianName = t.Assignments
-                    .Where(a => a.UnassignedAt == null)
+                    .Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName)
                     .FirstOrDefault(),
                 CreatedAt = t.CreatedAt,
@@ -120,7 +123,10 @@ public class TicketService : ITicketService
                 t.ResolvedAt,
                 t.ClosedAt,
                 TechnicianName = t.Assignments
-                    .Where(a => a.UnassignedAt == null)
+                    .Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName)
                     .FirstOrDefault()
             })
@@ -477,7 +483,10 @@ public class TicketService : ITicketService
                 StatusId = t.StatusId,
                 StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 TechnicianName = t.Assignments
-                    .Where(a => a.UnassignedAt == null)
+                    .Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName)
                     .FirstOrDefault(),
                 LastActivityAt = t.UpdatedAt ?? t.CreatedAt

@@ -37,7 +37,10 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
                 Status = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 Category = t.Category.Name, Priority = t.Priority.Name, PriorityLevel = t.Priority.Level,
                 RequesterName = t.Requester.FullName, DepartmentName = t.Requester.Department.Name,
-                TechnicianName = t.Assignments.Where(a => a.UnassignedAt == null)
+                TechnicianName = t.Assignments.Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName).FirstOrDefault(),
                 Assigned = t.Assignments.Any(a => a.UnassignedAt == null) }).ToListAsync();
         var resolved = rows.Where(t => t.StatusId is TicketStatusIds.Resolved or TicketStatusIds.Closed).ToList();

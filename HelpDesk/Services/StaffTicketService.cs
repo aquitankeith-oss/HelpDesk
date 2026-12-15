@@ -116,7 +116,10 @@ public class StaffTicketService : IStaffTicketService
                 StatusId = t.StatusId,
                 StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 TechnicianName = t.Assignments
-                    .Where(a => a.UnassignedAt == null)
+                    .Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName)
                     .FirstOrDefault(),
                 CreatedAt = t.CreatedAt,
@@ -339,7 +342,7 @@ public class StaffTicketService : IStaffTicketService
             ResolvedAt = t.ResolvedAt,
             ClosedAt = t.ClosedAt,
             ResolutionTargetHours = t.ResolutionTargetHours,
-            ActiveTechnicianName = active?.TechnicianName,
+            ActiveTechnicianName = (active ?? (t.StatusId == TicketStatusIds.Closed ? assignments.LastOrDefault() : null))?.TechnicianName,
             IsAssignedToMe = assignedToMe,
             Assign = new AssignViewModel { TechnicianId = active?.TechnicianId ?? 0 },
 
@@ -401,9 +404,29 @@ public class StaffTicketService : IStaffTicketService
         var name = await GetUserNameAsync(userId);
         var now = DateTime.UtcNow;
 
-        AddAssignment(
-            ticket, userId, userId, "Self-claimed from queue",
-            $"Assigned to {name} (self-claimed). Work started.", now);
+        _db.TicketAssignments.Add(new TicketAssignment
+        {
+            TicketId = ticket.TicketId,
+            TechnicianId = userId,
+            AssignedById = userId,
+            AssignedAt = now,
+            UnassignedAt = null,
+            Note = "Self-claimed from queue"
+        });
+
+        _db.TicketUpdates.Add(new TicketUpdate
+        {
+            TicketId = ticket.TicketId,
+            AuthorId = userId,
+            UpdateType = TicketUpdateType.Assignment,
+            Message = $"Assigned to {name} (self-claimed). Work started.",
+            OldStatusId = TicketStatusIds.New,
+            NewStatusId = TicketStatusIds.InProgress,
+            CreatedAt = now
+        });
+
+        ticket.StatusId = TicketStatusIds.InProgress;
+        ticket.UpdatedAt = now;
 
         try
         {
