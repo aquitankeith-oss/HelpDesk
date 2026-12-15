@@ -1049,6 +1049,9 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     .landing-page *, .landing-page *::before, .landing-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* Reduce the landing page container's offset from the top of the viewport. */
+.landing-page { margin-top: -8px; }
+
 /* Compact public navigation and viewport-aware hero; allow natural overflow when needed. */
 .landing-page .landing-nav-inner { min-height: 54px; gap: 18px; }
 .landing-page .landing-brand-icon { width: 32px; height: 32px; border-radius: 8px; font-size: 17px; }
