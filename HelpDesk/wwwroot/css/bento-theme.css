@@ -2109,3 +2109,22 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
         margin: 0 !important;
     }
 }
+
+.hd-page-content .ticket-details-page :is(.card, .ticket-detail-panel, .sd-panel, .td-action-item),
+.hd-page-content .ticket-edit-page > .col-lg-8 > .card {
+    transition:none !important;
+}
+.hd-page-content .ticket-details-page .card:hover,
+.hd-page-content .ticket-edit-page > .col-lg-8 > .card:hover {
+    transform:none !important;
+    border-color:var(--bento-border) !important;
+    box-shadow:var(--bento-shadow-md) !important;
+}
+.hd-page-content .ticket-details-page .td-action-item:hover {
+    transform:none !important;
+    border-color:#e1e8f2 !important;
+    box-shadow:none !important;
+}
+.hd-page-content .ticket-details-page .td-action-item:not([open]) > summary:hover {
+    background:transparent !important;
+}
