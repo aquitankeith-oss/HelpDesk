@@ -22,7 +22,7 @@
     --hd-table-primary: #17243b;
     --hd-table-secondary: #52647c;
     --hd-table-hover: #f5f8ff;
-    --hd-table-accent: #315eea;
+    --hd-table-accent: #2563eb;
     --hd-table-pad-y: 14px;
     --hd-table-pad-x: 16px;
 }
@@ -161,7 +161,7 @@
 .hd-page-content table.hd-table :is(.admin-user-status, .admin-category-status).is-inactive {
     border-color: #e5e9ef;
     background: #f5f6f8;
-    color: #7d899b;
+    color: #566579;
 }
 
 /* Small count chip (tickets per category) */

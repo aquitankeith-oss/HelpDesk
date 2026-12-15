@@ -3,7 +3,7 @@
     --ac-ink: #1d2b41;
     --ac-muted: #8290a3;
     --ac-border: #e5ebf2;
-    --ac-blue: #315eea;
+    --ac-blue: #2563eb;
     width: 100%;
     max-width: 1240px;
     color: var(--ac-ink);
@@ -19,7 +19,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #7184b2;
+    color: #566579;
     font-size: 10px;
     font-weight: 750;
     letter-spacing: .09em;
@@ -79,7 +79,7 @@
 }
 .admin-category-description {
     max-width: 380px;
-    color: #718096;
+    color: #566579;
     line-height: 1.5;
 }
 .admin-category-ticket-count {
@@ -121,7 +121,7 @@
 .admin-category-icon-action:focus-visible {
     border-color: #c9d7f7;
     background: #edf2ff;
-    color: #315eea;
+    color: #2563eb;
 }
 .admin-category-icon-action.is-danger:hover,
 .admin-category-icon-action.is-danger:focus-visible {
@@ -139,14 +139,14 @@
     align-items: center;
     gap: 8px;
     margin: 0 0 12px;
-    color: #8995a6;
+    color: #566579;
     font-size: 10px;
 }
 .admin-category-breadcrumb a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #315eea;
+    color: #2563eb;
     text-decoration: none;
 }
 .admin-category-breadcrumb a:hover {
@@ -183,7 +183,7 @@
     border: 1px solid #e5ebff;
     border-radius: 9px;
     background: #f2f5ff;
-    color: #315eea;
+    color: #2563eb;
     font-size: 14px;
 }
 .admin-category-form-section-heading h2 {
@@ -215,11 +215,11 @@
     resize: vertical;
 }
 .admin-category-form-field .form-control::placeholder {
-    color: #a0aaba;
+    color: #566579;
 }
 .admin-category-form-field .form-control:focus {
     border-color: #9bb7fb;
-    box-shadow: 0 0 0 3px rgba(49,94,234,.1);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
 }
 .admin-category-form-field .text-danger,
 .admin-category-validation {
@@ -252,7 +252,7 @@
 }
 .admin-category-active-setting p {
     margin: 3px 0 0;
-    color: #8995a6;
+    color: #566579;
     font-size: 10px;
 }
 .admin-category-active-setting .form-check {
@@ -276,7 +276,7 @@
     border-top: 1px solid #edf0f5;
 }
 .admin-categories-page :is(a,button,input,textarea,select,[tabindex]):focus-visible {
-    outline: 2px solid #315eea;
+    outline: 2px solid #2563eb;
     outline-offset: 2px;
 }
 @media (max-width: 600px) {

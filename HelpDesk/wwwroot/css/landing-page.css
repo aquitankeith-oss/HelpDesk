@@ -25,7 +25,7 @@ body.landing-layout .hd-page-footer {
 
 :root {
   --landing-navy: #15253a;
-  --landing-blue: #246bfe;
+  --landing-blue: #2563eb;
   --landing-cyan: #45b3ae;
   --landing-ink: #1d2a3a;
   --landing-muted: #68758a;
@@ -38,7 +38,7 @@ body.landing-layout .hd-page-footer {
   padding: clamp(18px, 2.5vw, 36px);
   background:
     radial-gradient(circle at 82% 9%, rgba(69, 179, 174, 0.10), transparent 22%),
-    radial-gradient(circle at 12% 85%, rgba(36, 107, 254, 0.06), transparent 24%),
+    radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.06), transparent 24%),
     #ffffff;
 }
 
@@ -112,12 +112,12 @@ body.landing-layout .hd-page-footer {
   border: 1px solid var(--landing-blue);
   background: var(--landing-blue);
   color: #fff;
-  box-shadow: 0 12px 28px rgba(36, 107, 254, 0.2);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.2);
 }
 
 .landing-primary-btn:hover {
-  border-color: #1558df;
-  background: #1558df;
+  border-color: #1d4ed8;
+  background: #1d4ed8;
   color: #fff;
   transform: translateY(-1px);
 }
@@ -573,7 +573,7 @@ body.landing-layout .hd-page-content {
 
 .landing-page {
     --landing-navy: #15253a;
-    --landing-blue: #246bfe;
+    --landing-blue: #2563eb;
     --landing-cyan: #45b3ae;
     --landing-ink: #1d2a3a;
     --landing-muted: #68758a;
@@ -674,8 +674,8 @@ body.landing-layout .hd-page-content {
 }
 
 .landing-nav-register:hover {
-    border-color: #1558df;
-    background: #1558df;
+    border-color: #1d4ed8;
+    background: #1d4ed8;
     color: #fff;
 }
 
@@ -746,7 +746,7 @@ body.landing-layout .hd-page-content {
 }
 
 .workflow-link:hover {
-    color: #1558df;
+    color: #1d4ed8;
 }
 
 .workflow-steps {
@@ -1028,7 +1028,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
 .landing-page .landing-hero { position: relative; isolation: isolate; }
 .landing-page .landing-hero::before {
     content: ""; position: absolute; inset: -15%; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse at 20% 25%, #315eea20, transparent 43%),
+    background: radial-gradient(ellipse at 20% 25%, rgba(37, 99, 235, 0.125), transparent 43%),
                 radial-gradient(ellipse at 80% 72%, #45b3ae25, transparent 45%);
 }
 @keyframes hd-landing-glow { from { transform: translate(-3%, -2%); } to { transform: translate(4%, 3%); } }
@@ -1103,9 +1103,9 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     --lp-ink-soft: #4a5a70;        /* ~7:1 on white - replaces the pale greys */
     --lp-line: #e3e9f1;
     /* 10% - accent: CTAs, active nav, hover, key highlights only */
-    --lp-accent: #246bfe;
-    --lp-accent-strong: #1558df;
-    --lp-accent-tint: #edf3ff;
+    --lp-accent: #2563eb;
+    --lp-accent-strong: #1d4ed8;
+    --lp-accent-tint: #eff4ff;
 
     --lp-heading-font: 'Bricolage Grotesque', 'Outfit', -apple-system, 'Segoe UI', sans-serif;
     --lp-section-gap: clamp(72px, 9vw, 128px);
@@ -1172,13 +1172,13 @@ html body.landing-layout .landing-page.landing-page .landing-footer-brand > span
 .landing-page .landing-hero {
     border-color: var(--lp-line);
     background:
-        radial-gradient(circle at 88% 12%, rgba(36, 107, 254, 0.08), transparent 30%),
+        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.08), transparent 30%),
         linear-gradient(135deg, var(--lp-surface) 0%, var(--lp-canvas) 100%);
 }
 
 .landing-page .landing-hero::before {
-    background: radial-gradient(ellipse at 20% 25%, rgba(36, 107, 254, 0.10), transparent 43%),
-                radial-gradient(ellipse at 80% 72%, rgba(36, 107, 254, 0.07), transparent 45%);
+    background: radial-gradient(ellipse at 20% 25%, rgba(37, 99, 235, 0.10), transparent 43%),
+                radial-gradient(ellipse at 80% 72%, rgba(37, 99, 235, 0.07), transparent 45%);
 }
 
 /* Accent is reserved for the one phrase that matters, CTAs, active nav and hover. */
@@ -1199,7 +1199,7 @@ html body.landing-layout .landing-page.landing-page .landing-footer-brand > span
 
 .landing-page .trust-dot {
     background: var(--lp-accent);
-    box-shadow: 0 0 0 5px rgba(36, 107, 254, 0.14);
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.14);
 }
 
 .landing-page .ticket-progress span { background: var(--lp-accent); }
@@ -1207,8 +1207,8 @@ html body.landing-layout .landing-page.landing-page .landing-footer-brand > span
 .landing-page .stat-icon { background: var(--lp-accent-tint); color: var(--lp-accent-strong); }
 
 @keyframes hd-landing-pulse {
-    0%, 100% { box-shadow: 0 0 0 4px rgba(36, 107, 254, 0.14); }
-    50%      { box-shadow: 0 0 0 7px rgba(36, 107, 254, 0.07); }
+    0%, 100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }
+    50%      { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.07); }
 }
 
 .landing-page .landing-primary-btn {
@@ -1228,7 +1228,7 @@ html body.landing-layout .landing-page.landing-page .landing-footer-brand > span
 /* Visible keyboard focus in the accent colour. */
 .landing-page a:focus-visible,
 .landing-page button:focus-visible {
-    outline: 3px solid rgba(36, 107, 254, 0.45);
+    outline: 3px solid rgba(37, 99, 235, 0.45);
     outline-offset: 3px;
 }
 

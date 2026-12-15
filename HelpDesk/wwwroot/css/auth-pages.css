@@ -37,7 +37,7 @@ body.auth-page { background: #fff; color: #17243b; }
 .auth-field { margin-bottom: 15px; }
 .auth-workspace-content .form-label { display: block; font-size: var(--hd-type-base); font-weight: var(--hd-weight-medium); color: #334155; margin-bottom: 6px; }
 .auth-workspace-content .form-control, .auth-workspace-content .form-select { min-height: 46px; padding: 10px 13px; border: 1px solid #d6dfeb; border-radius: 9px; background-color: #fff; font-size: var(--hd-type-base); color: #17243b; }
-.auth-workspace-content .form-control::placeholder { color: #8492a6; opacity: 1; }
+.auth-workspace-content .form-control::placeholder { color: #566579; opacity: 1; }
 .auth-workspace-content .form-control:focus, .auth-workspace-content .form-select:focus { border-color: #729bfb; box-shadow: 0 0 0 3px #2563eb15; }
 .auth-workspace-content .input-group .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .auth-workspace-content .input-group .btn { border: 1px solid #d6dfeb; border-radius: 0 9px 9px 0; background: #f8fafc; color: #475569; min-width: 64px; font-size: var(--hd-type-base); }

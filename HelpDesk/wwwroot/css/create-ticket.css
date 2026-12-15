@@ -1,7 +1,7 @@
 /* Create Ticket — clean, focused support request form */
 .employee-ticket-create {
     --tc-ink: #17243a;
-    --tc-blue: #315eea;
+    --tc-blue: #2563eb;
     width: 100%;
     max-width: 760px;
     margin-inline: auto;
@@ -61,9 +61,9 @@
 .ticket-create-form .form-select:focus {
     border-color: #9bb7fb;
     background-color: #fff;
-    box-shadow: 0 0 0 3px rgba(49,94,234,.10);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.10);
 }
-.ticket-create-form .form-control::placeholder { color: #98a3b3; }
+.ticket-create-form .form-control::placeholder { color: #566579; }
 .ticket-create-form .form-text {
     margin: -1px 0 18px !important;
     padding: 9px 12px;

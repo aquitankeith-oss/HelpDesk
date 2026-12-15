@@ -1,6 +1,6 @@
 /* Technician ticket details — aligned with the calmer My Tickets details design. */
 .staff-detail.ticket-details-page {
-    --sd-ink:#1c2b42; --sd-muted:#77859a; --sd-border:#e7edf4; --sd-blue:#315eea;
+    --sd-ink:#1c2b42; --sd-muted:#77859a; --sd-border:#e7edf4; --sd-blue:#2563eb;
     max-width:1600px; margin:0 auto; color:var(--sd-ink); font-size:15px; line-height:1.6;
 }
 .staff-detail.ticket-details-page .sd-breadcrumb {
@@ -18,7 +18,7 @@
 }
 .staff-detail.ticket-details-page .sd-heading-main { min-width:0; }
 .staff-detail.ticket-details-page .sd-eyebrow {
-    display:inline-flex; align-items:center; gap:7px; color:#7485ad;
+    display:inline-flex; align-items:center; gap:7px; color:#566579;
     font-size:14px; font-weight: 600; letter-spacing:1px;
 }
 .staff-detail.ticket-details-page .sd-meta { margin-top:7px; color:#596b82; font-size:14px; }
@@ -52,7 +52,7 @@
     display:flex; align-items:center; gap:9px; min-height:49px; padding:15px 19px;
     border-bottom:1px solid #eef1f6; background:#fff; color:#26364e; font-size:18px; font-weight: 600;
 }
-.staff-detail.ticket-details-page .sd-panel .card-header i { color:#93a2b8; }
+.staff-detail.ticket-details-page .sd-panel .card-header i { color:#566579; }
 .staff-detail.ticket-details-page .sd-description-heading,
 .staff-detail.ticket-details-page .sd-info-heading {
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -67,7 +67,7 @@
     margin:4px 0 0; color:#596b82; font-size:14px;
 }
 .staff-detail.ticket-details-page .sd-description-heading > i,
-.staff-detail.ticket-details-page .sd-info-heading > i { color:#93a2b8; font-size:15px; }
+.staff-detail.ticket-details-page .sd-info-heading > i { color:#566579; font-size:15px; }
 .staff-detail.ticket-details-page #ticket-description {
     color:#53627a; font-size:15px; line-height:1.8; white-space:pre-line;
 }
@@ -125,7 +125,7 @@
 .staff-detail.ticket-details-page .sd-actions-disclosure > summary span i,
 .staff-detail.ticket-details-page .sd-secondary-details > summary span i { color:var(--sd-blue); }
 .staff-detail.ticket-details-page .sd-disclosure-chevron,
-.staff-detail.ticket-details-page .sd-secondary-details summary > i { color:#8b98aa; transition:transform .15s ease; }
+.staff-detail.ticket-details-page .sd-secondary-details summary > i { color:#566579; transition:transform .15s ease; }
 .staff-detail.ticket-details-page details[open] summary > i { transform:rotate(180deg); }
 .staff-detail.ticket-details-page .sd-actions {
     display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
@@ -141,7 +141,7 @@
 .staff-detail.ticket-details-page .form-control,
 .staff-detail.ticket-details-page .form-select { border-color:#dfe6ef; border-radius:8px; font-size:15px; }
 .staff-detail.ticket-details-page .form-control:focus,
-.staff-detail.ticket-details-page .form-select:focus { border-color:#91a9ef; box-shadow:0 0 0 .2rem rgba(49,94,234,.1); }
+.staff-detail.ticket-details-page .form-select:focus { border-color:#91a9ef; box-shadow:0 0 0 .2rem rgba(37,99,235,.1); }
 .staff-detail.ticket-details-page .btn { min-height:var(--hd-action-height,36px); border-radius:var(--hd-action-radius,6px); font-size:14px; font-weight:600; white-space:normal; }
 .staff-detail.ticket-details-page .sd-actions .btn { width:100% !important; }
 .staff-detail.ticket-details-page .sd-facts {
@@ -155,13 +155,13 @@
 .staff-detail.ticket-details-page .sd-facts dd { color: #17243b; font-size:15px; font-weight:400; }
 .staff-detail.ticket-details-page .sd-facts dt:last-of-type,
 .staff-detail.ticket-details-page .sd-facts dd:last-of-type { border-bottom:0; }
-.staff-detail.ticket-details-page #requester-info a { color:#315eea; text-decoration:none; overflow-wrap:anywhere; }
+.staff-detail.ticket-details-page #requester-info a { color:#2563eb; text-decoration:none; overflow-wrap:anywhere; }
 .staff-detail.ticket-details-page #requester-info a:hover { text-decoration:underline; }
 .staff-detail.ticket-details-page .sd-panel .list-group-item { padding:12px 17px; border-color:#eef1f6; font-size:15px; }
 .staff-detail.ticket-details-page .badge { white-space:normal; line-height:1.35; }
 .staff-detail.ticket-details-page a:focus-visible,
 .staff-detail.ticket-details-page button:focus-visible,
-.staff-detail.ticket-details-page summary:focus-visible { outline:3px solid rgba(49,94,234,.3); outline-offset:2px; }
+.staff-detail.ticket-details-page summary:focus-visible { outline:3px solid rgba(37,99,235,.3); outline-offset:2px; }
 @media (min-width:901px) { .staff-detail.ticket-details-page .sd-column:last-child { position:sticky; top:18px; align-self:start; } }
 @media (max-width:900px) {
     .staff-detail.ticket-details-page .sd-grid { grid-template-columns:minmax(0,1fr); }
@@ -199,7 +199,7 @@
 }
 .staff-detail.ticket-details-page .staff-conversation-heading h2 { margin:0; color:#26364e; font-size:18px; font-weight: 600; }
 .staff-detail.ticket-details-page .staff-conversation-heading p { margin:4px 0 0; color:#596b82; font-size:14px; }
-.staff-detail.ticket-details-page .staff-conversation-heading > i { color:#93a2b8; }
+.staff-detail.ticket-details-page .staff-conversation-heading > i { color:#566579; }
 .staff-detail.ticket-details-page .ticket-timeline { padding:18px 19px 4px; }
 .staff-detail.ticket-details-page .ticket-timeline-entry {
     position:relative; display:flex; gap:11px; margin:0; padding:0 0 20px;
@@ -224,7 +224,7 @@
     padding:3px 7px; border-radius:99px; background:#edf7f0; color:#39845a; font-size:14px; font-weight: 600;
 }
 .staff-detail.ticket-details-page .ticket-resolution-label { background:#eef3ff; color:#4e69b1; }
-.staff-detail.ticket-details-page .ticket-status-change { margin:7px 0 0; color:#7d899b; font-size:15px; }
+.staff-detail.ticket-details-page .ticket-status-change { margin:7px 0 0; color:#566579; font-size:15px; }
 .staff-detail.ticket-details-page .ticket-timeline-message {
     margin-top:7px; color:#53627a; font-size:15px; line-height:1.75;
     white-space:pre-line; overflow-wrap:anywhere;
@@ -232,7 +232,7 @@
 .staff-detail.ticket-details-page .ticket-no-updates {
     display:flex; align-items:center; gap:10px; padding:8px 0 17px; color:#596b82;
 }
-.staff-detail.ticket-details-page .ticket-no-updates i { color:#9baac0; font-size:17px; }
+.staff-detail.ticket-details-page .ticket-no-updates i { color:#566579; font-size:17px; }
 .staff-detail.ticket-details-page .ticket-no-updates p { margin:0; font-size:15px; }
 .staff-detail.ticket-details-page .ticket-response-area {
     padding:16px 19px; border-top:1px solid #eef1f6; background:#fcfdff;
@@ -246,7 +246,7 @@
 }
 .staff-detail.ticket-details-page .ticket-comment-form .form-control:focus,
 .staff-detail.ticket-details-page .ticket-comment-form .form-select:focus {
-    border-color:#9bb7fb; box-shadow:0 0 0 3px rgba(49,94,234,.1);
+    border-color:#9bb7fb; box-shadow:0 0 0 3px rgba(37,99,235,.1);
 }
 .staff-detail.ticket-details-page .ticket-comment-footer {
     display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px;

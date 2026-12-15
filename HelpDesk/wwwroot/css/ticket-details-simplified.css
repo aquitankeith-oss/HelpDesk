@@ -101,7 +101,7 @@
 .td-simple.ticket-details-page .td-action-item > summary:hover,
 .td-simple.ticket-details-page .td-older-updates > summary:hover { background: #f8fafc; }
 .td-simple.ticket-details-page .td-older-updates { border: 1px solid #e2e8f0; border-radius: 7px; margin-bottom: 6px; padding: 0 6px; }
-.td-simple.ticket-details-page .td-technical > summary { padding: 4px 0; min-height: 28px; color: #315eea; justify-content: flex-start; }
+.td-simple.ticket-details-page .td-technical > summary { padding: 4px 0; min-height: 28px; color: #2563eb; justify-content: flex-start; }
 .td-simple.ticket-details-page .td-reopen { border-top: 1px solid #dce9df; }
 .td-simple.ticket-details-page .td-reopen > summary { padding-inline: 0; }
 .td-simple.ticket-details-page .ticket-details-sidebar,
@@ -120,7 +120,7 @@
 .staff-detail.ticket-details-page.td-simple .td-action-item > form { padding: 10px 12px !important; margin: 0 !important; border: 0 !important; border-top: 1px solid #e2e8f0 !important; }
 .td-simple.ticket-details-page summary:focus-visible,
 .td-simple.ticket-details-page button:focus-visible,
-.td-simple.ticket-details-page a:focus-visible { outline: 2px solid #315eea; outline-offset: 2px; }
+.td-simple.ticket-details-page a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 @media (max-width: 900px) {
     .td-simple.ticket-details-page .ticket-details-layout,
     .staff-detail.ticket-details-page.td-simple .sd-grid { grid-template-columns: minmax(0,1fr); }
@@ -409,7 +409,7 @@
     width: 5px;
     height: 22px;
     border-radius: 99px;
-    background: #315eea;
+    background: #2563eb;
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions > .card-body {
     padding: 14px;
@@ -446,7 +446,7 @@
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .td-action-item > summary > i {
     flex: 0 0 auto;
-    color: #71819a;
+    color: #566579;
     font-size: 13px;
     transition: transform .18s ease;
 }
@@ -494,10 +494,10 @@
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .form-control:focus,
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .form-select:focus {
     border-color: #8eabf5;
-    box-shadow: 0 0 0 3px rgba(49, 94, 234, .11);
+    box-shadow: 0 0 0 3px rgba(37,99,235, .11);
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .form-text {
-    color: #71819a;
+    color: #566579;
     font-size: 12px;
 }
 .hd-page-content .staff-detail.ticket-details-page.td-simple #ticket-actions .text-danger {
