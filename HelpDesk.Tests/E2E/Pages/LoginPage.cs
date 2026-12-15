@@ -1,4 +1,4 @@
-﻿namespace HelpDesk.Tests.E2E.Pages;
+namespace HelpDesk.Tests.E2E.Pages;
 
 public class LoginPage : BasePage
 {
@@ -9,7 +9,7 @@ public class LoginPage : BasePage
     private ILocator LoginButton => Page.GetByRole(AriaRole.Button, new() { Name = "Log in", Exact = true });
 
     public ILocator ValidationSummary => Page.Locator(".validation-summary-errors");
-    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Log in to the Help Desk", Exact = true });
+    public ILocator FormHeading => Page.Locator("#auth-heading");
     public ILocator ShowPasswordButton => Page.GetByRole(AriaRole.Button, new() { Name = "Show password" });
     public ILocator SubmitButton => LoginButton;
 
@@ -21,10 +21,7 @@ public class LoginPage : BasePage
         await PasswordInput.FillAsync(password);
     }
 
-    public async Task SubmitEmptyAsyncWithRequiredFields()
-    {
-        await SubmitEmptyAsync();
-    }
+    public async Task SubmitEmptyAsyncWithRequiredFields() => await SubmitEmptyAsync();
 
     public ILocator EmailError => Page.GetByText("Email address is required.", new() { Exact = true });
     public ILocator PasswordError => Page.GetByText("Password is required.", new() { Exact = true });
@@ -38,13 +35,10 @@ public class LoginPage : BasePage
         await SubmitAsync();
     }
 
-    public async Task SubmitEmptyAsyncWithErrors()
-    {
-        await SubmitEmptyAsync();
-    }
+    public async Task SubmitEmptyAsyncWithErrors() => await SubmitEmptyAsync();
 
     public ILocator HidePasswordButton => Page.GetByRole(AriaRole.Button, new() { Name = "Hide password" });
-    public ILocator PasswordField => PasswordInput;   // for type="password"/"text" checks
+    public ILocator PasswordField => PasswordInput;
 
     public Task NavigateAsync(string? returnUrl = null) =>
         GotoAsync(returnUrl is null ? "/Account/Login"
