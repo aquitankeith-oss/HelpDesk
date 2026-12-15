@@ -54,7 +54,7 @@
     font-size: 14px;
 }
 .queue-heading-guide strong { display: block; margin-bottom: 3px; color: #43536d; font-size: var(--hd-type-sm); font-weight: 600; }
-.queue-heading-guide small { display: block; color: #8793a5; font-size: var(--hd-type-sm); line-height: 1.45; }
+.queue-heading-guide small { display: block; color: var(--bento-muted); font-size: var(--hd-type-sm); line-height: 1.45; }
 
 .queue-view-nav {
     display: flex;
@@ -229,7 +229,7 @@
 
 
 
-.queue-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 19px; border-top: 1px solid #eef1f6; color: #8793a5; font-size: var(--hd-type-sm); }
+.queue-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 19px; border-top: 1px solid #eef1f6; color: var(--bento-muted); font-size: var(--hd-type-sm); }
 .queue-pagination .pagination { gap: 5px; }
 .queue-pagination .page-link { min-width: 32px; padding: 6px 9px; border: 1px solid #e5eaf2; border-radius: 7px !important; color: #64748b; font-size: var(--hd-type-sm); text-align: center; }
 .queue-pagination .page-item.active .page-link { border-color: #315eea; background: #315eea; color: #fff; }

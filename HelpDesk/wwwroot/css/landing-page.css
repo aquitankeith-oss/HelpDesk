@@ -205,7 +205,7 @@ body.landing-layout .hd-page-footer {
   border-radius: 50%;
   background: #edf4ff;
   color: #4a64a1;
-  font-size: var(--hd-type-xs);
+  font-size: 0.68rem;
   font-weight: 800;
 }
 
@@ -220,7 +220,7 @@ body.landing-layout .hd-page-footer {
 }
 
 .window-kicker {
-  color: #8793a5;
+  color: var(--bento-muted);
   font-size: var(--hd-type-sm);
   font-weight: 700;
   text-transform: uppercase;
@@ -303,7 +303,7 @@ body.landing-layout .hd-page-footer {
 
 .sample-ticket p {
   margin: 0;
-  color: #8793a5;
+  color: var(--bento-muted);
   font-size: var(--hd-type-base);
 }
 
@@ -379,7 +379,7 @@ body.landing-layout .hd-page-footer {
 
 .floating-stat small {
   margin-top: 2px;
-  color: #8793a5;
+  color: var(--bento-muted);
   font-size: var(--hd-type-sm);
 }
 

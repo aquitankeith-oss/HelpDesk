@@ -50,7 +50,7 @@
 .admin-user-status { display:inline-flex; align-items:center; gap:6px; font-size:var(--hd-type-xs); font-weight:650; white-space:nowrap; }
 .admin-user-status > span { width:7px; height:7px; border-radius:50%; background:currentColor; }
 .admin-user-status.is-active { color:#21845a; }
-.admin-user-status.is-inactive { color:#8793a5; }
+.admin-user-status.is-inactive { color:var(--bento-muted); }
 .admin-user-last-login { color:#718096; font-size:var(--hd-type-xs); white-space:nowrap; }
 .admin-user-actions { display:flex; justify-content:flex-end; gap:5px; }
 .admin-user-action { display:grid; width:31px; height:31px; place-items:center; border:1px solid #e5eaf1; border-radius:8px; background:#fff; color:#64748b; text-decoration:none; }
@@ -62,7 +62,7 @@
 .admin-user-form-intro { margin-bottom:22px; padding-bottom:17px; border-bottom:1px solid #edf0f5; }
 .admin-user-form-intro h2 { margin:0 0 5px; color:#26364e; font-size:var(--hd-type-lg); font-weight:650; }
 .admin-user-form-intro p { margin:0; color:#8995a6; font-size:var(--hd-type-xs); }
-.admin-user-form-page .form-text { color:#8793a5; font-size:var(--hd-type-xs); line-height:1.55; }
+.admin-user-form-page .form-text { color:var(--bento-muted); font-size:var(--hd-type-xs); line-height:1.55; }
 .admin-user-form-page .form-check { padding-top:5px; padding-bottom:5px; }
 .admin-user-form-page .form-check-label { color:#526278; font-size:var(--hd-type-xs); font-weight:600; }
 .admin-user-form-page .alert { border-radius:9px; font-size:var(--hd-type-xs); }
@@ -74,7 +74,7 @@
 .admin-user-details-page .card { margin-bottom:15px!important; }
 .admin-user-details-page .card-header { padding:13px 17px; border-bottom:1px solid #edf0f5; background:#f8fafc; color:#34445c; font-size:var(--hd-type-sm); font-weight:650; }
 .admin-user-details-page .card-body { padding:18px; }
-.admin-user-details-page dt { color:#8793a5; font-size:var(--hd-type-xs); font-weight:600; }
+.admin-user-details-page dt { color:var(--bento-muted); font-size:var(--hd-type-xs); font-weight:600; }
 .admin-user-details-page dd { color:#34445c; font-size:var(--hd-type-xs); }
 .admin-user-details-page .list-group-item { padding:12px 17px; border-color:#edf1f5; font-size:var(--hd-type-xs); }
 .admin-user-details-page .list-group-item a { color:#315eea; font-weight:650; text-decoration:none; }
@@ -174,7 +174,7 @@
 .admin-user-assigned-tickets-card .card-header > .admin-user-ticket-counts { margin-left:auto; }
 .admin-user-ticket-counts > strong { padding:5px 9px; border:1px solid #dce7ff; border-radius:7px; background:#f3f7ff; color:#315eea; font-size:var(--hd-type-xs); }
 .admin-user-assigned-table { min-width:700px; font-size:var(--hd-type-sm); }
-.admin-user-assigned-table thead th { padding:11px 15px; border-bottom:1px solid #edf1f5; background:#f8fafc; color:#8793a5; font-size:var(--hd-type-xs); font-weight:750; letter-spacing:.045em; text-transform:uppercase; white-space:nowrap; }
+.admin-user-assigned-table thead th { padding:11px 15px; border-bottom:1px solid #edf1f5; background:#f8fafc; color:var(--bento-muted); font-size:var(--hd-type-xs); font-weight:750; letter-spacing:.045em; text-transform:uppercase; white-space:nowrap; }
 .admin-user-assigned-table tbody td { padding:12px 15px; border-color:#f0f2f6; color:#526278; vertical-align:middle; }
 .admin-user-assigned-table tbody tr:last-child td { border-bottom:0; }
 .admin-user-assigned-table td:first-child { min-width:190px; }
@@ -1172,7 +1172,7 @@
 .admin-user-activity-content .admin-user-assigned-table td:first-child { min-width: 0; }
 .admin-user-info-table tbody th {
     width: 240px; padding: 12px 15px; border-color: #f0f2f6; background: transparent;
-    color: #8793a5; font-size: var(--hd-type-sm); font-weight: 600; vertical-align: middle;
+    color: var(--bento-muted); font-size: var(--hd-type-sm); font-weight: 600; vertical-align: middle;
 }
 .admin-user-info-table tbody td { color: #34445c; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 575.98px) {
