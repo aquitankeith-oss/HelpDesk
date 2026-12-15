@@ -115,10 +115,11 @@ body {
 .landing-brand-icon,
 .window-logo,
 .landing-footer-brand .landing-brand-icon {
-    background: transparent !important;
+    background: #ffffff !important;
     color: #ffffff !important;
-    border: 1px solid #ffffff !important;
+    border: 0 !important;
     box-shadow: none !important;
+    background-clip: padding-box !important;
 }
 
 /* ==========================================================================
