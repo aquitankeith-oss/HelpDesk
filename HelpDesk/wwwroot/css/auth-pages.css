@@ -822,3 +822,38 @@ body.auth-page {
         overscroll-behavior-y: contain;
     }
 }
+
+
+/* Give the Home link a deliberate utility position instead of aligning it
+   with the form edge. Keep it in the workspace header, opposite the form. */
+.auth-page .auth-workspace-top {
+    width: 100%;
+    max-width: none;
+    justify-content: flex-end;
+    margin-inline: 0;
+    flex: 0 0 auto;
+}
+
+.auth-page .auth-home-link {
+    min-height: 38px;
+    padding: 8px 12px;
+    border-color: transparent;
+    background: #ffffff80;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px #1e3a5f0a;
+}
+
+.auth-page .auth-home-link:hover {
+    border-color: #d5e1f3;
+    background: #fff;
+    color: #2457bd;
+    box-shadow: 0 4px 12px #1e3a5f12;
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-workspace-top {
+        justify-content: flex-end;
+    }
+}
