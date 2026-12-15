@@ -1,12 +1,13 @@
-﻿namespace HelpDesk.Tests.E2E.Utils;
+namespace HelpDesk.Tests.E2E.Utils;
 
 public static class TestConfig
 {
-    // Set BASE_URL to override; otherwise use the https applicationUrl from launchSettings.json
+    // Matches the HTTP launch profile and the dedicated E2E launch profile.
+    // Set BASE_URL when the application is hosted at a different address.
     public static string BaseUrl =>
-        Environment.GetEnvironmentVariable("BASE_URL") ?? "https://localhost:7297";
+        Environment.GetEnvironmentVariable("BASE_URL") ?? "http://localhost:5122";
 
-    public static int DefaultTimeout => 30_000;   // same as Playwright's default, so behavior is unchanged
+    public static int DefaultTimeout => 30_000;
 
     public const string DemoPassword = "Demo@12345";
     public const string NewUserPassword = "Reg@12345!";
