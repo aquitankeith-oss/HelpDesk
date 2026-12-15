@@ -2020,3 +2020,85 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     line-height: 1;
     font-size: 15px;
 }
+
+/* ==========================================================================
+   14. RESTORE DESKTOP SIDEBAR TOGGLE AND COLLAPSE SUPPORT
+   The sidebar preference class is applied to <html> by _Layout.cshtml.
+   Keep the floating workspace styling while making the desktop topbar usable.
+   ========================================================================== */
+
+@media (min-width: 992px) {
+    /* The hamburger lives in the topbar, so the topbar must remain visible. */
+    body:not(.landing-layout):not(.auth-layout) .hd-topbar {
+        display: flex !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 10 !important;
+        flex: 0 0 56px !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        align-items: center !important;
+        padding: 0 24px !important;
+        background: rgba(255, 255, 255, 0.88) !important;
+        border-bottom: 1px solid #e4ebf5 !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hd-topbar .sidebar-toggle {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        height: 36px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #334155 !important;
+        background: rgba(241, 245, 249, 0.9) !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 9px !important;
+        cursor: pointer !important;
+    }
+
+    .hd-topbar .sidebar-toggle i {
+        display: inline-block !important;
+        font-size: 21px !important;
+        line-height: 1 !important;
+    }
+
+    .hd-topbar .sidebar-toggle:hover {
+        color: #1d4ed8 !important;
+        background: #eff6ff !important;
+    }
+
+    /* The collapsed preference is stored on the html element, not body. */
+    html.sidebar-collapsed body:not(.landing-layout):not(.auth-layout) .hd-sidebar {
+        width: 64px !important;
+        min-width: 64px !important;
+        max-width: 64px !important;
+    }
+
+    html.sidebar-collapsed body:not(.landing-layout):not(.auth-layout) .hd-main-wrapper {
+        left: 92px !important;
+    }
+
+    html.sidebar-collapsed .hd-sidebar .sidebar-label,
+    html.sidebar-collapsed .hd-sidebar .sidebar-brand-text,
+    html.sidebar-collapsed .hd-sidebar .sidebar-section-label {
+        display: none !important;
+    }
+
+    html.sidebar-collapsed .hd-sidebar .sidebar-link,
+    html.sidebar-collapsed .hd-sidebar .sidebar-account .sidebar-logout {
+        justify-content: center !important;
+        gap: 0 !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    html.sidebar-collapsed .hd-sidebar .sidebar-link i,
+    html.sidebar-collapsed .hd-sidebar .sidebar-logout i {
+        margin: 0 !important;
+    }
+}
