@@ -1234,3 +1234,32 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
         linear-gradient(105deg, rgba(255, 255, 255, .32), transparent 34%, rgba(255, 255, 255, .09) 68%, transparent),
         radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .54), transparent 48%);
 }
+
+
+/* Lock the translucent glass treatment while the scroll script toggles
+   .is-scrolled. This higher-specificity rule prevents generic navbar scroll
+   styles from painting an opaque white surface over the landing navigation. */
+body.landing-layout .landing-page nav.landing-navbar,
+body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
+    background:
+        linear-gradient(115deg,
+            rgba(255, 255, 255, .30) 0%,
+            rgba(226, 240, 255, .10) 38%,
+            rgba(255, 255, 255, .18) 72%,
+            rgba(210, 231, 255, .12) 100%) !important;
+    background-color: rgba(205, 228, 255, .10) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(225%) contrast(112%) !important;
+    backdrop-filter: blur(28px) saturate(225%) contrast(112%) !important;
+    border: 1px solid rgba(255, 255, 255, .76) !important;
+    box-shadow:
+        0 18px 44px rgba(31, 55, 86, .17),
+        0 5px 14px rgba(31, 55, 86, .07),
+        inset 0 1.5px 0 rgba(255, 255, 255, .90),
+        inset 0 -1px 0 rgba(255, 255, 255, .24) !important;
+}
+
+body.landing-layout .landing-page nav.landing-navbar.is-scrolled::before {
+    background:
+        linear-gradient(105deg, rgba(255, 255, 255, .34), transparent 34%, rgba(255, 255, 255, .10) 68%, transparent),
+        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, .56), transparent 48%) !important;
+}
