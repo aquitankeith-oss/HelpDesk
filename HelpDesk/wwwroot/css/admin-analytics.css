@@ -30,7 +30,7 @@
 .dashboard-eyebrow {
     margin: 0 0 6px;
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     letter-spacing: .09em;
 }
@@ -155,7 +155,7 @@
     display: block;
     margin-top: 5px;
     color: var(--dashboard-muted);
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     line-height: 1.4;
 }
 
@@ -197,7 +197,7 @@
 .dashboard-footnote {
     margin: -3px 0 0;
     color: var(--dashboard-muted);
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 .recent-card {
@@ -237,7 +237,7 @@
     border-top: 1px solid var(--dashboard-border);
     border-bottom: 1px solid var(--dashboard-border);
     color: #53647b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -382,7 +382,7 @@
     border-top: 0;
     border-bottom: 1px solid var(--dashboard-border);
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     letter-spacing: .055em;
     text-transform: uppercase;
@@ -418,7 +418,7 @@
     background: #f3f7fc;
     color: #285b91;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -449,7 +449,7 @@
     max-width: 100%;
     padding: 5px 9px;
     border-radius: 999px;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     line-height: 1.25;
     white-space: nowrap;
@@ -492,7 +492,7 @@
 
 .recent-ticket-date {
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     white-space: nowrap;
 }
 
@@ -505,7 +505,7 @@
     border-top: 1px solid var(--dashboard-border);
     background: #fbfcfe;
     color: #718096;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 .recent-card-footer span {
@@ -516,7 +516,7 @@
 
 .recent-card-footer a {
     color: #285b91;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -553,7 +553,7 @@
 }
 
 .recent-empty-state > span:last-child {
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 @media (max-width: 600px) {
@@ -595,7 +595,7 @@
     border-bottom: 1px solid #e7edf4;
     background: #f8fafc;
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     letter-spacing: .055em;
     text-align: left;
@@ -633,9 +633,9 @@
 }
 .recent-ticket-title:hover { color: #315eea; text-decoration: underline; }
 .recent-ticket-requester { overflow: hidden; text-overflow: ellipsis; }
-.recent-ticket-assignee { color: #526278; font-size: 11px; }
-.recent-ticket-date { color: #64748b; font-size: 11px; }
-.recent-ticket-table .badge { font-size: 10px; font-weight: 600; }
+.recent-ticket-assignee { color: #526278; font-size: var(--hd-type-sm); }
+.recent-ticket-date { color: #64748b; font-size: var(--hd-type-xs); }
+.recent-ticket-table .badge { font-size: var(--hd-type-xs); font-weight: 600; }
 @media (max-width: 600px) {
     .recent-heading { align-items: flex-start; flex-direction: column; }
 }

@@ -130,7 +130,7 @@ body {
 
 .sidebar-section-label {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 600;
     letter-spacing: 1.2px;
 
@@ -376,7 +376,7 @@ body {
 
 .topbar-role {
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 /* PAGE CONTENT */
@@ -625,7 +625,7 @@ body {
 
 .sidebar-section-label {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 600;
     letter-spacing: 1.2px;
     margin: 8px 12px 12px;
@@ -852,7 +852,7 @@ body {
 
 .topbar-role {
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 /* PAGE CONTENT */
@@ -1392,7 +1392,7 @@ small, .small {
 }
 
 .sidebar-section-label {
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     letter-spacing: 0.8px;
     margin: 8px 10px 10px;
 }
@@ -1717,7 +1717,7 @@ textarea.form-control {
    ======================================== */
 
 .badge {
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 500;
     padding: 5px 8px;
     border-radius: 5px;
@@ -1773,7 +1773,7 @@ textarea.form-control {
 
 .hd-page-footer {
     padding: 14px 24px;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 /* ========================================
@@ -1992,7 +1992,7 @@ body.welcome-page {
 
 .welcome-footer {
     margin-top: 28px;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     color: #64748b;
 }
 
@@ -2160,7 +2160,7 @@ body.auth-page {
 .auth-footer {
     margin-top: 24px;
     text-align: center;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     color: #64748b;
 }
 
@@ -2230,7 +2230,7 @@ body.auth-page {
     }
 
 .sidebar-section-label {
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 600;
     letter-spacing: 0.7px;
     padding: 12px 12px 6px;
@@ -2282,7 +2282,7 @@ body.auth-page {
 }
 
 .sidebar-role {
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 500;
     color: #94a3b8;
     line-height: 1.2;
@@ -2360,7 +2360,7 @@ body.auth-page {
     }
 
     .about-step .badge {
-        font-size: 10px;
+        font-size: var(--hd-type-xs);
         white-space: normal;
     }
 
@@ -2909,7 +2909,7 @@ employee-ticket-create .card-body {
 .staff-queue-eyebrow {
     margin-bottom: 7px;
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     letter-spacing: 1.25px;
 }
@@ -2937,7 +2937,7 @@ employee-ticket-create .card-body {
     border-radius: 999px;
     background: #fff;
     color: #475569;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 600;
     white-space: nowrap;
 }
@@ -3001,7 +3001,7 @@ employee-ticket-create .card-body {
     border-radius: 999px;
     background: #eaf0f8;
     color: #475569;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     text-align: center;
 }
@@ -3044,12 +3044,12 @@ employee-ticket-create .card-body {
 .staff-queue-filter-heading p {
     margin: 5px 0 0;
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 .staff-queue-filter-hint {
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     white-space: nowrap;
 }
 
@@ -3064,7 +3064,7 @@ employee-ticket-create .card-body {
     display: block;
     margin-bottom: 6px;
     color: #475569;
-    font-size: 11px;
+    font-size: var(--hd-type-sm);
     font-weight: 600;
 }
 
@@ -3119,7 +3119,7 @@ employee-ticket-create .card-body {
 
 .staff-queue-filter-tip {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
 }
 
 .staff-queue-filter-tip i {
@@ -3128,7 +3128,7 @@ employee-ticket-create .card-body {
 
 .staff-queue-filter-footer .btn {
     min-height: 35px;
-    font-size: 11px;
+    font-size: var(--hd-type-sm);
 }
 
 .staff-queue-search-button {
@@ -3139,7 +3139,7 @@ employee-ticket-create .card-body {
     min-height: 0;
     margin: -7px 0 7px;
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 .staff-queue-feedback:empty {
@@ -3166,7 +3166,7 @@ employee-ticket-create .card-body {
 .staff-queue-results-heading p {
     margin: 5px 0 0;
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
 }
 
 .staff-queue-results-heading p strong {
@@ -3179,7 +3179,7 @@ employee-ticket-create .card-body {
     align-items: center;
     gap: 6px;
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     font-weight: 600;
 }
 
@@ -3191,7 +3191,7 @@ employee-ticket-create .card-body {
 
 .staff-queue-ticket-number {
     color: #2563eb;
-    font-size: 11px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -3226,7 +3226,7 @@ employee-ticket-create .card-body {
     gap: 4px;
     margin-top: 5px;
     color: #dc2626;
-    font-size: 9px;
+    font-size: var(--hd-type-xs);
     font-weight: 700;
 }
 
@@ -3244,7 +3244,7 @@ employee-ticket-create .card-body {
 .staff-queue-secondary {
     margin-top: 4px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
 }
 
 .staff-queue-category {
@@ -3254,7 +3254,7 @@ employee-ticket-create .card-body {
     border-radius: 5px;
     background: #f8fafc;
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
     white-space: nowrap;
 }
 
@@ -3301,7 +3301,7 @@ employee-ticket-create .card-body {
 
 .staff-queue-page-summary {
     color: #64748b;
-    font-size: 10px;
+    font-size: var(--hd-type-xs);
 }
 
 .staff-queue-page-summary strong {
@@ -3325,7 +3325,7 @@ employee-ticket-create .card-body {
     border-radius: 7px !important;
     background: #fff;
     color: #475569;
-    font-size: 10px;
+    font-size: var(--hd-type-sm);
     text-decoration: none;
 }
 

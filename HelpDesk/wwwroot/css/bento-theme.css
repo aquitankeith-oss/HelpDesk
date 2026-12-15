@@ -345,7 +345,7 @@ body.landing-layout .landing-page {
 .hd-sidebar .sidebar-role {
     display: block;
     color: #93c5fd !important;
-    font-size: 11.5px !important;
+    font-size: var(--hd-type-xs) !important;
     font-weight: 600 !important;
     margin-top: 1px;
 }
@@ -354,7 +354,7 @@ body.landing-layout .landing-page {
 
 .hd-sidebar .sidebar-section-label {
     color: #64748b !important;
-    font-size: 10.5px !important;
+    font-size: var(--hd-type-xs) !important;
     font-weight: 700 !important;
     letter-spacing: 0.1em !important;
     margin: 6px 12px 8px !important;
@@ -1306,7 +1306,7 @@ body:not(.landing-layout):not(.auth-layout) {
 }
 
 .hd-sidebar .sidebar-role {
-    font-size: 11.5px !important;
+    font-size: var(--hd-type-xs) !important;
     line-height: 1.2 !important;
     margin-top: 2px !important;
 }
@@ -1329,7 +1329,7 @@ body:not(.landing-layout):not(.auth-layout) {
 }
 
 .hd-sidebar .sidebar-section-label {
-    font-size: 10.5px !important;
+    font-size: var(--hd-type-xs) !important;
     line-height: 1.25 !important;
     letter-spacing: 0.09em !important;
     color: #849bc2 !important;
@@ -1968,11 +1968,11 @@ body:not(.landing-layout):not(.auth-layout) .hd-page-footer > span {
     padding: 0 !important;
     border-top: 0 !important;
     color: #64748b;
-    font-size: 11px !important;
+    font-size: var(--hd-type-xs) !important;
     font-weight: 400;
 }
 .auth-page .auth-form-panel .auth-switch > span {
-    font-size: 11px !important;
+    font-size: var(--hd-type-xs) !important;
     font-weight: 400 !important;
     line-height: 1.4;
 }
