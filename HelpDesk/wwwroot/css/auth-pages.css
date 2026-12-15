@@ -880,7 +880,8 @@ body.auth-page {
     }
 
     .auth-page .auth-workspace-footer {
-        margin-left: clamp(0px, 1.2vw, 20px);
+        /* Same left rail as the Back to Home link in the header row. */
+        margin-left: 0;
         margin-right: auto;
         text-align: left;
     }
@@ -1045,7 +1046,7 @@ body.auth-page {
     }
 
     .auth-register-page .auth-workspace-footer {
-        margin-left: clamp(0px, 1.2vw, 20px);
+        margin-left: 0;
         margin-right: auto;
     }
 }
