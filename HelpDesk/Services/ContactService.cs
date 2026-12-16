@@ -1,4 +1,6 @@
-﻿using HelpDesk.Data;
+﻿using System.Net;
+using System.Net.Mail;
+using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -8,10 +10,12 @@ namespace HelpDesk.Services;
 public class ContactService : IContactService
 {
     private readonly ApplicationDbContext _db;
+    private readonly IConfiguration _config;
 
-    public ContactService(ApplicationDbContext db)
+    public ContactService(ApplicationDbContext db, IConfiguration config)
     {
         _db = db;
+        _config = config;
     }
 
     public async Task SubmitAsync(ContactViewModel model)
@@ -86,6 +90,52 @@ public class ContactService : IContactService
 
         message.IsRead = isRead;
         await _db.SaveChangesAsync();
+        return ServiceResult.Ok(id);
+    }
+
+    public async Task<ServiceResult> SendReplyAsync(int id, string replyBody)
+    {
+        var message = await _db.ContactMessages.FirstOrDefaultAsync(m => m.ContactMessageId == id);
+        if (message is null)
+        {
+            return ServiceResult.Fail("Message not found.");
+        }
+
+        if (string.IsNullOrWhiteSpace(message.Email))
+        {
+            return ServiceResult.Fail("Visitor does not have an email address.");
+        }
+
+        var host = _config["Smtp:Host"];
+        var portValue = _config["Smtp:Port"];
+        var fromEmail = _config["Smtp:From"];
+        var username = _config["Smtp:Username"];
+        var password = _config["Smtp:Password"];
+
+        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(fromEmail))
+        {
+            return ServiceResult.Fail("SMTP settings are not configured yet.");
+        }
+
+        var port = int.TryParse(portValue, out var parsedPort) ? parsedPort : 587;
+        var subject = $"Re: {message.Subject}";
+
+        using var client = new SmtpClient(host, port)
+        {
+            EnableSsl = true
+        };
+
+        if (!string.IsNullOrWhiteSpace(username))
+        {
+            client.Credentials = new NetworkCredential(username, password);
+        }
+
+        using var mail = new MailMessage(fromEmail, message.Email.Trim(), subject, replyBody.Trim());
+        await client.SendMailAsync(mail);
+
+        message.IsRead = true;
+        await _db.SaveChangesAsync();
+
         return ServiceResult.Ok(id);
     }
 

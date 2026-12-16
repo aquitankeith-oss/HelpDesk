@@ -4,7 +4,103 @@
     ViewData["Title"] = "Messages";
 }
 
-<section class="hd-list-page admin-messages-page" data-messages-page>
+<style>
+    /* Read badge: match the green Read stat card */
+    .admin-messages-page .badge.text-bg-secondary,
+    #messageReaderModal .badge.text-bg-secondary {
+        background-color: #dcfce7 !important;
+        color: #15803d !important;
+        border: 1px solid #86efac;
+    }
+
+    /* Wrap long unbroken visitor text cleanly */
+    #readerBody,
+    .hd-message-preview-snippet {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Modal action button hierarchy (scoped to Admin Messages modals) */
+    #messageReaderModal .modal-footer,
+    #markReadConfirmModal .modal-footer,
+    #replyMessageModal .modal-footer {
+        gap: 0.5rem;
+    }
+
+    #messageReaderModal .hd-msg-btn-return,
+    #markReadConfirmModal .hd-msg-btn-secondary,
+    #replyMessageModal .hd-msg-btn-secondary {
+        background-color: #f1f5f9 !important;
+        color: #1e293b !important;
+        border: 1px solid #cbd5e1 !important;
+        font-weight: 500;
+        border-radius: 0.5rem;
+        padding: 0.45rem 0.9rem;
+        cursor: pointer;
+    }
+
+        #messageReaderModal .hd-msg-btn-return:hover,
+        #markReadConfirmModal .hd-msg-btn-secondary:hover,
+        #replyMessageModal .hd-msg-btn-secondary:hover {
+            background-color: #e2e8f0 !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+
+    #messageReaderModal .hd-msg-btn-status {
+        background-color: #eff6ff !important;
+        color: #1d4ed8 !important;
+        border: 1px solid #93c5fd !important;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        padding: 0.45rem 0.9rem;
+        cursor: pointer;
+    }
+
+        #messageReaderModal .hd-msg-btn-status:hover {
+            background-color: #dbeafe !important;
+            border-color: #60a5fa !important;
+            color: #1e40af !important;
+        }
+
+    #messageReaderModal .hd-msg-btn-primary,
+    #markReadConfirmModal .hd-msg-btn-primary,
+    #replyMessageModal .hd-msg-btn-primary {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        border: 1px solid #2563eb !important;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        padding: 0.45rem 1rem;
+        box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+        cursor: pointer;
+    }
+
+        #messageReaderModal .hd-msg-btn-primary:hover,
+        #markReadConfirmModal .hd-msg-btn-primary:hover,
+        #replyMessageModal .hd-msg-btn-primary:hover {
+            background-color: #1d4ed8 !important;
+            border-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 8px rgba(29, 78, 216, 0.3);
+        }
+
+    #replyMessageModal textarea,
+    #replyMessageModal .form-control {
+        cursor: text;
+    }
+</style>
+
+<section class="hd-list-page admin-messages-page"
+         data-messages-page
+         data-unread-only="@Model.UnreadOnly.ToString().ToLowerInvariant()"
+         data-page="@Model.Page"
+         data-set-read-url="@Url.Action("SetRead")"
+         data-reply-url="@Url.Action("Reply")">
+    <form id="hdAntiForgeryForm" method="post" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
     <header class="hd-list-heading">
         <div>
             <span class="hd-list-eyebrow"><i class="bi bi-envelope-paper" aria-hidden="true"></i> ADMINISTRATION</span>
@@ -81,7 +177,7 @@
         <div class="hd-list-card-heading">
             <div>
                 <h2>@(Model.UnreadOnly ? "Unread visitor messages" : "Visitor message records")</h2>
-                <p>Manage incoming contact inquiries and mark messages as read or unread.</p>
+                <p>Click a message preview to read the full inquiry, update read status, or reply.</p>
             </div>
             <span class="hd-list-chip @(Model.UnreadCount > 0 ? "is-accent" : "")">
                 @(Model.UnreadOnly ? $"{Model.UnreadCount} unread" : $"{Model.TotalCount} total")
@@ -104,10 +200,21 @@
                     var senderDisplay = !string.IsNullOrWhiteSpace(m.Name) && m.Name != "Guest Visitor"
                         ? m.Name
                         : "Guest Visitor";
-                    var replySubject = Uri.EscapeDataString($"Re: {m.Subject}");
-                    var replyBody = Uri.EscapeDataString($"Hello {senderDisplay},\r\n\r\n");
-                    <article class="hd-message-item @(m.IsRead ? "is-read" : "is-unread")"
+                    var submittedDisplay = m.SubmittedAt.ToString("MMM dd, yyyy, h:mm tt");
+
+                    <article class="hd-message-item hd-message-preview-card @(m.IsRead ? "is-read" : "is-unread")"
+                             role="button"
+                             tabindex="0"
+                             aria-label="Open message preview: @m.Subject from @senderDisplay"
                              data-message-item
+                             data-message-preview
+                             data-message-id="@m.ContactMessageId"
+                             data-message-subject="@m.Subject"
+                             data-message-sender="@senderDisplay"
+                             data-message-email="@m.Email"
+                             data-message-date="@submittedDisplay"
+                             data-message-is-read="@m.IsRead.ToString().ToLowerInvariant()"
+                             data-message-body="@m.Message"
                              data-search-text="@($"{m.Subject} {senderDisplay} {m.Email} {m.Message}".ToLowerInvariant())">
                         <div class="hd-message-top">
                             <div class="hd-message-identity">
@@ -129,35 +236,21 @@
                                     <div class="hd-message-meta">
                                         <span><strong>@senderDisplay</strong></span>
                                         <span aria-hidden="true">&middot;</span>
-                                        <a href="mailto:@m.Email">@m.Email</a>
+                                        <span>@m.Email</span>
                                         <span aria-hidden="true">&middot;</span>
                                         <partial name="_LocalTime" model="m.SubmittedAt" />
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="hd-message-actions" aria-label="Message actions">
-                                <form asp-action="SetRead" method="post" data-loading>
-                                    <input type="hidden" name="id" value="@m.ContactMessageId" />
-                                    <input type="hidden" name="isRead" value="@((!m.IsRead).ToString().ToLowerInvariant())" />
-                                    <input type="hidden" name="unreadOnly" value="@Model.UnreadOnly.ToString().ToLowerInvariant()" />
-                                    <input type="hidden" name="page" value="@Model.Page" />
-                                    <button type="submit" class="btn hd-message-read-action" data-loading-text="Updating..."
-                                            title="@(m.IsRead ? "Mark as unread" : "Mark as read")">
-                                        <i class="bi @(m.IsRead ? "bi-envelope" : "bi-envelope-check")" aria-hidden="true"></i>
-                                        @(m.IsRead ? "Mark as unread" : "Mark as read")
-                                    </button>
-                                </form>
-
-                                <a class="btn hd-message-reply-action"
-                                   href="mailto:@m.Email?subject=@replySubject&amp;body=@replyBody"
-                                   data-reply-email="@m.Email"
-                                   title="Copy the sender's email and open your default email app">
-                                    <i class="bi bi-reply-fill" aria-hidden="true"></i>
-                                    Reply
-                                </a>
+                            <div class="hd-message-actions" aria-label="Preview actions">
+                                <span class="hd-message-preview-hint">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    Preview
+                                </span>
 
                                 <form asp-action="Delete" method="post"
+                                      data-delete-form
                                       data-confirm="Delete this visitor message? This action cannot be undone."
                                       data-confirm-title="Delete message?"
                                       data-confirm-button="Delete message"
@@ -172,7 +265,7 @@
                             </div>
                         </div>
 
-                        <div class="hd-message-body">@m.Message</div>
+                        <div class="hd-message-body hd-message-preview-snippet">@m.Message</div>
                     </article>
                 }
             </div>
@@ -187,12 +280,12 @@
             {
                 <div class="hd-messages-pager">
                     <partial name="_ListPager" model="@(new PagerModel
-                    {
-                        CurrentPage = Model.Page,
-                        TotalPages = Model.TotalPages,
-                        Label = "Message pages",
-                        Href = p => Url.Action("Index", new { unreadOnly = Model.UnreadOnly, page = p })
-                    })" />
+                             {
+                                 CurrentPage = Model.Page,
+                                 TotalPages = Model.TotalPages,
+                                 Label = "Message pages",
+                                 Href = p => Url.Action("Index", new { unreadOnly = Model.UnreadOnly, page = p })
+                             })" />
                 </div>
             }
         }
@@ -204,54 +297,119 @@
     </p>
 </section>
 
+<!-- 1. Message Reader Modal -->
+<div class="modal fade" id="messageReaderModal" tabindex="-1" aria-labelledby="messageReaderTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <h5 class="modal-title mb-0" id="messageReaderTitle">Message Preview</h5>
+                    <span class="badge text-bg-secondary" id="readerStatusBadge">Read</span>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Return to messages"></button>
+            </div>
+            <div class="modal-body">
+                <div class="hd-msg-modal-meta">
+                    <span><strong id="readerSender">Guest Visitor</strong></span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span id="readerEmail"></span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span id="readerDate"></span>
+                </div>
+                <div class="hd-msg-modal-body" id="readerBody"></div>
+                <div class="hd-msg-feedback d-none" id="readerFeedback" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+                <div class="hd-msg-modal-actions">
+                    <button type="button" class="btn hd-msg-btn-return" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Return
+                    </button>
+                    <div class="hd-msg-modal-actions-group">
+                        <button type="button" class="btn hd-msg-btn-status" id="openMarkReadConfirmBtn">
+                            <i class="bi bi-envelope-check" aria-hidden="true"></i>
+                            <span id="markReadBtnLabel">Mark as read</span>
+                        </button>
+                        <button type="button" class="btn hd-msg-btn-primary" id="openReplyModalBtn">
+                            <i class="bi bi-reply-fill" aria-hidden="true"></i> Reply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Mark-as-Read Confirmation Modal -->
+<div class="modal fade" id="markReadConfirmModal" tabindex="-1" aria-labelledby="markReadConfirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="markReadConfirmTitle">Update Read Status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="markReadConfirmBody">
+                <div class="hd-msg-confirm-icon">
+                    <i class="bi bi-envelope-check" aria-hidden="true"></i>
+                </div>
+                <p class="mb-1 fw-semibold" id="markReadPromptText">Mark this message as read?</p>
+                <p class="text-muted small mb-0" id="markReadSubtext"></p>
+                <div class="hd-msg-feedback d-none" id="markReadFeedback" role="alert"></div>
+            </div>
+            <div class="modal-footer" id="markReadConfirmFooter">
+                <button type="button" class="btn hd-msg-btn-secondary" id="cancelMarkReadBtn">Return</button>
+                <button type="button" class="btn hd-msg-btn-primary" id="confirmMarkReadBtn">Confirm</button>
+            </div>
+            <div class="modal-footer d-none" id="markReadDoneFooter">
+                <button type="button" class="btn hd-msg-btn-primary" id="doneMarkReadReturnBtn">Return to messages</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Reply Modal -->
+<div class="modal fade" id="replyMessageModal" tabindex="-1" aria-labelledby="replyMessageTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="replyMessageTitle">Reply to Visitor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cancel and return"></button>
+            </div>
+            <form id="replyMessageForm">
+                <div class="modal-body">
+                    <div id="replyComposeFields">
+                        <div class="mb-2 small text-muted">
+                            To: <strong id="replyToEmail"></strong> &middot; Subject: <span id="replySubjectText"></span>
+                        </div>
+                        <label for="replyTextarea" class="form-label fw-semibold">Your reply</label>
+                        <textarea id="replyTextarea"
+                                  class="form-control"
+                                  rows="6"
+                                  placeholder="Put your message or reply here..."
+                                  required></textarea>
+                    </div>
+                    <div id="replyDoneState" class="d-none py-3 text-center">
+                        <div class="hd-msg-confirm-icon mb-2">
+                            <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                        </div>
+                        <p class="mb-1 fw-semibold">Reply sent successfully.</p>
+                        <p class="text-muted small mb-0" id="replyDoneSubtext"></p>
+                    </div>
+                    <div class="hd-msg-feedback d-none" id="replyFeedback" role="alert"></div>
+                </div>
+                <div class="modal-footer" id="replyComposeFooter">
+                    <button type="button" class="btn hd-msg-btn-secondary" id="cancelReplyBtn">Cancel &amp; return</button>
+                    <button type="submit" class="btn hd-msg-btn-primary" id="sendReplyBtn">
+                        <i class="bi bi-send" aria-hidden="true"></i> Send reply
+                    </button>
+                </div>
+                <div class="modal-footer d-none" id="replyDoneFooter">
+                    <button type="button" class="btn hd-msg-btn-primary" id="doneReplyReturnBtn">Return to messages</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const form = document.querySelector("[data-messages-search-form]");
-            const input = document.querySelector("[data-messages-search]");
-            const list = document.querySelector("[data-messages-list]");
-            const empty = document.querySelector("[data-messages-empty]");
-
-            document.querySelectorAll("[data-reply-email]").forEach(replyLink => {
-                replyLink.addEventListener("click", async () => {
-                    const email = replyLink.dataset.replyEmail;
-                    if (!email) return;
-
-                    try {
-                        await navigator.clipboard.writeText(email);
-                        replyLink.title = "Email address copied. Opening your email app...";
-                    } catch {
-                        // The mailto link still opens even when clipboard access is unavailable.
-                        replyLink.title = "Opening your default email app...";
-                    }
-                });
-            });
-
-            if (!input || !list) return;
-
-            const items = Array.from(list.querySelectorAll("[data-message-item]"));
-
-            function filterMessages() {
-                const term = input.value.trim().toLowerCase();
-                let visibleCount = 0;
-
-                items.forEach(item => {
-                    const haystack = item.getAttribute("data-search-text") || "";
-                    const match = !term || haystack.includes(term);
-                    item.hidden = !match;
-                    if (match) visibleCount++;
-                });
-
-                if (empty) {
-                    empty.hidden = visibleCount > 0;
-                }
-            }
-
-            input.addEventListener("input", filterMessages);
-            form?.addEventListener("submit", function (e) {
-                e.preventDefault();
-                filterMessages();
-            });
-        });
-    </script>
+    <script src="~/js/admin-messages.js" asp-append-version="true"></script>
 }

@@ -112,13 +112,14 @@
             const roleSelect = document.getElementById("roleSelect");
             const technicianFields = document.getElementById("technicianFields");
 
-            if (!roleSelect || !technicianFields) return;
-
             function toggleTechnicianFields() {
+                if (!(roleSelect instanceof HTMLSelectElement) || !(technicianFields instanceof HTMLElement)) {
+                    return;
+                }
                 technicianFields.hidden = roleSelect.value !== "Technician";
             }
 
-            roleSelect.addEventListener("change", toggleTechnicianFields);
+            roleSelect?.addEventListener("change", toggleTechnicianFields);
             toggleTechnicianFields();
         });
     </script>
