@@ -715,6 +715,15 @@
 /* =========================================================
    ADMIN MESSAGES — PREVIEW CARDS & POPUP MODALS
    ========================================================= */
+.admin-messages-page .hd-message-item,
+.admin-messages-page .hd-message-top,
+.admin-messages-page .hd-message-identity,
+.admin-messages-page .hd-message-title-wrap,
+.admin-messages-page .hd-message-body,
+.admin-messages-page .hd-message-preview-card {
+    min-width: 0;
+}
+
 .admin-messages-page .hd-message-preview-card {
     cursor: pointer;
     transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
@@ -742,15 +751,16 @@
 }
 
 .admin-messages-page .hd-message-preview-snippet {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
     margin-top: 10px;
+    max-width: 100%;
+    min-width: 0;
     color: var(--hd-list-muted, #52647c);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .hd-msg-modal-meta {
