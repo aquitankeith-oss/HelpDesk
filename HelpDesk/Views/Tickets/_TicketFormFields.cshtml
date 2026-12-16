@@ -72,6 +72,9 @@
         </div>
         <p class="ai-assistant-disclaimer">Review all recommendations. AI does not submit your ticket or change its priority automatically. Do not include passwords, verification codes, or confidential information.</p>
         <div class="ai-assistant-actions">
+            <button type="button" class="btn btn-outline-primary" data-ai-request="description" data-ai-endpoint="@Url.Action("AiImproveDescription", "Tickets")">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i> Improve my description
+            </button>
             <button type="button" class="btn btn-outline-primary" data-ai-request="classification" data-ai-endpoint="@Url.Action("AiClassify", "Tickets")">
                 <i class="bi bi-tags" aria-hidden="true"></i> Suggest category and priority
             </button>
@@ -79,6 +82,7 @@
                 <i class="bi bi-lightbulb" aria-hidden="true"></i> Get troubleshooting tips
             </button>
         </div>
+        <div class="ai-assistant-results" data-ai-results="description" aria-live="polite"></div>
         <div class="ai-assistant-results" data-ai-results="classification" aria-live="polite"></div>
         <div class="ai-assistant-results" data-ai-results="troubleshooting" aria-live="polite"></div>
     </section>
