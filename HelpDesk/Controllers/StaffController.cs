@@ -110,6 +110,7 @@ public class StaffController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> AiAssist(int id, CancellationToken cancellationToken)
     {
+        Response.Headers["Cache-Control"] = "no-store";
         if (!_ai.IsAvailable)
             return StatusCode(503, new { success = false, message = "AI assistance is unavailable. The normal ticket workflow is unaffected." });
 
