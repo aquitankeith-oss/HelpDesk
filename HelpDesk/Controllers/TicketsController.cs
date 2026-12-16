@@ -145,8 +145,12 @@ public class TicketsController : Controller
         if (!_ai.IsAvailable)
             return StatusCode(503, new { success = false, message = "AI assistance is unavailable. You can still submit your ticket normally." });
 
+        var selectedCategory = model.CategoryId is int categoryId
+            ? (await _tickets.GetCategoryOptionsAsync()).FirstOrDefault(x => x.Value == categoryId.ToString())?.Text
+            : null;
+
         var result = await _ai.GetTroubleshootingAsync(
-            model.Title, model.Description, "Not yet selected", Array.Empty<string>(), cancellationToken);
+            model.Title, model.Description, selectedCategory ?? "Not yet selected", Array.Empty<string>(), cancellationToken);
 
         if (result is null)
             return StatusCode(503, new { success = false, message = "AI troubleshooting is unavailable. You can still submit your ticket normally." });
