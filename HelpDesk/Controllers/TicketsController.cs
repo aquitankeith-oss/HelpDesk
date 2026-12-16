@@ -100,6 +100,7 @@ public class TicketsController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> AiClassify([FromForm] AiTicketInput model, CancellationToken cancellationToken)
     {
+        Response.Headers["Cache-Control"] = "no-store";
         if (!ModelState.IsValid)
             return BadRequest(new { success = false, message = "Enter a valid title and problem description first." });
 
@@ -139,6 +140,7 @@ public class TicketsController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> AiTroubleshooting([FromForm] AiTicketInput model, CancellationToken cancellationToken)
     {
+        Response.Headers["Cache-Control"] = "no-store";
         if (!ModelState.IsValid)
             return BadRequest(new { success = false, message = "Enter a valid title and problem description first." });
 
