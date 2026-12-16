@@ -106,6 +106,11 @@ public class ContactService : IContactService
             return ServiceResult.Fail("Visitor does not have an email address.");
         }
 
+        if (string.IsNullOrWhiteSpace(replyBody))
+        {
+            return ServiceResult.Fail("Please enter a reply before sending.");
+        }
+
         var host = _config["Smtp:Host"];
         var portValue = _config["Smtp:Port"];
         var fromEmail = _config["Smtp:From"];
@@ -114,25 +119,48 @@ public class ContactService : IContactService
 
         if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(fromEmail))
         {
-            return ServiceResult.Fail("SMTP settings are not configured yet.");
+            return ServiceResult.Fail("Email delivery is not configured. Please contact the system administrator.");
         }
 
         var port = int.TryParse(portValue, out var parsedPort) ? parsedPort : 587;
-        var subject = $"Re: {message.Subject}";
+        var subject = message.Subject.StartsWith("Re:", StringComparison.OrdinalIgnoreCase)
+            ? message.Subject
+            : $"Re: {message.Subject}";
 
-        using var client = new SmtpClient(host, port)
+        try
         {
-            EnableSsl = true
-        };
+            using var client = new SmtpClient(host, port)
+            {
+                EnableSsl = true,
+                DeliveryMethod = SmtpDeliveryMethod.Network
+            };
 
-        if (!string.IsNullOrWhiteSpace(username))
+            if (!string.IsNullOrWhiteSpace(username))
+            {
+                client.Credentials = new NetworkCredential(username, password);
+            }
+
+            using var mail = new MailMessage(fromEmail, message.Email.Trim(), subject, replyBody.Trim())
+            {
+                ReplyToList = { new MailAddress(fromEmail) }
+            };
+
+            await client.SendMailAsync(mail);
+        }
+        catch (SmtpException)
         {
-            client.Credentials = new NetworkCredential(username, password);
+            return ServiceResult.Fail("The email provider could not send your reply. Check the SMTP settings and try again.");
+        }
+        catch (FormatException)
+        {
+            return ServiceResult.Fail("The configured sender email address is invalid. Please contact the system administrator.");
+        }
+        catch (InvalidOperationException)
+        {
+            return ServiceResult.Fail("Email delivery is temporarily unavailable. Please try again.");
         }
 
-        using var mail = new MailMessage(fromEmail, message.Email.Trim(), subject, replyBody.Trim());
-        await client.SendMailAsync(mail);
-
+        // Mark as read only after the SMTP provider accepts the message.
         message.IsRead = true;
         await _db.SaveChangesAsync();
 
