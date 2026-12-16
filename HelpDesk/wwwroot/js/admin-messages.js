@@ -256,15 +256,9 @@
             `Hello ${activeMsg.sender || "there"},`,
             "",
             "",
-            "",
             "----- Original message -----",
-            `From: ${activeMsg.sender || "Guest Visitor"}`,
-            `Email: ${activeMsg.email.trim()}`,
-            `Subject: ${originalSubject}`,
-            activeMsg.date ? `Received: ${activeMsg.date}` : "",
-            "",
-            activeMsg.body || "(The original message has no content.)"
-        ].filter((line, index, lines) => line !== "" || (index > 0 && lines[index - 1] !== "")).join("\n");
+            activeMsg.body || "(No message content.)"
+        ].join("\n");
 
         const gmailParams = new URLSearchParams({
             fs: "1",
