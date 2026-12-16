@@ -155,6 +155,10 @@ public class ContactService : IContactService
         {
             return ServiceResult.Fail("The configured sender email address is invalid. Please contact the system administrator.");
         }
+        catch (ArgumentException)
+        {
+            return ServiceResult.Fail("The SMTP settings are invalid. Please contact the system administrator.");
+        }
         catch (InvalidOperationException)
         {
             return ServiceResult.Fail("Email delivery is temporarily unavailable. Please try again.");
