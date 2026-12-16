@@ -28,25 +28,11 @@
     }
 
     /* Modal action button hierarchy */
-    /* Ensure the mark-as-read confirmation modal visibly fades in. */
-    #markReadConfirmModal.fade .modal-dialog {
-        opacity: 0;
-        transform: translateY(-0.75rem);
-        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
-    }
-
-    #markReadConfirmModal.fade.show .modal-dialog {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    #messageReaderModal .modal-footer,
-    #markReadConfirmModal .modal-footer {
+    #messageReaderModal .modal-footer {
         gap: 0.5rem;
     }
 
-    #messageReaderModal .hd-msg-btn-return,
-    #markReadConfirmModal .hd-msg-btn-secondary {
+    #messageReaderModal .hd-msg-btn-return {
         background-color: #f1f5f9 !important;
         color: #1e293b !important;
         border: 1px solid #cbd5e1 !important;
@@ -56,8 +42,7 @@
         cursor: pointer;
     }
 
-    #messageReaderModal .hd-msg-btn-return:hover,
-    #markReadConfirmModal .hd-msg-btn-secondary:hover {
+    #messageReaderModal .hd-msg-btn-return:hover {
         background-color: #e2e8f0 !important;
         border-color: #94a3b8 !important;
         color: #0f172a !important;
@@ -79,8 +64,7 @@
         color: #1e40af !important;
     }
 
-    #messageReaderModal .hd-msg-btn-primary,
-    #markReadConfirmModal .hd-msg-btn-primary {
+    #messageReaderModal .hd-msg-btn-primary {
         background-color: #2563eb !important;
         color: #ffffff !important;
         border: 1px solid #2563eb !important;
@@ -91,8 +75,7 @@
         cursor: pointer;
     }
 
-    #messageReaderModal .hd-msg-btn-primary:hover,
-    #markReadConfirmModal .hd-msg-btn-primary:hover {
+    #messageReaderModal .hd-msg-btn-primary:hover {
         background-color: #1d4ed8 !important;
         border-color: #1d4ed8 !important;
         color: #ffffff !important;
@@ -334,33 +317,6 @@
                         </button>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 2. Mark-as-Read Confirmation Modal -->
-<div class="modal fade" id="markReadConfirmModal" tabindex="-1" aria-labelledby="markReadConfirmTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="markReadConfirmTitle">Update Read Status</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body" id="markReadConfirmBody">
-                <div class="hd-msg-confirm-icon">
-                    <i class="bi bi-envelope-check" aria-hidden="true"></i>
-                </div>
-                <p class="mb-1 fw-semibold" id="markReadPromptText">Mark this message as read?</p>
-                <p class="text-muted small mb-0" id="markReadSubtext"></p>
-                <div class="hd-msg-feedback d-none" id="markReadFeedback" role="alert"></div>
-            </div>
-            <div class="modal-footer" id="markReadConfirmFooter">
-                <button type="button" class="btn hd-msg-btn-secondary" id="cancelMarkReadBtn">Return</button>
-                <button type="button" class="btn hd-msg-btn-primary" id="confirmMarkReadBtn">Confirm</button>
-            </div>
-            <div class="modal-footer d-none" id="markReadDoneFooter">
-                <button type="button" class="btn hd-msg-btn-primary" id="doneMarkReadReturnBtn">Return to messages</button>
             </div>
         </div>
     </div>
