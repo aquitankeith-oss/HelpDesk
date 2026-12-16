@@ -21,7 +21,7 @@ public sealed class AiAssistantService : IAiAssistantService
         _http = http;
         _options = options.Value;
         _logger = logger;
-        _http.BaseAddress ??= new Uri("https://api.openai.com/v1/");
+        _http.BaseAddress ??= new Uri("https://api.groq.com/openai/v1/");
         _http.Timeout = TimeSpan.FromSeconds(Math.Clamp(_options.TimeoutSeconds, 5, 60));
     }
 
@@ -169,7 +169,7 @@ public sealed class AiAssistantService : IAiAssistantService
 
             if (!response.IsSuccessStatusCode)
             {
-                _logger.LogWarning("OpenAI request failed with HTTP status {StatusCode}.", (int)response.StatusCode);
+                _logger.LogWarning("Groq request failed with HTTP status {StatusCode}.", (int)response.StatusCode);
                 return null;
             }
 
@@ -214,22 +214,22 @@ public sealed class AiAssistantService : IAiAssistantService
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            _logger.LogWarning("OpenAI request timed out.");
+            _logger.LogWarning("Groq request timed out.");
             return null;
         }
         catch (HttpRequestException ex)
         {
-            _logger.LogWarning("OpenAI request could not be completed: {Message}", ex.Message);
+            _logger.LogWarning("Groq request could not be completed: {Message}", ex.Message);
             return null;
         }
         catch (JsonException)
         {
-            _logger.LogWarning("OpenAI returned an unreadable or incomplete structured response.");
+            _logger.LogWarning("Groq returned an unreadable or incomplete structured response.");
             return null;
         }
         catch (InvalidOperationException)
         {
-            _logger.LogWarning("OpenAI returned an unexpected response structure.");
+            _logger.LogWarning("Groq returned an unexpected response structure.");
             return null;
         }
     }
