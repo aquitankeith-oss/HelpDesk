@@ -22,13 +22,10 @@
 
     /* Modal action button hierarchy (scoped to Admin Messages modals) */
     #messageReaderModal .modal-footer,
-    #markReadConfirmModal .modal-footer,
     #replyMessageModal .modal-footer {
         gap: 0.5rem;
     }
 
-    #messageReaderModal .hd-msg-btn-return,
-    #markReadConfirmModal .hd-msg-btn-secondary,
     #replyMessageModal .hd-msg-btn-secondary {
         background-color: #f1f5f9 !important;
         color: #1e293b !important;
@@ -39,8 +36,6 @@
         cursor: pointer;
     }
 
-        #messageReaderModal .hd-msg-btn-return:hover,
-        #markReadConfirmModal .hd-msg-btn-secondary:hover,
         #replyMessageModal .hd-msg-btn-secondary:hover {
             background-color: #e2e8f0 !important;
             border-color: #94a3b8 !important;
@@ -64,7 +59,6 @@
         }
 
     #messageReaderModal .hd-msg-btn-primary,
-    #markReadConfirmModal .hd-msg-btn-primary,
     #replyMessageModal .hd-msg-btn-primary {
         background-color: #2563eb !important;
         color: #ffffff !important;
@@ -77,7 +71,6 @@
     }
 
         #messageReaderModal .hd-msg-btn-primary:hover,
-        #markReadConfirmModal .hd-msg-btn-primary:hover,
         #replyMessageModal .hd-msg-btn-primary:hover {
             background-color: #1d4ed8 !important;
             border-color: #1d4ed8 !important;
@@ -177,7 +170,7 @@
         <div class="hd-list-card-heading">
             <div>
                 <h2>@(Model.UnreadOnly ? "Unread visitor messages" : "Visitor message records")</h2>
-                <p>Click a message preview to read the full inquiry, update read status, or reply.</p>
+                <p>Select a message to read and manage inquiries.</p>
             </div>
             <span class="hd-list-chip @(Model.UnreadCount > 0 ? "is-accent" : "")">
                 @(Model.UnreadOnly ? $"{Model.UnreadCount} unread" : $"{Model.TotalCount} total")
@@ -243,12 +236,7 @@
                                 </div>
                             </div>
 
-                            <div class="hd-message-actions" aria-label="Preview actions">
-                                <span class="hd-message-preview-hint">
-                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                                    Preview
-                                </span>
-
+                            <div class="hd-message-actions" aria-label="Message actions">
                                 <form asp-action="Delete" method="post"
                                       data-delete-form
                                       data-confirm="Delete this visitor message? This action cannot be undone."
@@ -306,7 +294,7 @@
                     <h5 class="modal-title mb-0" id="messageReaderTitle">Message Preview</h5>
                     <span class="badge text-bg-secondary" id="readerStatusBadge">Read</span>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Return to messages"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close preview"></button>
             </div>
             <div class="modal-body">
                 <div class="hd-msg-modal-meta">
@@ -321,10 +309,7 @@
             </div>
             <div class="modal-footer">
                 <div class="hd-msg-modal-actions">
-                    <button type="button" class="btn hd-msg-btn-return" data-bs-dismiss="modal">
-                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Return
-                    </button>
-                    <div class="hd-msg-modal-actions-group">
+                    <div class="hd-msg-modal-actions-group ms-auto">
                         <button type="button" class="btn hd-msg-btn-status" id="openMarkReadConfirmBtn">
                             <i class="bi bi-envelope-check" aria-hidden="true"></i>
                             <span id="markReadBtnLabel">Mark as read</span>
@@ -339,34 +324,7 @@
     </div>
 </div>
 
-<!-- 2. Mark-as-Read Confirmation Modal -->
-<div class="modal fade" id="markReadConfirmModal" tabindex="-1" aria-labelledby="markReadConfirmTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="markReadConfirmTitle">Update Read Status</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body" id="markReadConfirmBody">
-                <div class="hd-msg-confirm-icon">
-                    <i class="bi bi-envelope-check" aria-hidden="true"></i>
-                </div>
-                <p class="mb-1 fw-semibold" id="markReadPromptText">Mark this message as read?</p>
-                <p class="text-muted small mb-0" id="markReadSubtext"></p>
-                <div class="hd-msg-feedback d-none" id="markReadFeedback" role="alert"></div>
-            </div>
-            <div class="modal-footer" id="markReadConfirmFooter">
-                <button type="button" class="btn hd-msg-btn-secondary" id="cancelMarkReadBtn">Return</button>
-                <button type="button" class="btn hd-msg-btn-primary" id="confirmMarkReadBtn">Confirm</button>
-            </div>
-            <div class="modal-footer d-none" id="markReadDoneFooter">
-                <button type="button" class="btn hd-msg-btn-primary" id="doneMarkReadReturnBtn">Return to messages</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 3. Reply Modal -->
+<!-- 2. Reply Modal -->
 <div class="modal fade" id="replyMessageModal" tabindex="-1" aria-labelledby="replyMessageTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">

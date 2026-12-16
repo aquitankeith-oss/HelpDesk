@@ -1,5 +1,7 @@
-
 @using HelpDesk.Models
+@using HelpDesk.Data
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext DbContext
 
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
@@ -67,6 +69,12 @@
     var isLandingPage =
         string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) &&
         string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+
+    var unreadMessagesCount = 0;
+    if (isAdmin)
+    {
+        unreadMessagesCount = await DbContext.ContactMessages.CountAsync(m => !m.IsRead);
+    }
 }
 
 <!DOCTYPE html>
@@ -181,6 +189,34 @@
     <link rel="stylesheet" href="~/css/bento-theme.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/smooth-motion.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/hd-background.css" asp-append-version="true" />
+
+    <style>
+        .hd-sidebar .sidebar-icon-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+        }
+
+        .hd-sidebar .sidebar-unread-dot {
+            position: absolute;
+            top: -3px;
+            right: -4px;
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #ef4444;
+            box-shadow: 0 0 0 2px #0f1d36;
+            pointer-events: none;
+        }
+
+        .hd-sidebar .sidebar-link.active .sidebar-unread-dot {
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+    </style>
 </head>
 
 <body class="@(isLandingPage ? "landing-layout" : "")">
@@ -237,25 +273,21 @@
                     WORKSPACE
                 </div>
 
-                <!-- EMPLOYEE AND TECHNICIAN DASHBOARD -->
+                <!-- DASHBOARD -->
 
-               
-<!-- DASHBOARD -->
+                <a asp-controller="@dashboardController"
+                   asp-action="@dashboardAction"
+                   class="sidebar-link @dashboardActive"
+                   title="Dashboard"
+                   aria-label="Dashboard">
 
-<a asp-controller="@dashboardController"
-   asp-action="@dashboardAction"
-   class="sidebar-link @dashboardActive"
-   title="Dashboard"
-   aria-label="Dashboard">
+                    <i class="bi bi-grid-1x2"></i>
 
-    <i class="bi bi-grid-1x2"></i>
+                    <span class="sidebar-label">
+                        Dashboard
+                    </span>
 
-    <span class="sidebar-label">
-        Dashboard
-    </span>
-
-</a>
-
+                </a>
 
                 <!-- TECHNICIAN AND ADMIN TICKET QUEUE -->
 
@@ -354,8 +386,6 @@
 
                     </a>
 
-                   
-
                     <!-- DELETED TICKETS -->
 
                     <a asp-controller="AdminTickets"
@@ -380,7 +410,15 @@
                        title="Messages"
                        aria-label="Messages">
 
-                        <i class="bi bi-envelope-paper"></i>
+                        <span class="sidebar-icon-wrap">
+                            <i class="bi bi-envelope-paper" aria-hidden="true"></i>
+                            @if (unreadMessagesCount > 0)
+                            {
+                                <span class="sidebar-unread-dot"
+                                      data-unread-messages-badge
+                                      aria-label="@unreadMessagesCount unread messages"></span>
+                            }
+                        </span>
 
                         <span class="sidebar-label">
                             Messages
@@ -436,8 +474,6 @@
                 </a>
             }
 
-           
-
             <!-- DIVIDER -->
 
             <div class="sidebar-divider"></div>
@@ -483,9 +519,9 @@
                 <div class="topbar-divider"></div>
 
                 <!-- CURRENT PAGE TITLE -->
-<h1 class="topbar-title mb-0">
-    @ViewData["Title"]
-</h1>
+                <h1 class="topbar-title mb-0">
+                    @ViewData["Title"]
+                </h1>
 
             </div>
 
