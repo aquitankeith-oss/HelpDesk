@@ -17,7 +17,7 @@
     </div>
 
     <div class="admin-user-create-card">
-        <form asp-action="Create" method="post" class="admin-user-create-form"
+        <form asp-action="Create" method="post" class="admin-user-create-form" data-draft-key="admin-user-create"
               data-confirm="Create this user account with the details entered?"
               data-confirm-title="Create user account?"
               data-confirm-button="Create user"
@@ -99,7 +99,7 @@
 
             <div class="admin-user-create-actions">
                 <button type="submit" class="btn admin-users-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create user</button>
-                <a asp-action="Index" class="btn admin-users-clear">Cancel</a>
+                <a asp-action="Index" class="btn admin-users-clear" data-draft-clear>Cancel</a>
             </div>
         </form>
     </div>

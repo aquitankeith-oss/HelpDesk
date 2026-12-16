@@ -20,14 +20,14 @@
     </header>
 
     <div class="admin-category-form-card">
-        <form asp-action="Create" method="post" data-confirm="Create this ticket category?" data-confirm-title="Create category?" data-confirm-button="Create category" data-confirm-style="primary">
+        <form asp-action="Create" method="post" data-draft-key="admin-category-create" data-confirm="Create this ticket category?" data-confirm-title="Create category?" data-confirm-button="Create category" data-confirm-style="primary">
             <div class="admin-category-form-section-heading">
                 <span class="admin-category-form-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
                 <h2>Category details</h2>
             </div>
             <partial name="_CategoryFormFields" model="Model" />
             <div class="admin-category-form-actions">
-                <a asp-action="Index" class="btn admin-categories-secondary">Cancel</a>
+                <a asp-action="Index" class="btn admin-categories-secondary" data-draft-clear>Cancel</a>
                 <button type="submit" class="btn admin-categories-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create category</button>
             </div>
         </form>

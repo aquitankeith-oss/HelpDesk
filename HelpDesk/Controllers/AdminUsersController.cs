@@ -30,6 +30,17 @@ public class AdminUsersController : Controller
             ModelState.Clear();
         }
 
+        filter.SortBy = filter.SortBy?.ToLowerInvariant() switch
+        {
+            "email" => "email",
+            "department" => "department",
+            "role" => "role",
+            "status" => "status",
+            "lastlogin" => "lastlogin",
+            _ => "name"
+        };
+        filter.SortDirection = string.Equals(filter.SortDirection, "desc", StringComparison.OrdinalIgnoreCase) ? "desc" : "asc";
+
         var (items, total) = await _users.GetUsersAsync(filter, CurrentUserId);
         return View(new UserListViewModel { Filter = filter, Users = items, TotalCount = total });
     }

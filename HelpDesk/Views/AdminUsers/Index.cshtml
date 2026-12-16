@@ -28,7 +28,7 @@
                 </div>
                 <button type="submit" class="btn hd-list-primary"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
             </div>
-            <details class="hd-list-more" open="@(!string.IsNullOrWhiteSpace(Model.Filter.Role) || !string.IsNullOrWhiteSpace(Model.Filter.Status))">
+            <details class="hd-list-more" open="@(!string.IsNullOrWhiteSpace(Model.Filter.Role) || !string.IsNullOrWhiteSpace(Model.Filter.Status) || Model.Filter.SortBy != "name" || Model.Filter.SortDirection != "asc")">
                 <summary><i class="bi bi-sliders" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down hd-list-more-chevron" aria-hidden="true"></i></summary>
                 <div class="hd-list-filter-grid">
                     <div class="hd-list-field">
@@ -49,6 +49,25 @@
                             <option value="inactive" selected="@(Model.Filter.Status == "inactive")">Inactive</option>
                         </select>
                     </div>
+                    <div class="hd-list-field">
+                        <label for="SortBy">Sort users by</label>
+                        <select id="SortBy" name="SortBy" class="form-select" aria-label="Sort users by">
+                            <option value="name" selected="@(Model.Filter.SortBy == "name")">Name</option>
+                            <option value="email" selected="@(Model.Filter.SortBy == "email")">Email</option>
+                            <option value="department" selected="@(Model.Filter.SortBy == "department")">Department</option>
+                            <option value="role" selected="@(Model.Filter.SortBy == "role")">Role</option>
+                            <option value="status" selected="@(Model.Filter.SortBy == "status")">Status</option>
+                            <option value="lastLogin" selected="@(Model.Filter.SortBy == "lastlogin")">Last login</option>
+                        </select>
+                    </div>
+                    <div class="hd-list-field">
+                        <label for="SortDirection">Sort order</label>
+                        <select id="SortDirection" name="SortDirection" class="form-select" aria-label="Sort order">
+                            <option value="asc" selected="@(Model.Filter.SortDirection == "asc")">Ascending</option>
+                            <option value="desc" selected="@(Model.Filter.SortDirection == "desc")">Descending</option>
+                        </select>
+                    </div>
+                    <input type="hidden" name="Page" value="@Model.Filter.Page" />
                     <a id="clear-user-filters" asp-action="Index" hidden="@(!hasFilters)" class="btn hd-list-secondary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear filters</a>
                 </div>
             </details>
@@ -170,7 +189,8 @@
                     Label = "User pages",
                     Href = p => Url.Action("Index", new
                     {
-                        Search = Model.Filter.Search, Role = Model.Filter.Role, Status = Model.Filter.Status, Page = p
+                        Search = Model.Filter.Search, Role = Model.Filter.Role, Status = Model.Filter.Status,
+                        SortBy = Model.Filter.SortBy, SortDirection = Model.Filter.SortDirection, Page = p
                     })
                 })" />
             }

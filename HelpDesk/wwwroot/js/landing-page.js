@@ -117,6 +117,38 @@ document.addEventListener("DOMContentLoaded", function () {
         })(links[m]);
     }
 
+    var brandLinks = document.querySelectorAll(".landing-brand, .landing-footer-brand");
+    for (var n = 0; n < brandLinks.length; n++) {
+        brandLinks[n].addEventListener("click", function (e) {
+            var link = e.currentTarget;
+            if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented ||
+                (link.getAttribute("target") || "").toLowerCase() === "_blank") return;
+
+            e.preventDefault();
+            if (window.scrollY <= 0) return;
+
+            isProgrammaticScroll = true;
+            clearTimeout(scrollLockTimer);
+            scrollLockTimer = setTimeout(function () {
+                isProgrammaticScroll = false;
+            }, 850);
+
+            activate("home", true);
+
+            var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+            window.scrollTo({ top: 0, left: 0, behavior: behavior });
+
+            if (window.location.hash) {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+
+            var bs = window["bootstrap"];
+            if (navContainer && navContainer.classList.contains("show") && bs && bs.Collapse) {
+                bs.Collapse.getOrCreateInstance(navContainer).hide();
+            }
+        });
+    }
+
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("hashchange", schedule);

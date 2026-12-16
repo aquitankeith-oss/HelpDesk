@@ -17,8 +17,16 @@ public class AdminCategoriesController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index(string? search, string? status, string? ticketActivity, int page = 1)
+    public async Task<IActionResult> Index(string? search, string? status, string? ticketActivity, string? sortBy = "name", string? sortDirection = "asc", int page = 1)
     {
+        sortBy = sortBy?.ToLowerInvariant() switch
+        {
+            "tickets" => "tickets",
+            "status" => "status",
+            _ => "name"
+        };
+        sortDirection = string.Equals(sortDirection, "desc", StringComparison.OrdinalIgnoreCase) ? "desc" : "asc";
+
         var categories = await _categories.GetAllAsync();
 
         var filtered = categories.AsEnumerable();
@@ -43,6 +51,16 @@ public class AdminCategoriesController : Controller
         else if (string.Equals(ticketActivity, "without", StringComparison.OrdinalIgnoreCase))
             filtered = filtered.Where(category => category.TicketCount == 0);
 
+        filtered = (sortBy, sortDirection) switch
+        {
+            ("tickets", "desc") => filtered.OrderByDescending(category => category.TicketCount).ThenBy(category => category.CategoryId),
+            ("tickets", _) => filtered.OrderBy(category => category.TicketCount).ThenBy(category => category.CategoryId),
+            ("status", "desc") => filtered.OrderByDescending(category => category.IsActive ? 0 : 1).ThenBy(category => category.Name),
+            ("status", _) => filtered.OrderBy(category => category.IsActive ? 0 : 1).ThenBy(category => category.Name),
+            ("name", "desc") => filtered.OrderByDescending(category => category.Name).ThenBy(category => category.CategoryId),
+            _ => filtered.OrderBy(category => category.Name).ThenBy(category => category.CategoryId)
+        };
+
         var totalResults = filtered.Count();
         const int pageSize = 10;
         var totalPages = Math.Max(1, (int)Math.Ceiling(totalResults / (double)pageSize));
@@ -56,6 +74,8 @@ public class AdminCategoriesController : Controller
         ViewBag.Search = search;
         ViewBag.Status = status;
         ViewBag.TicketActivity = ticketActivity;
+        ViewBag.SortBy = sortBy;
+        ViewBag.SortDirection = sortDirection;
 
         if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
         {

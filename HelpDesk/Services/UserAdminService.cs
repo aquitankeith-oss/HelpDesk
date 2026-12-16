@@ -54,9 +54,53 @@ public class UserAdminService : IUserAdminService
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)UserListFilter.PageSize));
         filter.Page = Math.Clamp(filter.Page, 1, pages);
 
-        var users = await query
-            .OrderByDescending(u => u.Id == currentUserId)
-            .ThenBy(u => u.FullName)
+        var descending = string.Equals(filter.SortDirection, "desc", StringComparison.OrdinalIgnoreCase);
+        var sortedQuery = query.OrderByDescending(u => u.Id == currentUserId);
+        switch (filter.SortBy?.ToLowerInvariant())
+        {
+            case "email":
+                sortedQuery = descending
+                    ? sortedQuery.ThenByDescending(u => u.Email).ThenBy(u => u.Id)
+                    : sortedQuery.ThenBy(u => u.Email).ThenBy(u => u.Id);
+                break;
+            case "department":
+                sortedQuery = descending
+                    ? sortedQuery.ThenByDescending(u => u.Department.Name).ThenBy(u => u.Id)
+                    : sortedQuery.ThenBy(u => u.Department.Name).ThenBy(u => u.Id);
+                break;
+            case "role":
+                sortedQuery = descending
+                    ? sortedQuery.ThenByDescending(u => _db.UserRoles
+                        .Where(ur => ur.UserId == u.Id)
+                        .Join(_db.Roles, ur => ur.RoleId, role => role.Id, (ur, role) => role.Name)
+                        .OrderBy(name => name)
+                        .FirstOrDefault()).ThenBy(u => u.Id)
+                    : sortedQuery.ThenBy(u => _db.UserRoles
+                        .Where(ur => ur.UserId == u.Id)
+                        .Join(_db.Roles, ur => ur.RoleId, role => role.Id, (ur, role) => role.Name)
+                        .OrderBy(name => name)
+                        .FirstOrDefault()).ThenBy(u => u.Id);
+                break;
+            case "status":
+                sortedQuery = descending
+                    ? sortedQuery.ThenByDescending(u => u.IsActive ? 0 : 1).ThenBy(u => u.Id)
+                    : sortedQuery.ThenBy(u => u.IsActive ? 0 : 1).ThenBy(u => u.Id);
+                break;
+            case "lastlogin":
+                sortedQuery = descending
+                    ? sortedQuery.ThenByDescending(u => u.LastLoginAt).ThenBy(u => u.Id)
+                    : sortedQuery.ThenBy(u => u.LastLoginAt).ThenBy(u => u.Id);
+                break;
+            default:
+                filter.SortBy = "name";
+                sortedQuery = descending
+                    ? sortedQuery.ThenByDescending(u => u.FullName).ThenBy(u => u.Id)
+                    : sortedQuery.ThenBy(u => u.FullName).ThenBy(u => u.Id);
+                break;
+        }
+
+        filter.SortDirection = descending ? "desc" : "asc";
+        var users = await sortedQuery
             .Skip((filter.Page - 1) * UserListFilter.PageSize)
             .Take(UserListFilter.PageSize)
             .Select(u => new UserListItemViewModel

@@ -23,7 +23,7 @@
             </div>
         }
 
-        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" data-confirm="Save the changes to this user account?" data-confirm-title="Save user changes?" data-confirm-button="Save changes" data-confirm-style="primary" class="admin-user-edit-form">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" data-draft-key="admin-user-edit-@Model.Id" data-confirm="Save the changes to this user account?" data-confirm-title="Save user changes?" data-confirm-button="Save changes" data-confirm-style="primary" class="admin-user-edit-form">
             <div asp-validation-summary="ModelOnly" class="text-danger admin-user-edit-validation"></div>
             <input type="hidden" asp-for="Email" />
 
@@ -100,7 +100,7 @@
             </div>
 
             <div class="admin-user-edit-actions">
-                <a asp-action="Index" class="btn admin-users-clear">Cancel</a>
+                <a asp-action="Index" class="btn admin-users-clear" data-draft-clear>Cancel</a>
                 <button type="submit" class="btn admin-users-primary"><i class="bi bi-check2" aria-hidden="true"></i> Save changes</button>
             </div>
         </form>

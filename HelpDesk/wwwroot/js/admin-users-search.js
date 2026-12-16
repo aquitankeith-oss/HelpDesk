@@ -41,7 +41,8 @@
             results.innerHTML = next.innerHTML;
             window.localizeTimes?.(results);
             window.history.replaceState(null, '', url);
-            if (clear) clear.hidden = url.search === '';
+            if (pageInput) pageInput.value = url.searchParams.get('Page') || '1';
+            if (clear) clear.hidden = !url.searchParams.has('Search') && !url.searchParams.has('Role') && !url.searchParams.has('Status');
             feedback.className = 'visually-hidden';
             feedback.textContent = 'Results updated.';
         } catch {
@@ -57,14 +58,19 @@
         }
     }
 
+    const pageInput = form.querySelector('[name="Page"]');
     form.querySelector('[name="Search"]')?.addEventListener('input', () => {
+        if (pageInput) pageInput.value = '1';
         cancel();
         results.setAttribute('aria-busy', 'true');
         feedback.className = 'small mt-2 text-muted';
         feedback.textContent = 'Loading users…';
         timer = window.setTimeout(load, 350);
     });
-    form.querySelectorAll('select').forEach(select => select.addEventListener('change', load));
+    form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => {
+        if (select.name !== 'SortBy' && select.name !== 'SortDirection' && pageInput) pageInput.value = '1';
+        load();
+    }));
     form.addEventListener('submit', event => { event.preventDefault(); load(); });
 })();
 
