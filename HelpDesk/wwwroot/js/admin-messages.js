@@ -39,9 +39,10 @@
 
     const readerEl = document.getElementById("messageReaderModal");
     const confirmEl = document.getElementById("markReadConfirmModal");
-    if (!readerEl || !confirmEl) return;
+    const emailAppEl = document.getElementById("emailAppModal");
+    if (!readerEl || !confirmEl || !emailAppEl) return;
 
-    [readerEl, confirmEl].forEach((el) => {
+    [readerEl, confirmEl, emailAppEl].forEach((el) => {
         if (el.parentElement !== document.body) {
             document.body.appendChild(el);
         }
@@ -49,6 +50,7 @@
 
     const readerModal = bs.Modal.getOrCreateInstance(readerEl);
     const confirmModal = bs.Modal.getOrCreateInstance(confirmEl);
+    const emailAppModal = bs.Modal.getOrCreateInstance(emailAppEl);
 
     const unreadOnly = pageEl.dataset.unreadOnly === "true";
     const currentPage = Number(pageEl.dataset.page || "1");
@@ -247,9 +249,39 @@
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;
-
-        // Hand off to the administrator's configured email application.
-        // HelpDesk only supplies the visitor's address; the administrator composes and sends the reply.
-        window.location.href = "mailto:" + encodeURIComponent(activeMsg.email.trim());
+        emailAppModal.show();
     });
+
+    document.querySelectorAll("[data-email-app]").forEach((button) => {
+        button.addEventListener("click", () => {
+            if (!activeMsg || !activeMsg.email.trim()) return;
+
+            const recipient = encodeURIComponent(activeMsg.email.trim());
+            const app = button.getAttribute("data-email-app");
+            let targetUrl = "";
+
+            switch (app) {
+                case "gmail":
+                    targetUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}`;
+                    break;
+                case "outlook":
+                    targetUrl = `https://outlook.office.com/mail/deeplink/compose?to=${recipient}`;
+                    break;
+                case "yahoo":
+                    targetUrl = `https://compose.mail.yahoo.com/?to=${recipient}`;
+                    break;
+                case "default":
+                    targetUrl = "mailto:" + recipient;
+                    break;
+                default:
+                    return;
+            }
+
+            // The selected provider opens with only the visitor's address prefilled.
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+            emailAppModal.hide();
+        });
+    });
+
+    emailAppEl.addEventListener("hidden.bs.modal", cleanupStaleBackdropsIfNoModalOpen);
 });
