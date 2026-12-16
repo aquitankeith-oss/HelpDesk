@@ -38,17 +38,13 @@
     if (!bs || !bs.Modal) return;
 
     const readerEl = document.getElementById("messageReaderModal");
-    const confirmEl = document.getElementById("markReadConfirmModal");
-    if (!readerEl || !confirmEl) return;
+    if (!readerEl) return;
 
-    [readerEl, confirmEl].forEach((el) => {
-        if (el.parentElement !== document.body) {
-            document.body.appendChild(el);
-        }
-    });
+    if (readerEl.parentElement !== document.body) {
+        document.body.appendChild(readerEl);
+    }
 
     const readerModal = bs.Modal.getOrCreateInstance(readerEl);
-    const confirmModal = bs.Modal.getOrCreateInstance(confirmEl);
 
     const unreadOnly = pageEl.dataset.unreadOnly === "true";
     const currentPage = Number(pageEl.dataset.page || "1");
@@ -97,11 +93,7 @@
         const transition = pendingTransition;
         pendingTransition = null;
 
-        if (transition === "toReply") {
-            replyModal.show();
-        } else if (transition === "backToReader" && activeMsg) {
-            readerModal.show();
-        } else if (transition === "reload") {
+        if (transition === "reload") {
             window.location.reload();
         } else {
             cleanupStaleBackdropsIfNoModalOpen();
@@ -146,7 +138,7 @@
         const badge = document.getElementById("readerStatusBadge");
         const labelEl = document.getElementById("markReadBtnLabel");
         const feedback = document.getElementById("readerFeedback");
-        const toggleBtn = document.getElementById("openMarkReadConfirmBtn");
+        const toggleBtn = document.getElementById("markReadToggleBtn");
 
         if (titleEl) titleEl.textContent = msg.subject;
         if (senderEl) senderEl.textContent = msg.sender;
@@ -192,62 +184,17 @@
         });
     });
 
-    document.getElementById("openMarkReadConfirmBtn")?.addEventListener("click", async () => {
+    // Mark as read / unread applies immediately, with no extra prompt.
+    const toggleReadBtn = document.getElementById("markReadToggleBtn");
+    toggleReadBtn?.addEventListener("click", async () => {
         if (!activeMsg) return;
         const targetRead = !activeMsg.isRead;
+        const feedback = document.getElementById("readerFeedback");
 
-        const titleEl = document.getElementById("markReadConfirmTitle");
-        const promptEl = document.getElementById("markReadPromptText");
-        const subtextEl = document.getElementById("markReadSubtext");
-        const fb = document.getElementById("markReadFeedback");
-        const confirmBtn = document.getElementById("confirmMarkReadBtn");
-
-        if (titleEl) titleEl.textContent = targetRead ? "Mark as read?" : "Mark as unread?";
-        if (promptEl) {
-            promptEl.textContent = targetRead
-                ? "Confirm marking this visitor message as read."
-                : "Confirm marking this visitor message as unread.";
-        }
-        if (subtextEl) subtextEl.textContent = `${activeMsg.subject} — ${activeMsg.sender}`;
-
-        if (fb) {
-            fb.classList.add("d-none");
-            fb.textContent = "";
-        }
-
-        document.getElementById("markReadConfirmFooter")?.classList.remove("d-none");
-        document.getElementById("markReadDoneFooter")?.classList.add("d-none");
-        if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = false;
-
-        pendingTransition = "toConfirm";
-        readerModal.hide();
-    });
-
-    readerEl.addEventListener("hidden.bs.modal", () => {
-        if (pendingTransition === "toConfirm") {
-            pendingTransition = null;
-            confirmModal.show();
-        } else {
-            cleanupStaleBackdropsIfNoModalOpen();
-        }
-    });
-
-    document.getElementById("cancelMarkReadBtn")?.addEventListener("click", () => {
-        pendingTransition = "backToReader";
-        confirmModal.hide();
-    });
-
-    document.getElementById("confirmMarkReadBtn")?.addEventListener("click", async () => {
-        if (!activeMsg) return;
-        const targetRead = !activeMsg.isRead;
-        const confirmBtn = document.getElementById("confirmMarkReadBtn");
-        const fb = document.getElementById("markReadFeedback");
-        const promptEl = document.getElementById("markReadPromptText");
-
-        if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = true;
-        if (fb) {
-            fb.classList.add("d-none");
-            fb.textContent = "";
+        if (toggleReadBtn instanceof HTMLButtonElement) toggleReadBtn.disabled = true;
+        if (feedback) {
+            feedback.classList.add("d-none");
+            feedback.textContent = "";
         }
 
         try {
@@ -277,18 +224,17 @@
 
             activeMsg.isRead = targetRead;
             pendingTransition = "reload";
-            confirmModal.hide();
+            readerModal.hide();
         } catch {
-            if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = false;
-            if (fb) {
-                fb.textContent = "Could not update the read status. Please try again.";
-                fb.classList.remove("d-none");
+            if (toggleReadBtn instanceof HTMLButtonElement) toggleReadBtn.disabled = false;
+            if (feedback) {
+                feedback.textContent = "Could not update the read status. Please try again.";
+                feedback.classList.remove("d-none");
             }
         }
     });
 
     readerEl.addEventListener("hidden.bs.modal", handleModalHidden);
-    confirmEl.addEventListener("hidden.bs.modal", handleModalHidden);
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;
