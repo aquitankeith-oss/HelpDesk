@@ -1,9 +1,13 @@
+using HelpDesk.Data;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace HelpDesk.Migrations;
 
+[DbContext(typeof(ApplicationDbContext))]
+[Migration("20261216120000_AddAdminGoogleMailConnections")]
 public partial class AddAdminGoogleMailConnections : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
