@@ -62,3 +62,10 @@ If the API returns HTTP 403, check whether your project is eligible for the free
 ## Costs
 
 The application does not require a paid subscription while your project has access to the free tier and stays within its current limits. Do not enable Google Cloud billing unless you intentionally choose to use paid API access.
+
+ 
+## Conversational AI support chat
+
+The authenticated workspace includes an **AI Support Chat** page for employees, technicians, and administrators. Users can ask follow-up questions in a conversational interface. The browser sends only the current message and up to eight recent conversation messages to Gemini. Conversation history is held temporarily in the page and is not saved to the HelpDesk database; it is cleared when the user starts a new chat or leaves the page.
+
+The chat provides general IT troubleshooting guidance only. It does not search tickets or a company knowledge base, inspect the user's device, or perform ticket actions. Users should not enter passwords, verification codes, API keys, or confidential information. The server redacts common credential, email, phone, and IPv4 patterns before sending message text to Gemini. The existing per-user AI rate limit also applies to chat requests.
