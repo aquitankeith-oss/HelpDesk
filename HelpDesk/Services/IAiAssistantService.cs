@@ -17,4 +17,9 @@ public interface IAiAssistantService
         string category,
         IReadOnlyList<string> previousSteps,
         CancellationToken cancellationToken = default);
+
+    Task<AiDescriptionResult?> ImproveTicketDescriptionAsync(
+        string title,
+        string description,
+        CancellationToken cancellationToken = default);
 }
