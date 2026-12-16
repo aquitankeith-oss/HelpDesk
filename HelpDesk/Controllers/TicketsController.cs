@@ -99,6 +99,28 @@ public class TicketsController : Controller
     // ---------- Optional AI assistance (does not create or update tickets) ----------
 
     [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("ai-assistant")]
+    public async Task<IActionResult> AiImproveDescription([FromForm] AiTicketInput model, CancellationToken cancellationToken)
+    {
+        Response.Headers["Cache-Control"] = "no-store";
+        if (!ModelState.IsValid)
+            return BadRequest(new { success = false, message = "Enter a valid title and description first." });
+
+        if (!_ai.IsAvailable)
+            return StatusCode(503, new { success = false, message = "AI assistance is unavailable. You can still submit your ticket normally." });
+
+        var result = await _ai.ImproveTicketDescriptionAsync(model.Title, model.Description, cancellationToken);
+        if (result is null)
+            return StatusCode(503, new { success = false, message = "The description suggestion could not be generated. Please continue without AI." });
+
+        return Json(new
+        {
+            success = true,
+            result.ImprovedDescription,
+            result.MissingDetails
+        });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("ai-assistant")]
     public async Task<IActionResult> AiClassify([FromForm] AiTicketInput model, CancellationToken cancellationToken)
     {
         Response.Headers["Cache-Control"] = "no-store";
