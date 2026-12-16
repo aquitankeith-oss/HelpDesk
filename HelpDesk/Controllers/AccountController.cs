@@ -321,5 +321,8 @@ public class AccountController : Controller
         model.Roles = (await _userManager.GetRolesAsync(user)).OrderBy(r => r).ToList();
         model.CreatedAt = user.CreatedAt;
         model.LastLoginAt = user.LastLoginAt;
+        model.GoogleMailConnected = !string.IsNullOrWhiteSpace(user.GoogleRefreshTokenProtected)
+            && !string.IsNullOrWhiteSpace(user.GoogleEmail);
+        model.GoogleMailAddress = user.GoogleEmail;
     }
 }
