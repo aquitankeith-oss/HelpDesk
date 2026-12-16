@@ -1258,3 +1258,211 @@ body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
     height: 100%;
     object-fit: contain;
 }
+
+/* =========================================================
+   HERO DISPLAY TYPOGRAPHY — 3-LINE EDITORIAL + GLITCH
+   ========================================================= */
+.landing-page .hero-copy h1.hero-display-title {
+    max-width: 600px;
+    margin: 14px 0 18px;
+    font-size: clamp(2.85rem, 4.8vw, 4.45rem);
+    line-height: 0.99;
+    letter-spacing: -0.04em;
+    font-style: normal;
+    text-wrap: balance;
+}
+
+.landing-page .hero-display-title .hero-line {
+    display: block;
+}
+
+.landing-page .hero-display-title .hero-line--setup {
+    color: var(--landing-navy);
+    font-weight: 750;
+}
+
+    .landing-page .hero-display-title .hero-line--setup:nth-child(2) {
+        font-weight: 600;
+        color: rgba(21, 37, 58, 0.86);
+        letter-spacing: -0.035em;
+    }
+
+.landing-page .hero-display-title .hero-line--accent {
+    margin-top: 0.04em;
+    font-weight: 900;
+    letter-spacing: -0.048em;
+    background: linear-gradient( 110deg, #1558df 0%, var(--landing-blue) 45%, var(--landing-cyan) 100% );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    will-change: background-position, transform;
+}
+
+.landing-page .hero-copy .hero-subtitle,
+.landing-page .hero-copy p:first-of-type {
+    margin-top: 4px;
+    margin-bottom: 22px;
+    max-width: 50ch;
+    color: rgba(21, 37, 58, 0.78);
+}
+
+/* Glitch layers on "Slow You Down." only */
+.landing-page .hero-display-title .hd-glitch-accent {
+    position: relative;
+    isolation: isolate;
+    cursor: default;
+    user-select: none;
+}
+
+    .landing-page .hero-display-title .hd-glitch-accent::before,
+    .landing-page .hero-display-title .hd-glitch-accent::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: none;
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
+        font: inherit;
+        letter-spacing: inherit;
+        line-height: inherit;
+        white-space: nowrap;
+        opacity: 0;
+        will-change: transform, clip-path, opacity;
+    }
+
+    .landing-page .hero-display-title .hd-glitch-accent::before {
+        color: var(--landing-blue);
+        -webkit-text-fill-color: var(--landing-blue);
+        z-index: -1;
+    }
+
+    .landing-page .hero-display-title .hd-glitch-accent::after {
+        color: var(--landing-cyan);
+        -webkit-text-fill-color: var(--landing-cyan);
+        z-index: -2;
+    }
+
+@keyframes hd-hero-enter {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes hd-hero-gradient-drift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes hd-accent-glitch-blue {
+    0%, 78%, 100% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+
+    79.5% {
+        opacity: 0.78;
+        transform: translate3d(-5px, -1px, 0);
+        clip-path: inset(12% 0 70% 0);
+    }
+
+    81.5% {
+        opacity: 0.85;
+        transform: translate3d(4px, 1px, 0);
+        clip-path: inset(56% 0 24% 0);
+    }
+
+    83.5% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+}
+
+@keyframes hd-accent-glitch-cyan {
+    0%, 78.5%, 100% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(100% 0 0 0);
+    }
+
+    80% {
+        opacity: 0.75;
+        transform: translate3d(6px, 1px, 0);
+        clip-path: inset(42% 0 38% 0);
+    }
+
+    82% {
+        opacity: 0.82;
+        transform: translate3d(-4px, -1px, 0);
+        clip-path: inset(18% 0 64% 0);
+    }
+
+    84% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(100% 0 0 0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .landing-page .hero-display-title .hero-line {
+        opacity: 0;
+        animation: hd-hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+        .landing-page .hero-display-title .hero-line:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .landing-page .hero-display-title .hero-line:nth-child(2) {
+            animation-delay: 0.14s;
+        }
+
+        .landing-page .hero-display-title .hero-line:nth-child(3) {
+            animation-delay: 0.23s;
+        }
+
+    .landing-page .hero-display-title .hero-line--accent {
+        animation: hd-hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.23s forwards, hd-hero-gradient-drift 10s ease-in-out 0.9s infinite;
+    }
+
+    .landing-page .hero-display-title .hd-glitch-accent::before {
+        animation: hd-accent-glitch-blue 5.5s steps(1, end) infinite;
+    }
+
+    .landing-page .hero-display-title .hd-glitch-accent::after {
+        animation: hd-accent-glitch-cyan 5.5s steps(1, end) infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-page .hero-display-title .hero-line,
+    .landing-page .hero-display-title .hero-line--accent {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .landing-page .hero-display-title .hd-glitch-accent::before,
+    .landing-page .hero-display-title .hd-glitch-accent::after {
+        display: none !important;
+    }
+}
+
+
+
