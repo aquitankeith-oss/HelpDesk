@@ -22,8 +22,6 @@ public class ProfileViewModel
     [BindNever, ValidateNever] public List<string> Roles { get; set; } = new();
     [BindNever, ValidateNever] public DateTime CreatedAt { get; set; }
     [BindNever, ValidateNever] public DateTime? LastLoginAt { get; set; }
-    [BindNever, ValidateNever] public bool GoogleMailConnected { get; set; }
-    [BindNever, ValidateNever] public string? GoogleMailAddress { get; set; }
 }
 
 public class ChangePasswordViewModel
