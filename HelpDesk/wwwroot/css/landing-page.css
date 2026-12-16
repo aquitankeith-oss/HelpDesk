@@ -120,7 +120,6 @@ body.landing-layout .hd-page-footer {
   border-color: #1558df;
   background: #1558df;
   color: #fff;
-  transform: translateY(-1px);
 }
 
 .landing-secondary-btn {
@@ -418,11 +417,10 @@ body.landing-layout .hd-page-footer {
   border-radius: 16px;
   background: #fff;
   padding: 28px;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: box-shadow .25s ease, border-color .25s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 18px 44px rgba(41, 66, 92, 0.08);
 }
 
@@ -1032,9 +1030,9 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
     background: radial-gradient(ellipse at 20% 25%, #315eea20, transparent 43%),
                 radial-gradient(ellipse at 80% 72%, #45b3ae25, transparent 45%);
 }
-@keyframes hd-landing-glow { from { transform: translate(-3%, -2%); } to { transform: translate(4%, 3%); } }
-@keyframes hd-landing-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-@keyframes hd-landing-enter { from { opacity: .55; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hd-landing-glow { from { background-size: 100% 100%; } to { background-size: 110% 110%; } }
+@keyframes hd-landing-float { 0%, 100% { opacity: 1; } 50% { opacity: .94; } }
+@keyframes hd-landing-enter { from { opacity: .55; } to { opacity: 1; } }
 @keyframes hd-landing-pulse { 0%, 100% { box-shadow: 0 0 0 4px #45b3ae20; } 50% { box-shadow: 0 0 0 7px #45b3ae10; } }
 @media (prefers-reduced-motion: no-preference) {
     .landing-page .landing-hero::before { animation: hd-landing-glow 10s ease-in-out infinite alternate; }
@@ -1261,6 +1259,109 @@ body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
 }
 
 body.landing-layout .landing-page .hero-copy h1,
-body.landing-layout .landing-page .hero-copy h1 span {
+body.landing-layout .landing-page .hero-copy h1 span,
+body.landing-layout .landing-page .landing-section h2,
+body.landing-layout .landing-page .landing-workflow h2,
+body.landing-layout .landing-page .landing-cta h2 {
     font-family: 'Syne', 'Outfit', 'Segoe UI', sans-serif !important;
+}
+
+body.landing-layout .landing-page .landing-section h2,
+body.landing-layout .landing-page .landing-workflow h2,
+body.landing-layout .landing-page .landing-cta h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+body.landing-layout .landing-page p {
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+body.landing-layout .landing-page .feature-card h3,
+body.landing-layout .landing-page .workflow-step h3,
+body.landing-layout .landing-page .about-detail-panel h3,
+body.landing-layout .landing-page .about-team-header h3,
+body.landing-layout .landing-page .dev-info h4,
+body.landing-layout .landing-page .sample-ticket h3,
+body.landing-layout .landing-page .window-heading h2,
+body.landing-layout .landing-page .floating-stat strong {
+    font-weight: 600;
+}
+
+body.landing-layout .landing-page .landing-primary-btn,
+body.landing-layout .landing-page .landing-secondary-btn,
+body.landing-layout .landing-page .landing-nav-register,
+body.landing-layout .landing-page .landing-nav-link,
+body.landing-layout .landing-page .landing-nav-login {
+    font-weight: 600;
+    transition: color .2s ease, background-color .2s ease;
+}
+
+body.landing-layout .landing-page .workflow-step,
+body.landing-layout .landing-page .about-detail-panel,
+body.landing-layout .landing-page .about-team-panel,
+body.landing-layout .landing-page .dev-card,
+body.landing-layout .landing-page .about-lifecycle > div,
+body.landing-layout .landing-page .bento-contact-card {
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+body.landing-layout .landing-page .feature-card:hover,
+body.landing-layout .landing-page .workflow-step:hover,
+body.landing-layout .landing-page .about-detail-panel:hover,
+body.landing-layout .landing-page .about-team-panel:hover,
+body.landing-layout .landing-page .dev-card:hover,
+body.landing-layout .landing-page .about-lifecycle > div:hover,
+body.landing-layout .landing-page .bento-contact-card:hover {
+    border-color: var(--landing-border);
+    box-shadow: 0 18px 44px rgba(41, 66, 92, 0.08);
+}
+
+body.landing-layout .landing-page .hero-copy h1 {
+    animation: hd-hero-fade .9s ease-out .1s both;
+}
+
+body.landing-layout .landing-page .hero-copy h1 span {
+    background-image: linear-gradient(to top, rgba(36, 107, 254, 0.16) 0.34em, transparent 0.34em);
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    box-decoration-break: clone;
+    animation: hd-hero-highlight .9s ease-out .7s forwards;
+}
+
+body.landing-layout .landing-page .landing-section.is-visible h2,
+body.landing-layout .landing-page .landing-workflow.is-visible h2,
+body.landing-layout .landing-page .landing-cta.is-visible h2 {
+    animation: hd-section-fade .7s ease-out both;
+}
+
+@keyframes hd-hero-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes hd-hero-highlight {
+    from { background-size: 0% 100%; }
+    to { background-size: 100% 100%; }
+}
+
+@keyframes hd-section-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.landing-layout .landing-page *,
+    body.landing-layout .landing-page *::before,
+    body.landing-layout .landing-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body.landing-layout .landing-page .hero-copy h1 span {
+        background-size: 100% 100% !important;
+    }
 }
