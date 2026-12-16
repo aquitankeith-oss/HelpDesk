@@ -1,6 +1,4 @@
-﻿using System.Net;
-using System.Net.Mail;
-using HelpDesk.Data;
+﻿using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -10,12 +8,12 @@ namespace HelpDesk.Services;
 public class ContactService : IContactService
 {
     private readonly ApplicationDbContext _db;
-    private readonly IConfiguration _config;
+    private readonly IGoogleMailService _googleMail;
 
-    public ContactService(ApplicationDbContext db, IConfiguration config)
+    public ContactService(ApplicationDbContext db, IGoogleMailService googleMail)
     {
         _db = db;
-        _config = config;
+        _googleMail = googleMail;
     }
 
     public async Task SubmitAsync(ContactViewModel model)
@@ -93,81 +91,21 @@ public class ContactService : IContactService
         return ServiceResult.Ok(id);
     }
 
-    public async Task<ServiceResult> SendReplyAsync(int id, string replyBody)
+    public async Task<ServiceResult> SendReplyAsync(int id, int adminUserId, string replyBody)
     {
         var message = await _db.ContactMessages.FirstOrDefaultAsync(m => m.ContactMessageId == id);
-        if (message is null)
-        {
-            return ServiceResult.Fail("Message not found.");
-        }
+        if (message is null) return ServiceResult.Fail("Message not found.");
+        if (string.IsNullOrWhiteSpace(message.Email)) return ServiceResult.Fail("Visitor does not have an email address.");
+        if (string.IsNullOrWhiteSpace(replyBody)) return ServiceResult.Fail("Please enter a reply before sending.");
 
-        if (string.IsNullOrWhiteSpace(message.Email))
-        {
-            return ServiceResult.Fail("Visitor does not have an email address.");
-        }
-
-        if (string.IsNullOrWhiteSpace(replyBody))
-        {
-            return ServiceResult.Fail("Please enter a reply before sending.");
-        }
-
-        var host = _config["Smtp:Host"];
-        var portValue = _config["Smtp:Port"];
-        var fromEmail = _config["Smtp:From"];
-        var username = _config["Smtp:Username"];
-        var password = _config["Smtp:Password"];
-
-        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(fromEmail))
-        {
-            return ServiceResult.Fail("Email delivery is not configured. Please contact the system administrator.");
-        }
-
-        var port = int.TryParse(portValue, out var parsedPort) ? parsedPort : 587;
         var subject = message.Subject.StartsWith("Re:", StringComparison.OrdinalIgnoreCase)
-            ? message.Subject
-            : $"Re: {message.Subject}";
+            ? message.Subject : $"Re: {message.Subject}";
+        var sendResult = await _googleMail.SendAsync(adminUserId, message.Email.Trim(), subject, replyBody.Trim());
+        if (!sendResult.Succeeded) return sendResult;
 
-        try
-        {
-            using var client = new SmtpClient(host, port)
-            {
-                EnableSsl = true,
-                DeliveryMethod = SmtpDeliveryMethod.Network
-            };
-
-            if (!string.IsNullOrWhiteSpace(username))
-            {
-                client.Credentials = new NetworkCredential(username, password);
-            }
-
-            using var mail = new MailMessage(fromEmail, message.Email.Trim(), subject, replyBody.Trim())
-            {
-                ReplyToList = { new MailAddress(fromEmail) }
-            };
-
-            await client.SendMailAsync(mail);
-        }
-        catch (SmtpException)
-        {
-            return ServiceResult.Fail("The email provider could not send your reply. Check the SMTP settings and try again.");
-        }
-        catch (FormatException)
-        {
-            return ServiceResult.Fail("The configured sender email address is invalid. Please contact the system administrator.");
-        }
-        catch (ArgumentException)
-        {
-            return ServiceResult.Fail("The SMTP settings are invalid. Please contact the system administrator.");
-        }
-        catch (InvalidOperationException)
-        {
-            return ServiceResult.Fail("Email delivery is temporarily unavailable. Please try again.");
-        }
-
-        // Mark as read only after the SMTP provider accepts the message.
+        // Mark as read only after Google accepts the message.
         message.IsRead = true;
         await _db.SaveChangesAsync();
-
         return ServiceResult.Ok(id);
     }
 
