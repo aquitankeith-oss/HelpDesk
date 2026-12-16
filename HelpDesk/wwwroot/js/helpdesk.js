@@ -40,3 +40,55 @@ document.addEventListener('click', function (event) {
     const link = row.querySelector('[data-row-target]');
     if (link) window.location.assign(link.href);
 });
+
+// Automatically dismiss status alerts while allowing time to read them.
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.bootstrap) {
+        return;
+    }
+
+    document.querySelectorAll('[data-auto-dismiss]').forEach(function (el) {
+        var delay = Number(el.getAttribute('data-auto-dismiss'));
+        var timerId = null;
+        var hovered = false;
+        var focused = el.contains(document.activeElement);
+
+        function clearTimer() {
+            if (timerId !== null) {
+                window.clearTimeout(timerId);
+                timerId = null;
+            }
+        }
+
+        function startTimer() {
+            if (!el.isConnected || hovered || focused || timerId !== null) {
+                return;
+            }
+            timerId = window.setTimeout(function () {
+                timerId = null;
+                if (el.isConnected && !hovered && !focused) {
+                    window.bootstrap.Alert.getOrCreateInstance(el).close();
+                }
+            }, delay);
+        }
+
+        el.addEventListener('mouseenter', function () {
+            hovered = true;
+            clearTimer();
+        });
+        el.addEventListener('mouseleave', function () {
+            hovered = false;
+            startTimer();
+        });
+        el.addEventListener('focusin', function () {
+            focused = true;
+            clearTimer();
+        });
+        el.addEventListener('focusout', function (event) {
+            focused = event.relatedTarget instanceof Node && el.contains(event.relatedTarget);
+            startTimer();
+        });
+
+        startTimer();
+    });
+});
