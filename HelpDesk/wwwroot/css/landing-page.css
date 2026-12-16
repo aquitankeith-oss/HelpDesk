@@ -71,13 +71,14 @@ body.landing-layout .hd-page-footer {
 }
 
 .hero-copy h1 {
-  max-width: 590px;
+  max-width: 640px;
   margin: 16px 0 20px;
   color: var(--landing-navy);
-  font-size: clamp(3rem, 5.2vw, 5.1rem);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-  font-weight: 850;
+  font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-family: 'Syne', 'Outfit', 'Segoe UI', sans-serif;
 }
 
 .hero-copy h1 span {
@@ -1071,7 +1072,7 @@ body.landing-layout .hd-main-wrapper, body.landing-layout .hd-page-content { ove
         padding: clamp(20px, 4vh, 42px) clamp(24px, 4vw, 58px);
         gap: clamp(20px, 3vw, 46px);
     }
-    .landing-page .hero-copy h1 { font-size: clamp(32px, min(5vw, 8vh), 72px); margin: 12px 0 14px; line-height: 1.04; }
+    .landing-page .hero-copy h1 { font-size: clamp(32px, min(4.4vw, 7.5vh), 68px); margin: 12px 0 14px; line-height: 1.04; }
     .landing-page .hero-actions { margin-top: 18px; }
     .landing-page .hero-trust { margin-top: 16px; }
     .landing-page .hero-visual { min-height: 0; padding-block: 22px; }
@@ -1257,4 +1258,9 @@ body.landing-layout .landing-page nav.landing-navbar.is-scrolled {
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+body.landing-layout .landing-page .hero-copy h1,
+body.landing-layout .landing-page .hero-copy h1 span {
+    font-family: 'Syne', 'Outfit', 'Segoe UI', sans-serif !important;
 }
