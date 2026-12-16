@@ -135,7 +135,16 @@ public class StaffController : Controller
         if (result is null)
             return StatusCode(503, new { success = false, message = "AI recommendations could not be generated. Continue using the existing ticket tools." });
 
-        return Json(new { success = true, result.PossibleCauses, result.RecommendedSteps, result.Precautions, result.InformationToProvide });
+        return Json(new
+        {
+            success = true,
+            result.PossibleCauses,
+            result.RecommendedSteps,
+            result.VerificationChecks,
+            result.Precautions,
+            result.InformationToProvide,
+            result.EscalationGuidance
+        });
     }
 
     // ---------- Actions (every one is POST, anti-forgery protected, then redirects back) ----------
