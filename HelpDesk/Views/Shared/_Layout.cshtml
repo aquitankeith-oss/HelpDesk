@@ -163,11 +163,6 @@
         <link rel="stylesheet" href="~/css/ticket-details.css" asp-append-version="true" />
     }
 
-    @if (currentController == "AiChat")
-    {
-        <link rel="stylesheet" href="~/css/ai-chat.css" asp-append-version="true" />
-    }
-
     <!-- RESTORE SIDEBAR PREFERENCE -->
 
     <script>
@@ -316,15 +311,6 @@
 
                     </a>
                 }
-
-                <a asp-controller="AiChat"
-                   asp-action="Index"
-                   class="sidebar-link @(currentController == "AiChat" ? "active" : "")"
-                   title="AI Support Chat"
-                   aria-label="AI Support Chat">
-                    <i class="bi bi-chat-dots"></i>
-                    <span class="sidebar-label">AI Support Chat</span>
-                </a>
 
                 <!-- ========================================
                      ADMINISTRATION
