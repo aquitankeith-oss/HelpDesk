@@ -74,6 +74,8 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 builder.Services.AddControllersWithViews();
 // Application services
 builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.Configure<AiAssistantOptions>(builder.Configuration.GetSection("AiAssistant"));
+builder.Services.AddHttpClient<IAiAssistantService, AiAssistantService>();
 
 builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
 
