@@ -96,7 +96,7 @@
          data-unread-only="@Model.UnreadOnly.ToString().ToLowerInvariant()"
          data-page="@Model.Page"
          data-set-read-url="@Url.Action("SetRead")"
-         data-reply-url="@Url.Action("Reply")">
+>
     <form id="hdAntiForgeryForm" method="post" class="d-none">
         @Html.AntiForgeryToken()
     </form>
@@ -362,53 +362,6 @@
             <div class="modal-footer d-none" id="markReadDoneFooter">
                 <button type="button" class="btn hd-msg-btn-primary" id="doneMarkReadReturnBtn">Return to messages</button>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- 3. Reply Modal -->
-<div class="modal fade" id="replyMessageModal" tabindex="-1" aria-labelledby="replyMessageTitle" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="replyMessageTitle">Reply to Visitor</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cancel and return"></button>
-            </div>
-            <form id="replyMessageForm">
-                <div class="modal-body">
-                    <div id="replyComposeFields">
-                        <div class="mb-2 small text-muted">
-                            To: <strong id="replyToEmail"></strong> &middot; Subject: <span id="replySubjectText"></span>
-                        </div>
-                        <label for="replyTextarea" class="form-label fw-semibold">Your reply</label>
-                        <textarea id="replyTextarea"
-                                  class="form-control"
-                                  rows="6"
-                                  maxlength="4000"
-                                  aria-describedby="replyCharacterLimit"
-                                  placeholder="Write your response here..."
-                                  required></textarea>
-                        <div class="form-text text-end" id="replyCharacterLimit">Maximum 4,000 characters.</div>
-                    </div>
-                    <div id="replyDoneState" class="d-none py-3 text-center">
-                        <div class="hd-msg-confirm-icon mb-2">
-                            <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
-                        </div>
-                        <p class="mb-1 fw-semibold">Reply sent successfully.</p>
-                        <p class="text-muted small mb-0" id="replyDoneSubtext"></p>
-                    </div>
-                    <div class="hd-msg-feedback d-none" id="replyFeedback" role="alert"></div>
-                </div>
-                <div class="modal-footer" id="replyComposeFooter">
-                    <button type="button" class="btn hd-msg-btn-secondary" id="cancelReplyBtn">Cancel &amp; return</button>
-                    <button type="submit" class="btn hd-msg-btn-primary" id="sendReplyBtn">
-                        <i class="bi bi-send" aria-hidden="true"></i> Send reply
-                    </button>
-                </div>
-                <div class="modal-footer d-none" id="replyDoneFooter">
-                    <button type="button" class="btn hd-msg-btn-primary" id="doneReplyReturnBtn">Return to messages</button>
-                </div>
-            </form>
         </div>
     </div>
 </div>
