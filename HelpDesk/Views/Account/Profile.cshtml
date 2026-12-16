@@ -67,6 +67,32 @@
                 </div>
             </section>
 
+            @if (User.IsInRole(RoleNames.Administrator))
+            {
+                <section class="profile-card profile-security-card" aria-labelledby="google-mail-heading">
+                    <div class="profile-security-icon"><i class="bi bi-google" aria-hidden="true"></i></div>
+                    <div class="profile-security-copy">
+                        <h2 id="google-mail-heading">Reply Email Account</h2>
+                        @if (Model.GoogleMailConnected)
+                        {
+                            <p><span class="text-success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Gmail connected</span></p>
+                            <p>Visitor replies will be sent from <strong>@Model.GoogleMailAddress</strong>.</p>
+                            <form asp-controller="GoogleMailConnection" asp-action="Disconnect" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger profile-password-button">Disconnect Gmail</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <p>Connect your own Gmail account. Replies to visitors will be sent from that address.</p>
+                            <a asp-controller="GoogleMailConnection" asp-action="Connect" class="btn btn-primary profile-password-button">
+                                <i class="bi bi-google" aria-hidden="true"></i> Connect Gmail
+                            </a>
+                        }
+                    </div>
+                </section>
+            }
+
             @if (!User.IsInRole(RoleNames.Administrator))
             {
                 <section class="profile-help-note">
