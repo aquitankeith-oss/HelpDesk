@@ -3,7 +3,7 @@ using Microsoft.Playwright.NUnit;
 
 namespace HelpDesk.Tests.E2E.Tests;
 
-/// <summary>Shared preparation for browser tests. The site must be running.</summary>
+/// <summary>Shared preparation for browser tests. The site must be running in isolated E2E mode.</summary>
 public abstract class BaseTest : PageTest
 {
     protected LoginPage LoginPage = null!;
@@ -27,11 +27,27 @@ public abstract class BaseTest : PageTest
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };
         using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(10) };
-        try { using var response = await client.GetAsync(TestConfig.BaseUrl); }
+
+        HttpResponseMessage response;
+        try
+        {
+            response = await client.GetAsync(TestConfig.BaseUrl);
+        }
         catch (Exception ex)
         {
-            Assert.Fail($"Cannot reach the site at{TestConfig.BaseUrl}. Start it with Ctrl+F5 " +
-                        $"and make sure BASE_URL / launchSettings.json match. Details: {ex.Message}");
+            Assert.Fail($"Cannot reach the site at {TestConfig.BaseUrl}. Start it with the https-e2e profile " +
+                        $"and make sure BASE_URL matches. Details: {ex.Message}");
+            return;
+        }
+
+        using (response)
+        {
+            if (!response.Headers.TryGetValues("X-HelpDesk-E2E", out var values) ||
+                !values.Contains("isolated", StringComparer.Ordinal))
+            {
+                Assert.Fail("E2E tests were stopped because the site is not running in isolated E2E mode. " +
+                            "Start HelpDesk with the https-e2e launch profile. Do not run E2E tests against the normal database.");
+            }
         }
     }
 
