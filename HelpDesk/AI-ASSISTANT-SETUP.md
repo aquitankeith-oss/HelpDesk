@@ -1,14 +1,22 @@
-# Phase 13 — OpenAI AI Assistant Setup
+# Phase 13 — Groq AI Assistant Setup
 
-The AI assistant uses the OpenAI Responses API through a server-side typed HTTP client. No OpenAI SDK or additional NuGet package is required.
+The AI assistant uses Groq's Responses API through the existing server-side typed HTTP client. No Groq SDK or additional NuGet package is required.
+
+## Create a Groq API key
+
+1. Open the [Groq Console](https://console.groq.com/).
+2. Sign in and create an API key.
+3. Copy the key and keep it private.
+
+Groq provides a free API usage tier subject to model-specific rate limits and usage restrictions. Free access is not unlimited, and availability or limits may change. Check the current limits in the Groq Console before relying on it for a presentation or demonstration.
 
 ## Development configuration
 
 Run these commands from the HelpDesk project directory:
 
     dotnet user-secrets set "AiAssistant:Enabled" "true"
-    dotnet user-secrets set "AiAssistant:ApiKey" "YOUR_OPENAI_API_KEY"
-    dotnet user-secrets set "AiAssistant:Model" "gpt-5.4-mini"
+    dotnet user-secrets set "AiAssistant:ApiKey" "YOUR_GROQ_API_KEY"
+    dotnet user-secrets set "AiAssistant:Model" "openai/gpt-oss-20b"
 
 AI remains disabled unless explicitly enabled and an API key is supplied.
 
@@ -22,32 +30,32 @@ Set these environment variables in the hosting provider's secret/configuration m
 
 - AiAssistant__Enabled=true
 - AiAssistant__ApiKey=<secret>
-- AiAssistant__Model=gpt-5.4-mini
+- AiAssistant__Model=openai/gpt-oss-20b
 - AiAssistant__TimeoutSeconds=20
 
 Never commit API credentials or put them in appsettings files, source code, Razor views, or JavaScript.
 
 ## Provider and model
 
-- Provider: OpenAI
-- Endpoint: POST https://api.openai.com/v1/responses
-- Default model: gpt-5.4-mini
+- Provider: Groq
+- Endpoint: POST https://api.groq.com/openai/v1/responses
+- Default model: openai/gpt-oss-20b
 - Output format: strict JSON Schema
 - Response storage: store=false
 - Timeout: 20 seconds by default (configurable, bounded to 5–60 seconds)
 
-The application validates structured output again before displaying it. Schema-valid output can still be factually incorrect and must be reviewed.
+The selected model supports Groq Structured Outputs in strict mode. The application validates structured output again before displaying it. Schema-valid output can still be factually incorrect and must be reviewed.
 
 ## Privacy
 
 Only the ticket title, problem description, selected category, and a limited set of previous internal troubleshooting notes are sent. Obvious credential patterns, email addresses, phone numbers, and IPv4 addresses are redacted before transmission. Requester names, email fields, phone fields, user IDs, assignment details, and unrelated ticket history are not included.
 
-OpenAI states that API data is not used to train models by default. Setting store=false disables storage of the response object for later retrieval; it does not disable standard abuse-monitoring logs, which may retain customer content for up to 30 days unless the organization has an approved retention control. Review the provider's current data controls and your organization's requirements before sending real employee ticket information.
+Review Groq's current privacy, data retention, and service terms before sending real employee ticket information. For a school demonstration, use synthetic or anonymized ticket examples and never include passwords, API keys, or confidential records.
 
-## Failure behavior
+## Free-tier limits and failure behavior
 
-Missing configuration, HTTP errors, timeouts, refusals, incomplete responses, and invalid model output return an unavailable result. Ticket creation and technician workflows continue to work without AI.
+Groq free-tier usage is subject to rate limits that can vary by model and account. When a limit is reached, the API may reject requests until the limit resets. Missing configuration, HTTP errors, timeouts, refusals, incomplete responses, and invalid model output return an unavailable result. Ticket creation and technician workflows continue to work without AI.
 
 ## Costs
 
-API usage is billed separately from ChatGPT subscriptions. Check current model pricing before production use and configure a usage budget or limit in the OpenAI platform project.
+The application does not require a paid subscription to use Groq's free API tier while the account remains within its current free limits. If the project exceeds those limits or the free tier changes, check Groq's current pricing before enabling paid usage.
