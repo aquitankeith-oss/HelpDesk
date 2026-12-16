@@ -96,6 +96,19 @@
         }
     }
 
+    function formatMessageDate(utcValue) {
+        if (!utcValue) return "";
+        const date = new Date(`${utcValue}Z`);
+        if (Number.isNaN(date.getTime())) return "";
+        return new Intl.DateTimeFormat(undefined, {
+            month: "short",
+            day: "2-digit",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        }).format(date);
+    }
+
     /** @param {HTMLElement} card */
     function getCardData(card) {
         return {
@@ -103,7 +116,7 @@
             subject: card.dataset.messageSubject || "Message",
             sender: card.dataset.messageSender || "Guest Visitor",
             email: card.dataset.messageEmail || "",
-            date: card.dataset.messageDate || "",
+            date: formatMessageDate(card.dataset.messageDateUtc || ""),
             isRead: card.dataset.messageIsRead === "true",
             body: card.dataset.messageBody || ""
         };
@@ -219,8 +232,11 @@
         const fb = document.getElementById("markReadFeedback");
         const promptEl = document.getElementById("markReadPromptText");
 
-        if (toggleBtn instanceof HTMLButtonElement) toggleBtn.disabled = true;
-        feedback?.classList.add("d-none");
+        if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = true;
+        if (fb) {
+            fb.classList.add("d-none");
+            fb.textContent = "";
+        }
 
         try {
             const params = new URLSearchParams({
@@ -249,17 +265,18 @@
 
             activeMsg.isRead = targetRead;
             pendingTransition = "reload";
-            readerModal.hide();
+            confirmModal.hide();
         } catch {
-            if (toggleBtn instanceof HTMLButtonElement) toggleBtn.disabled = false;
-            if (feedback) {
-                feedback.textContent = "Could not update the read status. Please try again.";
-                feedback.classList.remove("d-none");
+            if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = false;
+            if (fb) {
+                fb.textContent = "Could not update the read status. Please try again.";
+                fb.classList.remove("d-none");
             }
         }
     });
 
     readerEl.addEventListener("hidden.bs.modal", handleModalHidden);
+    confirmEl.addEventListener("hidden.bs.modal", handleModalHidden);
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;
