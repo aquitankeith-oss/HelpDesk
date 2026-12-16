@@ -384,8 +384,11 @@
                         <textarea id="replyTextarea"
                                   class="form-control"
                                   rows="6"
-                                  placeholder="Put your message or reply here..."
+                                  maxlength="4000"
+                                  aria-describedby="replyCharacterLimit"
+                                  placeholder="Write your response here..."
                                   required></textarea>
+                        <div class="form-text text-end" id="replyCharacterLimit">Maximum 4,000 characters.</div>
                     </div>
                     <div id="replyDoneState" class="d-none py-3 text-center">
                         <div class="hd-msg-confirm-icon mb-2">
