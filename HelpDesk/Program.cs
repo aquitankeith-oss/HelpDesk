@@ -81,7 +81,8 @@ builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
 builder.Services.AddScoped<IUserAdminService, UserAdminService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IContactService, ContactService>();
-builder.Services.AddHttpClient<IGoogleMailService, GoogleMailService>();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IGoogleMailService, GoogleMailService>();
 
 builder.Services.AddScoped<IPriorityService, PriorityService>();
 builder.Services.AddScoped<ITechnicianAdminService, TechnicianAdminService>();
