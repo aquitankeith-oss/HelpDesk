@@ -248,8 +248,32 @@
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;
 
-        const recipient = encodeURIComponent(activeMsg.email.trim());
-        const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}`;
+        const originalSubject = activeMsg.subject.trim() || "Your HelpDesk inquiry";
+        const replySubject = /^re:\s*/i.test(originalSubject)
+            ? originalSubject
+            : `Re: ${originalSubject}`;
+        const replyBody = [
+            `Hello ${activeMsg.sender || "there"},`,
+            "",
+            "",
+            "",
+            "----- Original message -----",
+            `From: ${activeMsg.sender || "Guest Visitor"}`,
+            `Email: ${activeMsg.email.trim()}`,
+            `Subject: ${originalSubject}`,
+            activeMsg.date ? `Received: ${activeMsg.date}` : "",
+            "",
+            activeMsg.body || "(The original message has no content.)"
+        ].filter((line, index, lines) => line !== "" || (index > 0 && lines[index - 1] !== "")).join("\n");
+
+        const gmailParams = new URLSearchParams({
+            fs: "1",
+            to: activeMsg.email.trim(),
+            su: replySubject,
+            body: replyBody,
+            tf: "cm"
+        });
+        const gmailComposeUrl = `https://mail.google.com/mail/u/0/?${gmailParams.toString()}`;
 
         // Open Gmail directly from the click so the browser does not block the new tab.
         window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
