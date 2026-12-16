@@ -24,12 +24,12 @@
     </header>
 
     <section class="ticket-create-card" aria-label="New support ticket">
-        <form asp-action="Create" method="post" class="ticket-create-form"
+        <form asp-action="Create" method="post" class="ticket-create-form" data-draft-key="ticket-create"
               data-confirm="Submit this support request to the IT team?" data-confirm-title="Submit ticket?" data-confirm-button="Submit ticket" data-confirm-style="primary">
             <partial name="_TicketFormFields" model="Model" />
 
             <div class="ticket-create-actions">
-                <a asp-action="Index" class="ticket-create-cancel">Cancel</a>
+                <a asp-action="Index" class="ticket-create-cancel" data-draft-clear>Cancel</a>
                 <button type="submit" class="ticket-create-submit">
                     <i class="bi bi-send" aria-hidden="true"></i>
                     Submit ticket

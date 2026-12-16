@@ -219,7 +219,7 @@
     </style>
 </head>
 
-<body class="@(isLandingPage ? "landing-layout" : "")">
+<body class="@(isLandingPage ? "landing-layout" : "")" data-draft-user="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
 
     <!-- ========================================
          SIDEBAR
@@ -592,6 +592,8 @@
             asp-append-version="true"></script>
 
     <script src="~/js/confirmation-modal.js" asp-append-version="true"></script>
+
+    <script src="~/js/form-draft-persistence.js" asp-append-version="true"></script>
 
     <script src="~/js/helpdesk.js"
             asp-append-version="true"></script>
