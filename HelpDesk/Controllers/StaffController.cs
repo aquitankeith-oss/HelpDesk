@@ -4,6 +4,7 @@ using HelpDesk.Services;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace HelpDesk.Controllers;
 
@@ -107,7 +108,7 @@ public class StaffController : Controller
 
     // ---------- Optional AI troubleshooting assistance ----------
 
-    [HttpPost, ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("ai-assistant")]
     public async Task<IActionResult> AiAssist(int id, CancellationToken cancellationToken)
     {
         Response.Headers["Cache-Control"] = "no-store";
