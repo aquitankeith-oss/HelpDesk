@@ -62,8 +62,20 @@
     /** @type {string | null} */
     let pendingTransition = null;
 
+    // Bootstrap adds .show only after the backdrop transition has started. Track
+    // opening modals too, so cleanup cannot remove a backdrop during that window.
+    let openModalCount = 0;
+    document.querySelectorAll(".modal").forEach((modalEl) => {
+        modalEl.addEventListener("show.bs.modal", () => {
+            openModalCount++;
+        });
+        modalEl.addEventListener("hidden.bs.modal", () => {
+            openModalCount = Math.max(0, openModalCount - 1);
+        });
+    });
+
     function cleanupStaleBackdropsIfNoModalOpen() {
-        const anyOpen = document.querySelector(".modal.show");
+        const anyOpen = openModalCount > 0 || document.querySelector(".modal.show");
         if (!anyOpen) {
             document.querySelectorAll(".modal-backdrop").forEach((b) => b.remove());
             document.body.classList.remove("modal-open");
