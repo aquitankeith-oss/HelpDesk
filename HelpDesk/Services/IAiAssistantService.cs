@@ -17,4 +17,7 @@ public interface IAiAssistantService
         string category,
         IReadOnlyList<string> previousSteps,
         CancellationToken cancellationToken = default);
+    Task<string?> ChatAsync(
+        IReadOnlyList<AiChatMessage> messages,
+        CancellationToken cancellationToken = default);
 }
