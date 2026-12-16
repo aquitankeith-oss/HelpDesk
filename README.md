@@ -15,6 +15,7 @@ project.
 | `HelpDesk/` | The web application |
 | `HelpDesk.Tests/E2E/Tests/TestPlan/` | The 25 automated tests (one file per feature) |
 | `HelpDesk.Tests/E2E/Pages/` | Page objects used by the tests |
+| `docs/` | Test plan document (Word and PDF) |
 | `E2E-TESTING.md` | Detailed steps for running the tests without filling the real database |
 | `watch.runsettings` | Optional: shows the browser in slow motion while tests run |
 
@@ -106,3 +107,8 @@ or use **Test > Test Explorer > Run All** in Visual Studio.
 
 See [E2E-TESTING.md](E2E-TESTING.md) for the full explanation, how to reset the
 databases, watching the tests in slow motion, and troubleshooting.
+
+## Test plan
+
+The test plan is in [`docs/HelpDesk_Test_Plan.docx`](docs/HelpDesk_Test_Plan.docx),
+with a PDF copy in [`docs/HelpDesk_Test_Plan.pdf`](docs/HelpDesk_Test_Plan.pdf).
