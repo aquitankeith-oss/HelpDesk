@@ -39,10 +39,9 @@
 
     const readerEl = document.getElementById("messageReaderModal");
     const confirmEl = document.getElementById("markReadConfirmModal");
-    const emailAppEl = document.getElementById("emailAppModal");
-    if (!readerEl || !confirmEl || !emailAppEl) return;
+    if (!readerEl || !confirmEl) return;
 
-    [readerEl, confirmEl, emailAppEl].forEach((el) => {
+    [readerEl, confirmEl].forEach((el) => {
         if (el.parentElement !== document.body) {
             document.body.appendChild(el);
         }
@@ -50,7 +49,6 @@
 
     const readerModal = bs.Modal.getOrCreateInstance(readerEl);
     const confirmModal = bs.Modal.getOrCreateInstance(confirmEl);
-    const emailAppModal = bs.Modal.getOrCreateInstance(emailAppEl);
 
     const unreadOnly = pageEl.dataset.unreadOnly === "true";
     const currentPage = Number(pageEl.dataset.page || "1");
@@ -175,9 +173,6 @@
         if (pendingTransition === "toConfirm") {
             pendingTransition = null;
             confirmModal.show();
-        } else if (pendingTransition === "toEmailApp") {
-            pendingTransition = null;
-            emailAppModal.show();
         } else {
             cleanupStaleBackdropsIfNoModalOpen();
         }
@@ -252,46 +247,11 @@
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;
-        pendingTransition = "toEmailApp";
-        readerModal.hide();
-    });
 
-    document.querySelectorAll("[data-email-app]").forEach((button) => {
-        button.addEventListener("click", () => {
-            if (!activeMsg || !activeMsg.email.trim()) return;
+        const recipient = encodeURIComponent(activeMsg.email.trim());
+        const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}`;
 
-            const recipient = encodeURIComponent(activeMsg.email.trim());
-            const app = button.getAttribute("data-email-app");
-            let targetUrl = "";
-
-            switch (app) {
-                case "gmail":
-                    targetUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}`;
-                    break;
-                case "outlook":
-                    targetUrl = `https://outlook.office.com/mail/deeplink/compose?to=${recipient}`;
-                    break;
-                case "yahoo":
-                    targetUrl = `https://compose.mail.yahoo.com/?to=${recipient}`;
-                    break;
-                case "default":
-                    targetUrl = "mailto:" + recipient;
-                    break;
-                default:
-                    return;
-            }
-
-            // The selected provider opens with only the visitor's address prefilled.
-            window.open(targetUrl, "_blank", "noopener,noreferrer");
-            emailAppModal.hide();
-        });
-    });
-
-    emailAppEl.addEventListener("hidden.bs.modal", () => {
-        if (activeMsg) {
-            readerModal.show();
-        } else {
-            cleanupStaleBackdropsIfNoModalOpen();
-        }
+        // Open Gmail directly from the click so the browser does not block the new tab.
+        window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
     });
 });
