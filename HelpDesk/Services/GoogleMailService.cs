@@ -81,9 +81,14 @@ public sealed class GoogleMailService : IGoogleMailService
                 return ServiceResult.Fail("The administrator account could not be found.");
 
             if (!string.IsNullOrWhiteSpace(refreshToken))
+            {
                 user.GoogleRefreshTokenProtected = _protector.Protect(refreshToken);
-            if (string.IsNullOrWhiteSpace(user.GoogleRefreshTokenProtected))
-                return ServiceResult.Fail("Google did not issue offline access. Revoke HelpDesk access in your Google Account and connect again.");
+            }
+            else if (string.IsNullOrWhiteSpace(user.GoogleRefreshTokenProtected) ||
+                     !string.Equals(user.GoogleEmail, email, StringComparison.OrdinalIgnoreCase))
+            {
+                return ServiceResult.Fail("Google did not issue a refresh token for this account. Revoke HelpDesk access in your Google Account and connect again.");
+            }
 
             user.GoogleEmail = email;
             user.GoogleConnectedAt = DateTime.UtcNow;
