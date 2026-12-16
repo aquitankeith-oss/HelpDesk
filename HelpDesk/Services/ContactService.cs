@@ -8,12 +8,9 @@ namespace HelpDesk.Services;
 public class ContactService : IContactService
 {
     private readonly ApplicationDbContext _db;
-    private readonly IGoogleMailService _googleMail;
-
-    public ContactService(ApplicationDbContext db, IGoogleMailService googleMail)
+    public ContactService(ApplicationDbContext db)
     {
         _db = db;
-        _googleMail = googleMail;
     }
 
     public async Task SubmitAsync(ContactViewModel model)
@@ -87,24 +84,6 @@ public class ContactService : IContactService
         }
 
         message.IsRead = isRead;
-        await _db.SaveChangesAsync();
-        return ServiceResult.Ok(id);
-    }
-
-    public async Task<ServiceResult> SendReplyAsync(int id, int adminUserId, string replyBody)
-    {
-        var message = await _db.ContactMessages.FirstOrDefaultAsync(m => m.ContactMessageId == id);
-        if (message is null) return ServiceResult.Fail("Message not found.");
-        if (string.IsNullOrWhiteSpace(message.Email)) return ServiceResult.Fail("Visitor does not have an email address.");
-        if (string.IsNullOrWhiteSpace(replyBody)) return ServiceResult.Fail("Please enter a reply before sending.");
-
-        var subject = message.Subject.StartsWith("Re:", StringComparison.OrdinalIgnoreCase)
-            ? message.Subject : $"Re: {message.Subject}";
-        var sendResult = await _googleMail.SendAsync(adminUserId, message.Email.Trim(), subject, replyBody.Trim());
-        if (!sendResult.Succeeded) return sendResult;
-
-        // Mark as read only after Google accepts the message.
-        message.IsRead = true;
         await _db.SaveChangesAsync();
         return ServiceResult.Ok(id);
     }
