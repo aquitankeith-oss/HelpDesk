@@ -175,6 +175,9 @@
         if (pendingTransition === "toConfirm") {
             pendingTransition = null;
             confirmModal.show();
+        } else if (pendingTransition === "toEmailApp") {
+            pendingTransition = null;
+            emailAppModal.show();
         } else {
             cleanupStaleBackdropsIfNoModalOpen();
         }
@@ -249,7 +252,8 @@
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;
-        emailAppModal.show();
+        pendingTransition = "toEmailApp";
+        readerModal.hide();
     });
 
     document.querySelectorAll("[data-email-app]").forEach((button) => {
@@ -283,5 +287,11 @@
         });
     });
 
-    emailAppEl.addEventListener("hidden.bs.modal", cleanupStaleBackdropsIfNoModalOpen);
+    emailAppEl.addEventListener("hidden.bs.modal", () => {
+        if (activeMsg) {
+            readerModal.show();
+        } else {
+            cleanupStaleBackdropsIfNoModalOpen();
+        }
+    });
 });
