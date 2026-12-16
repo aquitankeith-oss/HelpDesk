@@ -108,6 +108,22 @@ public sealed class GoogleMailService : IGoogleMailService
     {
         var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId);
         if (user is null) return ServiceResult.Fail("The administrator account could not be found.");
+        if (!string.IsNullOrWhiteSpace(user.GoogleRefreshTokenProtected))
+        {
+            try
+            {
+                var refreshToken = _protector.Unprotect(user.GoogleRefreshTokenProtected);
+                var client = _clients.CreateClient();
+                using var revokeResponse = await client.PostAsync("https://oauth2.googleapis.com/revoke",
+                    new FormUrlEncodedContent(new Dictionary<string, string> { ["token"] = refreshToken }));
+                // Local disconnect must still complete if Google is temporarily unavailable.
+            }
+            catch (Exception ex) when (ex is HttpRequestException or CryptographicException or FormatException)
+            {
+                // Removing the local token prevents HelpDesk from using it again.
+            }
+        }
+
         user.GoogleEmail = null;
         user.GoogleRefreshTokenProtected = null;
         user.GoogleConnectedAt = null;
