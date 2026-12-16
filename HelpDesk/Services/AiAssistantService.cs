@@ -99,7 +99,7 @@ public sealed class AiAssistantService : IAiAssistantService
             required = new[] { "improvedDescription", "missingDetails" }
         };
 
-        var input = $"Ticket title: {RedactSensitiveData(title)}\\n" +
+        var input = $"Ticket title: {RedactSensitiveData(title)}\n" +
                     $"Employee's description: {RedactSensitiveData(description)}";
 
         return await RequestAsync<AiDescriptionResult>(
