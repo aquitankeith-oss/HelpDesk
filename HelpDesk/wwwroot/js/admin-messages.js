@@ -39,10 +39,9 @@
 
     const readerEl = document.getElementById("messageReaderModal");
     const confirmEl = document.getElementById("markReadConfirmModal");
-    const replyEl = document.getElementById("replyMessageModal");
-    if (!readerEl || !confirmEl || !replyEl) return;
+    if (!readerEl || !confirmEl) return;
 
-    [readerEl, confirmEl, replyEl].forEach((el) => {
+    [readerEl, confirmEl].forEach((el) => {
         if (el.parentElement !== document.body) {
             document.body.appendChild(el);
         }
@@ -50,12 +49,10 @@
 
     const readerModal = bs.Modal.getOrCreateInstance(readerEl);
     const confirmModal = bs.Modal.getOrCreateInstance(confirmEl);
-    const replyModal = bs.Modal.getOrCreateInstance(replyEl);
 
     const unreadOnly = pageEl.dataset.unreadOnly === "true";
     const currentPage = Number(pageEl.dataset.page || "1");
     const setReadUrl = pageEl.dataset.setReadUrl || "";
-    const replyUrl = pageEl.dataset.replyUrl || "";
     const tokenInput = document.querySelector('#hdAntiForgeryForm input[name="__RequestVerificationToken"]');
     const antiForgeryToken = tokenInput instanceof HTMLInputElement ? tokenInput.value : "";
 
@@ -176,9 +173,6 @@
         if (pendingTransition === "toConfirm") {
             pendingTransition = null;
             confirmModal.show();
-        } else if (pendingTransition === "toReply") {
-            pendingTransition = null;
-            replyModal.show();
         } else {
             cleanupStaleBackdropsIfNoModalOpen();
         }
@@ -252,125 +246,10 @@
     });
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
-        if (!activeMsg) return;
+        if (!activeMsg || !activeMsg.email.trim()) return;
 
-        const toEl = document.getElementById("replyToEmail");
-        const subjEl = document.getElementById("replySubjectText");
-        const textarea = document.getElementById("replyTextarea");
-        const fb = document.getElementById("replyFeedback");
-        const sendBtnReset = document.getElementById("sendReplyBtn");
-
-        if (toEl) toEl.textContent = activeMsg.email;
-        if (subjEl) subjEl.textContent = `Re: ${activeMsg.subject}`;
-        if (textarea instanceof HTMLTextAreaElement) {
-            textarea.value = `Hello ${activeMsg.sender},\n\n`;
-        }
-
-        if (fb) {
-            fb.classList.add("d-none");
-            fb.textContent = "";
-        }
-
-        document.getElementById("replyComposeFields")?.classList.remove("d-none");
-        document.getElementById("replyDoneState")?.classList.add("d-none");
-        document.getElementById("replyComposeFooter")?.classList.remove("d-none");
-        document.getElementById("replyDoneFooter")?.classList.add("d-none");
-
-        if (sendBtnReset instanceof HTMLButtonElement) sendBtnReset.disabled = false;
-
-        pendingTransition = "toReply";
-        readerModal.hide();
-    });
-
-    replyEl.addEventListener("shown.bs.modal", () => {
-        const textarea = document.getElementById("replyTextarea");
-        const isDoneHidden = document.getElementById("replyDoneState")?.classList.contains("d-none") ?? true;
-        if (textarea instanceof HTMLTextAreaElement && isDoneHidden) {
-            textarea.focus();
-            const end = textarea.value.length;
-            textarea.setSelectionRange(end, end);
-        }
-    });
-
-    document.getElementById("cancelReplyBtn")?.addEventListener("click", () => {
-        pendingTransition = "backToReader";
-        replyModal.hide();
-    });
-
-    document.getElementById("doneReplyReturnBtn")?.addEventListener("click", () => {
-        pendingTransition = "reload";
-        replyModal.hide();
-    });
-
-    replyEl.addEventListener("hidden.bs.modal", () => {
-        if (pendingTransition === "backToReader" && activeMsg) {
-            pendingTransition = null;
-            readerModal.show();
-        } else if (pendingTransition === "reload") {
-            pendingTransition = null;
-            window.location.reload();
-        } else {
-            cleanupStaleBackdropsIfNoModalOpen();
-        }
-    });
-
-    const replyForm = document.getElementById("replyMessageForm");
-
-    replyForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!activeMsg) return;
-
-        const textarea = document.getElementById("replyTextarea");
-        const sendBtn = document.getElementById("sendReplyBtn");
-        const fb = document.getElementById("replyFeedback");
-        const replyText = textarea instanceof HTMLTextAreaElement ? textarea.value.trim() : "";
-
-        if (!replyText) {
-            if (fb) {
-                fb.textContent = "Please enter a reply before sending.";
-                fb.classList.remove("d-none");
-            }
-            return;
-        }
-
-        if (sendBtn instanceof HTMLButtonElement) sendBtn.disabled = true;
-        fb?.classList.add("d-none");
-
-        try {
-            const params = new URLSearchParams({
-                Id: String(activeMsg.id ?? ""),
-                ReplyBody: replyText,
-                __RequestVerificationToken: antiForgeryToken
-            });
-
-            const res = await fetch(replyUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-                body: params.toString()
-            });
-
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-                throw new Error(data.message || "Failed to send reply.");
-            }
-
-            activeMsg.isRead = true;
-            document.getElementById("replyComposeFields")?.classList.add("d-none");
-            document.getElementById("replyComposeFooter")?.classList.add("d-none");
-
-            const doneSubtext = document.getElementById("replyDoneSubtext");
-            if (doneSubtext) {
-                doneSubtext.textContent = `Sent to ${activeMsg.email} and marked as read.`;
-            }
-
-            document.getElementById("replyDoneState")?.classList.remove("d-none");
-            document.getElementById("replyDoneFooter")?.classList.remove("d-none");
-        } catch (err) {
-            if (sendBtn instanceof HTMLButtonElement) sendBtn.disabled = false;
-            if (fb) {
-                fb.textContent = err instanceof Error ? err.message : "Could not send reply.";
-                fb.classList.remove("d-none");
-            }
-        }
+        // Hand off to the administrator's configured email application.
+        // HelpDesk only supplies the visitor's address; the administrator composes and sends the reply.
+        window.location.href = "mailto:" + encodeURIComponent(activeMsg.email.trim());
     });
 });
