@@ -207,7 +207,8 @@ public sealed class GoogleMailService : IGoogleMailService
         using var response = await client.SendAsync(request);
         response.EnsureSuccessStatusCode();
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        return ReadString(document, "email") ?? string.Empty;
+        var verified = document.RootElement.TryGetProperty("verified_email", out var flag) && flag.ValueKind == JsonValueKind.True;
+        return verified ? ReadString(document, "email") ?? string.Empty : string.Empty;
     }
 
     private async Task<string> RefreshAccessTokenAsync(string refreshToken)
