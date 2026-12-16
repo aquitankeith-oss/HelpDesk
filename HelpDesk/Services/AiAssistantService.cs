@@ -241,7 +241,7 @@ public sealed class AiAssistantService : IAiAssistantService
     private static string RedactSensitiveData(string value)
     {
         var safe = value ?? string.Empty;
-        safe = Regex.Replace(safe, @"(?i)\b(password|passcode|token|api[_ -]?key|secret)\s*[:=]\s*[^\s,;]+",
+        safe = Regex.Replace(safe, @"(?i)\b(password|passcode|token|api[_ -]?key|secret)\s*(?::|=|\bis\b)\s*[^\s,;]+",
             "$1: [redacted]");
         safe = Regex.Replace(safe, @"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
             "[email redacted]", RegexOptions.IgnoreCase);
