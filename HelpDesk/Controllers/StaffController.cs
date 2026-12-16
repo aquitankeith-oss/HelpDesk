@@ -4,6 +4,7 @@ using HelpDesk.Services;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace HelpDesk.Controllers;
 
@@ -12,11 +13,13 @@ public class StaffController : Controller
 {
     private readonly IStaffTicketService _staff;
     private readonly ITicketService _tickets;
+    private readonly IAiAssistantService _ai;
 
-    public StaffController(IStaffTicketService staff, ITicketService tickets)
+    public StaffController(IStaffTicketService staff, ITicketService tickets, IAiAssistantService ai)
     {
         _staff = staff;
         _tickets = tickets;
+        _ai = ai;
     }
 
     // The user ID and admin flag always come from the login cookie, never from the request.
@@ -101,6 +104,47 @@ public class StaffController : Controller
         }
 
         return View(model);
+    }
+
+    // ---------- Optional AI troubleshooting assistance ----------
+
+    [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("ai-assistant")]
+    public async Task<IActionResult> AiAssist(int id, CancellationToken cancellationToken)
+    {
+        Response.Headers["Cache-Control"] = "no-store";
+        if (!_ai.IsAvailable)
+            return StatusCode(503, new { success = false, message = "AI assistance is unavailable. The normal ticket workflow is unaffected." });
+
+        var ticket = await _staff.GetDetailsAsync(CurrentUserId, IsAdmin, id);
+        if (ticket is null)
+            return NotFound();
+
+        // Only staff who can currently work on this ticket may request its AI guidance.
+        if (!ticket.CanWork)
+            return Forbid();
+
+        var previousSteps = ticket.Timeline
+            .Where(item => item.IsInternal && !string.IsNullOrWhiteSpace(item.Message))
+            .Select(item => item.Message!)
+            .TakeLast(5)
+            .ToList();
+
+        var result = await _ai.GetTroubleshootingAsync(
+            ticket.Title, ticket.Description, ticket.CategoryName, previousSteps, cancellationToken);
+
+        if (result is null)
+            return StatusCode(503, new { success = false, message = "AI recommendations could not be generated. Continue using the existing ticket tools." });
+
+        return Json(new
+        {
+            success = true,
+            result.PossibleCauses,
+            result.RecommendedSteps,
+            result.VerificationChecks,
+            result.Precautions,
+            result.InformationToProvide,
+            result.EscalationGuidance
+        });
     }
 
     // ---------- Actions (every one is POST, anti-forgery protected, then redirects back) ----------

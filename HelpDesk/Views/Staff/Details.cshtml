@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="~/css/staff-ticket-details.css" asp-append-version="true" />
 
 <link rel="stylesheet" href="~/css/ticket-details-simplified.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/ai-assistant.css" asp-append-version="true" />
 
 <div class="staff-detail ticket-details-page td-simple">
     <nav class="sd-breadcrumb" aria-label="Breadcrumb">
@@ -53,6 +54,26 @@
             </div>
             <div class="card-body" style="white-space: pre-line;" id="ticket-description">@Model.Description</div>
         </div>
+
+        @if (Model.CanWork)
+        {
+            <section class="ai-assistant-panel mb-3" aria-labelledby="technician-ai-heading">
+                <div class="ai-assistant-heading">
+                    <div>
+                        <h2 id="technician-ai-heading">AI troubleshooting assistant</h2>
+                        <p>Optional guidance based on this ticket and previous internal troubleshooting notes.</p>
+                    </div>
+                    <span class="ai-assistant-label">AI-generated</span>
+                </div>
+                <p class="ai-assistant-disclaimer">Verify recommendations before performing any action. AI cannot change ticket status, priority, category, or resolution.</p>
+                <form asp-action="AiAssist" asp-route-id="@Model.TicketId" method="post" class="ai-assistant-form">
+                    <button type="button" class="btn btn-outline-primary" data-ai-request="technician" data-ai-endpoint="@Url.Action("AiAssist", "Staff", new { id = Model.TicketId })">
+                        <i class="bi bi-lightbulb" aria-hidden="true"></i> Generate troubleshooting recommendations
+                    </button>
+                </form>
+                <div class="ai-assistant-results" data-ai-results="technician" aria-live="polite"></div>
+            </section>
+        }
 
         @if (Model.CanClaim || Model.CanAssign || Model.CanSetWaiting || Model.CanResume || Model.CanWork || Model.CanResolve || Model.CanClose)
         {
@@ -376,4 +397,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/ai-assistant.js" asp-append-version="true"></script>
 }

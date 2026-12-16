@@ -1,4 +1,6 @@
+using System.Threading.RateLimiting;
 using HelpDesk.Data;
+using Microsoft.AspNetCore.RateLimiting;
 using HelpDesk.Models;
 using HelpDesk.Services;
 using Microsoft.AspNetCore.Identity;
@@ -72,8 +74,25 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("ai-assistant", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.User.Identity?.Name ??
+                          context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 8,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+});
 // Application services
 builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.Configure<AiAssistantOptions>(builder.Configuration.GetSection("AiAssistant"));
+builder.Services.AddHttpClient<IAiAssistantService, AiAssistantService>();
 
 builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
 
@@ -113,6 +132,7 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.MapStaticAssets();

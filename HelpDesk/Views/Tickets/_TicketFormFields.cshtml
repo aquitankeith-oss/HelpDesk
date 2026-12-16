@@ -50,8 +50,8 @@
 @if (ViewData["IsNewTicketForm"] is not true)
 {
     <div class="form-text mb-3">
-    <strong>Critical</strong> department blocked · <strong>High</strong> person blocked · <strong>Medium</strong> workaround available · <strong>Low</strong> minor issue or question.
-</div>
+        <strong>Critical</strong> department blocked · <strong>High</strong> person blocked · <strong>Medium</strong> workaround available · <strong>Low</strong> minor issue or question.
+    </div>
 }
 
 <div class="mb-3">
@@ -59,3 +59,31 @@
     <textarea asp-for="Description" class="form-control" rows="6" maxlength="4000"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
+
+@if (ViewData["IsNewTicketForm"] is true)
+{
+    <section class="ai-assistant-panel mb-4" aria-labelledby="employee-ai-heading">
+        <div class="ai-assistant-heading">
+            <div>
+                <h2 id="employee-ai-heading">AI assistance</h2>
+                <p>Optional suggestions to help describe and classify your issue.</p>
+            </div>
+            <span class="ai-assistant-label">AI-generated</span>
+        </div>
+        <p class="ai-assistant-disclaimer">Review all recommendations. AI does not submit your ticket or change its priority automatically. Do not include passwords, verification codes, or confidential information.</p>
+        <div class="ai-assistant-actions">
+            <button type="button" class="btn btn-outline-primary" data-ai-request="description" data-ai-endpoint="@Url.Action("AiImproveDescription", "Tickets")">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i> Improve my description
+            </button>
+            <button type="button" class="btn btn-outline-primary" data-ai-request="classification" data-ai-endpoint="@Url.Action("AiClassify", "Tickets")">
+                <i class="bi bi-tags" aria-hidden="true"></i> Suggest category and priority
+            </button>
+            <button type="button" class="btn btn-outline-secondary" data-ai-request="troubleshooting" data-ai-endpoint="@Url.Action("AiTroubleshooting", "Tickets")">
+                <i class="bi bi-lightbulb" aria-hidden="true"></i> Get troubleshooting tips
+            </button>
+        </div>
+        <div class="ai-assistant-results" data-ai-results="description" aria-live="polite"></div>
+        <div class="ai-assistant-results" data-ai-results="classification" aria-live="polite"></div>
+        <div class="ai-assistant-results" data-ai-results="troubleshooting" aria-live="polite"></div>
+    </section>
+}
