@@ -1,6 +1,6 @@
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Options;
 
@@ -21,7 +21,7 @@ public sealed class AiAssistantService : IAiAssistantService
         _http = http;
         _options = options.Value;
         _logger = logger;
-        _http.BaseAddress ??= new Uri("https://api.groq.com/openai/v1/");
+        _http.BaseAddress ??= new Uri("https://generativelanguage.googleapis.com/v1beta/");
         _http.Timeout = TimeSpan.FromSeconds(Math.Clamp(_options.TimeoutSeconds, 5, 60));
     }
 
@@ -143,24 +143,34 @@ public sealed class AiAssistantService : IAiAssistantService
 
         try
         {
-            using var request = new HttpRequestMessage(HttpMethod.Post, "responses");
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.ApiKey);
+            var responseSchema = JsonSerializer.SerializeToNode(schema, JsonOptions);
+            NormalizeSchemaTypes(responseSchema);
+
+            using var request = new HttpRequestMessage(
+                HttpMethod.Post,
+                $"models/{Uri.EscapeDataString(_options.Model)}:generateContent");
+
+            request.Headers.Add("x-goog-api-key", _options.ApiKey);
             request.Content = JsonContent.Create(new
             {
-                model = _options.Model,
-                store = false,
-                instructions,
-                input,
-                max_output_tokens = 1200,
-                text = new
+                systemInstruction = new
                 {
-                    format = new
+                    parts = new[] { new { text = instructions } }
+                },
+                contents = new[]
+                {
+                    new
                     {
-                        type = "json_schema",
-                        name = schemaName,
-                        strict = true,
-                        schema
+                        role = "user",
+                        parts = new[] { new { text = input } }
                     }
+                },
+                generationConfig = new
+                {
+                    responseMimeType = "application/json",
+                    responseSchema,
+                    temperature = 0.2,
+                    maxOutputTokens = 1200
                 }
             });
 
@@ -169,7 +179,7 @@ public sealed class AiAssistantService : IAiAssistantService
 
             if (!response.IsSuccessStatusCode)
             {
-                _logger.LogWarning("Groq request failed with HTTP status {StatusCode}.", (int)response.StatusCode);
+                _logger.LogWarning("Gemini request failed with HTTP status {StatusCode}.", (int)response.StatusCode);
                 return null;
             }
 
@@ -177,60 +187,69 @@ public sealed class AiAssistantService : IAiAssistantService
             using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
             var root = document.RootElement;
 
-            if (!root.TryGetProperty("status", out var status) ||
-                status.ValueKind != JsonValueKind.String ||
-                status.GetString() != "completed" ||
-                !root.TryGetProperty("output", out var output) ||
-                output.ValueKind != JsonValueKind.Array)
+            if (!root.TryGetProperty("candidates", out var candidates) ||
+                candidates.ValueKind != JsonValueKind.Array ||
+                candidates.GetArrayLength() == 0)
                 return null;
 
-            foreach (var item in output.EnumerateArray())
+            var candidate = candidates[0];
+            if (!candidate.TryGetProperty("content", out var content) ||
+                !content.TryGetProperty("parts", out var parts) ||
+                parts.ValueKind != JsonValueKind.Array)
+                return null;
+
+            foreach (var part in parts.EnumerateArray())
             {
-                if (item.ValueKind != JsonValueKind.Object ||
-                    !item.TryGetProperty("content", out var content) ||
-                    content.ValueKind != JsonValueKind.Array)
+                if (part.ValueKind != JsonValueKind.Object ||
+                    !part.TryGetProperty("text", out var text) ||
+                    text.ValueKind != JsonValueKind.String)
                     continue;
 
-                foreach (var part in content.EnumerateArray())
-                {
-                    if (part.ValueKind != JsonValueKind.Object ||
-                        !part.TryGetProperty("type", out var type) ||
-                        type.ValueKind != JsonValueKind.String)
-                        continue;
-
-                    if (type.GetString() == "refusal")
-                        return null;
-
-                    if (type.GetString() != "output_text" ||
-                        !part.TryGetProperty("text", out var text))
-                        continue;
-
-                    var result = JsonSerializer.Deserialize<T>(text.GetString() ?? string.Empty, JsonOptions);
-                    return result is not null && validate(result) ? result : null;
-                }
+                var result = JsonSerializer.Deserialize<T>(text.GetString() ?? string.Empty, JsonOptions);
+                return result is not null && validate(result) ? result : null;
             }
 
             return null;
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            _logger.LogWarning("Groq request timed out.");
+            _logger.LogWarning("Gemini request timed out.");
             return null;
         }
         catch (HttpRequestException ex)
         {
-            _logger.LogWarning("Groq request could not be completed: {Message}", ex.Message);
+            _logger.LogWarning("Gemini request could not be completed: {Message}", ex.Message);
             return null;
         }
         catch (JsonException)
         {
-            _logger.LogWarning("Groq returned an unreadable or incomplete structured response.");
+            _logger.LogWarning("Gemini returned an unreadable or incomplete structured response.");
             return null;
         }
         catch (InvalidOperationException)
         {
-            _logger.LogWarning("Groq returned an unexpected response structure.");
+            _logger.LogWarning("Gemini returned an unexpected response structure.");
             return null;
+        }
+    }
+
+    private static void NormalizeSchemaTypes(JsonNode? node)
+    {
+        if (node is JsonObject obj)
+        {
+            foreach (var pair in obj.ToList())
+            {
+                if (pair.Key == "type" && pair.Value is JsonValue value &&
+                    value.TryGetValue<string>(out var type))
+                    obj[pair.Key] = type.ToUpperInvariant();
+                else
+                    NormalizeSchemaTypes(pair.Value);
+            }
+        }
+        else if (node is JsonArray array)
+        {
+            foreach (var item in array)
+                NormalizeSchemaTypes(item);
         }
     }
 
