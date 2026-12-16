@@ -37,4 +37,6 @@ public sealed class AiTicketInput
     [System.ComponentModel.DataAnnotations.Required]
     [System.ComponentModel.DataAnnotations.StringLength(4000, MinimumLength = 10)]
     public string Description { get; set; } = string.Empty;
+
+    public int? CategoryId { get; set; }
 }
