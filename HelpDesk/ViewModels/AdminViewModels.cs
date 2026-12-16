@@ -30,6 +30,10 @@ public class UserListFilter
     /// <summary>"active" or "inactive"; empty means both.</summary>
     public string? Status { get; set; }
 
+    public string SortBy { get; set; } = "name";
+
+    public string SortDirection { get; set; } = "asc";
+
     [Range(1, 100000, ErrorMessage = "Invalid page number.")]
     public int Page { get; set; } = 1;
 }

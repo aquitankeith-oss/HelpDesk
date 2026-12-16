@@ -81,7 +81,12 @@
         timer = window.setTimeout(() => load(urlFor()), 350);
     });
 
-    form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => load(urlFor())));
+    form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => {
+        const page = select.name === 'SortBy' || select.name === 'SortDirection'
+            ? Number(new URL(window.location.href).searchParams.get('page')) || 1
+            : 1;
+        load(urlFor(page));
+    }));
     results.addEventListener('click', event => {
         const button = event.target instanceof Element ? event.target.closest('button[data-page]') : null;
         if (!button || button.disabled || results.getAttribute('aria-busy') === 'true') return;

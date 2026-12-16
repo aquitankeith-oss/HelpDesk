@@ -6,6 +6,8 @@
     var activeCategories = (int)(ViewBag.ActiveCategories ?? Model.Count(c => c.IsActive));
     var inactiveCategories = totalCategories - activeCategories;
     var ticketTotal = (int)(ViewBag.TicketTotal ?? Model.Sum(c => c.TicketCount));
+    var categorySortBy = Context.Request.Query["SortBy"].ToString();
+    var categorySortDirection = Context.Request.Query["SortDirection"].ToString();
 }
 
 <section class="hd-list-page admin-categories-page">
@@ -47,7 +49,7 @@
                 </div>
                 <button type="submit" class="btn hd-list-primary"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
             </div>
-            <details class="hd-list-more" open="@(new[] { "Status", "TicketActivity" }.Any(key => Context.Request.Query[key].ToString() is not ("" or "all")))">
+            <details class="hd-list-more" open="@(new[] { "Status", "TicketActivity" }.Any(key => Context.Request.Query[key].ToString() is not ("" or "all")) || categorySortBy is not ("" or "name") || categorySortDirection is not ("" or "asc"))">
                 <summary><i class="bi bi-sliders" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down hd-list-more-chevron" aria-hidden="true"></i></summary>
                 <div class="hd-list-filter-grid">
                     <div class="hd-list-field">
@@ -64,6 +66,21 @@
                             <option value="all" selected="@(Context.Request.Query["TicketActivity"] == "all" || !Context.Request.Query.ContainsKey("TicketActivity"))">All categories</option>
                             <option value="with" selected="@(Context.Request.Query["TicketActivity"] == "with")">With tickets</option>
                             <option value="without" selected="@(Context.Request.Query["TicketActivity"] == "without")">No tickets</option>
+                        </select>
+                    </div>
+                    <div class="hd-list-field">
+                        <label for="categorySortBy">Sort categories by</label>
+                        <select id="categorySortBy" name="SortBy" class="form-select" aria-label="Sort categories by">
+                            <option value="name" selected="@(categorySortBy == "name" || categorySortBy == "")">Name</option>
+                            <option value="tickets" selected="@(categorySortBy == "tickets")">Ticket count</option>
+                            <option value="status" selected="@(categorySortBy == "status")">Status</option>
+                        </select>
+                    </div>
+                    <div class="hd-list-field">
+                        <label for="categorySortDirection">Sort order</label>
+                        <select id="categorySortDirection" name="SortDirection" class="form-select" aria-label="Sort order">
+                            <option value="asc" selected="@(categorySortDirection is "" or "asc")">Ascending</option>
+                            <option value="desc" selected="@(categorySortDirection == "desc")">Descending</option>
                         </select>
                     </div>
                     <button type="button" id="clear-category-filters" class="btn hd-list-secondary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear filters</button>
