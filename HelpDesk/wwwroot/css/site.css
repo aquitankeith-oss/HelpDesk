@@ -3508,3 +3508,29 @@ body.auth-page { background: radial-gradient(ellipse at 12% 8%, #dbeafe 0, trans
     height: 100%;
     object-fit: contain;
 }
+
+.hd-sidebar .sidebar-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+
+.hd-sidebar .sidebar-unread-dot {
+    position: absolute;
+    top: -2px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ef4444;
+    box-shadow: 0 0 0 2px #0f1d36;
+    pointer-events: none;
+}
+
+.hd-sidebar .sidebar-link.active .sidebar-unread-dot {
+    box-shadow: 0 0 0 2px #2563eb;
+}

@@ -72,6 +72,30 @@
         }
     }
 
+    function updateSidebarUnreadBadge(unreadCount) {
+        const badge = document.querySelector("[data-unread-messages-badge]");
+        if (!(badge instanceof HTMLElement)) return;
+        badge.hidden = unreadCount <= 0;
+        if (unreadCount > 0) {
+            badge.setAttribute("aria-label", `${unreadCount} unread messages`);
+        }
+    }
+
+    function handleModalHidden() {
+        const transition = pendingTransition;
+        pendingTransition = null;
+
+        if (transition === "toReply") {
+            replyModal.show();
+        } else if (transition === "backToReader" && activeMsg) {
+            readerModal.show();
+        } else if (transition === "reload") {
+            window.location.reload();
+        } else {
+            cleanupStaleBackdropsIfNoModalOpen();
+        }
+    }
+
     /** @param {HTMLElement} card */
     function getCardData(card) {
         return {
@@ -97,6 +121,7 @@
         const badge = document.getElementById("readerStatusBadge");
         const labelEl = document.getElementById("markReadBtnLabel");
         const feedback = document.getElementById("readerFeedback");
+        const toggleBtn = document.getElementById("openMarkReadConfirmBtn");
 
         if (titleEl) titleEl.textContent = msg.subject;
         if (senderEl) senderEl.textContent = msg.sender;
@@ -111,6 +136,10 @@
 
         if (labelEl) {
             labelEl.textContent = msg.isRead ? "Mark as unread" : "Mark as read";
+        }
+
+        if (toggleBtn instanceof HTMLButtonElement) {
+            toggleBtn.disabled = false;
         }
 
         if (feedback) {
@@ -138,7 +167,7 @@
         });
     });
 
-    document.getElementById("openMarkReadConfirmBtn")?.addEventListener("click", () => {
+    document.getElementById("openMarkReadConfirmBtn")?.addEventListener("click", async () => {
         if (!activeMsg) return;
         const targetRead = !activeMsg.isRead;
 
@@ -190,8 +219,8 @@
         const fb = document.getElementById("markReadFeedback");
         const promptEl = document.getElementById("markReadPromptText");
 
-        if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = true;
-        fb?.classList.add("d-none");
+        if (toggleBtn instanceof HTMLButtonElement) toggleBtn.disabled = true;
+        feedback?.classList.add("d-none");
 
         try {
             const params = new URLSearchParams({
@@ -213,37 +242,24 @@
 
             if (!res.ok) throw new Error("Request failed");
 
+            const data = await res.json().catch(() => ({}));
+            if (typeof data.unreadCount === "number") {
+                updateSidebarUnreadBadge(data.unreadCount);
+            }
+
             activeMsg.isRead = targetRead;
-            if (promptEl) {
-                promptEl.textContent = targetRead ? "Marked as read." : "Marked as unread.";
-            }
-            document.getElementById("markReadConfirmFooter")?.classList.add("d-none");
-            document.getElementById("markReadDoneFooter")?.classList.remove("d-none");
+            pendingTransition = "reload";
+            readerModal.hide();
         } catch {
-            if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = false;
-            if (fb) {
-                fb.textContent = "Could not update the read status. Please try again.";
-                fb.classList.remove("d-none");
+            if (toggleBtn instanceof HTMLButtonElement) toggleBtn.disabled = false;
+            if (feedback) {
+                feedback.textContent = "Could not update the read status. Please try again.";
+                feedback.classList.remove("d-none");
             }
         }
     });
 
-    document.getElementById("doneMarkReadReturnBtn")?.addEventListener("click", () => {
-        pendingTransition = "reload";
-        confirmModal.hide();
-    });
-
-    confirmEl.addEventListener("hidden.bs.modal", () => {
-        if (pendingTransition === "backToReader" && activeMsg) {
-            pendingTransition = null;
-            readerModal.show();
-        } else if (pendingTransition === "reload") {
-            pendingTransition = null;
-            window.location.reload();
-        } else {
-            cleanupStaleBackdropsIfNoModalOpen();
-        }
-    });
+    readerEl.addEventListener("hidden.bs.modal", handleModalHidden);
 
     document.getElementById("openReplyModalBtn")?.addEventListener("click", () => {
         if (!activeMsg || !activeMsg.email.trim()) return;

@@ -167,7 +167,7 @@
         <div class="hd-list-card-heading">
             <div>
                 <h2>@(Model.UnreadOnly ? "Unread visitor messages" : "Visitor message records")</h2>
-                <p>Click a message preview to read the full inquiry, update read status, or reply.</p>
+                <p>Select a message to read and manage inquiries.</p>
             </div>
             <span class="hd-list-chip @(Model.UnreadCount > 0 ? "is-accent" : "")">
                 @(Model.UnreadOnly ? $"{Model.UnreadCount} unread" : $"{Model.TotalCount} total")
@@ -233,12 +233,7 @@
                                 </div>
                             </div>
 
-                            <div class="hd-message-actions" aria-label="Preview actions">
-                                <span class="hd-message-preview-hint">
-                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                                    Preview
-                                </span>
-
+                            <div class="hd-message-actions" aria-label="Message actions">
                                 <form asp-action="Delete" method="post"
                                       data-delete-form
                                       data-confirm="Delete this visitor message? This action cannot be undone."
@@ -296,7 +291,7 @@
                     <h5 class="modal-title mb-0" id="messageReaderTitle">Message Preview</h5>
                     <span class="badge text-bg-secondary" id="readerStatusBadge">Read</span>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Return to messages"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close preview"></button>
             </div>
             <div class="modal-body">
                 <div class="hd-msg-modal-meta">
@@ -311,10 +306,7 @@
             </div>
             <div class="modal-footer">
                 <div class="hd-msg-modal-actions">
-                    <button type="button" class="btn hd-msg-btn-return" data-bs-dismiss="modal">
-                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Return
-                    </button>
-                    <div class="hd-msg-modal-actions-group">
+                    <div class="hd-msg-modal-actions-group ms-auto">
                         <button type="button" class="btn hd-msg-btn-status" id="openMarkReadConfirmBtn">
                             <i class="bi bi-envelope-check" aria-hidden="true"></i>
                             <span id="markReadBtnLabel">Mark as read</span>
