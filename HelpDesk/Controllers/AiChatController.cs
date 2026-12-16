@@ -48,10 +48,11 @@ public class AiChatController : Controller
             return BadRequest(new { success = false, message = "The conversation history was invalid. Start a new chat." });
         }
 
-        if (history.Count > 8 || history.Any(item =>
-                (item.Role != "user" && item.Role != "assistant") ||
-                string.IsNullOrWhiteSpace(item.Content) || item.Content.Length > 1500))
-            return BadRequest(new { success = false, message = "The conversation is too long. Start a new chat." });
+        if (history.Count > 8 || history.Count % 2 != 0 ||
+            history.Where((item, index) => item is null ||
+                item.Role != (index % 2 == 0 ? "user" : "assistant") ||
+                string.IsNullOrWhiteSpace(item.Content) || item.Content.Length > 1500).Any())
+            return BadRequest(new { success = false, message = "The conversation is invalid or too long. Start a new chat." });
 
         history.Add(new AiChatMessage { Role = "user", Content = request.Message.Trim() });
 
