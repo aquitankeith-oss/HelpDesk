@@ -28,6 +28,18 @@
     }
 
     /* Modal action button hierarchy */
+    /* Ensure the mark-as-read confirmation modal visibly fades in. */
+    #markReadConfirmModal.fade .modal-dialog {
+        opacity: 0;
+        transform: translateY(-0.75rem);
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    }
+
+    #markReadConfirmModal.fade.show .modal-dialog {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
     #messageReaderModal .modal-footer,
     #markReadConfirmModal .modal-footer {
         gap: 0.5rem;
