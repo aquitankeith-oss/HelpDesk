@@ -45,13 +45,14 @@
         const message = input.value.trim();
         if (!message || sendButton.disabled) return;
 
-        addMessage("user", message);
+        const userBubble = addMessage("user", message);
         const pending = addMessage("assistant", "Thinking...", true);
         const priorHistory = history.slice(-8);
         history.push({ role: "user", content: message });
         input.value = "";
         input.disabled = true;
         sendButton.disabled = true;
+        if (newChatButton) newChatButton.disabled = true;
 
         try {
             const data = new FormData(form);
@@ -69,6 +70,7 @@
 
             if (!response.ok || !result || result.success !== true || typeof result.message !== "string") {
                 history.pop();
+                userBubble.remove();
                 addMessage("assistant", result?.message || "I couldn't get a response right now. Please try again.");
                 input.value = message;
                 return;
@@ -80,11 +82,13 @@
         } catch {
             pending.remove();
             history.pop();
+            userBubble.remove();
             addMessage("assistant", "I couldn't connect to the AI service. Please check your connection and try again.");
             input.value = message;
         } finally {
             input.disabled = false;
             sendButton.disabled = false;
+            if (newChatButton) newChatButton.disabled = false;
             input.focus();
         }
     });
