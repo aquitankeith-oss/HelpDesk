@@ -24,8 +24,16 @@ public sealed class AiTroubleshootingResult
 {
     public string[] PossibleCauses { get; set; } = Array.Empty<string>();
     public string[] RecommendedSteps { get; set; } = Array.Empty<string>();
+    public string[] VerificationChecks { get; set; } = Array.Empty<string>();
     public string[] Precautions { get; set; } = Array.Empty<string>();
     public string[] InformationToProvide { get; set; } = Array.Empty<string>();
+    public string[] EscalationGuidance { get; set; } = Array.Empty<string>();
+}
+
+public sealed class AiDescriptionResult
+{
+    public string ImprovedDescription { get; set; } = string.Empty;
+    public string[] MissingDetails { get; set; } = Array.Empty<string>();
 }
 
 public sealed class AiTicketInput
