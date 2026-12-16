@@ -5,6 +5,13 @@
 }
 
 <style>
+    /* Blur the page behind Bootstrap modals for clearer focus. */
+    .modal-backdrop.show {
+        background-color: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
     /* Read badge: match the green Read stat card */
     .admin-messages-page .badge.text-bg-secondary,
     #messageReaderModal .badge.text-bg-secondary {
@@ -190,7 +197,6 @@
                     var senderDisplay = !string.IsNullOrWhiteSpace(m.Name) && m.Name != "Guest Visitor"
                         ? m.Name
                         : "Guest Visitor";
-                    var submittedDisplay = m.SubmittedAt.ToString("MMM dd, yyyy, h:mm tt");
 
                     <article class="hd-message-item hd-message-preview-card @(m.IsRead ? "is-read" : "is-unread")"
                              role="button"
@@ -202,7 +208,7 @@
                              data-message-subject="@m.Subject"
                              data-message-sender="@senderDisplay"
                              data-message-email="@m.Email"
-                             data-message-date="@submittedDisplay"
+                             data-message-date-utc='@m.SubmittedAt.ToString("yyyy-MM-ddTHH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)'
                              data-message-is-read="@m.IsRead.ToString().ToLowerInvariant()"
                              data-message-body="@m.Message"
                              data-search-text="@($"{m.Subject} {senderDisplay} {m.Email} {m.Message}".ToLowerInvariant())">
