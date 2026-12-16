@@ -25,12 +25,45 @@
     }
     function renderTroubleshooting(container, data) {
         container.replaceChildren();
-        addList(container, "Possible causes", data.possibleCauses);
-        addList(container, "Recommended initial steps", data.recommendedSteps);
-        addList(container, "Precautions", data.precautions);
-        addList(container, "Information to provide to IT", data.informationToProvide);
+        addList(container, "Possible causes to investigate", data.possibleCauses);
+        addList(container, "Prioritized troubleshooting plan", data.recommendedSteps);
+        addList(container, "How to verify the results", data.verificationChecks);
+        addList(container, "Precautions before making changes", data.precautions);
+        addList(container, "When to escalate", data.escalationGuidance);
+        addList(container, "Information to collect", data.informationToProvide);
         if (!container.children.length)
             showMessage(container, "No usable recommendations were returned. Please continue with the normal support process.", true);
+    }
+    function renderDescription(container, data) {
+        container.replaceChildren();
+        const heading = document.createElement("h3");
+        heading.textContent = "Suggested improved description";
+        container.appendChild(heading);
+
+        const preview = document.createElement("textarea");
+        preview.className = "form-control mb-2";
+        preview.rows = 6;
+        preview.maxLength = 4000;
+        preview.value = data.improvedDescription || "";
+        preview.setAttribute("aria-label", "Review and edit the suggested ticket description");
+        container.appendChild(preview);
+
+        addList(container, "Details you may want to add", data.missingDetails);
+
+        const apply = document.createElement("button");
+        apply.type = "button";
+        apply.className = "btn btn-sm btn-primary mt-2";
+        apply.textContent = "Use this description";
+        apply.addEventListener("click", () => {
+            const description = document.querySelector('[name="Description"]');
+            if (!description) return;
+            description.value = preview.value;
+            description.dispatchEvent(new Event("input", { bubbles: true }));
+            description.dispatchEvent(new Event("change", { bubbles: true }));
+            apply.disabled = true;
+            apply.textContent = "Description updated — review before submitting";
+        });
+        container.appendChild(apply);
     }
     function renderClassification(container, data) {
         container.replaceChildren();
@@ -95,7 +128,8 @@
                     "AI assistance is temporarily unavailable. You can continue using the normal ticket workflow.", true);
                 return;
             }
-            if (action === "classification") renderClassification(container, result);
+            if (action === "description") renderDescription(container, result);
+            else if (action === "classification") renderClassification(container, result);
             else renderTroubleshooting(container, result);
         } catch {
             showMessage(container, "Could not contact the AI service. You can continue using the normal ticket workflow.", true);
