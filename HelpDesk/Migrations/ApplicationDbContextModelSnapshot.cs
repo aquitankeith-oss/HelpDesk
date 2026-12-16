@@ -121,6 +121,17 @@ namespace HelpDesk.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<string>("GoogleEmail")
+                        .HasMaxLength(320)
+                        .HasColumnType("varchar(320)");
+
+                    b.Property<DateTime?>("GoogleConnectedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("GoogleRefreshTokenProtected")
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
+
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("tinyint(1)")
