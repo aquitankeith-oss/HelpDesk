@@ -8,19 +8,21 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Read the connection string (from User Secrets in development)
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+// E2E runs use a separate disposable connection string. The regular application
+// connection remains untouched when the E2E launch profile is selected.
+var e2eMode = builder.Configuration.GetValue<bool>("HelpDeskE2E");
+var connectionStringName = e2eMode ? "E2EConnection" : "DefaultConnection";
+var connectionString = builder.Configuration.GetConnectionString(connectionStringName)
     ?? throw new InvalidOperationException(
-        "Connection string 'DefaultConnection' was not found. Check Manage User Secrets.");
+        $"Connection string '{connectionStringName}' was not found. Check Manage User Secrets.");
 
 // E2E runs must target a disposable database, never the ordinary working database.
-var e2eMode = builder.Configuration.GetValue<bool>("HelpDeskE2E");
 if (e2eMode)
 {
     var parsed = new System.Data.Common.DbConnectionStringBuilder { ConnectionString = connectionString };
     if (!parsed.TryGetValue("Database", out var database) ||
         !string.Equals(database?.ToString(), "helpdesk_e2e", StringComparison.OrdinalIgnoreCase))
-        throw new InvalidOperationException("E2E mode requires Database=helpdesk_e2e.");
+        throw new InvalidOperationException("E2E mode requires E2EConnection with Database=helpdesk_e2e.");
     if (!builder.Environment.IsDevelopment())
         throw new InvalidOperationException("E2E mode requires Development environment.");
 }
