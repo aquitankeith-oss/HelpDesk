@@ -52,21 +52,28 @@ public class AdminMessagesController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Reply([FromForm] ReplyMessageRequest request)
     {
-        if (request.Id <= 0 || string.IsNullOrWhiteSpace(request.ReplyBody))
+        if (request.Id <= 0)
+        {
+            return BadRequest(new { message = "The selected message could not be found." });
+        }
+
+        var replyBody = request.ReplyBody?.Trim();
+        if (string.IsNullOrWhiteSpace(replyBody))
         {
             return BadRequest(new { message = "Please enter a reply before sending." });
         }
 
-        // Wire this to your real email/SMTP sender in IContactService or an injected IEmailSender
-        // (e.g., await _emailSender.SendAsync(message.Email, $"Re: {message.Subject}", request.ReplyBody.Trim());)
-        // Then mark as read so the inbox reflects that it was handled:
-        var markRead = await _contact.SetReadAsync(request.Id, true);
-        if (!markRead.Succeeded)
+        if (replyBody.Length > 4000)
         {
-            return BadRequest(new { message = markRead.Error ?? "Failed to update message after reply." });
+            return BadRequest(new { message = "Your reply cannot exceed 4,000 characters." });
         }
 
-        TempData["Success"] = "Reply sent.";
+        var result = await _contact.SendReplyAsync(request.Id, replyBody);
+        if (!result.Succeeded)
+        {
+            return BadRequest(new { message = result.Error ?? "The reply could not be sent. Please try again." });
+        }
+
         return Ok(new { sent = true, id = request.Id });
     }
 
