@@ -46,7 +46,7 @@ public sealed class AiAssistantService : IAiAssistantService
         var schema = new
         {
             type = "object",
-            additionalProperties = false,
+            //additionalProperties = false,
             properties = new
             {
                 categoryName = new { type = "string", @enum = categoryNames },
@@ -93,7 +93,7 @@ public sealed class AiAssistantService : IAiAssistantService
         var schema = new
         {
             type = "object",
-            additionalProperties = false,
+           //additionalProperties = false,
             properties = new
             {
                 possibleCauses = new { type = "array", items = new { type = "string" } },
@@ -179,7 +179,16 @@ public sealed class AiAssistantService : IAiAssistantService
 
             if (!response.IsSuccessStatusCode)
             {
-                _logger.LogWarning("Gemini request failed with HTTP status {StatusCode}.", (int)response.StatusCode);
+                var errorBody = await response.Content.ReadAsStringAsync(cancellationToken);
+
+                if (errorBody.Length > 1000)
+                    errorBody = errorBody[..1000];
+
+                _logger.LogWarning(
+                    "Gemini request failed with HTTP status {StatusCode}. Provider error: {ErrorBody}",
+                    (int)response.StatusCode,
+                    errorBody);
+
                 return null;
             }
 
