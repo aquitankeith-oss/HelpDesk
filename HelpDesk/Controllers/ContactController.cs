@@ -1,4 +1,4 @@
-﻿using HelpDesk.Services;
+using HelpDesk.Services;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +18,6 @@ public class ContactController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        // Signed-in users get their email pre-filled (their login name is their email).
         var model = new ContactViewModel();
         if (User.Identity?.IsAuthenticated == true)
         {
@@ -31,22 +30,44 @@ public class ContactController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Index(ContactViewModel model)
     {
-        // Honeypot: real visitors never see this hidden field, but simple spam bots fill it in.
-        // Pretend it worked so the bot learns nothing, and store nothing.
+        var isAjax = string.Equals(Request.Headers["X-Requested-With"], "XMLHttpRequest", StringComparison.OrdinalIgnoreCase)
+                     || Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
+
         if (!string.IsNullOrEmpty(Request.Form["website"]))
         {
-            TempData["Success"] = "Thank you. Your message has been sent.";
-            return RedirectToAction(nameof(Index));
+            const string botMsg = "Your message has been sent to the administrators.";
+            if (isAjax)
+            {
+                return Json(new { success = true, message = botMsg });
+            }
+
+            TempData["Success"] = botMsg;
+            return RedirectToAction("Index", "Home");
         }
 
         if (!ModelState.IsValid)
         {
+            if (isAjax)
+            {
+                var firstError = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .FirstOrDefault() ?? "Please enter a valid email address and message.";
+                return BadRequest(new { success = false, message = firstError });
+            }
+
             return View(model);
         }
 
         await _contact.SubmitAsync(model);
 
-        TempData["Success"] = "Thank you. Your message has been sent. We will reply by email.";
-        return RedirectToAction(nameof(Index));
+        const string successMsg = "Your message has been sent to the administrators. We will reply by email.";
+        if (isAjax)
+        {
+            return Json(new { success = true, message = successMsg });
+        }
+
+        TempData["Success"] = successMsg;
+        return RedirectToAction("Index", "Home");
     }
 }
