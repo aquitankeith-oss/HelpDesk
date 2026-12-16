@@ -1,6 +1,5 @@
 ﻿using HelpDesk.Models;
 using HelpDesk.Services;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,18 +9,9 @@ namespace HelpDesk.Controllers;
 public class AdminMessagesController : Controller
 {
     private readonly IContactService _contact;
-    private readonly UserManager<ApplicationUser> _userManager;
-
-    public AdminMessagesController(IContactService contact, UserManager<ApplicationUser> userManager)
+    public AdminMessagesController(IContactService contact)
     {
         _contact = contact;
-        _userManager = userManager;
-    }
-
-    public sealed class ReplyMessageRequest
-    {
-        public int Id { get; set; }
-        public string ReplyBody { get; set; } = string.Empty;
     }
 
     [HttpGet]
@@ -50,38 +40,6 @@ public class AdminMessagesController : Controller
         }
 
         return RedirectToAction(nameof(Index), new { unreadOnly, page });
-    }
-
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Reply([FromForm] ReplyMessageRequest request)
-    {
-        if (request.Id <= 0)
-        {
-            return BadRequest(new { message = "The selected message could not be found." });
-        }
-
-        var replyBody = request.ReplyBody?.Trim();
-        if (string.IsNullOrWhiteSpace(replyBody))
-        {
-            return BadRequest(new { message = "Please enter a reply before sending." });
-        }
-
-        if (replyBody.Length > 4000)
-        {
-            return BadRequest(new { message = "Your reply cannot exceed 4,000 characters." });
-        }
-
-        var admin = await _userManager.GetUserAsync(User);
-        if (admin is null)
-            return Unauthorized(new { message = "Your administrator session has expired. Please sign in again." });
-
-        var result = await _contact.SendReplyAsync(request.Id, admin.Id, replyBody);
-        if (!result.Succeeded)
-        {
-            return BadRequest(new { message = result.Error ?? "The reply could not be sent. Please try again." });
-        }
-
-        return Ok(new { sent = true, id = request.Id });
     }
 
     [HttpPost, ValidateAntiForgeryToken]
