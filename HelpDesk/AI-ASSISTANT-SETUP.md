@@ -47,6 +47,15 @@ Never commit API credentials or put them in appsettings files, source code, Razo
 
 The application validates the returned JSON again before displaying it. Schema-constrained output can still be factually incorrect and must be reviewed.
 
+## Available AI features
+
+- **Ticket description improvement:** On the employee ticket creation form, AI can rewrite a draft description in clearer, more structured language and point out useful missing details. The employee reviews and edits the suggestion, then chooses whether to use it. AI never submits the ticket.
+- **Ticket classification:** AI suggests a category and priority from the application's existing options. The employee reviews and applies the suggestions manually.
+- **Employee troubleshooting tips:** AI can provide optional first-line checks while the employee is creating a ticket.
+- **Technician troubleshooting guidance:** On a ticket that the technician can work on, AI considers the ticket details and recent internal troubleshooting notes. It provides possible causes, a prioritized diagnostic plan, verification checks, precautions, information to collect, and escalation guidance. Technicians must verify recommendations before acting.
+
+AI assistance is optional. It does not create, update, assign, resolve, or close tickets, and it does not change ticket fields automatically.
+
 ## Privacy
 
 Only the ticket title, problem description, selected category, and a limited set of previous internal troubleshooting notes are sent. Obvious credential patterns, email addresses, phone numbers, and IPv4 addresses are redacted before transmission. Requester names, email fields, phone fields, user IDs, assignment details, and unrelated ticket history are not included.
