@@ -10,7 +10,10 @@
                 <h2 id="ai-chat-heading">AI Support Assistant</h2>
                 <p>Ask questions and work through common IT issues step by step.</p>
             </div>
-            <button type="button" id="ai-chat-new" class="btn btn-outline-secondary btn-sm ms-auto">New chat</button>
+            @if (ViewBag.AiAvailable == true)
+            {
+                <button type="button" id="ai-chat-new" class="btn btn-outline-secondary btn-sm ms-auto">New chat</button>
+            }
         </div>
 
         <div class="ai-chat-notice">
