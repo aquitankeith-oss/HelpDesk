@@ -146,15 +146,15 @@ public sealed class GoogleMailService : IGoogleMailService
         {
             var refreshToken = _protector.Unprotect(user.GoogleRefreshTokenProtected);
             var accessToken = await RefreshAccessTokenAsync(refreshToken);
-            var encodedSubject = Convert.ToBase64String(Encoding.UTF8.GetBytes(subject));
+            var encodedSubject = EncodeSubject(subject);
             var mime = new StringBuilder()
                 .Append("To: ").Append(recipientAddress.Address).Append("\r\n")
                 .Append("From: ").Append(user.GoogleEmail).Append("\r\n")
-                .Append("Subject: =?UTF-8?B?").Append(encodedSubject).Append("?=\r\n")
+                .Append("Subject: ").Append(encodedSubject).Append("\r\n")
                 .Append("MIME-Version: 1.0\r\n")
                 .Append("Content-Type: text/plain; charset=UTF-8\r\n")
                 .Append("Content-Transfer-Encoding: base64\r\n\r\n")
-                .Append(Convert.ToBase64String(Encoding.UTF8.GetBytes(body))).ToString();
+                .Append(Convert.ToBase64String(Encoding.UTF8.GetBytes(body), Base64FormattingOptions.InsertLineBreaks)).Append("\r\n").ToString();
             var raw = Convert.ToBase64String(Encoding.UTF8.GetBytes(mime))
                 .TrimEnd('=').Replace('+', '-').Replace('/', '_');
 
@@ -244,6 +244,33 @@ public sealed class GoogleMailService : IGoogleMailService
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         return ReadString(document, "access_token")
             ?? throw new JsonException("Google did not return an access token.");
+    }
+
+    private static string EncodeSubject(string subject)
+    {
+        var encodedWords = new List<string>();
+        var chunk = new StringBuilder();
+        var byteCount = 0;
+
+        foreach (var rune in subject.EnumerateRunes())
+        {
+            var value = rune.ToString();
+            var runeBytes = Encoding.UTF8.GetByteCount(value);
+            if (byteCount + runeBytes > 42 && chunk.Length > 0)
+            {
+                encodedWords.Add($"=?UTF-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(chunk.ToString()))}?=");
+                chunk.Clear();
+                byteCount = 0;
+            }
+
+            chunk.Append(value);
+            byteCount += runeBytes;
+        }
+
+        if (chunk.Length > 0)
+            encodedWords.Add($"=?UTF-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(chunk.ToString()))}?=");
+
+        return string.Join("\r\n ", encodedWords);
     }
 
     private static string? ReadString(JsonDocument document, string propertyName) =>
