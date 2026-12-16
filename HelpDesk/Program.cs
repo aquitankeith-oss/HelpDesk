@@ -72,7 +72,6 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddDataProtection();
 // Application services
 builder.Services.AddScoped<ITicketService, TicketService>();
 
@@ -81,8 +80,6 @@ builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
 builder.Services.AddScoped<IUserAdminService, UserAdminService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IContactService, ContactService>();
-builder.Services.AddHttpClient();
-builder.Services.AddScoped<IGoogleMailService, GoogleMailService>();
 
 builder.Services.AddScoped<IPriorityService, PriorityService>();
 builder.Services.AddScoped<ITechnicianAdminService, TechnicianAdminService>();
