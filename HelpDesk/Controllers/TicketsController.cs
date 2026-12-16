@@ -10,10 +10,12 @@ namespace HelpDesk.Controllers;
 public class TicketsController : Controller
 {
     private readonly ITicketService _tickets;
+    private readonly IAiAssistantService _ai;
 
-    public TicketsController(ITicketService tickets)
+    public TicketsController(ITicketService tickets, IAiAssistantService ai)
     {
         _tickets = tickets;
+        _ai = ai;
     }
 
     // The user ID always comes from the login cookie, never from the form or URL.
@@ -91,6 +93,65 @@ public class TicketsController : Controller
 
         await LoadOptionsAsync(model);
         return View(model);
+    }
+
+    // ---------- Optional AI assistance (does not create or update tickets) ----------
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> AiClassify([FromForm] AiTicketInput model, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(new { success = false, message = "Enter a valid title and problem description first." });
+
+        if (!_ai.IsAvailable)
+            return StatusCode(503, new { success = false, message = "AI assistance is unavailable. You can still submit your ticket normally." });
+
+        var categories = (await _tickets.GetCategoryOptionsAsync())
+            .Select(x => new AiCategoryOption { Id = int.Parse(x.Value!), Name = x.Text! })
+            .ToList();
+        var priorities = (await _tickets.GetPriorityOptionsAsync())
+            .Select(x => new AiPriorityOption { Id = int.Parse(x.Value!), Name = x.Text! })
+            .ToList();
+
+        var result = await _ai.ClassifyTicketAsync(
+            model.Title, model.Description, categories, priorities, cancellationToken);
+
+        if (result is null)
+            return StatusCode(503, new { success = false, message = "AI suggestions could not be generated. Please continue without AI." });
+
+        var category = categories.FirstOrDefault(x => string.Equals(x.Name, result.CategoryName, StringComparison.OrdinalIgnoreCase));
+        var priority = priorities.FirstOrDefault(x => string.Equals(x.Name, result.PriorityName, StringComparison.OrdinalIgnoreCase));
+        if (category is null || priority is null)
+            return StatusCode(503, new { success = false, message = "AI returned an invalid classification. Please choose the values yourself." });
+
+        return Json(new
+        {
+            success = true,
+            categoryId = category.Id,
+            categoryName = category.Name,
+            priorityId = priority.Id,
+            priorityName = priority.Name,
+            result.Summary,
+            result.Keywords
+        });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> AiTroubleshooting([FromForm] AiTicketInput model, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(new { success = false, message = "Enter a valid title and problem description first." });
+
+        if (!_ai.IsAvailable)
+            return StatusCode(503, new { success = false, message = "AI assistance is unavailable. You can still submit your ticket normally." });
+
+        var result = await _ai.GetTroubleshootingAsync(
+            model.Title, model.Description, "Not yet selected", Array.Empty<string>(), cancellationToken);
+
+        if (result is null)
+            return StatusCode(503, new { success = false, message = "AI troubleshooting is unavailable. You can still submit your ticket normally." });
+
+        return Json(new { success = true, result.PossibleCauses, result.RecommendedSteps, result.Precautions, result.InformationToProvide });
     }
 
     // ---------- Edit ----------
