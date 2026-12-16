@@ -72,6 +72,7 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDataProtection();
 // Application services
 builder.Services.AddScoped<ITicketService, TicketService>();
 
