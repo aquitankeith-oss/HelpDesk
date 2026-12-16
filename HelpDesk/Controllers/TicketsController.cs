@@ -3,6 +3,7 @@ using HelpDesk.Services;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace HelpDesk.Controllers;
 
@@ -97,7 +98,7 @@ public class TicketsController : Controller
 
     // ---------- Optional AI assistance (does not create or update tickets) ----------
 
-    [HttpPost, ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("ai-assistant")]
     public async Task<IActionResult> AiClassify([FromForm] AiTicketInput model, CancellationToken cancellationToken)
     {
         Response.Headers["Cache-Control"] = "no-store";
@@ -137,7 +138,7 @@ public class TicketsController : Controller
         });
     }
 
-    [HttpPost, ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("ai-assistant")]
     public async Task<IActionResult> AiTroubleshooting([FromForm] AiTicketInput model, CancellationToken cancellationToken)
     {
         Response.Headers["Cache-Control"] = "no-store";
