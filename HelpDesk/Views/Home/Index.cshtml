@@ -4,11 +4,11 @@
 
 <link rel="stylesheet" href="~/css/landing-page.css" asp-append-version="true" />
 
-<div class="landing-page" id="home">
+<div class="landing-page">
     <nav class="landing-navbar" aria-label="Main navigation">
         <div class="landing-nav-inner">
             <a asp-controller="Home" asp-action="Index" class="landing-brand" aria-label="HelpDesk home">
-                <span class="landing-brand-icon"><i class="bi bi-headset"></i></span>
+                <span class="landing-brand-icon"><img src="~/images/helpdesk-logo.webp" asp-append-version="true" alt="" aria-hidden="true" /></span>
                 <span>HelpDesk</span>
             </a>
 
@@ -19,33 +19,43 @@
             </button>
 
             <div class="collapse landing-nav-links" id="landingNavigation">
+                <span class="landing-nav-pill" aria-hidden="true"></span>
                 <a class="landing-nav-link active" href="#home">Home</a>
                 <a class="landing-nav-link" href="#features">Features</a>
-                <a class="landing-nav-link" href="#how-it-works">How it works</a>
+                <a class="landing-nav-link" href="#how-it-works">How It Works</a>
                 <a class="landing-nav-link" href="#about">About</a>
+                <a class="landing-nav-link" href="#contact">Contact Form</a>
                 <div class="landing-nav-actions">
                     <a asp-controller="Account" asp-action="Login" class="landing-nav-login">Log in</a>
-                    <a asp-controller="Account" asp-action="Register" class="btn landing-nav-register">Create account <i class="bi bi-arrow-right"></i></a>
+                    <a asp-controller="Account" asp-action="Register" class="btn landing-nav-register">
+                        <i class="bi bi-person-plus"></i>
+                        <span>Create Account</span>
+                    </a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main>
-        <section class="landing-hero" aria-labelledby="landing-title">
+    <div class="landing-content">
+        <section id="home" class="landing-hero" aria-labelledby="landing-title">
             <div class="hero-copy">
                 <span class="hero-eyebrow"><i class="bi bi-life-preserver"></i> IT SUPPORT, MADE SIMPLE</span>
-                <h1 id="landing-title">Technology problems shouldn't <span>slow you down.</span></h1>
+                <h1 id="landing-title" class="hero-display-title">
+                    <span class="hero-line hero-line--setup">Technology Problems</span>
+                    <span class="hero-line hero-line--setup">Shouldn't</span>
+                    <span class="hero-line hero-line--accent hd-glitch-accent" data-text="Slow You Down.">Slow You Down.</span>
+                </h1>
                 <p class="hero-lead">
                     One place to report IT issues, follow every update, and stay connected with the people helping you get back to work.
                 </p>
 
                 <div class="hero-actions">
                     <a asp-controller="Account" asp-action="Register" class="btn landing-primary-btn">
-                        Get started <i class="bi bi-arrow-right"></i>
+                        <span>Get started</span>
                     </a>
                     <a href="#how-it-works" class="btn landing-secondary-btn">
-                        See how it works <i class="bi bi-play-circle"></i>
+                        <i class="bi bi-play-circle"></i>
+                        <span>See how it works</span>
                     </a>
                 </div>
 
@@ -59,7 +69,7 @@
                 <div class="support-window">
                     <div class="window-topbar">
                         <div class="window-brand">
-                            <span class="window-logo"><i class="bi bi-headset"></i></span>
+                            <span class="window-logo"><img src="~/images/helpdesk-logo.webp" asp-append-version="true" alt="" aria-hidden="true" /></span>
                             <strong>HelpDesk</strong>
                         </div>
                         <span class="window-avatar">IT</span>
@@ -69,7 +79,7 @@
                         <div class="window-heading">
                             <div>
                                 <span class="window-kicker">SUPPORT WORKSPACE</span>
-                                <h2>Ticket overview</h2>
+                                <h2>Ticket Overview</h2>
                             </div>
                             <span class="window-add"><i class="bi bi-plus-lg"></i></span>
                         </div>
@@ -85,8 +95,8 @@
                                 <span class="ticket-status">In progress</span>
                                 <span class="ticket-number">Example ticket</span>
                             </div>
-                            <h3>Unable to connect to the office network</h3>
-                            <p>Network access <span class="sample-separator">•</span> High priority</p>
+                            <h3>Unable to Connect to the Office Network</h3>
+                            <p>Network access <span class="sample-separator">&bull;</span> High priority</p>
                             <div class="ticket-progress"><span></span></div>
                             <div class="ticket-footer">
                                 <span><i class="bi bi-person-circle"></i> Assigned to IT support</span>
@@ -111,24 +121,24 @@
         <section class="landing-section" id="features">
             <div class="section-heading">
                 <span class="section-kicker">A BETTER SUPPORT EXPERIENCE</span>
-                <h2>Everything you need to get help</h2>
+                <h2>Everything You Need to Get Help</h2>
                 <p>Keep support requests organized and make it easier for everyone to know what happens next.</p>
             </div>
 
             <div class="feature-grid">
                 <article class="feature-card">
                     <div class="feature-icon"><i class="bi bi-send"></i></div>
-                    <h3>Easy ticket submission</h3>
+                    <h3>Easy Ticket Submission</h3>
                     <p>Describe the issue, choose its category and priority, and send your request to the support team.</p>
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon"><i class="bi bi-activity"></i></div>
-                    <h3>Track every update</h3>
+                    <h3>Track Every Update</h3>
                     <p>Check the current status of your request and follow updates as the team works on it.</p>
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon"><i class="bi bi-chat-square-text"></i></div>
-                    <h3>Keep communication together</h3>
+                    <h3>Keep Communication Together</h3>
                     <p>View ticket conversations and relevant information in one organized place.</p>
                 </article>
             </div>
@@ -137,32 +147,30 @@
         <section class="landing-workflow" id="how-it-works">
             <div class="workflow-copy">
                 <span class="section-kicker">SIMPLE FROM START TO FINISH</span>
-                <h2>Getting support takes just a few steps.</h2>
+                <h2>Getting Support Takes Just a Few Steps.</h2>
                 <p>Submit your concern and let the ticket workflow keep the request organized while the IT team works on a solution.</p>
-                <a asp-controller="Account" asp-action="Register" class="workflow-link">Create your account <i class="bi bi-arrow-right"></i></a>
             </div>
 
             <div class="workflow-steps">
                 <article class="workflow-step">
                     <span class="workflow-number">01</span>
-                    <div><h3>Tell us what happened</h3><p>Submit a ticket with the details of your IT concern.</p></div>
+                    <div><h3>Tell Us What Happened</h3><p>Submit a ticket with the details of your IT concern.</p></div>
                 </article>
                 <article class="workflow-step">
                     <span class="workflow-number">02</span>
-                    <div><h3>Follow the progress</h3><p>See the ticket status and updates from the support team.</p></div>
+                    <div><h3>Follow the Progress</h3><p>See the ticket status and updates from the support team.</p></div>
                 </article>
                 <article class="workflow-step">
                     <span class="workflow-number">03</span>
-                    <div><h3>Get back to work</h3><p>Review the provided solution and confirm when the issue is resolved.</p></div>
+                    <div><h3>Get Back to Work</h3><p>Review the provided solution and confirm when the issue is resolved.</p></div>
                 </article>
             </div>
         </section>
 
-
         <section class="landing-section landing-about" id="about" aria-labelledby="about-title">
             <div class="section-heading">
                 <span class="section-kicker">GET TO KNOW THE PLATFORM</span>
-                <h2 id="about-title">Support that brings people and technology together</h2>
+                <h2 id="about-title">Support That Brings People and Technology Together</h2>
                 <p>HelpDesk is a centralized IT support and ticketing system designed to make reporting, managing, and resolving technical concerns more organized.</p>
             </div>
 
@@ -187,24 +195,24 @@
             <div class="about-details">
                 <div class="about-detail-panel">
                     <span class="section-kicker">FROM REQUEST TO RESOLUTION</span>
-                    <h3>One organized ticket lifecycle</h3>
+                    <h3>One Organized Ticket Lifecycle</h3>
                     <div class="about-lifecycle">
                         <div><span>01</span><strong>New</strong><small>Ticket submitted</small></div>
                         <div><span>02</span><strong>In Progress</strong><small>Technician works on it</small></div>
-                        <div><span>03</span><strong>Waiting for User</strong><small>More details may be needed</small></div>
+                        <div><span>03</span><strong>Awaiting User Response</strong><small>More details may be needed</small></div>
                         <div><span>04</span><strong>Resolved</strong><small>Solution provided</small></div>
                         <div><span>05</span><strong>Closed</strong><small>Resolution confirmed</small></div>
                     </div>
-                    <p class="about-note">Waiting for User is optional. Employees may reopen a resolved ticket if the issue persists.</p>
+                    <p class="about-note">Awaiting User Response is optional. Employees may reopen a resolved ticket if the issue persists.</p>
                 </div>
 
                 <div class="about-detail-panel about-project-panel">
                     <span class="section-kicker">BUILT AS AN ACADEMIC PROJECT</span>
-                    <h3>About this project</h3>
+                    <h3>About This Project</h3>
                     <p>Developed as an academic web application project to demonstrate practical IT support workflows, database management, and web development.</p>
                     <div class="about-project-meta">
                         <strong>College of Computer Studies</strong>
-                        <span>University of Cebu – Banilad</span>
+                        <span>University of Cebu &ndash; Banilad</span>
                     </div>
                     <div class="about-tech-list">
                         <span>ASP.NET Core MVC</span><span>Entity Framework Core</span><span>MySQL</span>
@@ -213,89 +221,198 @@
                     </div>
                 </div>
             </div>
+
+            <!-- DEVELOPMENT TEAM -->
+            <div class="about-team-panel mt-4">
+                <div class="about-team-header">
+                    <span class="section-kicker">MEET THE DEVELOPERS</span>
+                    <h3>Project Development Team</h3>
+                    <p>Designed, engineered, and tested by BSIT students of the College of Computer Studies.</p>
+                </div>
+
+                <div class="about-team-grid">
+                    <article class="dev-card">
+                        <div class="dev-avatar">AJ</div>
+                        <div class="dev-info">
+                            <h4>Ates, Julliene Rey</h4>
+                            <span>QA, Frontend Developer</span>
+                        </div>
+                    </article>
+
+                    <article class="dev-card">
+                        <div class="dev-avatar">AK</div>
+                        <div class="dev-info">
+                            <h4>Aquitan, Keith Francis A.</h4>
+                            <span>Project Manager, Backend Developer</span>
+                        </div>
+                    </article>
+
+                    <article class="dev-card">
+                        <div class="dev-avatar">CW</div>
+                        <div class="dev-info">
+                            <h4>Cadiz, Walter Christian</h4>
+                            <span>Frontend Developer</span>
+                        </div>
+                    </article>
+
+                    <article class="dev-card">
+                        <div class="dev-avatar">IJ</div>
+                        <div class="dev-info">
+                            <h4>Isok, John Larrie B.</h4>
+                            <span>Backend Developer, Database Administrator</span>
+                        </div>
+                    </article>
+
+                    <article class="dev-card">
+                        <div class="dev-avatar">LJ</div>
+                        <div class="dev-info">
+                            <h4>Ledamo, Jayrah B.</h4>
+                            <span>Technical Writer</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section landing-contact-bento" id="contact" aria-labelledby="contact-title">
+            <div class="bento-contact-card">
+                <div class="bento-contact-info">
+                    <span class="section-kicker">CONTACT FORM</span>
+                    <h2 id="contact-title">Send a Message to Our Admins</h2>
+                    <p>Don&rsquo;t have an account yet or need assistance getting started? Enter your email and message below and an administrator will review your inquiry.</p>
+                    <div class="bento-contact-meta">
+                        <div class="bento-contact-pill">
+                            <i class="bi bi-envelope-check"></i>
+                            <span>Sent Directly to Admin Inbox</span>
+                        </div>
+                        <div class="bento-contact-pill">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Mon &ndash; Fri, 8:00 AM &ndash; 5:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="landingContactForm"
+                     data-endpoint="@Url.Action("Index", "Contact")"
+                     class="bento-contact-form"
+                     role="form"
+                     aria-labelledby="contact-title">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Name" value="Guest Visitor" />
+                    <input type="hidden" name="Subject" value="Welcome Page Inquiry" />
+
+                    <div style="position:absolute; left:-9999px;" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div id="landingContactError" class="alert alert-danger d-none py-2 px-3 mb-0" role="alert"></div>
+
+                    <div class="bento-field-group">
+                        <label for="GuestContactEmail" class="form-label">Email Address</label>
+                        <input type="email"
+                               id="GuestContactEmail"
+                               name="Email"
+                               class="form-control"
+                               maxlength="150"
+                               required
+                               autocomplete="email"
+                               placeholder="you@example.com" />
+                    </div>
+
+                    <div class="bento-field-group">
+                        <label for="GuestContactMessage" class="form-label">Message</label>
+                        <textarea id="GuestContactMessage"
+                                  name="Message"
+                                  class="form-control"
+                                  rows="4"
+                                  minlength="10"
+                                  maxlength="4000"
+                                  required
+                                  placeholder="Write your message for the administrators..."></textarea>
+                    </div>
+
+                    <button type="button" id="landingContactSubmit" class="btn landing-primary-btn w-100">
+                        <i class="bi bi-send"></i>
+                        <span>Send Message</span>
+                    </button>
+                </div>
+            </div>
         </section>
 
         <section class="landing-cta">
-
             <div>
                 <span class="section-kicker">YOUR SUPPORT STARTS HERE</span>
-                <h2>Need help with an IT issue?</h2>
+                <h2>Need Help with an IT Issue?</h2>
                 <p>Create an account to submit and track your support requests.</p>
             </div>
             <a asp-controller="Account" asp-action="Register" class="btn landing-primary-btn">
-                Create your account <i class="bi bi-arrow-right"></i>
+                <i class="bi bi-person-plus"></i>
+                <span>Create your account</span>
             </a>
         </section>
-    </main>
+    </div>
 
     <footer class="landing-footer">
-        <a asp-controller="Home" asp-action="Index" class="landing-footer-brand">
-            <span class="landing-brand-icon"><i class="bi bi-headset"></i></span>
-            <span>HelpDesk</span>
-        </a>
-        <span>© @DateTime.Now.Year HelpDesk. IT Support &amp; Ticketing System.</span>
-        <div>
-            <a href="#about">About</a>
-            <a asp-controller="Home" asp-action="Privacy">Privacy policy</a>
+        <div class="landing-footer-top">
+            <div class="landing-footer-brand-col">
+                <a asp-controller="Home" asp-action="Index" class="landing-footer-brand">
+                    <span class="landing-brand-icon"><img src="~/images/helpdesk-logo.webp" asp-append-version="true" alt="" aria-hidden="true" /></span>
+                    <span>HelpDesk</span>
+                </a>
+                <p class="landing-footer-tagline">
+                    Centralized IT support and ticketing platform built for faster, clearer resolution.
+                </p>
+            </div>
+
+            <div class="landing-footer-social-col">
+                <span class="landing-footer-heading">Connect With Us</span>
+                <div class="landing-social-links" aria-label="Social media links">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="landing-footer-bottom">
+            <span>&copy; @DateTime.Now.Year HelpDesk. IT Support &amp; Ticketing System.</span>
+            <span>College of Computer Studies &bull; University of Cebu &ndash; Banilad</span>
         </div>
     </footer>
+
+    <!-- MESSAGE SENT CONFIRMATION POPUP -->
+    <div class="modal fade confirmation-modal" id="contactSentModal" tabindex="-1" aria-labelledby="contactSentModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <div class="bento-modal-success-icon mx-auto mb-3">
+                        <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h4 mb-2" id="contactSentModalTitle">Message Sent!</h2>
+                    <p class="text-muted mb-4" id="contactSentModalBody">
+                        Your message has been sent to the administrators. We will get back to you via email.
+                    </p>
+                    <button type="button" class="btn landing-primary-btn px-4" data-bs-dismiss="modal">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-
 @section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const nav = document.querySelector(".landing-navbar");
-            if (!nav) return;
-
-            const links = Array.from(nav.querySelectorAll(".landing-nav-link[href^='#']"));
-            const sections = links
-                .map(link => document.querySelector(link.getAttribute("href")))
-                .filter(section => section !== null);
-
-            function setActiveSection(id) {
-                links.forEach(link => {
-                    const isActive = link.getAttribute("href") === "#" + id;
-                    link.classList.toggle("active", isActive);
-
-                    if (isActive) {
-                        link.setAttribute("aria-current", "location");
-                    } else {
-                        link.removeAttribute("aria-current");
-                    }
-                });
-            }
-
-            links.forEach(link => {
-                link.addEventListener("click", function () {
-                    const targetId = this.getAttribute("href").slice(1);
-                    setActiveSection(targetId);
-
-                    const menu = document.getElementById("landingNavigation");
-                    if (menu && menu.classList.contains("show") && window.bootstrap) {
-                        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
-                    }
-                });
-            });
-
-            if ("IntersectionObserver" in window) {
-                const observer = new IntersectionObserver(entries => {
-                    const visibleSections = entries
-                        .filter(entry => entry.isIntersecting)
-                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-                    if (visibleSections.length) {
-                        setActiveSection(visibleSections[0].target.id);
-                    }
-                }, {
-                    rootMargin: "-25% 0px -55% 0px",
-                    threshold: [0, 0.15, 0.3, 0.5, 0.75]
-                });
-
-                sections.forEach(section => observer.observe(section));
-            }
-
-            setActiveSection(window.location.hash.substring(1) || "home");
-        });
-    </script>
+    <script src="~/js/landing-page.js" asp-append-version="true"></script>
 }

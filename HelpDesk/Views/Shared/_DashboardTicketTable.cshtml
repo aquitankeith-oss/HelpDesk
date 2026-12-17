@@ -1,7 +1,7 @@
 @model IReadOnlyList<DashboardTicketViewModel>
 
-<div class="table-responsive employee-dashboard-table-wrap">
-    <table class="table align-middle mb-0 employee-dashboard-table">
+<div class="hd-table-wrap employee-dashboard-table-wrap">
+    <table class="hd-table employee-dashboard-table">
         <thead>
             <tr>
                 <th scope="col">Ticket</th>
@@ -9,13 +9,12 @@
                 <th scope="col">Status</th>
                 <th scope="col">Assigned to</th>
                 <th scope="col">Last activity</th>
-                <th scope="col"><span class="visually-hidden">Action</span></th>
             </tr>
         </thead>
         <tbody>
             @foreach (var t in Model)
             {
-                <tr>
+                <tr class="employee-dashboard-clickable-row">
                     <td>
                         <a class="employee-dashboard-table-ticket" asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
                     </td>
@@ -36,13 +35,21 @@
                         }
                     </td>
                     <td class="employee-dashboard-date"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
-                    <td class="text-end">
-                        <a class="employee-dashboard-row-action" asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId" aria-label="View @t.TicketNumber">
-                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                        </a>
-                    </td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
+<script>
+    (() => {
+        const table = document.currentScript.previousElementSibling;
+        table.addEventListener('click', event => {
+            if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+                event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                event.target.closest('a, button, input, select, textarea') || window.getSelection()?.toString()) return;
+            const row = event.target.closest('.employee-dashboard-clickable-row');
+            const link = row?.querySelector('.employee-dashboard-table-ticket');
+            if (link) window.location.assign(link.href);
+        });
+    })();
+</script>

@@ -86,7 +86,7 @@ public class F05_AdminUserManagementTests : BaseTest
         await users.SubmitDuplicateAsync("employee@helpdesk.com", "QA Duplicate", "Sales", "Temp@12345");
 
         await Expect(admin).ToHaveURLAsync(new Regex(@"/AdminUsers/Create"));
-        await Expect(admin.Locator("main")).ToContainTextAsync("already taken");
+        await Expect(admin.Locator("main")).ToContainTextAsync("Username 'employee@helpdesk.com' is already taken.");
         await Expect(users.CreateFormHeading).ToBeVisibleAsync();
 
         await users.NavigateAsync("employee@helpdesk.com");

@@ -5,87 +5,132 @@
 }
 
 <link rel="stylesheet" href="~/css/profile-details.css" asp-append-version="true" />
+
 <div class="profile-detail">
-    <header class="pd-heading">
-        <div class="pd-avatar"><i class="bi bi-person-circle" aria-hidden="true"></i></div>
-        <div class="pd-identity">
-            <h2>@Model.FullName</h2>
-            <div class="pd-meta">@Model.Email</div>
+    <header class="profile-hero">
+        <div class="profile-hero-main">
+            <div class="profile-avatar" aria-hidden="true">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="profile-identity">
+                <span class="profile-eyebrow">ACCOUNT SETTINGS</span>
+                <h1>@Model.FullName</h1>
+                <p class="profile-email"><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
+
+            </div>
+        </div>
+        <div class="profile-role-list" aria-label="Account roles">
+            @foreach (var role in Model.Roles)
+            {
+                var css = role == RoleNames.Administrator ? "profile-role-admin"
+                        : role == RoleNames.Technician ? "profile-role-tech" : "profile-role-default";
+                <span class="profile-role @css">@role</span>
+            }
         </div>
     </header>
 
-<div class="pd-grid">
-    <div class="pd-column">
-        <div class="card pd-panel">
-            <div class="card-header"><i class="bi bi-person"></i> Personal information</div>
-            <div class="card-body">
-                <form asp-action="Profile" method="post" data-loading>
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="mb-3">
-                        <label asp-for="FullName" class="form-label"></label>
-                        <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" />
-                        <span asp-validation-for="FullName" class="text-danger"></span>
+    <div class="profile-content-grid">
+        <main class="profile-main-column">
+            <section class="profile-card profile-edit-card" aria-labelledby="profile-personal-heading">
+                <div class="profile-card-heading">
+                    <div class="profile-heading-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
+                    <div>
+                        <h2 id="profile-personal-heading">Personal Information</h2>
+                        <p>Keep your contact details up to date.</p>
                     </div>
+                </div>
 
-                    <div class="mb-3">
-                        <label asp-for="PhoneNumber" class="form-label"></label>
-                        <input asp-for="PhoneNumber" class="form-control" maxlength="30" autocomplete="tel" />
-                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                <div class="profile-card-body">
+                    <form asp-action="Profile" method="post" data-loading data-confirm="Save the changes you made to your profile?" data-confirm-title="Save profile changes?" data-confirm-button="Save changes" data-confirm-style="primary">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger profile-validation-summary" role="alert"></div>
+
+                        <div class="profile-field">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" placeholder="Enter your full name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="profile-field">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" maxlength="30" autocomplete="tel" placeholder="Add a contact number (optional)" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            <small class="profile-field-hint">Add a number where the support team can reach you if needed.</small>
+                        </div>
+
+                        <div class="profile-form-footer">
+                            <span><i class="bi bi-shield-check" aria-hidden="true"></i> Your changes are saved securely.</span>
+                            <button type="submit" class="btn btn-primary profile-save-button" data-loading-text="Saving...">
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i> Save changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+
+            @if (!User.IsInRole(RoleNames.Administrator))
+            {
+                <section class="profile-help-note">
+                    <div class="profile-help-icon"><i class="bi bi-info-circle" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Need to update your account details?</h3>
+                        <p>Contact a technician or administrator for assistance with updating your account details. Changes to your email address, department, or assigned roles must be made by an administrator.</p>
                     </div>
+                </section>
+            }
+        </main>
 
-                    <button type="submit" class="btn btn-primary" data-loading-text="Saving...">Save changes</button>
-                </form>
-            </div>
-        </div>
-    </div>
+        <aside class="profile-side-column" aria-label="Account overview and security">
+            <section class="profile-card profile-overview-card" aria-labelledby="profile-overview-heading">
+                <div class="profile-card-heading">
+                    <div class="profile-heading-icon"><i class="bi bi-card-list" aria-hidden="true"></i></div>
+                    <div>
+                        <h2 id="profile-overview-heading">Account Overview</h2>
+                        <p>Your registered account details.</p>
+                    </div>
+                </div>
+                <div class="profile-card-body">
+                    <dl class="profile-facts">
+                        <dt>Email Address</dt>
+                        <dd id="profile-email">@Model.Email</dd>
 
-    <div class="pd-column">
-        <div class="card pd-panel">
-            <div class="card-header"><i class="bi bi-info-circle"></i> Account information</div>
-            <div class="card-body">
-                <dl class="pd-facts">
-                    <dt>Email</dt>
-                    <dd id="profile-email">@Model.Email</dd>
+                        <dt>Department</dt>
+                        <dd>@Model.DepartmentName</dd>
 
-                    <dt>Department</dt>
-                    <dd>@Model.DepartmentName</dd>
+                        <dt>Role</dt>
+                        <dd class="profile-fact-roles">
+                            @foreach (var role in Model.Roles)
+                            {
+                                var css = role == RoleNames.Administrator ? "profile-role-admin"
+                                        : role == RoleNames.Technician ? "profile-role-tech" : "profile-role-default";
+                                <span class="profile-role @css">@role</span>
+                            }
+                        </dd>
 
-                    <dt>Role</dt>
-                    <dd>
-                        @foreach (var role in Model.Roles)
+                        <dt>Member Since</dt>
+                        <dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd>
+
+                        @if (Model.LastLoginAt is DateTime lastLogin)
                         {
-                            var css = role == RoleNames.Administrator ? "text-bg-danger"
-                                    : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
-                            <span class="badge @css">@role</span>
+                            <dt>Last Login</dt>
+                            <dd><partial name="_LocalTime" model="lastLogin" /></dd>
                         }
-                    </dd>
+                    </dl>
+                </div>
+            </section>
 
-                    <dt>Member since</dt>
-                    <dd><partial name="_LocalTime" model="Model.CreatedAt" /></dd>
-
-                    @if (Model.LastLoginAt is DateTime lastLogin)
-                    {
-                        <dt>Last login</dt>
-                        <dd><partial name="_LocalTime" model="lastLogin" /></dd>
-                    }
-                </dl>
-                <p class="text-muted small mt-3 mb-0">
-                    Your email, department, and roles are managed by an administrator.
-                </p>
-            </div>
-        </div>
-
-        <div class="card pd-panel">
-            <div class="card-header"><i class="bi bi-shield-lock"></i> Account security</div>
-            <div class="card-body">
-                <p class="pd-meta">Manage your account password.</p>
-                <a asp-action="ChangePassword" class="btn btn-outline-primary">Change password</a>
-            </div>
-        </div>
+            <section class="profile-card profile-security-card" aria-labelledby="profile-security-heading">
+                <div class="profile-security-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+                <div class="profile-security-copy">
+                    <h2 id="profile-security-heading">Account Security</h2>
+                    <p>Protect your account by keeping your password private and up to date.</p>
+                    <a asp-action="ChangePassword" class="btn btn-outline-primary profile-password-button">
+                        <i class="bi bi-key" aria-hidden="true"></i> Change password
+                    </a>
+                </div>
+            </section>
+        </aside>
     </div>
-</div>
-
 </div>
 
 @section Scripts {

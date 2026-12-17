@@ -1,28 +1,45 @@
 ﻿@model CreateTicketViewModel
 
 @{
-    ViewData["Title"] = "New ticket";
+    ViewData["Title"] = "Create a ticket";
+    ViewData["IsNewTicketForm"] = true;
+    // Presentation-only initial selection; retain submitted values on POST.
+    if (Context.Request.Method == "GET")
+    {
+        Model.PriorityId = 0;
+    }
 }
 
+<link rel="stylesheet" href="~/css/ai-assistant.css" asp-append-version="true" />
+
 <div class="role-workspace employee-ticket-create">
-    <div class="row justify-content-center">
-    <div class="col-lg-8">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">Submit a new ticket</h1>
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-action="Index">My tickets</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">Create a ticket</span>
+    </nav>
 
-                <form asp-action="Create" method="post">
-                    <partial name="_TicketFormFields" model="Model" />
+    <header class="ticket-create-header">
+        <h1>Create a ticket</h1>
+    </header>
 
-                    <button type="submit" class="btn btn-primary">Submit ticket</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Back to my tickets</a>
-                </form>
+    <section class="ticket-create-card" aria-label="New support ticket">
+        <form asp-action="Create" method="post" class="ticket-create-form" data-draft-key="ticket-create"
+              data-confirm="Submit this support request to the IT team?" data-confirm-title="Submit ticket?" data-confirm-button="Submit ticket" data-confirm-style="primary">
+            <partial name="_TicketFormFields" model="Model" />
+
+            <div class="ticket-create-actions">
+                <a asp-action="Index" class="ticket-create-cancel" data-draft-clear>Cancel</a>
+                <button type="submit" class="ticket-create-submit">
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    Submit ticket
+                </button>
             </div>
-        </div>
-    </div>
-</div>
+        </form>
+    </section>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/ai-assistant.js" asp-append-version="true"></script>
 }

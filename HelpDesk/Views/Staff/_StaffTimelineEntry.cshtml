@@ -1,0 +1,45 @@
+@model StaffTimelineItemViewModel
+@{ var item = Model; }
+<article class="ticket-timeline-entry from-support">
+<span class="ticket-timeline-marker" aria-hidden="true">
+    <i class="bi @(item.IsInternal ? "bi-lock" : "bi-headset")"></i>
+</span>
+<div class="ticket-timeline-content">
+    <div class="ticket-timeline-meta">
+        <strong>@item.AuthorName</strong>
+        @if (item.IsInternal)
+        {
+            <span class="ticket-support-label">Internal note · hidden from requester</span>
+        }
+        else if (item.UpdateType == TicketUpdateType.Resolution)
+        {
+            <span class="ticket-resolution-label">Resolution</span>
+        }
+        <time><partial name="_LocalTime" model="item.CreatedAt" /></time>
+    </div>
+
+    @if (item.NewStatus is not null)
+    {
+        <p class="ticket-status-change">Status changed from @item.OldStatus to <strong>@item.NewStatus</strong></p>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(item.Message))
+    {
+        <div class="ticket-timeline-message">@item.Message</div>
+    }
+
+    @if (item.UpdateType == TicketUpdateType.Resolution && (!string.IsNullOrWhiteSpace(item.TroubleshootingSteps) || !string.IsNullOrWhiteSpace(item.RootCause)))
+    {
+        <details class="td-technical"><summary>Technical details <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+        @if (!string.IsNullOrWhiteSpace(item.TroubleshootingSteps))
+        {
+            <div class="ticket-timeline-message"><strong>Troubleshooting steps:</strong> @item.TroubleshootingSteps</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(item.RootCause))
+        {
+            <div class="ticket-timeline-message"><strong>Root cause:</strong> @item.RootCause</div>
+        }
+        </details>
+    }
+</div>
+                    </article>

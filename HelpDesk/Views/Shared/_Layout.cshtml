@@ -1,5 +1,7 @@
-﻿
 @using HelpDesk.Models
+@using HelpDesk.Data
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext DbContext
 
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
@@ -50,6 +52,9 @@
     var deletedActive =
         currentController == "AdminTickets" ? "active" : "";
 
+    var messagesActive =
+        currentController == "AdminMessages" ? "active" : "";
+
     var profileActive =
         currentController == "Account" &&
         currentAction == "Profile" ? "active" : "";
@@ -64,6 +69,12 @@
     var isLandingPage =
         string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) &&
         string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+
+    var unreadMessagesCount = 0;
+    if (isAdmin)
+    {
+        unreadMessagesCount = await DbContext.ContactMessages.CountAsync(m => !m.IsRead);
+    }
 }
 
 <!DOCTYPE html>
@@ -80,6 +91,11 @@
 
     <script type="importmap"></script>
 
+    <!-- UNIFIED TYPOGRAPHY: OUTFIT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <!-- BOOTSTRAP -->
 
     <link rel="stylesheet"
@@ -89,6 +105,8 @@
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet" href="~/css/confirmation-modal.css" asp-append-version="true" />
 
     <!-- GLOBAL STYLES -->
 
@@ -107,14 +125,50 @@
               asp-append-version="true" />
     }
 
+    @if (currentController == "AdminUsers")
+    {
+        <link rel="stylesheet" href="~/css/admin-users.css" asp-append-version="true" />
+    }
+
+    @if (currentController == "AdminCategories")
+    {
+        <link rel="stylesheet" href="~/css/admin-categories.css" asp-append-version="true" />
+    }
+
     @if (currentController == "Dashboard" && currentAction == "Index")
     {
         <link rel="stylesheet" href="~/css/employee-dashboard.css" asp-append-version="true" />
     }
 
+    @if (currentController == "AdminDashboard" && currentAction == "Index")
+    {
+        <link rel="stylesheet" href="~/css/employee-dashboard.css" asp-append-version="true" />
+    }
+
+    @if (currentController == "Staff" && currentAction == "Dashboard")
+    {
+        <link rel="stylesheet" href="~/css/employee-dashboard.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/technician-dashboard.css" asp-append-version="true" />
+    }
+
+    @if (currentController == "Staff" && currentAction == "Index")
+    {
+        <link rel="stylesheet" href="~/css/staff-ticket-queue.css" asp-append-version="true" />
+    }
+
     @if (currentController == "Tickets" && currentAction == "Index")
     {
         <link rel="stylesheet" href="~/css/employee-tickets.css" asp-append-version="true" />
+    }
+
+    @if (currentController == "Tickets" && currentAction == "Create")
+    {
+        <link rel="stylesheet" href="~/css/create-ticket.css" asp-append-version="true" />
+    }
+
+    @if (currentController == "Tickets" && currentAction == "Details")
+    {
+        <link rel="stylesheet" href="~/css/ticket-details.css" asp-append-version="true" />
     }
 
     <!-- RESTORE SIDEBAR PREFERENCE -->
@@ -129,9 +183,43 @@
         }
     </script>
 
+    <link rel="stylesheet" href="~/css/button-consistency.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hd-admin-list.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hd-tables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bento-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/smooth-motion.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hd-background.css" asp-append-version="true" />
+
+    <style>
+        .hd-sidebar .sidebar-icon-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+        }
+
+        .hd-sidebar .sidebar-unread-dot {
+            position: absolute;
+            top: -3px;
+            right: -4px;
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #ef4444;
+            box-shadow: 0 0 0 2px #0f1d36;
+            pointer-events: none;
+        }
+
+        .hd-sidebar .sidebar-link.active .sidebar-unread-dot {
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+    </style>
 </head>
 
-<body class="@(isLandingPage ? "landing-layout" : "")">
+<body class="@(isLandingPage ? "landing-layout" : "")" data-draft-user="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
 
     <!-- ========================================
          SIDEBAR
@@ -150,7 +238,7 @@
                aria-label="HelpDesk">
 
                 <span class="sidebar-logo-icon">
-                    <i class="bi bi-headset"></i>
+                    <img src="~/images/helpdesk-logo.webp" asp-append-version="true" alt="" aria-hidden="true" />
                 </span>
 
                 <div class="sidebar-label sidebar-brand-text">
@@ -185,30 +273,42 @@
                     WORKSPACE
                 </div>
 
-                <!-- EMPLOYEE AND TECHNICIAN DASHBOARD -->
+                <!-- DASHBOARD -->
 
-               
-<!-- DASHBOARD -->
+                <a asp-controller="@dashboardController"
+                   asp-action="@dashboardAction"
+                   class="sidebar-link @dashboardActive"
+                   title="Dashboard"
+                   aria-label="Dashboard">
 
-<a asp-controller="@dashboardController"
-   asp-action="@dashboardAction"
-   class="sidebar-link @dashboardActive"
-   title="Dashboard"
-   aria-label="Dashboard">
+                    <i class="bi bi-grid-1x2"></i>
 
-    <i class="bi bi-grid-1x2"></i>
+                    <span class="sidebar-label">
+                        Dashboard
+                    </span>
 
-    <span class="sidebar-label">
-        Dashboard
-    </span>
+                </a>
 
-</a>
+                <!-- TECHNICIAN AND ADMIN TICKET QUEUE -->
 
+                @if (isTechnician || isAdmin)
+                {
+                    <a asp-controller="Staff"
+                       asp-action="Index"
+                       class="sidebar-link @queueActive"
+                       title="Ticket Queue"
+                       aria-label="Ticket Queue">
 
-                <!-- MY TICKETS -->
-                <!-- NOT AVAILABLE TO ADMINISTRATORS -->
+                        <i class="bi bi-inboxes"></i>
 
-                @if (!isAdmin)
+                        <span class="sidebar-label">
+                            Ticket Queue
+                        </span>
+
+                    </a>
+                }
+
+                @if (isAdmin)
                 {
                     <a asp-controller="Tickets"
                        asp-action="Index"
@@ -225,20 +325,20 @@
                     </a>
                 }
 
-                <!-- TECHNICIAN AND ADMIN TICKET QUEUE -->
+                <!-- EMPLOYEE AND TECHNICIAN MY TICKETS -->
 
-                @if (isTechnician || isAdmin)
+                @if (!isAdmin && (User.IsInRole(RoleNames.Employee) || isTechnician))
                 {
-                    <a asp-controller="Staff"
+                    <a asp-controller="Tickets"
                        asp-action="Index"
-                       class="sidebar-link @queueActive"
-                       title="Ticket Queue"
-                       aria-label="Ticket Queue">
+                       class="sidebar-link @ticketsActive"
+                       title="My Tickets"
+                       aria-label="My Tickets">
 
-                        <i class="bi bi-inboxes"></i>
+                        <i class="bi bi-ticket-perforated"></i>
 
                         <span class="sidebar-label">
-                            Ticket Queue
+                            My Tickets
                         </span>
 
                     </a>
@@ -286,8 +386,6 @@
 
                     </a>
 
-                   
-
                     <!-- DELETED TICKETS -->
 
                     <a asp-controller="AdminTickets"
@@ -300,6 +398,30 @@
 
                         <span class="sidebar-label">
                             Deleted Tickets
+                        </span>
+
+                    </a>
+
+                    <!-- MESSAGES -->
+
+                    <a asp-controller="AdminMessages"
+                       asp-action="Index"
+                       class="sidebar-link @messagesActive"
+                       title="Messages"
+                       aria-label="Messages">
+
+                        <span class="sidebar-icon-wrap">
+                            <i class="bi bi-envelope-paper" aria-hidden="true"></i>
+                            @if (unreadMessagesCount > 0)
+                            {
+                                <span class="sidebar-unread-dot"
+                                      data-unread-messages-badge
+                                      aria-label="@unreadMessagesCount unread messages"></span>
+                            }
+                        </span>
+
+                        <span class="sidebar-label">
+                            Messages
                         </span>
 
                     </a>
@@ -352,8 +474,6 @@
                 </a>
             }
 
-           
-
             <!-- DIVIDER -->
 
             <div class="sidebar-divider"></div>
@@ -399,9 +519,9 @@
                 <div class="topbar-divider"></div>
 
                 <!-- CURRENT PAGE TITLE -->
-<h1 class="topbar-title mb-0">
-    @ViewData["Title"]
-</h1>
+                <h1 class="topbar-title mb-0">
+                    @ViewData["Title"]
+                </h1>
 
             </div>
 
@@ -430,15 +550,25 @@
                 — IT Support &amp; Ticketing System
             </span>
 
-            <a asp-controller="Home"
-               asp-action="Privacy">
-
-                Privacy Policy
-
-            </a>
-
         </footer>
 
+    </div>
+
+    <!-- SHARED CONFIRMATION MODAL -->
+    <div class="modal fade confirmation-modal" id="appConfirmationModal" tabindex="-1" aria-labelledby="appConfirmationTitle" aria-describedby="appConfirmationMessage" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="confirmation-modal-icon" id="appConfirmationIcon"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></div>
+                    <h2 class="confirmation-modal-title" id="appConfirmationTitle">Are you sure?</h2>
+                    <p class="confirmation-modal-message" id="appConfirmationMessage">Please confirm that you want to continue.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="appConfirmationAccept">Confirm</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- MOBILE SIDEBAR OVERLAY -->
@@ -457,6 +587,13 @@
 
     <script src="~/js/site.js"
             asp-append-version="true"></script>
+
+    <script src="~/js/page-scroll-restoration.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/confirmation-modal.js" asp-append-version="true"></script>
+
+    <script src="~/js/form-draft-persistence.js" asp-append-version="true"></script>
 
     <script src="~/js/helpdesk.js"
             asp-append-version="true"></script>
@@ -603,6 +740,8 @@
         });
 
     </script>
+
+    <script src="~/js/bento-motion.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

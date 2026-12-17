@@ -1,37 +1,53 @@
-﻿@model IReadOnlyList<StaffDashboardTicketViewModel>
+@model IReadOnlyList<StaffDashboardTicketViewModel>
 
-<div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
+<div class="hd-table-wrap employee-dashboard-table-wrap">
+    <table class="hd-table employee-dashboard-table employee-dashboard-table--wide">
+        <thead>
             <tr>
                 <th scope="col">Ticket</th>
-                <th scope="col">Title</th>
-                <th scope="col">Requester</th>
+                <th scope="col">Request</th>
                 <th scope="col">Priority</th>
                 <th scope="col">Status</th>
                 <th scope="col">Last activity</th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var t in Model)
+            @foreach (var ticket in Model)
             {
-                <tr>
-                    <td><a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a></td>
+                var overdueNew = ticket.StatusId == HelpDesk.Models.TicketStatusIds.New && ticket.IsOverdue;
+                <tr class="employee-dashboard-clickable-row">
                     <td>
-                        <div class="ticket-title-cell">
-                            <span class="ticket-title-text">@t.Title</span>
-                            @if (t.IsOverdue)
-                            {
-                                <span class="badge text-bg-danger ticket-title-status">Overdue</span>
-                            }
-                        </div>
+                        <a class="employee-dashboard-table-ticket" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">@ticket.TicketNumber</a>
                     </td>
-                    <td>@t.RequesterName</td>
-                    <td><span class="badge @BadgeStyles.Priority(t.PriorityLevel)">@t.PriorityName</span></td>
-                    <td><span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span></td>
-                    <td class="text-nowrap"><partial name="_LocalTime" model="t.LastActivityAt" /></td>
+                    <td>
+                        <span class="employee-dashboard-table-title">@ticket.Title</span>
+                        <span class="employee-dashboard-table-sub">Requested by @ticket.RequesterName</span>
+                    </td>
+                    <td>
+                        <span class="badge employee-dashboard-status hd-priority-label @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span>
+                    </td>
+                    <td>
+                        <span class="badge employee-dashboard-status @(overdueNew ? "text-bg-danger" : BadgeStyles.Status(ticket.StatusId))">@(overdueNew ? "Overdue" : ticket.StatusName)</span>
+                        @if (ticket.IsOverdue && !overdueNew)
+                        {
+                            <span class="td-overdue-label"><i class="bi bi-clock" aria-hidden="true"></i> Overdue</span>
+                        }
+                    </td>
+                    <td class="employee-dashboard-date"><partial name="_LocalTime" model="ticket.LastActivityAt" /></td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
+<script>
+    (() => {
+        const table = document.currentScript.previousElementSibling;
+        table.addEventListener('click', event => {
+            if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+                event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                event.target.closest('a, button, input, select, textarea') || window.getSelection()?.toString()) return;
+            const link = event.target.closest('.employee-dashboard-clickable-row')?.querySelector('.employee-dashboard-table-ticket');
+            if (link) window.location.assign(link.href);
+        });
+    })();
+</script>

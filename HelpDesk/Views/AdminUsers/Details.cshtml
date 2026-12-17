@@ -1,123 +1,306 @@
-﻿@model UserDetailsViewModel
+@model UserDetailsViewModel
 
 @{
-    ViewData["Title"] = "User details";
+    ViewData["Title"] = Model.FullName;
+    var avatarInitial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-9">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-            <div>
-                <h1 class="h3 mb-0" id="user-name">@Model.FullName</h1>
-                <div class="text-muted" id="user-email">@Model.Email</div>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
-                <a asp-action="ResetPassword" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Reset password</a>
-                <a asp-action="Index" class="btn btn-outline-secondary">Back to users</a>
-            </div>
+<link rel="stylesheet" href="~/css/admin-details-consistent.css" asp-append-version="true" />
+
+<section class="hd-list-page admin-detail-page admin-users-page admin-user-details-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-action="Index">Users</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">@Model.FullName</span>
+    </nav>
+
+    <header class="hd-list-heading">
+        <div>
+            <span class="hd-list-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> ADMINISTRATION</span>
+            <h1>@Model.FullName</h1>
+            <p>@(Model.Roles.Contains(RoleNames.Administrator) ? "Review administrator account information and access details." : "Review account information and submitted requests, with workload details for technicians.")</p>
         </div>
-
-        @if (Model.IsSelf)
-        {
-            <div class="alert alert-info">This is your own account.</div>
-        }
-
-        <div class="card shadow-sm mb-3">
-            <div class="card-header">Account</div>
-            <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Status</dt>
-                    <dd class="col-sm-8" id="user-status">
-                        @if (Model.IsActive)
-                        {
-                            <span class="badge text-bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge text-bg-dark">Inactive</span>
-                        }
-                        @if (Model.IsLockedOut)
-                        {
-                            <span class="badge text-bg-warning">Locked out after failed logins</span>
-                        }
-                    </dd>
-
-                    <dt class="col-sm-4">Roles</dt>
-                    <dd class="col-sm-8" id="user-roles">
-                        @foreach (var role in Model.Roles)
-                        {
-                            var css = role == RoleNames.Administrator ? "text-bg-danger"
-                                    : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
-                            <span class="badge @css">@role</span>
-                        }
-                    </dd>
-
-                    <dt class="col-sm-4">Department</dt>
-                    <dd class="col-sm-8">@Model.DepartmentName</dd>
-
-                    <dt class="col-sm-4">Phone</dt>
-                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</dd>
-
-                    <dt class="col-sm-4">Created</dt>
-                    <dd class="col-sm-8"><partial name="_LocalTime" model="Model.CreatedAt" /></dd>
-
-                    <dt class="col-sm-4">Last login</dt>
-                    <dd class="col-sm-8">
-                        @if (Model.LastLoginAt is DateTime last)
-                        {
-                            <partial name="_LocalTime" model="last" />
-                        }
-                        else
-                        {
-                            <span class="text-muted">Never</span>
-                        }
-                    </dd>
-                </dl>
-            </div>
+        <div class="admin-user-details-actions">
+            <a asp-action="ResetPassword" asp-route-id="@Model.Id" class="btn hd-list-secondary"><i class="bi bi-key" aria-hidden="true"></i> Reset password</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn hd-list-primary"><i class="bi bi-pencil" aria-hidden="true"></i> Edit user</a>
         </div>
+    </header>
 
-        @if (Model.IsTechnician)
-        {
-            <div class="card shadow-sm mb-3" id="technician-section">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <span>Technician profile</span>
-                    <a asp-controller="AdminTechnicians" asp-action="Details" asp-route-id="@Model.Id" class="small">Open workload</a>
-                </div>
-                <div class="card-body">
-                    <dl class="row mb-0">
-                        <dt class="col-sm-4">Specialization</dt>
-                        <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Specialization) ? "Not set" : Model.Specialization)</dd>
-                        <dt class="col-sm-4">Accepting tickets</dt>
-                        <dd class="col-sm-8">@(Model.IsAvailable ? "Yes" : "No")</dd>
-                        <dt class="col-sm-4">Open tickets assigned</dt>
-                        <dd class="col-sm-8">@Model.OpenAssignedTickets</dd>
-                    </dl>
-                </div>
-            </div>
-        }
+    @if (Model.IsSelf)
+    {
+        <div class="alert alert-info admin-user-self-alert"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>This is your own account.</div>
+    }
 
-        <div class="card shadow-sm">
-            <div class="card-header">Tickets submitted (@Model.TicketsRequested total, @Model.OpenTicketsRequested open)</div>
-            @if (!Model.RecentTickets.Any())
-            {
-                <div class="card-body text-muted">This user has not submitted any tickets.</div>
-            }
-            else
-            {
-                <ul class="list-group list-group-flush">
-                    @foreach (var t in Model.RecentTickets)
+    <section class="admin-user-profile-card" aria-label="User profile summary">
+        <div class="admin-user-profile-main">
+            <span class="admin-user-profile-avatar" aria-hidden="true">@avatarInitial</span>
+            <div class="admin-user-profile-copy">
+                <h2 id="user-name">@Model.FullName</h2>
+                <p id="user-email"><i class="bi bi-envelope" aria-hidden="true"></i> @Model.Email</p>
+                <div class="admin-user-profile-badges" id="user-roles">
+                    @foreach (var role in Model.Roles)
                     {
-                        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <span>
-                                <a asp-controller="Staff" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketNumber</a>
-                                @t.Title
-                            </span>
-                            <span class="badge @BadgeStyles.Status(t.StatusId)">@t.StatusName</span>
-                        </li>
+                        var css = role == RoleNames.Administrator ? "text-bg-danger"
+                                : role == RoleNames.Technician ? "text-bg-primary" : "text-bg-secondary";
+                        <span class="badge @css">@role</span>
                     }
-                </ul>
-            }
+                    <span class="admin-user-status-pill @(Model.IsActive ? "is-active" : "is-inactive")"><span></span> @(Model.IsActive ? "Active" : "Inactive")</span>
+                    @if (Model.IsLockedOut)
+                    {
+                        <span class="badge text-bg-warning">Locked out</span>
+                    }
+                </div>
+            </div>
         </div>
-    </div>
-</div>
+        <div class="admin-user-profile-meta">
+            <div>
+                <span class="admin-user-meta-label">Department</span>
+                <strong>@Model.DepartmentName</strong>
+            </div>
+            <div>
+                <span class="admin-user-meta-label">Last login</span>
+                <strong>
+                    @if (Model.LastLoginAt is DateTime lastLogin)
+                    {
+                        <partial name="_LocalTime" model="lastLogin" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Never</span>
+                    }
+                </strong>
+            </div>
+        </div>
+    </section>
+
+    @if (Model.IsTechnician)
+    {
+        <section class="admin-user-activity-section" aria-label="Technician activity">
+            <div class="admin-user-activity-heading">
+                <div>
+                    <h2>Technician activity</h2>
+                    <p>Switch between submitted requests and workload without scrolling through long lists.</p>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs admin-user-activity-tabs" id="technicianActivityTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(Model.ActiveTab == "submitted" ? "active" : "")" id="submitted-tab" data-bs-toggle="tab" data-bs-target="#submitted-panel" type="button" role="tab" aria-controls="submitted-panel" aria-selected="@(Model.ActiveTab == "submitted" ? "true" : "false")">
+                        <i class="bi bi-ticket-perforated" aria-hidden="true"></i> Submitted tickets <span class="admin-user-tab-count">@Model.TicketsRequested</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(Model.ActiveTab == "workload" ? "active" : "")" id="workload-tab" data-bs-toggle="tab" data-bs-target="#workload-panel" type="button" role="tab" aria-controls="workload-panel" aria-selected="@(Model.ActiveTab == "workload" ? "true" : "false")">
+                        <i class="bi bi-headset" aria-hidden="true"></i> Assigned workload <span class="admin-user-tab-count">@Model.OpenAssignedTickets</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="account-tab" data-bs-toggle="tab" data-bs-target="#account-panel" type="button" role="tab" aria-controls="account-panel" aria-selected="false">
+                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i> Account information
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content admin-user-activity-content" id="technicianActivityTabContent">
+                <div class="tab-pane fade @(Model.ActiveTab == "submitted" ? "show active" : "")" id="submitted-panel" role="tabpanel" aria-labelledby="submitted-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-tickets-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                            <div><h2>Submitted tickets</h2><p>Requests this technician has submitted as a user</p></div>
+                            <div class="admin-user-ticket-counts">
+                                <span><strong>@Model.TicketsRequested</strong> total</span>
+                                <span><strong>@Model.OpenTicketsRequested</strong> open</span>
+                            </div>
+                        </div>
+                        <partial name="_UserSubmittedTickets" model="Model" />
+                    </section>
+                </div>
+
+                <div class="tab-pane fade @(Model.ActiveTab == "workload" ? "show active" : "")" id="workload-panel" role="tabpanel" aria-labelledby="workload-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-assigned-tickets-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+                            <div><h2>Assigned workload</h2><p>Open tickets this technician is responsible for</p></div>
+                            <div class="admin-user-ticket-counts">
+                                <span><strong>@Model.OpenAssignedTickets</strong> open</span>
+                                <span><strong>@Model.OverdueAssignedTickets</strong> overdue</span>
+                            </div>
+                        </div>
+                        @if (!Model.RecentAssignedTickets.Any())
+                        {
+                            <div class="admin-user-no-tickets">
+                                <span><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                                <strong>No open assignments</strong>
+                                <p>This technician currently has no open tickets assigned.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="hd-table-wrap">
+                                <table class="hd-table admin-user-assigned-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Ticket</th>
+                                            <th scope="col">Priority</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Due</th>
+                                            <th scope="col">Workload</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var ticket in Model.RecentAssignedTickets)
+                                        {
+                                            <tr class="admin-user-ticket-row" data-href="@Url.Action("Details", "Staff", new { id = ticket.TicketId })" tabindex="0">
+                                                <td>
+                                                    <a asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId">@ticket.TicketNumber</a>
+                                                    <small>@ticket.Title</small>
+                                                </td>
+                                                <td><span class="badge hd-priority-label @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.PriorityName</span></td>
+                                                <td><span class="badge @BadgeStyles.Status(ticket.StatusId)">@ticket.StatusName</span></td>
+                                                <td><partial name="_LocalTime" model="ticket.DueAt" /></td>
+                                                <td>
+                                                    @if (ticket.IsOverdue)
+                                                    {
+                                                        <span class="admin-user-overdue-label"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> Overdue</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="admin-user-ontrack-label"><i class="bi bi-check-circle" aria-hidden="true"></i> On track</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            @if (Model.WorkloadTotalPages > 1)
+                            {
+                                <partial name="_ListPager" model="@(new PagerModel
+                                {
+                                    CurrentPage = Model.WorkloadPage,
+                                    TotalPages = Model.WorkloadTotalPages,
+                                    Label = "Assigned workload pages",
+                                    Href = p => Url.Action("Details", "AdminUsers", new { id = Model.Id, workloadPage = p, tab = "workload" }, null, null, "technicianActivityTabs")
+                                })" />
+                            }
+                        }
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="account-panel" role="tabpanel" aria-labelledby="account-tab" tabindex="0">
+                    <section class="card admin-user-detail-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+                            <div><h2>Account information</h2><p>Personal and account details</p></div>
+                        </div>
+                        <partial name="_UserAccountInfo" model="Model" />
+                    </section>
+                </div>
+            </div>
+        </section>
+    }
+    else if (!Model.Roles.Contains(RoleNames.Administrator))
+    {
+        <section class="admin-user-activity-section" aria-label="User activity">
+            <div class="admin-user-activity-heading">
+                <div>
+                    <h2>@(Model.Roles.Contains(RoleNames.Administrator) ? "Administrator activity" : "Employee activity")</h2>
+                    <p>View submitted requests and account information in separate tabs.</p>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs admin-user-activity-tabs" id="userActivityTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="user-submitted-tab" data-bs-toggle="tab" data-bs-target="#user-submitted-panel" type="button" role="tab" aria-controls="user-submitted-panel" aria-selected="true">
+                        <i class="bi bi-ticket-perforated" aria-hidden="true"></i> Submitted tickets <span class="admin-user-tab-count">@Model.TicketsRequested</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="user-account-tab" data-bs-toggle="tab" data-bs-target="#user-account-panel" type="button" role="tab" aria-controls="user-account-panel" aria-selected="false">
+                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i> Account information
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content admin-user-activity-content" id="userActivityTabContent">
+                <div class="tab-pane fade show active" id="user-submitted-panel" role="tabpanel" aria-labelledby="user-submitted-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-tickets-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                            <div><h2>Submitted tickets</h2><p>Recent requests submitted by this user</p></div>
+                            <div class="admin-user-ticket-counts">
+                                <span><strong>@Model.TicketsRequested</strong> total</span>
+                                <span><strong>@Model.OpenTicketsRequested</strong> open</span>
+                            </div>
+                        </div>
+                        <partial name="_UserSubmittedTickets" model="Model" />
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="user-account-panel" role="tabpanel" aria-labelledby="user-account-tab" tabindex="0">
+                    <section class="card admin-user-detail-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+                            <div><h2>Account information</h2><p>Personal and account details</p></div>
+                        </div>
+                        <partial name="_UserAccountInfo" model="Model" />
+                    </section>
+                </div>
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="admin-user-activity-section" aria-label="Administrator activity">
+            <div class="admin-user-activity-heading">
+                <div>
+                    <h2>Administrator activity</h2>
+                    <p>View submitted tickets and account information.</p>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs admin-user-activity-tabs" id="adminUserActivityTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="admin-submitted-tab" data-bs-toggle="tab" data-bs-target="#admin-submitted-panel" type="button" role="tab" aria-controls="admin-submitted-panel" aria-selected="true">
+                        <i class="bi bi-ticket-perforated" aria-hidden="true"></i> Submitted tickets <span class="admin-user-tab-count">@Model.TicketsRequested</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="admin-account-tab" data-bs-toggle="tab" data-bs-target="#admin-account-panel" type="button" role="tab" aria-controls="admin-account-panel" aria-selected="false">
+                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i> Account information
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content admin-user-activity-content" id="adminUserActivityTabContent">
+                <div class="tab-pane fade show active" id="admin-submitted-panel" role="tabpanel" aria-labelledby="admin-submitted-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-tickets-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+                            <div><h2>Submitted tickets</h2><p>Recent requests submitted by this administrator</p></div>
+                            <div class="admin-user-ticket-counts">
+                                <span><strong>@Model.TicketsRequested</strong> total</span>
+                                <span><strong>@Model.OpenTicketsRequested</strong> open</span>
+                            </div>
+                        </div>
+                        <partial name="_UserSubmittedTickets" model="Model" />
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="admin-account-panel" role="tabpanel" aria-labelledby="admin-account-tab" tabindex="0">
+                    <section class="card admin-user-detail-card admin-user-admin-account-card">
+                        <div class="card-header">
+                            <span class="admin-user-section-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+                            <div><h2>Account information</h2><p>Administrator account and contact details</p></div>
+                        </div>
+                        <partial name="_UserAccountInfo" model="Model" />
+                    </section>
+                </div>
+            </div>
+        </section>
+    }
+</section>
+
+@section Scripts {
+    <script src="~/js/admin-user-ticket-rows.js" asp-append-version="true"></script>
+}

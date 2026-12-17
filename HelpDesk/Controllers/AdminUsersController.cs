@@ -11,10 +11,12 @@ namespace HelpDesk.Controllers;
 public class AdminUsersController : Controller
 {
     private readonly IUserAdminService _users;
+    private readonly ITechnicianAdminService _technicians;
 
-    public AdminUsersController(IUserAdminService users)
+    public AdminUsersController(IUserAdminService users, ITechnicianAdminService technicians)
     {
         _users = users;
+        _technicians = technicians;
     }
 
     private int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -28,31 +30,61 @@ public class AdminUsersController : Controller
             ModelState.Clear();
         }
 
-        var (items, total) = await _users.GetUsersAsync(filter);
+        filter.SortBy = filter.SortBy?.ToLowerInvariant() switch
+        {
+            "email" => "email",
+            "department" => "department",
+            "role" => "role",
+            "status" => "status",
+            "lastlogin" => "lastlogin",
+            _ => "name"
+        };
+        filter.SortDirection = string.Equals(filter.SortDirection, "desc", StringComparison.OrdinalIgnoreCase) ? "desc" : "asc";
+
+        var (items, total) = await _users.GetUsersAsync(filter, CurrentUserId);
         return View(new UserListViewModel { Filter = filter, Users = items, TotalCount = total });
     }
 
-    // ---------- Details ----------
-
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, int ticketPage = 1, int workloadPage = 1, string? tab = null)
     {
-        var model = await _users.GetDetailsAsync(id);
+        var model = await _users.GetDetailsAsync(id, ticketPage);
         if (model is null)
         {
             return NotFound();
         }
 
         model.IsSelf = id == CurrentUserId;
+
+        // Keep technician workload on the same user details page.
+        if (model.IsTechnician)
+        {
+            var workload = await _technicians.GetDetailsAsync(id);
+            if (workload is not null)
+            {
+                model.TechnicianMemberSince = workload.MemberSince;
+                model.TotalAssignedTickets = workload.TotalAssigned;
+                model.ResolutionsRecorded = workload.ResolutionsRecorded;
+                model.OpenAssignedTickets = workload.OpenTickets.Count;
+                model.OverdueAssignedTickets = workload.OverdueCount;
+
+                // Only one page of the workload table is rendered at a time.
+                model.WorkloadPage = Math.Clamp(workloadPage, 1, model.WorkloadTotalPages);
+                model.RecentAssignedTickets = workload.OpenTickets
+                    .Skip((model.WorkloadPage - 1) * UserDetailsViewModel.WorkloadPageSize)
+                    .Take(UserDetailsViewModel.WorkloadPageSize)
+                    .ToList();
+                model.ActiveTab = string.Equals(tab, "workload", StringComparison.OrdinalIgnoreCase) ? "workload" : "submitted";
+            }
+        }
+
         return View(model);
     }
-
-    // ---------- Create ----------
 
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        var model = new CreateUserViewModel { SelectedRoles = new List<string> { RoleNames.Employee } };
+        var model = new CreateUserViewModel { SelectedRole = RoleNames.Employee };
         model.Departments = await _users.GetDepartmentOptionsAsync();
         return View(model);
     }
@@ -75,8 +107,6 @@ public class AdminUsersController : Controller
         model.Departments = await _users.GetDepartmentOptionsAsync();
         return View(model);
     }
-
-    // ---------- Edit ----------
 
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
@@ -113,8 +143,6 @@ public class AdminUsersController : Controller
         model.Departments = await _users.GetDepartmentOptionsAsync(model.DepartmentId);
         return View(model);
     }
-
-    // ---------- Reset password ----------
 
     [HttpGet]
     public async Task<IActionResult> ResetPassword(int id)

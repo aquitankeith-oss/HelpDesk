@@ -44,7 +44,10 @@
         } catch (error) {
             if (active !== request || request.signal.aborted) return;
             feedback.className = 'small mb-2 text-danger';
-            feedback.textContent = (error instanceof Error ? error.message : 'Could not load tickets.') + ' Previous results remain visible.';
+            const message = error instanceof Error && (error.message.startsWith('Your session has expired') || error.message.startsWith('Invalid filters.'))
+                ? error.message
+                : 'Could not load tickets. Check your connection and try again.';
+            feedback.textContent = message + ' Previous results remain visible.';
         } finally {
             if (active === request) {
                 active = null; pending = '';
@@ -71,8 +74,17 @@
         const link = event.target.closest('a[data-page]');
         if (!(link instanceof HTMLAnchorElement)) return;
         event.preventDefault();
-        if (link.closest('.disabled, .active') || active || list.getAttribute('aria-busy') === 'true') return;
+        if (link.closest('.disabled, .active, .is-disabled') || link.getAttribute('aria-current') === 'page' || active || list.getAttribute('aria-busy') === 'true') return;
         const page = Number(link.dataset.page);
         if (Number.isInteger(page) && page > 0) load(urlFor(page));
     });
 })();
+
+// Preserve native links and support pointer activation of the rest of a ticket row.
+document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const row = event.target.closest('[data-ticket-row]');
+    if (!row || event.target.closest('a,button,input,select,textarea') || window.getSelection()?.toString()) return;
+    const link = row.querySelector('.hd-ticket-link');
+    if (link) window.location.assign(link.href);
+});

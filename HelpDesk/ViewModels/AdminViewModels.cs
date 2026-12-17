@@ -6,6 +6,16 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace HelpDesk.ViewModels;
 
+public static class AdminRoleOptions
+{
+    public static readonly IReadOnlyList<string> All = new[]
+    {
+        RoleNames.Employee,
+        RoleNames.Technician,
+        RoleNames.Administrator
+    };
+}
+
 // ---------- Users ----------
 
 public class UserListFilter
@@ -20,6 +30,10 @@ public class UserListFilter
     /// <summary>"active" or "inactive"; empty means both.</summary>
     public string? Status { get; set; }
 
+    public string SortBy { get; set; } = "name";
+
+    public string SortDirection { get; set; } = "asc";
+
     [Range(1, 100000, ErrorMessage = "Invalid page number.")]
     public int Page { get; set; } = 1;
 }
@@ -27,6 +41,7 @@ public class UserListFilter
 public class UserListItemViewModel
 {
     public int Id { get; set; }
+    public bool IsCurrentUser { get; set; }
     public string FullName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string DepartmentName { get; set; } = string.Empty;
@@ -74,8 +89,9 @@ public class CreateUserViewModel
     [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
     public string ConfirmPassword { get; set; } = string.Empty;
 
-    [MinLength(1, ErrorMessage = "Select at least one role.")]
-    public List<string> SelectedRoles { get; set; } = new();
+    [Required(ErrorMessage = "Please select a role.")]
+    [Display(Name = "Role")]
+    public string SelectedRole { get; set; } = RoleNames.Employee;
 
     [StringLength(100, ErrorMessage = "{0} cannot exceed {1} characters.")]
     [Display(Name = "Specialization (technicians only)")]
@@ -104,8 +120,9 @@ public class EditUserViewModel
     [Display(Name = "Account is active")]
     public bool IsActive { get; set; } = true;
 
-    [MinLength(1, ErrorMessage = "Select at least one role.")]
-    public List<string> SelectedRoles { get; set; } = new();
+    [Required(ErrorMessage = "Please select a role.")]
+    [Display(Name = "Role")]
+    public string SelectedRole { get; set; } = RoleNames.Employee;
 
     [StringLength(100, ErrorMessage = "{0} cannot exceed {1} characters.")]
     [Display(Name = "Specialization (technicians only)")]
@@ -167,11 +184,33 @@ public class UserDetailsViewModel
     public string? Specialization { get; set; }
     public bool IsAvailable { get; set; }
     public int OpenAssignedTickets { get; set; }
+    public int OverdueAssignedTickets { get; set; }
+    public int TotalAssignedTickets { get; set; }
+    public int ResolutionsRecorded { get; set; }
+    public DateTime? TechnicianMemberSince { get; set; }
+    public IReadOnlyList<TechnicianTicketViewModel> RecentAssignedTickets { get; set; } = Array.Empty<TechnicianTicketViewModel>();
 
     // Tickets this user submitted
     public int TicketsRequested { get; set; }
     public int OpenTicketsRequested { get; set; }
     public IReadOnlyList<UserTicketViewModel> RecentTickets { get; set; } = Array.Empty<UserTicketViewModel>();
+
+    // Pagination of the submitted tickets list
+    public const int TicketPageSize = 5;
+    public int TicketPage { get; set; } = 1;
+    public int TicketTotalPages => Math.Max(1, (int)Math.Ceiling(TicketsRequested / (double)TicketPageSize));
+    public int TicketFirstShown => TicketsRequested == 0 ? 0 : (TicketPage - 1) * TicketPageSize + 1;
+    public int TicketLastShown => TicketsRequested == 0 ? 0 : TicketFirstShown + RecentTickets.Count - 1;
+
+    // Pagination of the technician's assigned workload table
+    public const int WorkloadPageSize = 5;
+    public int WorkloadPage { get; set; } = 1;
+    public int WorkloadTotalPages => Math.Max(1, (int)Math.Ceiling(OpenAssignedTickets / (double)WorkloadPageSize));
+    public int WorkloadFirstShown => OpenAssignedTickets == 0 ? 0 : (WorkloadPage - 1) * WorkloadPageSize + 1;
+    public int WorkloadLastShown => OpenAssignedTickets == 0 ? 0 : WorkloadFirstShown + RecentAssignedTickets.Count - 1;
+
+    /// <summary>Tab to show on load: "submitted" (default) or "workload" (technicians only).</summary>
+    public string ActiveTab { get; set; } = "submitted";
 }
 
 // ---------- Categories ----------
@@ -214,8 +253,10 @@ public class MessageListViewModel
     public int Page { get; set; } = 1;
     public int TotalCount { get; set; }
     public int UnreadCount { get; set; }
+    public int ReadCount { get; set; }
+    public int FilteredCount { get; set; }
 
-    public int TotalPages => Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
+    public int TotalPages => Math.Max(1, (int)Math.Ceiling(FilteredCount / (double)PageSize));
 }
 
 public class DeletedTicketItemViewModel
@@ -227,4 +268,22 @@ public class DeletedTicketItemViewModel
     public string StatusName { get; set; } = string.Empty;
     public DateTime? DeletedAt { get; set; }
     public string? DeletedByName { get; set; }
+}
+
+public class DeletedTicketDetailsViewModel : DeletedTicketItemViewModel
+{
+    public string Description { get; set; } = string.Empty;
+    public string CategoryName { get; set; } = string.Empty;
+    public string PriorityName { get; set; } = string.Empty;
+    public int PriorityLevel { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public List<DeletedTicketUpdateViewModel> Updates { get; set; } = new();
+}
+
+public class DeletedTicketUpdateViewModel
+{
+    public TicketUpdateType UpdateType { get; set; }
+    public string AuthorName { get; set; } = string.Empty;
+    public string? Message { get; set; }
+    public DateTime CreatedAt { get; set; }
 }

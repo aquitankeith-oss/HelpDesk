@@ -29,6 +29,15 @@ public class ApplicationUser : IdentityUser<int>
     [Display(Name = "Last Login")]
     public DateTime? LastLoginAt { get; set; }
 
+    // Per-admin Google account used only for sending visitor replies.
+    [StringLength(320)]
+    public string? GoogleEmail { get; set; }
+
+    [StringLength(4000)]
+    public string? GoogleRefreshTokenProtected { get; set; }
+
+    public DateTime? GoogleConnectedAt { get; set; }
+
     // Identity properties re-declared only to add validation and display names
     [Required(ErrorMessage = "Email address is required.")]
     [EmailAddress(ErrorMessage = "Please enter a valid email address.")]

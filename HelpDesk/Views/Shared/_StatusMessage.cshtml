@@ -1,13 +1,13 @@
 ﻿@if (TempData["Success"] is string successMessage)
 {
-    <div class="alert alert-success alert-dismissible fade show" role="alert" id="status-success">
+    <div class="alert alert-success alert-dismissible fade show" role="alert" id="status-success" data-auto-dismiss="@(User.IsInRole(RoleNames.Administrator) ? "5000" : null)">
         @successMessage
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
 @if (TempData["Error"] is string errorMessage)
 {
-    <div class="alert alert-danger alert-dismissible fade show" role="alert" id="status-error">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" id="status-error" data-auto-dismiss="@(User.IsInRole(RoleNames.Administrator) ? "8000" : null)">
         @errorMessage
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>

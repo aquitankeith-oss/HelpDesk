@@ -4,7 +4,7 @@ public class TicketCreatePage : BasePage
 {
     public TicketCreatePage(IPage page) : base(page) { }
 
-    public ILocator FormHeading => Page.GetByRole(AriaRole.Heading, new() { Name = "Submit a new ticket", Exact = true });
+    public ILocator FormHeading => Page.GetByRole(AriaRole.Main).GetByRole(AriaRole.Heading, new() { Name = "Create a ticket", Exact = true });
     public ILocator Title => Page.GetByLabel("Title", new() { Exact = true });
     public ILocator Category => Page.GetByLabel("Category", new() { Exact = true });
     public ILocator Priority => Page.GetByLabel("Priority", new() { Exact = true });
@@ -23,12 +23,27 @@ public class TicketCreatePage : BasePage
         await Category.SelectOptionAsync(category == "Select a category"
             ? new SelectOptionValue { Value = "0" }
             : new SelectOptionValue { Label = category });
-        await Priority.SelectOptionAsync(new SelectOptionValue { Label = priority });
+        // The create form intentionally uses descriptive labels (for example,
+        // "Medium — Workaround available"). Select by the stable seeded ID so
+        // tests can continue to pass the short priority names used by the test plan.
+        var priorityId = priority.Trim().ToLowerInvariant() switch
+        {
+            "critical" => "1",
+            "high" => "2",
+            "medium" => "3",
+            "low" => "4",
+            _ => throw new ArgumentOutOfRangeException(nameof(priority), priority,
+                "Priority must be Critical, High, Medium, or Low.")
+        };
+        await Priority.SelectOptionAsync(new SelectOptionValue { Value = priorityId });
         await Description.FillAsync(description);
     }
 
     public Task ClickSubmitAsync() =>
         SubmitButton.ClickAsync();
+
+    public Task ClickSubmitAndConfirmAsync() =>
+        BasePage.ClickAndConfirmAsync(Page, SubmitButton);
 
     // Submits through the real form and returns the new ticket's ID.
     public async Task<int> SubmitAsync(
@@ -43,7 +58,7 @@ public class TicketCreatePage : BasePage
     {
         await NavigateAsync();
         await FillAsync(title, category, priority, description);
-        await ClickSubmitAsync();
+        await ClickSubmitAndConfirmAsync();
         await Page.WaitForURLAsync(new Regex(@"/Tickets/Details/\d+"));
         return int.Parse(Regex.Match(Page.Url, @"/Tickets/Details/(\d+)").Groups[1].Value);
     }

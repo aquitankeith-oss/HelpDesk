@@ -1,24 +1,31 @@
-﻿@model CategoryFormViewModel
+@model CategoryFormViewModel
 
 @{
-    ViewData["Title"] = "Edit category";
+    var categoryTitle = string.IsNullOrWhiteSpace(Model.Name) ? "Edit category" : Model.Name.Trim();
+    ViewData["Title"] = categoryTitle;
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">Edit category</h1>
+<section class="hd-list-page admin-detail-page admin-categories-page admin-category-form-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <span class="hd-topnav-current" aria-current="page">@categoryTitle</span>
+    </nav>
 
-                <form asp-action="Edit" asp-route-id="@Model.CategoryId" method="post">
-                    <partial name="_CategoryFormFields" model="Model" />
-                    <button type="submit" class="btn btn-primary">Save changes</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-                </form>
-            </div>
+    <header class="admin-categories-heading admin-category-form-heading">
+        <div>
+            <h1>@categoryTitle</h1>
         </div>
+    </header>
+
+    <div class="admin-category-form-card">
+        <form asp-action="Edit" asp-route-id="@Model.CategoryId" method="post" data-draft-key="admin-category-edit-@Model.CategoryId" data-confirm="Save the changes to this ticket category?" data-confirm-title="Save category changes?" data-confirm-button="Save changes" data-confirm-style="primary">
+            <partial name="_CategoryFormFields" model="Model" />
+            <div class="admin-category-form-actions">
+                <a asp-action="Index" class="btn admin-categories-secondary" data-draft-clear>Cancel</a>
+                <button type="submit" class="btn admin-categories-primary"><i class="bi bi-check2" aria-hidden="true"></i> Save changes</button>
+            </div>
+        </form>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

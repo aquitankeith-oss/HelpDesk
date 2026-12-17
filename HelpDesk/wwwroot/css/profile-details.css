@@ -1,26 +1,218 @@
-/* Profile and password pages only; matches staff ticket detail styling. */
-.profile-detail { max-width: 1440px; margin: 0 auto; color: #0f172a; font-size: 14px; line-height: 1.6; }
-.profile-detail .pd-heading { display:flex; align-items:center; gap:16px; padding:18px 20px; margin-bottom:18px; background:#fff; border:1px solid #e2e8f0; border-radius:9px; }
-.profile-detail .pd-avatar { display:grid; place-items:center; flex:0 0 56px; height:56px; border-radius:50%; background:#eff6ff; color:#2563eb; font-size:30px; }
-.profile-detail .pd-identity { min-width:0; overflow-wrap:anywhere; }
-.profile-detail .pd-heading h2 { font-size:22px; line-height:1.35; margin:2px 0; font-weight:650; }
-.profile-detail .pd-meta { color:#64748b; font-size:13px; }
-.profile-detail .pd-grid { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:18px; align-items:start; }
-.profile-detail .pd-column { display:flex; flex-direction:column; gap:18px; min-width:0; }
-.profile-detail .pd-panel { border:1px solid #e2e8f0; border-radius:9px; background:#fff; box-shadow:0 1px 3px rgba(15,23,42,.04); margin:0; min-width:0; overflow:hidden; }
-.profile-detail .pd-panel .card-header { display:flex; align-items:center; gap:9px; background:#fff; border-bottom:1px solid #e2e8f0; padding:13px 18px; font-size:14px; font-weight:600; color:#0f172a; }
-.profile-detail .card-header i { color:#64748b; }
-.profile-detail .pd-panel .card-body { padding:18px; overflow-wrap:anywhere; }
-.profile-detail .pd-facts { display:grid; grid-template-columns:minmax(0,38%) minmax(0,1fr); margin:0; align-items:stretch; }
-.profile-detail .pd-facts dt,.profile-detail .pd-facts dd { margin:0; padding:10px 0; border-bottom:1px solid #edf2f7; min-width:0; overflow-wrap:anywhere; }
-.profile-detail .pd-facts dt { color:#64748b; font-size:12px; font-weight:500; padding-right:10px; }
-.profile-detail .pd-facts dd { font-size:13px; font-weight:500; }
-.profile-detail .pd-facts dt:last-of-type,.profile-detail .pd-facts dd:last-of-type { border-bottom:0; }
-.profile-detail .form-label { font-size:13px; font-weight:500; margin-bottom:5px; }
-.profile-detail .form-control { font-size:13px; min-height:38px; }
-.profile-detail .btn { font-size:13px; min-height:36px; white-space:normal; }
-.profile-detail .badge { white-space:normal; line-height:1.35; margin:2px 3px 2px 0; }
-.profile-detail .pd-back { display:inline-flex; align-items:center; margin-bottom:16px; }
-.profile-detail .pd-password { max-width:620px; }
-@media (max-width:1000px) { .profile-detail .pd-grid { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:500px) { .profile-detail .pd-panel .card-body { padding:14px; } .profile-detail .pd-heading h2 { font-size:19px; } .profile-detail .pd-facts { grid-template-columns:minmax(0,1fr); } .profile-detail .pd-facts dt { border:0; padding-bottom:0; } .profile-detail .pd-facts dd { padding-top:3px; } }
+/* Modern account profile page. Styles are scoped to .profile-detail. */
+.profile-detail {
+    --profile-ink: #172033;
+    --profile-muted: #68758a;
+    --profile-border: #e5eaf1;
+    --profile-surface: #ffffff;
+    --profile-soft: #f6f8fc;
+    max-width: 1320px;
+    margin: 0 auto;
+    color: var(--profile-ink);
+    font-size: 15px;
+    line-height: 1.5;
+    font-family: inherit;
+}
+
+.profile-detail * { box-sizing: border-box; }
+
+.profile-detail .profile-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    background: radial-gradient(circle at 92% 20%, rgba(59, 130, 246, 0.10), transparent 42%),
+                linear-gradient(125deg, #ffffff 0%, #f6f9ff 62%, #edf3ff 100%) !important;
+    border: 1px solid #dde6f5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(25, 42, 70, .045);
+}
+
+.profile-detail .profile-hero-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.profile-detail .profile-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 60px;
+    width: 60px;
+    height: 60px;
+    color: #2459b5;
+    background: #e8f0ff;
+    border: 5px solid #f5f8ff;
+    border-radius: 22px;
+    font-size: 28px;
+}
+.profile-detail .profile-identity { min-width: 0; }
+.profile-detail .profile-eyebrow { color: #4771b9; font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+.profile-detail .profile-identity h1 { margin: 3px 0 2px; color: var(--profile-ink); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.profile-detail .profile-email { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--profile-muted); font-size: 13px; overflow-wrap: anywhere; }
+.profile-detail .profile-role-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; justify-content: flex-end; flex: 0 0 auto; }
+.profile-detail .profile-role { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 20px; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.profile-detail .profile-role-admin { color: #a12d35; background: #fff0f0; }
+.profile-detail .profile-role-tech { color: #2254a0; background: #eaf2ff; }
+.profile-detail .profile-role-default { color: #526176; background: #eef1f5; }
+
+.profile-detail .profile-content-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); gap: 22px; align-items: start; }
+.profile-detail .profile-main-column,
+.profile-detail .profile-side-column { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.profile-detail .profile-card { min-width: 0; overflow: hidden; margin: 0; background: var(--profile-surface); border: 1px solid var(--profile-border); border-radius: 14px; box-shadow: 0 3px 12px rgba(25, 42, 70, .035); }
+.profile-detail .profile-card-heading { display: flex; align-items: center; gap: 12px; padding: 18px 21px; border-bottom: 1px solid #edf0f5; }
+.profile-detail .profile-heading-icon { display: grid; place-items: center; flex: 0 0 39px; width: 39px; height: 39px; color: #315fa8; background: #edf3ff; border-radius: 11px; font-size: 17px; }
+.profile-detail .profile-card-heading h2,
+.profile-detail .profile-security-copy h2 { margin: 0; color: var(--profile-ink); font-size: 18px; font-weight: 600; }
+.profile-detail .profile-card-heading p { margin: 2px 0 0; color: var(--profile-muted); font-size: 14px; }
+.profile-detail .profile-card-body { padding: 18px 21px; overflow-wrap: anywhere; }
+
+.profile-detail .profile-validation-summary:empty { display: none; }
+.profile-detail .profile-validation-summary { margin-bottom: 18px; font-size: 13px; }
+.profile-detail .profile-field { margin-bottom: 21px; }
+.profile-detail .profile-field .form-label { display: block; margin-bottom: 7px; color: #526176; font-size: 14px; font-weight: 500; }
+.profile-detail .profile-field .form-control { min-height: 36px; padding: 7px 12px; color: var(--profile-ink); background: #fff; border: 1px solid #dce3ed; border-radius: 9px; font-size: 15px; box-shadow: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.profile-detail .profile-field .form-control:focus { border-color: #6b96dc; box-shadow: 0 0 0 3px rgba(65, 119, 202, .13); }
+.profile-detail .profile-field .form-control::placeholder { color: #9aa5b5; }
+.profile-detail .profile-field .text-danger { display: block; margin-top: 5px; font-size: 13px; }
+.profile-detail .profile-field-hint { display: block; margin-top: 6px; color: #8792a3; font-size: 14px; }
+.profile-detail .profile-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 17px; border-top: 1px solid #edf0f5; }
+.profile-detail .profile-form-footer > span { display: flex; align-items: center; gap: 7px; color: #78869a; font-size: 14px; }
+.profile-detail .profile-form-footer > span i { color: #31936a; font-size: 15px; }
+.profile-detail .profile-save-button,
+.profile-detail .profile-password-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 41px; padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 700; white-space: normal; }
+
+.profile-detail .profile-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.profile-detail .profile-facts dt { margin: 0; padding: 12px 0 4px; color: #526176; font-size: 14px; font-weight: 500; letter-spacing: normal; text-transform: none; }
+.profile-detail .profile-facts dd { min-width: 0; margin: 0; padding: 0 0 12px; color: #172033; border-bottom: 1px solid #edf0f5; font-size: 15px; font-weight: 400; overflow-wrap: anywhere;  line-height: 1.5;}
+.profile-detail .profile-facts dt:first-child { padding-top: 0; }
+.profile-detail .profile-facts dd:last-child { padding-bottom: 0; border-bottom: 0; }
+.profile-detail .profile-fact-roles { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.profile-detail .profile-security-card { display: flex; align-items: flex-start; gap: 14px; padding: 19px; background: #fbfcff; }
+.profile-detail .profile-security-icon { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; color: #28744f; background: #eaf7f0; border-radius: 12px; font-size: 19px; }
+.profile-detail .profile-security-copy { min-width: 0; }
+.profile-detail .profile-security-copy p { margin: 5px 0 14px; color: var(--profile-muted); font-size: 13px; }
+.profile-detail .profile-password-button { min-height: 36px; padding: 7px 12px; }
+.profile-detail .profile-help-note { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: #f7f9fc; border: 1px solid #e8edf4; border-radius: 12px; }
+.profile-detail .profile-help-icon { color: #5278b5; font-size: 18px; }
+.profile-detail .profile-help-note h3 { margin: 0 0 4px; color: #39475d; font-size: 13px; font-weight: 600; }
+.profile-detail .profile-help-note p { margin: 0; color: #77849a; font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+    .profile-detail .profile-content-grid { grid-template-columns: minmax(0, 1fr); }
+    .profile-detail .profile-side-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .profile-detail .profile-overview-card { grid-row: span 2; }
+}
+@media (max-width: 620px) {
+    .profile-detail .profile-hero { align-items: flex-start; flex-direction: column; gap: 12px; padding: 16px; }
+    .profile-detail .profile-avatar { flex-basis: 62px; width: 62px; height: 62px; border-radius: 18px; font-size: 28px; }
+    .profile-detail .profile-role-list { justify-content: flex-start; }
+    .profile-detail .profile-side-column { display: flex; }
+    .profile-detail .profile-card-heading { padding: 15px 16px; }
+    .profile-detail .profile-card-body { padding: 17px 16px; }
+    .profile-detail .profile-security-card { padding: 17px 16px; }
+}
+@media (max-width: 420px) {
+    .profile-detail .profile-hero-main { align-items: flex-start; gap: 12px; }
+    .profile-detail .profile-avatar { flex-basis: 52px; width: 52px; height: 52px; border-radius: 15px; font-size: 24px; }
+    .profile-detail .profile-identity h1 { font-size: 21px; }
+    .profile-detail .profile-form-footer { align-items: stretch; flex-direction: column; }
+    .profile-detail .profile-save-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .profile-detail .profile-field .form-control { transition: none;  font-size: 15px;  min-height: 36px;  padding: 7px 12px; }
+}
+
+
+/* Change password page - aligned with the account profile design. */
+.change-password-page .change-password-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.change-password-page .change-password-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 21px;
+    border-bottom: 1px solid #edf0f5;
+}
+.change-password-page .change-password-heading .profile-heading-icon {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    color: #28744f;
+    background: #eaf7f0;
+    font-size: 19px;
+}
+.change-password-page .change-password-heading h1 {
+    margin: 0;
+    color: var(--profile-ink);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+.change-password-page .change-password-heading p {
+    margin: 3px 0 0;
+    color: var(--profile-muted);
+    font-size: 13px;
+}
+.change-password-page .change-password-input-group { flex-wrap: nowrap; }
+.change-password-page .change-password-input-group .form-control {
+    min-width: 0;
+    min-height: 43px;
+    padding: 9px 12px;
+    color: var(--profile-ink);
+    border: 1px solid #dce3ed;
+    border-radius: 9px 0 0 9px;
+    font-size: 14px;
+    box-shadow: none;
+}
+.change-password-page .change-password-input-group .form-control:focus {
+    z-index: 3;
+    border-color: #6b96dc;
+    box-shadow: 0 0 0 3px rgba(65, 119, 202, .13);
+}
+.change-password-page .change-password-input-group .btn {
+    min-width: 62px;
+    color: #526176;
+    background: #f8faff;
+    border-color: #dce3ed;
+    border-radius: 0 9px 9px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.change-password-page .change-password-input-group .btn:hover {
+    color: #315fa8;
+    background: #edf3ff;
+}
+.change-password-page .change-password-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding-top: 17px;
+    margin-top: 19px;
+    border-top: 1px solid #edf0f5;
+}
+.change-password-page .change-password-cancel {
+    color: #68758a;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.change-password-page .change-password-cancel:hover { color: #315fa8; text-decoration: underline; }
+.change-password-page .change-password-form-footer .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 41px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+@media (max-width: 480px) {
+    .change-password-page .change-password-heading { align-items: flex-start; padding: 18px 16px; }
+    .change-password-page .profile-card-body { padding: 17px 16px; }
+    .change-password-page .change-password-heading h1 { font-size: 18px; }
+    .change-password-page .change-password-form-footer { gap: 12px; }
+    .change-password-page .change-password-form-footer .btn { padding-right: 12px; padding-left: 12px; }
+}

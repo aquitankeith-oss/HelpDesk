@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Shared data-table design (employee, technician and admin interfaces)
+   --------------------------------------------------------------------------
+   Single source of truth for how every data table looks. Loaded LAST from
+   _Layout.cshtml so it wins over the page-specific table CSS.
+
+   Markup:
+     <div class="hd-table-wrap" tabindex="0" role="region" aria-label="...">
+       <table class="hd-table"> ... </table>
+     </div>
+
+   The reference look is the ticket list (hd-ticket-table). Page stylesheets
+   keep only the *layout* of cell contents (avatars, icons, grids); the type
+   scale, spacing, borders, hover and status/action styling live here.
+   ========================================================================== */
+
+:root {
+    --hd-table-border: #e7edf4;
+    --hd-table-head-bg: #f8fafc;
+    --hd-table-head-text: #475569;
+    --hd-table-text: #334155;
+    --hd-table-primary: #17243b;
+    --hd-table-secondary: #52647c;
+    --hd-table-hover: #f5f8ff;
+    --hd-table-accent: #315eea;
+    --hd-table-pad-y: 14px;
+    --hd-table-pad-x: 16px;
+}
+
+/* ---------- Wrapper ---------- */
+.hd-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+.hd-table-wrap:focus-visible { outline: 2px solid var(--hd-table-accent); outline-offset: 2px; }
+/* For tables that are not already inside a card/panel. */
+.hd-table-wrap--card { border: 1px solid var(--hd-table-border); border-radius: 8px; background: #fff; }
+
+/* ---------- Table ---------- */
+.hd-page-content table.hd-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--hd-table-text);
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+/* Neutralise Bootstrap's .table-hover / .table-light shading so hover is ours only. */
+.hd-page-content table.hd-table > :not(caption) > * > * {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.hd-page-content table.hd-table thead th {
+    padding: 12px var(--hd-table-pad-x);
+    border-bottom: 1px solid var(--hd-table-border);
+    background-color: var(--hd-table-head-bg);
+    color: var(--hd-table-head-text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: none;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+.hd-page-content table.hd-table tbody td {
+    padding: var(--hd-table-pad-y) var(--hd-table-pad-x);
+    border-bottom: 1px solid var(--hd-table-border);
+    color: var(--hd-table-text);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.hd-page-content table.hd-table tbody tr:last-child td { border-bottom: 0; }
+
+.hd-page-content table.hd-table tbody td { transition: background-color .15s ease; }
+.hd-page-content table.hd-table tbody tr:hover > td,
+.hd-page-content table.hd-table tbody tr:focus-within > td { background-color: var(--hd-table-hover); }
+
+/* Fixed-layout ticket lists need to break long unbroken strings. */
+.hd-page-content table.hd-ticket-table th,
+.hd-page-content table.hd-ticket-table td { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+    .hd-page-content table.hd-table thead th { padding: 10px 12px; }
+    .hd-page-content table.hd-table tbody td { padding: 12px; }
+}
+
+/* ---------- Cell text roles ----------
+   primary   = the thing the row is about (ticket title, user name, category)
+   secondary = supporting detail (ticket number, email, dates, assignee)       */
+.hd-page-content table.hd-table :is(
+    .hd-table-link, .hd-ticket-link, .admin-user-name, .recent-ticket-title,
+    .employee-dashboard-table-title, .admin-category-name-cell strong
+) {
+    color: var(--hd-table-primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+.hd-page-content table.hd-table :is(
+    .hd-table-link, .hd-ticket-link, .admin-user-name, .recent-ticket-title
+):hover {
+    color: var(--hd-table-accent);
+    text-decoration: underline;
+}
+
+.hd-page-content table.hd-table :is(
+    .hd-ticket-secondary, .recent-ticket-number, .recent-ticket-requester, .recent-ticket-muted,
+    .recent-ticket-assignee, .recent-ticket-date, .admin-user-email, .admin-user-last-login,
+    .employee-dashboard-assignee, .employee-dashboard-unassigned, .employee-dashboard-date,
+    .admin-category-description, .admin-user-assigned-table td:first-child small, time
+) {
+    color: var(--hd-table-secondary);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Ticket-number links that sit beside a title keep the accent colour. */
+.hd-page-content table.hd-table :is(.employee-dashboard-table-ticket, .admin-user-assigned-table td:first-child a) {
+    color: var(--hd-table-accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.hd-page-content table.hd-table :is(.employee-dashboard-table-ticket, .admin-user-assigned-table td:first-child a):hover {
+    text-decoration: underline;
+}
+
+/* ---------- Active / Inactive status pill (users, categories) ---------- */
+.hd-page-content table.hd-table :is(.admin-user-status, .admin-category-status) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.hd-page-content table.hd-table :is(.admin-user-status, .admin-category-status) > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.hd-page-content table.hd-table :is(.admin-user-status, .admin-category-status).is-active {
+    border-color: #d4eee1;
+    background: #effaf4;
+    color: #21845a;
+}
+.hd-page-content table.hd-table :is(.admin-user-status, .admin-category-status).is-inactive {
+    border-color: #e5e9ef;
+    background: #f5f6f8;
+    color: #7d899b;
+}
+
+/* Small count chip (tickets per category) */
+.hd-page-content table.hd-table .admin-category-ticket-count { font-size: 13px; font-weight: 600; }
+
+/* Plain-text tag used for a ticket's status in the deleted list */
+.hd-page-content table.hd-table .sr-status { font-size: 13px; font-weight: 600; }
+
+/* ---------- Row actions ---------- */
+.hd-page-content table.hd-table .hd-table-actions { width: 1%; text-align: right; white-space: nowrap; }
+.hd-page-content table.hd-table .hd-table-actions form { display: inline-block; margin: 0; }
+
+.hd-page-content table.hd-table :is(.admin-user-actions, .admin-category-actions) {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+.hd-page-content table.hd-table :is(.admin-user-action, .admin-category-icon-action) {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid #e5eaf1;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.hd-page-content table.hd-table :is(.admin-user-action, .admin-category-icon-action):is(:hover, :focus-visible) {
+    border-color: #c9d7f7;
+    background: #edf2ff;
+    color: var(--hd-table-accent);
+}
+.hd-page-content table.hd-table .admin-category-icon-action.is-danger:is(:hover, :focus-visible) {
+    border-color: #f1d5d5;
+    background: #fff3f3;
+    color: #c24141;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hd-page-content table.hd-table tbody td { transition: none; }
+}
+
+
+/* Shared icon-only action control used by every admin data table. */
+.hd-page-content table.hd-table .hd-table-icon-action {
+    display: inline-grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #e5eaf1;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+.hd-page-content table.hd-table .hd-table-icon-action:is(:hover, :focus-visible) {
+    border-color: #c9d7f7;
+    background: #edf2ff;
+    color: var(--hd-table-accent);
+}
+.hd-page-content table.hd-table .hd-table-icon-action.is-danger:is(:hover, :focus-visible) {
+    border-color: #f1d5d5;
+    background: #fff3f3;
+    color: #c24141;
+}
+.hd-page-content table.hd-table .hd-table-icon-action.is-success:is(:hover, :focus-visible) {
+    border-color: #d4eee1;
+    background: #effaf4;
+    color: #21845a;
+}

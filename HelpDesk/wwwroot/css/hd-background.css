@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Shared page background (every page, every layout)
+   --------------------------------------------------------------------------
+   Loaded last by BOTH _Layout (landing + signed-in pages) and _AuthLayout
+   (login / register), so the whole product sits on one backdrop instead of
+   each page painting its own plain colour or gradient.
+
+   How it works
+     - html carries the base colour; body and the page wrappers are made
+       transparent so nothing hides the backdrop.
+     - body::before  = soft colour mesh (blue / teal / indigo glows)
+     - body::after   = faint concentric rings + dot grid, faded out toward the
+                       centre so dense content areas stay calm.
+     - Both layers are position:fixed, so they never scroll or repaint with
+       the page, and pointer-events:none, so they never block clicks.
+
+   To retheme the whole site, change the custom properties below.
+   ========================================================================== */
+
+:root {
+    --hd-bg-base: #e9eff8;
+
+    /* Colour mesh: stop percentages are relative to the viewport, so it
+       scales cleanly from phones to ultrawide monitors. */
+    --hd-bg-mesh:
+        radial-gradient(ellipse at 6% 4%,   rgba(59, 130, 246, .20), transparent 46%),
+        radial-gradient(ellipse at 96% 8%,  rgba(45, 190, 180, .15), transparent 44%),
+        radial-gradient(ellipse at 92% 98%, rgba(99, 102, 241, .15), transparent 48%),
+        radial-gradient(ellipse at 4% 96%,  rgba(56, 189, 248, .15), transparent 44%),
+        linear-gradient(180deg, #f5f8fd 0%, #e8eef7 100%);
+
+    /* Texture: rings radiating from the top-right corner + a dot grid. */
+    --hd-bg-rings: repeating-radial-gradient(circle at 100% 0, rgba(37, 99, 235, .07) 0 1px, transparent 1px 76px);
+    --hd-bg-dots: radial-gradient(circle, rgba(37, 99, 235, .20) 1px, transparent 1.7px);
+    --hd-bg-dot-gap: 26px;
+
+    /* Surface of the floating signed-in workspace frame (desktop). Translucent
+       so the shared backdrop shows through; cards on top stay solid white. */
+    --hd-bg-frame: rgba(248, 251, 255, .62);
+}
+
+html {
+    background-color: var(--hd-bg-base);
+}
+
+/* Earlier stylesheets paint the body / wrappers with their own backgrounds
+   (several with !important), so these selectors are deliberately specific. */
+html body,
+html body:not(.landing-layout):not(.auth-layout),
+html body.auth-page,
+html body.landing-layout,
+html body.welcome-page {
+    background: transparent !important;
+}
+
+html body .hd-main-wrapper,
+html body.landing-layout .landing-page {
+    background: transparent !important;
+}
+
+/* Desktop signed-in pages: bento-theme.css turns .hd-main-wrapper into a fixed,
+   rounded frame with an opaque gradient (!important). Keep the frame (border,
+   radius, shadow) but let the shared backdrop show through its surface. */
+@media (min-width: 992px) {
+    html body:not(.landing-layout):not(.auth-layout) .hd-main-wrapper,
+    html body.sidebar-collapsed:not(.landing-layout):not(.auth-layout) .hd-main-wrapper {
+        background: var(--hd-bg-frame) !important;
+    }
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: var(--hd-bg-mesh);
+}
+
+body::after {
+    background-image: var(--hd-bg-rings), var(--hd-bg-dots);
+    background-size: auto, var(--hd-bg-dot-gap) var(--hd-bg-dot-gap);
+    -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0, 0, 0, .18) 0%, #000 100%);
+    mask-image: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0, 0, 0, .18) 0%, #000 100%);
+}
+
+/* Not useful on paper or in high-contrast modes. */
+@media print, (forced-colors: active) {
+    html { background: #fff; }
+    body::before,
+    body::after { display: none; }
+}

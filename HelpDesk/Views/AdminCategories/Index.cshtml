@@ -1,54 +1,112 @@
-﻿@model List<CategoryListItemViewModel>
+@model List<CategoryListItemViewModel>
 
 @{
     ViewData["Title"] = "Categories";
+    var totalCategories = (int)(ViewBag.TotalCategories ?? Model.Count);
+    var activeCategories = (int)(ViewBag.ActiveCategories ?? Model.Count(c => c.IsActive));
+    var inactiveCategories = totalCategories - activeCategories;
+    var ticketTotal = (int)(ViewBag.TicketTotal ?? Model.Sum(c => c.TicketCount));
+    var categorySortBy = Context.Request.Query["SortBy"].ToString();
+    var categorySortDirection = Context.Request.Query["SortDirection"].ToString();
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Ticket categories</h1>
-    <a asp-action="Create" class="btn btn-primary">New category</a>
-</div>
+<section class="hd-list-page admin-categories-page">
+    <header class="hd-list-heading">
+        <div>
+            <span class="hd-list-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> ADMINISTRATION</span>
+            <h1>Categories</h1>
+            <p>Organize the types of support requests employees can submit.</p>
+        </div>
+        <a asp-action="Create" class="btn hd-list-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add category</a>
+    </header>
 
-<div class="table-responsive">
-    <table class="table table-hover align-middle bg-white shadow-sm" id="category-table">
-        <thead class="table-light">
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Description</th>
-                <th scope="col">Tickets</th>
-                <th scope="col">Status</th>
-                <th scope="col"><span class="visually-hidden">Actions</span></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var c in Model)
-            {
-                <tr>
-                    <td>@c.Name</td>
-                    <td>@c.Description</td>
-                    <td>@c.TicketCount</td>
-                    <td>
-                        @if (c.IsActive)
-                        {
-                            <span class="badge text-bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge text-bg-dark">Inactive</span>
-                        }
-                    </td>
-                    <td class="text-nowrap text-end">
-                        <a asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <form asp-action="Delete" asp-route-id="@c.CategoryId" method="post" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Delete this category?');">
-                                Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-<p class="text-muted small">A category that tickets already use cannot be deleted. Deactivate it instead, and it disappears from the new-ticket form.</p>
+    <div class="hd-list-stats" aria-label="Category overview">
+        <article class="hd-list-stat">
+            <span class="hd-list-stat-icon"><i class="bi bi-tags" aria-hidden="true"></i></span>
+            <div><span class="hd-list-stat-label">Total categories</span><strong>@totalCategories</strong></div>
+        </article>
+        <article class="hd-list-stat">
+            <span class="hd-list-stat-icon is-active"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
+            <div><span class="hd-list-stat-label">Active</span><strong>@activeCategories</strong></div>
+        </article>
+        <article class="hd-list-stat">
+            <span class="hd-list-stat-icon is-inactive"><i class="bi bi-pause-circle" aria-hidden="true"></i></span>
+            <div><span class="hd-list-stat-label">Inactive</span><strong>@inactiveCategories</strong></div>
+        </article>
+        <article class="hd-list-stat">
+            <span class="hd-list-stat-icon is-tickets"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+            <div><span class="hd-list-stat-label">Tickets in categories</span><strong>@ticketTotal</strong></div>
+        </article>
+    </div>
+
+    <div class="hd-list-card hd-list-search">
+        <form id="category-filter-form" class="hd-list-searchform" action="@Url.Action("Index")" method="get" aria-label="Search and filter categories" data-category-filter-form>
+            <div class="hd-list-search-row">
+                <label class="visually-hidden" for="categorySearch">Search categories</label>
+                <div class="hd-list-search-input">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="categorySearch" name="Search" class="form-control" type="search" value="@Context.Request.Query["Search"]" maxlength="100" placeholder="Search by name, description, status, or ticket count" autocomplete="off" />
+                </div>
+                <button type="submit" class="btn hd-list-primary"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+            </div>
+            <details class="hd-list-more" open="@(new[] { "Status", "TicketActivity" }.Any(key => Context.Request.Query[key].ToString() is not ("" or "all")) || categorySortBy is not ("" or "name") || categorySortDirection is not ("" or "asc"))">
+                <summary><i class="bi bi-sliders" aria-hidden="true"></i> More filters <i class="bi bi-chevron-down hd-list-more-chevron" aria-hidden="true"></i></summary>
+                <div class="hd-list-filter-grid">
+                    <div class="hd-list-field">
+                        <label for="categoryStatusFilter">Status</label>
+                        <select id="categoryStatusFilter" name="Status" class="form-select">
+                            <option value="all" selected="@(Context.Request.Query["Status"] == "all" || !Context.Request.Query.ContainsKey("Status"))">All statuses</option>
+                            <option value="active" selected="@(Context.Request.Query["Status"] == "active")">Active</option>
+                            <option value="inactive" selected="@(Context.Request.Query["Status"] == "inactive")">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="hd-list-field">
+                        <label for="categoryTicketFilter">Ticket activity</label>
+                        <select id="categoryTicketFilter" name="TicketActivity" class="form-select">
+                            <option value="all" selected="@(Context.Request.Query["TicketActivity"] == "all" || !Context.Request.Query.ContainsKey("TicketActivity"))">All categories</option>
+                            <option value="with" selected="@(Context.Request.Query["TicketActivity"] == "with")">With tickets</option>
+                            <option value="without" selected="@(Context.Request.Query["TicketActivity"] == "without")">No tickets</option>
+                        </select>
+                    </div>
+                    <div class="hd-list-field">
+                        <label for="categorySortBy">Sort categories by</label>
+                        <select id="categorySortBy" name="SortBy" class="form-select" aria-label="Sort categories by">
+                            <option value="name" selected="@(categorySortBy == "name" || categorySortBy == "")">Name</option>
+                            <option value="tickets" selected="@(categorySortBy == "tickets")">Ticket count</option>
+                            <option value="status" selected="@(categorySortBy == "status")">Status</option>
+                        </select>
+                    </div>
+                    <div class="hd-list-field">
+                        <label for="categorySortDirection">Sort order</label>
+                        <select id="categorySortDirection" name="SortDirection" class="form-select" aria-label="Sort order">
+                            <option value="asc" selected="@(categorySortDirection is "" or "asc")">Ascending</option>
+                            <option value="desc" selected="@(categorySortDirection == "desc")">Descending</option>
+                        </select>
+                    </div>
+                    <button type="button" id="clear-category-filters" class="btn hd-list-secondary"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Clear filters</button>
+                </div>
+            </details>
+        </form>
+    </div>
+
+    <div class="hd-list-card">
+        <div class="hd-list-card-heading">
+            <div>
+                <h2>All categories</h2>
+                <p>View and manage your ticket categories.</p>
+            </div>
+            <span class="hd-list-chip">@totalCategories total</span>
+        </div>
+
+        <div class="hd-list-feedback"><div id="category-search-feedback" class="queue-feedback" role="status" aria-live="polite"></div></div>
+        <div id="category-results" aria-busy="false">
+            <partial name="_CategoryResults" model="Model" />
+        </div>
+    </div>
+
+    <p class="hd-list-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Categories linked to existing tickets cannot be deleted. Deactivate them instead.</p>
+</section>
+
+@section Scripts {
+    <script src="~/js/admin-categories-search.js" asp-append-version="true"></script>
+}

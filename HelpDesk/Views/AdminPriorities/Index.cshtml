@@ -6,29 +6,29 @@
 
 <h1 class="h3 mb-3">Ticket priorities</h1>
 
-<div class="table-responsive">
-    <table class="table table-hover align-middle bg-white shadow-sm" id="priority-table">
-        <thead class="table-light">
+<div class="hd-table-wrap hd-table-wrap--card" tabindex="0" role="region" aria-label="Ticket priorities">
+    <table class="hd-table" id="priority-table">
+        <thead>
             <tr>
                 <th scope="col">Priority</th>
                 <th scope="col">Urgency level</th>
                 <th scope="col">Resolution target</th>
                 <th scope="col">Tickets</th>
                 <th scope="col">Open now</th>
-                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                <th scope="col" class="hd-table-actions"><span class="visually-hidden">Actions</span></th>
             </tr>
         </thead>
         <tbody>
             @foreach (var p in Model)
             {
                 <tr>
-                    <td><span class="badge @BadgeStyles.Priority(p.Level)">@p.Name</span></td>
+                    <td><span class="badge hd-priority-label @BadgeStyles.Priority(p.Level)">@p.Name</span></td>
                     <td>@p.Level</td>
                     <td>@p.ResolutionTargetHours hours</td>
                     <td>@p.TicketCount</td>
                     <td>@p.OpenCount</td>
-                    <td class="text-end">
-                        <a asp-action="Edit" asp-route-id="@p.PriorityId" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <td class="hd-table-actions">
+                        <a asp-action="Edit" asp-route-id="@p.PriorityId" class="hd-table-icon-action" aria-label="Edit @p.Name" title="Edit priority"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                     </td>
                 </tr>
             }

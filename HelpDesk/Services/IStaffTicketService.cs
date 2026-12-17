@@ -10,7 +10,7 @@ public interface IStaffTicketService
     Task<(int Queue, int Mine)> GetCountsAsync(int userId);
     Task<TechnicianDashboardViewModel> GetTechnicianDashboardAsync(int userId);
     Task<StaffTicketDetailsViewModel?> GetDetailsAsync(int userId, bool isAdmin, int ticketId);
-    Task<List<SelectListItem>> GetTechnicianOptionsAsync();
+    Task<List<SelectListItem>> GetTechnicianOptionsAsync(int? selectedTechnicianId = null);
 
     Task<ServiceResult> ClaimAsync(int userId, int ticketId);
     Task<ServiceResult> AssignAsync(int adminId, int ticketId, int technicianId, string? note);
@@ -23,4 +23,5 @@ public interface IStaffTicketService
     Task<ServiceResult> DeleteTicketAsync(int adminId, int ticketId);
     Task<ServiceResult> RestoreTicketAsync(int adminId, int ticketId);
     Task<IReadOnlyList<DeletedTicketItemViewModel>> GetDeletedTicketsAsync();
+    Task<DeletedTicketDetailsViewModel?> GetDeletedTicketAsync(int ticketId);
 }

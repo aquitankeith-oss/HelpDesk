@@ -9,7 +9,6 @@ namespace HelpDesk.Controllers;
 public class AdminMessagesController : Controller
 {
     private readonly IContactService _contact;
-
     public AdminMessagesController(IContactService contact)
     {
         _contact = contact;
@@ -23,9 +22,21 @@ public class AdminMessagesController : Controller
     public async Task<IActionResult> SetRead(int id, bool isRead, bool unreadOnly = false, int page = 1)
     {
         var result = await _contact.SetReadAsync(id, isRead);
+        var isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest"
+            || Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
+
         if (!result.Succeeded)
         {
+            if (isAjax)
+            {
+                return BadRequest(new { message = result.Error ?? "Could not update read status." });
+            }
+
             TempData["Error"] = result.Error;
+        }
+        else if (isAjax)
+        {
+            return Ok(new { id, isRead });
         }
 
         return RedirectToAction(nameof(Index), new { unreadOnly, page });

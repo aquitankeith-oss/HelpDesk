@@ -5,7 +5,7 @@ namespace HelpDesk.Services;
 
 public interface IUserAdminService
 {
-    Task<(IReadOnlyList<UserListItemViewModel> Items, int TotalCount)> GetUsersAsync(UserListFilter filter);
+    Task<(IReadOnlyList<UserListItemViewModel> Items, int TotalCount)> GetUsersAsync(UserListFilter filter, int currentUserId);
     Task<EditUserViewModel?> GetForEditAsync(int userId);
     Task<string?> GetFullNameAsync(int userId);
     Task<List<SelectListItem>> GetDepartmentOptionsAsync(int? includeDepartmentId = null);
@@ -14,5 +14,5 @@ public interface IUserAdminService
     Task<ServiceResult> UpdateAsync(int adminId, EditUserViewModel model);
     Task<ServiceResult> ResetPasswordAsync(int userId, string newPassword);
 
-    Task<UserDetailsViewModel?> GetDetailsAsync(int userId);
+    Task<UserDetailsViewModel?> GetDetailsAsync(int userId, int ticketPage = 1);
 }

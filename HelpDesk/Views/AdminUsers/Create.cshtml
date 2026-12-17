@@ -1,71 +1,126 @@
 ﻿@model CreateUserViewModel
 
 @{
-    ViewData["Title"] = "New user";
+    ViewData["Title"] = "Create user";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-7">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">Create a user</h1>
+<section class="admin-users-page admin-user-create-page admin-detail-page">
+    <nav class="hd-topnav" aria-label="Breadcrumb">
+        <a asp-action="Index">Users</a>
+        <span aria-hidden="true">/</span>
+        <span class="hd-topnav-current" aria-current="page">Create user</span>
+    </nav>
 
-                <form asp-action="Create" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="mb-3">
-                        <label asp-for="FullName" class="form-label"></label>
-                        <input asp-for="FullName" class="form-control" maxlength="100" />
-                        <span asp-validation-for="FullName" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
-                        <input asp-for="Email" class="form-control" maxlength="150" autocomplete="off" />
-                        <span asp-validation-for="Email" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="DepartmentId" class="form-label"></label>
-                        <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select">
-                            <option value="0">Select a department</option>
-                        </select>
-                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="Password" class="form-label"></label>
-                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
-                            <span asp-validation-for="Password" class="text-danger"></span>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="ConfirmPassword" class="form-label"></label>
-                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
-                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-                        </div>
-                    </div>
-                    <div class="form-text mb-3">
-                        At least 8 characters with upper and lower case letters, a number, and a symbol. The user should change it after logging in.
-                    </div>
-
-                    <partial name="_RoleCheckboxes" model="Model.SelectedRoles" />
-                    <span asp-validation-for="SelectedRoles" class="text-danger d-block mb-3"></span>
-
-                    <div class="mb-3">
-                        <label asp-for="Specialization" class="form-label"></label>
-                        <input asp-for="Specialization" class="form-control" maxlength="100" />
-                        <span asp-validation-for="Specialization" class="text-danger"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Create user</button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-                </form>
-            </div>
-        </div>
+    <div class="admin-user-form-heading">
+        <span class="admin-users-eyebrow"><i class="bi bi-person-plus" aria-hidden="true"></i> USER MANAGEMENT</span>
+        <h1>Create a user</h1>
     </div>
-</div>
+
+    <div class="admin-user-create-card">
+        <form asp-action="Create" method="post" class="admin-user-create-form" data-draft-key="admin-user-create"
+              data-confirm="Create this user account with the details entered?"
+              data-confirm-title="Create user account?"
+              data-confirm-button="Create user"
+              data-confirm-style="primary">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger admin-user-create-validation"></div>
+
+            <section class="admin-user-create-section">
+                <div class="admin-user-create-section-heading">
+                    <span class="admin-user-create-section-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
+                    <h2>User details</h2>
+                </div>
+
+                <div class="admin-user-create-field">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" maxlength="100" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="admin-user-create-field">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" maxlength="150" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="admin-user-create-field">
+                    <label asp-for="DepartmentId" class="form-label"></label>
+                    <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select">
+                        <option value="0">Select a department</option>
+                    </select>
+                    <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                </div>
+            </section>
+
+            <section class="admin-user-create-section">
+                <div class="admin-user-create-section-heading">
+                    <span class="admin-user-create-section-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                    <h2>Account access</h2>
+                </div>
+
+                <div class="admin-user-create-field">
+                    <label asp-for="SelectedRole" class="form-label"></label>
+                    <select asp-for="SelectedRole" class="form-select" id="roleSelect">
+                        @foreach (var role in AdminRoleOptions.All)
+                        {
+                            <option value="@role">@role</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                </div>
+
+                <div class="admin-user-create-password-grid">
+                    <div class="admin-user-create-field">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="admin-user-create-field">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+                <p class="admin-user-create-password-note">Minimum 8 characters, including uppercase and lowercase letters, a number, and a symbol.</p>
+            </section>
+
+            <section id="technicianFields" class="admin-user-create-section"
+                     hidden="@(Model.SelectedRole != RoleNames.Technician)">
+                <div class="admin-user-create-section-heading">
+                    <span class="admin-user-create-section-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
+                    <h2>Technician details</h2>
+                </div>
+                <div class="admin-user-create-field">
+                    <label asp-for="Specialization" class="form-label"></label>
+                    <input asp-for="Specialization" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Specialization" class="text-danger"></span>
+                </div>
+            </section>
+
+            <div class="admin-user-create-actions">
+                <button type="submit" class="btn admin-users-primary"><i class="bi bi-check2" aria-hidden="true"></i> Create user</button>
+                <a asp-action="Index" class="btn admin-users-clear" data-draft-clear>Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const roleSelect = document.getElementById("roleSelect");
+            const technicianFields = document.getElementById("technicianFields");
+
+            function toggleTechnicianFields() {
+                if (!(roleSelect instanceof HTMLSelectElement) || !(technicianFields instanceof HTMLElement)) {
+                    return;
+                }
+                technicianFields.hidden = roleSelect.value !== "Technician";
+            }
+
+            roleSelect?.addEventListener("change", toggleTechnicianFields);
+            toggleTechnicianFields();
+        });
+    </script>
 }

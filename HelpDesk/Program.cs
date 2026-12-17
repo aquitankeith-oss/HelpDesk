@@ -1,4 +1,6 @@
+using System.Threading.RateLimiting;
 using HelpDesk.Data;
+using Microsoft.AspNetCore.RateLimiting;
 using HelpDesk.Models;
 using HelpDesk.Services;
 using Microsoft.AspNetCore.Identity;
@@ -10,6 +12,18 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
         "Connection string 'DefaultConnection' was not found. Check Manage User Secrets.");
+
+// E2E runs must target a disposable database, never the ordinary working database.
+var e2eMode = builder.Configuration.GetValue<bool>("HelpDeskE2E");
+if (e2eMode)
+{
+    var parsed = new System.Data.Common.DbConnectionStringBuilder { ConnectionString = connectionString };
+    if (!parsed.TryGetValue("Database", out var database) ||
+        !string.Equals(database?.ToString(), "helpdesk_e2e", StringComparison.OrdinalIgnoreCase))
+        throw new InvalidOperationException("E2E mode requires Database=helpdesk_e2e.");
+    if (!builder.Environment.IsDevelopment())
+        throw new InvalidOperationException("E2E mode requires Development environment.");
+}
 
 // Register the database context using the MySQL provider
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -60,8 +74,25 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("ai-assistant", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.User.Identity?.Name ??
+                          context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 8,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+});
 // Application services
 builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.Configure<AiAssistantOptions>(builder.Configuration.GetSection("AiAssistant"));
+builder.Services.AddHttpClient<IAiAssistantService, AiAssistantService>();
 
 builder.Services.AddScoped<IStaffTicketService, StaffTicketService>();
 
@@ -84,10 +115,24 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+if (e2eMode)
+{
+    app.Use(async (context, next) =>
+    {
+        context.Response.Headers["X-HelpDesk-E2E"] = "isolated";
+        await next();
+    });
+}
 app.UseHttpsRedirection();
+
+// Serve wwwroot files directly so newly added or changed CSS/JS files
+// are available without depending only on the build-time static asset manifest.
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.MapStaticAssets();

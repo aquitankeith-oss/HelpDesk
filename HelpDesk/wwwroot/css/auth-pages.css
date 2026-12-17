@@ -1,0 +1,1068 @@
+/* Authentication only: shared login and employee registration experience. */
+body.auth-page { background: #fff; color: #17243b; }
+.auth-shell { display: grid; grid-template-columns: minmax(340px, 43%) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.auth-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(28px, 4vw, 64px); color: #fff; background: radial-gradient(ellipse at 90% 75%, #234fac 0, transparent 60%), linear-gradient(145deg,#101f3c,#17366e); }
+.auth-hero::before, .auth-hero::after { content: ''; position: absolute; z-index: -1; pointer-events: none; border: 1px solid #ffffff18; border-radius: 50%; width: 480px; height: 480px; right: -250px; top: 8%; }
+.auth-hero::after { width: 650px; height: 650px; right: -335px; top: -3%; }
+.auth-hero-brand { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; text-decoration: none; color: #fff !important; font-size: 23px; font-weight: 650; letter-spacing: -.5px; line-height: 1.25; }
+.auth-hero-brand small { display: block; color: #c0d0ed; font-size: var(--hd-type-sm); font-weight: 400; letter-spacing: 0; margin-top: 4px; }
+.auth-hero-logo { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: #2563eb; font-size: 25px; box-shadow: 0 6px 16px #081c4b40; }
+.auth-hero-main { max-width: 470px; }
+.auth-hero-kicker { display: inline-flex; align-items: center; gap: 8px; color: #c4d8ff; font-size: var(--hd-type-sm); font-weight: 600; letter-spacing: .12em; }
+.auth-hero-kicker span { width: 7px; height: 7px; background: #79b6ff; border-radius: 50%; }
+.auth-hero h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; margin: 18px 0 14px; color: #fff; }
+.auth-hero-main > p { font-size: var(--hd-type-base); line-height: 1.65; color: #c7d7f2; max-width: 390px; margin: 0 0 26px; }
+.auth-hero-preview { max-width: 390px; padding: 20px; border: 1px solid #ffffff30; border-radius: 16px; background: #ffffff10; box-shadow: 0 16px 45px #071b4930; }
+.auth-preview-top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--hd-type-sm); color: #d3e0f7; margin-bottom: 18px; }
+.auth-preview-top i { margin-right: 6px; }
+.auth-preview-dots { letter-spacing: 3px; }
+.auth-preview-title { font-size: var(--hd-type-md); font-weight: 600; margin-bottom: 14px; }
+.auth-preview-line { height: 6px; background: #ffffff25; border-radius: 8px; width: 85%; margin-bottom: 8px; }
+.auth-preview-line.short { width: 58%; }
+.auth-preview-status { display: inline-flex; gap: 8px; align-items: center; margin-top: 10px; background: #ffffff12; color: #c2f6e2; font-size: var(--hd-type-xs); padding: 7px 10px; border-radius: 7px; }
+.auth-hero-features { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 22px; color: #d7e4fc; font-size: var(--hd-type-xs); }
+.auth-hero-features i { margin-right: 4px; color: #91bdff; }
+.auth-hero-footer { font-size: var(--hd-type-sm); color: #aebfdf; }
+.auth-workspace { display: flex; flex-direction: column; min-width: 0; padding: 28px clamp(24px, 4vw, 64px) 20px; gap: 24px; }
+.auth-workspace-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--hd-type-sm); }
+.auth-home-link { text-decoration: none; color: #52647f; font-weight: 500; }
+.auth-home-link:hover { color: #1d4ed8; }
+.auth-home-link i, .auth-secure i { margin-right: 5px; }
+.auth-secure { color: #64748b; }
+.auth-workspace-content { width: 100%; max-width: 440px; margin: auto; }
+.auth-form-heading { margin-bottom: 24px; }
+.auth-eyebrow { font-size: var(--hd-type-sm); letter-spacing: .1em; font-weight: 650; color: #2563eb; }
+.auth-workspace-content .auth-form-heading h1 { font-size: var(--hd-type-2xl); line-height: 1.2; font-weight: var(--hd-weight-semibold); color: #17243b; text-align: left; letter-spacing: -.035em; margin: 8px 0; }
+.auth-form-heading p { color: #64748b; font-size: var(--hd-type-base); line-height: 1.5; margin: 0; }
+.auth-field { margin-bottom: 15px; }
+.auth-workspace-content .form-label { display: block; font-size: var(--hd-type-base); font-weight: var(--hd-weight-medium); color: #334155; margin-bottom: 6px; }
+.auth-workspace-content .form-control, .auth-workspace-content .form-select { min-height: 46px; padding: 10px 13px; border: 1px solid #d6dfeb; border-radius: 9px; background-color: #fff; font-size: var(--hd-type-base); color: #17243b; }
+.auth-workspace-content .form-control::placeholder { color: #8492a6; opacity: 1; }
+.auth-workspace-content .form-control:focus, .auth-workspace-content .form-select:focus { border-color: #729bfb; box-shadow: 0 0 0 3px #2563eb15; }
+.auth-workspace-content .input-group .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.auth-workspace-content .input-group .btn { border: 1px solid #d6dfeb; border-radius: 0 9px 9px 0; background: #f8fafc; color: #475569; min-width: 64px; font-size: var(--hd-type-base); }
+.auth-workspace-content .input-group .btn:hover { background: #eaf1ff; color: #1d4ed8; }
+.auth-workspace-content .form-text { font-size: var(--hd-type-sm); color: #64748b; line-height: 1.45; }
+.auth-workspace-content .text-danger { font-size: var(--hd-type-sm); }
+.auth-validation.validation-summary-valid, .auth-workspace-content .field-validation-valid { display: none; }
+.auth-validation.validation-summary-errors { margin-bottom: 14px; padding: 10px 12px; background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; }
+.auth-validation ul { margin: 0; padding-left: 18px; }
+.auth-remember { margin: 3px 0 18px; }
+.auth-workspace-content .form-check-label { font-size: var(--hd-type-base); color: #475569; }
+.auth-workspace-content .auth-submit { min-height: 47px; border-radius: 9px; background: #2563eb; border-color: #2563eb; font-size: var(--hd-type-base); font-weight: var(--hd-weight-medium); box-shadow: 0 4px 10px #2563eb20; }
+.auth-workspace-content .auth-submit:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.auth-switch { margin: 20px 0 0; border-top: 1px solid #e5eaf2; padding-top: 18px; text-align: center; color: #64748b; font-size: var(--hd-type-base); }
+.auth-switch a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+.auth-switch a:hover { text-decoration: underline; }
+.auth-workspace-footer { text-align: center; font-size: var(--hd-type-xs); color: #64748b; }
+@media (max-width: 900px) { .auth-shell { grid-template-columns: minmax(280px, 40%) minmax(0, 1fr); } .auth-hero { padding: 28px; } .auth-workspace { padding-inline: 24px; } }
+@media (max-width: 700px) { .auth-shell { display: flex; flex-direction: column; } .auth-hero { padding: 20px 24px; gap: 0; } .auth-hero-main, .auth-hero-footer { display: none; } .auth-hero-brand { font-size: 21px; } .auth-workspace { flex: 1; gap: 22px; padding: 20px 20px 24px; } .auth-workspace-content { margin: auto; } .auth-workspace-content .form-control, .auth-workspace-content .form-select { font-size: var(--hd-type-md); } }
+@media (max-width: 360px) { .auth-secure { display: none; } }
+/* Compact authentication layout: fit typical desktop viewports naturally.
+   Do not lock scrolling: short screens and validation messages must remain accessible. */
+body.auth-page { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; }
+.auth-shell { box-sizing: border-box; }
+.auth-hero { padding-block: clamp(18px, 3vh, 36px); gap: 18px; }
+.auth-workspace { padding-block: 16px 12px; gap: 14px; }
+.auth-form-heading { margin-bottom: 14px; }
+.auth-workspace-content .auth-form-heading h1 { margin: 5px 0; }
+.auth-field { margin-bottom: 10px; }
+.auth-workspace-content .form-label { margin-bottom: 4px; }
+.auth-workspace-content .form-control,
+.auth-workspace-content .form-select { min-height: 38px; padding-block: 6px; }
+.auth-workspace-content .input-group .btn { min-height: 38px; padding-block: 6px; }
+.auth-workspace-content .auth-submit { min-height: 40px; padding-block: 7px; }
+.auth-remember { margin: 2px 0 12px; }
+.auth-switch { margin-top: 12px; padding-top: 10px; }
+.auth-hero h2 { margin: 12px 0 10px; }
+.auth-hero-main > p { margin-bottom: 16px; }
+.auth-hero-preview { padding: 14px; }
+.auth-preview-top { margin-bottom: 12px; }
+.auth-preview-title { margin-bottom: 10px; }
+.auth-hero-features { margin-top: 14px; gap: 8px 12px; }
+@media (min-width: 701px) and (max-height: 800px) {
+    .auth-hero h2 { font-size: clamp(28px, 3.2vw, 44px); }
+    .auth-hero { gap: 12px; }
+    .auth-workspace { gap: 10px; padding-block: 12px; }
+}
+@media (min-width: 701px) and (max-height: 650px) {
+    /* The illustration is decorative; prioritize the complete form. */
+    .auth-hero-preview { display: none; }
+    .auth-form-heading { margin-bottom: 10px; }
+    .auth-field { margin-bottom: 8px; }
+    .auth-switch { margin-top: 10px; padding-top: 8px; }
+}
+@media (max-width: 700px) {
+    .auth-hero { padding-block: 12px; gap: 0; }
+    .auth-workspace { padding-block: 12px; gap: 12px; }
+    .auth-hero-logo { width: 38px; height: 38px; font-size: 21px; }
+    .auth-workspace-content .form-control,
+    .auth-workspace-content .form-select { font-size: 16px; }
+}
+
+
+
+/* Registration has a relaxed form rhythm; natural document scrolling is allowed. */
+body.auth-register-page { overflow-y: auto; }
+.auth-register-page .auth-workspace { padding-block: 28px 24px; gap: 24px; }
+.auth-register-page .auth-form-heading { margin-bottom: 24px; }
+.auth-register-page .auth-field { margin-bottom: 16px; }
+.auth-register-page .auth-workspace-content .form-label { margin-bottom: 6px; }
+.auth-register-page .auth-workspace-content .form-control,
+.auth-register-page .auth-workspace-content .form-select { min-height: 46px; padding-block: 10px; }
+.auth-register-page .auth-workspace-content .input-group .btn { min-height: 46px; padding-block: 10px; }
+.auth-register-page .auth-workspace-content .auth-submit { min-height: 46px; padding-block: 10px; }
+.auth-register-page .auth-switch { margin-top: 20px; padding-top: 18px; }
+@media (min-width: 701px) {
+    .auth-register-page .auth-hero { position: sticky; top: 0; align-self: start; min-height: 100vh; min-height: 100dvh; }
+}
+@media (max-width: 700px) {
+    .auth-register-page .auth-workspace { padding-block: 22px; gap: 20px; }
+}
+
+/* Decorative motion stays entirely inside the shared left branding panel. */
+.auth-page .auth-hero {
+    background: radial-gradient(ellipse at 90% 75%, #285bbb 0, transparent 60%),
+                radial-gradient(ellipse at 8% 10%, #236d9d 0, transparent 48%),
+                linear-gradient(145deg,#101f3c,#17366e);
+    background-size: 150% 150%, 155% 155%, 100% 100%;
+    background-position: 90% 70%, 10% 10%, center;
+}
+.auth-hero .auth-preview-line { position: relative; overflow: hidden; }
+.auth-hero .auth-preview-line::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(90deg, transparent, #ffffff38, transparent);
+    transform: translateX(-100%); pointer-events: none;
+}
+@keyframes hd-auth-glow { 0%,100% { background-position: 90% 70%, 10% 10%, center; } 50% { background-position: 25% 25%, 85% 65%, center; } }
+@keyframes hd-auth-ring { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-35px,22px) scale(1.07); } }
+@keyframes hd-auth-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes hd-auth-pulse { 0%,100% { box-shadow: 0 0 0 0 #79b6ff00; } 50% { box-shadow: 0 0 0 5px #79b6ff30; } }
+@keyframes hd-auth-shimmer { 0%,20% { transform: translateX(-100%); } 65%,100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: no-preference) {
+    .auth-page .auth-hero { animation: hd-auth-glow 12s ease-in-out infinite; }
+    .auth-hero::before { animation: hd-auth-ring 10s ease-in-out infinite; }
+    .auth-hero::after { animation: hd-auth-ring 14s ease-in-out infinite reverse; }
+    .auth-hero-preview { animation: hd-auth-float 5s ease-in-out infinite; }
+    .auth-hero-kicker span { animation: hd-auth-pulse 3s ease-in-out infinite; }
+    .auth-preview-line::after { animation: hd-auth-shimmer 5s ease-in-out infinite; }
+    .auth-preview-line.short::after { animation-delay: .65s; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-page *, .auth-page *::before, .auth-page *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* Auth workspace layout refinement.
+   Keep the existing auth hero untouched; constrain and align the form workspace. */
+.auth-page .auth-workspace {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: clamp(14px, 2.2vh, 22px);
+    padding: clamp(20px, 3.5vw, 44px) clamp(20px, 4vw, 56px) 18px;
+}
+
+.auth-page .auth-workspace-top {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+.auth-page .auth-workspace-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin: auto;
+}
+
+.auth-page .auth-form-panel {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 28px 30px 26px !important;
+    border-radius: 18px !important;
+}
+
+.auth-page .auth-form-heading {
+    margin-bottom: 18px !important;
+}
+
+.auth-page .auth-form-heading h1 {
+    line-height: 1.2;
+}
+
+.auth-page .auth-field {
+    margin-bottom: 13px !important;
+}
+
+.auth-page .auth-workspace-content .form-label {
+    margin-bottom: 5px !important;
+}
+
+.auth-page .auth-workspace-content .form-control,
+.auth-page .auth-workspace-content .form-select,
+.auth-page .auth-workspace-content .input-group .btn {
+    min-height: 43px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+.auth-page .auth-workspace-content .form-text {
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.auth-page .auth-remember {
+    margin: 3px 0 15px !important;
+}
+
+.auth-page .auth-form-panel .auth-switch {
+    margin-top: 12px !important;
+}
+
+.auth-page .auth-workspace-footer {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    line-height: 1.4;
+}
+
+.auth-register-page .auth-workspace {
+    align-items: start;
+}
+
+.auth-register-page .auth-workspace-content {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-workspace {
+        min-height: 0;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px 18px 20px;
+    }
+
+    .auth-page .auth-workspace-content {
+        margin: auto;
+    }
+
+    .auth-page .auth-form-panel {
+        padding: 24px 22px 22px !important;
+    }
+
+    .auth-page .auth-workspace-footer {
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 380px) {
+    .auth-page .auth-workspace {
+        padding-inline: 14px;
+    }
+
+    .auth-page .auth-form-panel {
+        padding: 21px 17px 19px !important;
+    }
+}
+
+
+/* Make better use of the workspace column instead of leaving a narrow form
+   floating in a large empty area. The hero panel remains unchanged. */
+@media (min-width: 701px) {
+    .auth-page .auth-workspace {
+        grid-template-rows: minmax(44px, auto) minmax(0, 1fr) minmax(28px, auto);
+        gap: clamp(18px, 3vh, 34px);
+        padding: clamp(28px, 4vh, 52px) clamp(30px, 5vw, 76px) 24px;
+    }
+
+    .auth-page .auth-workspace-top,
+    .auth-page .auth-workspace-content,
+    .auth-page .auth-workspace-footer {
+        max-width: 560px;
+    }
+
+    .auth-page .auth-form-panel {
+        padding: clamp(32px, 3.2vw, 44px) clamp(34px, 3.6vw, 48px) !important;
+        border-radius: 22px !important;
+    }
+
+    .auth-page .auth-form-heading {
+        margin-bottom: 26px !important;
+    }
+
+    .auth-page .auth-form-heading h1 {
+        font-size: clamp(1.75rem, 2vw, 2.1rem) !important;
+    }
+
+    .auth-page .auth-field {
+        margin-bottom: 18px !important;
+    }
+
+    .auth-page .auth-workspace-content .form-label {
+        margin-bottom: 7px !important;
+    }
+
+    .auth-page .auth-workspace-content .form-control,
+    .auth-page .auth-workspace-content .form-select,
+    .auth-page .auth-workspace-content .input-group .btn {
+        min-height: 48px !important;
+        padding-top: 11px !important;
+        padding-bottom: 11px !important;
+    }
+
+    .auth-page .auth-remember {
+        margin: 6px 0 22px !important;
+    }
+
+    .auth-page .auth-workspace-content .auth-submit {
+        min-height: 50px !important;
+    }
+
+    .auth-page .auth-form-panel .auth-switch {
+        margin-top: 20px !important;
+    }
+}
+
+@media (min-width: 701px) and (min-height: 850px) {
+    .auth-page .auth-workspace {
+        padding-block: 5vh 28px;
+    }
+
+    .auth-page .auth-form-panel {
+        padding-block: 48px !important;
+    }
+
+    .auth-page .auth-field {
+        margin-bottom: 21px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-workspace-top,
+    .auth-page .auth-workspace-content,
+    .auth-page .auth-workspace-footer {
+        max-width: 560px;
+    }
+}
+
+
+/* Unified authentication card: keep AuthHero and the form workspace inside
+   one centered surface instead of presenting them as two full-height pages. */
+body.auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 28px;
+    background:
+        radial-gradient(ellipse at 12% 12%, #dce9ff 0, transparent 38%),
+        radial-gradient(ellipse at 90% 88%, #e8efff 0, transparent 34%),
+        #f4f7fc;
+}
+
+.auth-page .auth-shell {
+    width: min(1380px, 100%);
+    min-height: min(860px, calc(100dvh - 56px));
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #e4eaf3;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 28px 80px #18345d18, 0 5px 18px #18345d0b;
+}
+
+.auth-page .auth-hero {
+    min-width: 0;
+    min-height: 100%;
+    padding: clamp(30px, 4vw, 58px);
+}
+
+.auth-page .auth-workspace {
+    min-height: 100%;
+    padding: clamp(26px, 3.5vw, 48px) clamp(28px, 4vw, 64px) 24px;
+    background: #fff;
+}
+
+.auth-page .auth-workspace-top,
+.auth-page .auth-workspace-content,
+.auth-page .auth-workspace-footer {
+    max-width: 580px;
+}
+
+.auth-page .auth-workspace-content {
+    max-width: 580px;
+}
+
+.auth-page .auth-form-panel {
+    border: 1px solid #edf1f7 !important;
+    box-shadow: 0 14px 38px #1e3a5f0c, 0 2px 8px #1e3a5f08;
+}
+
+/* Cross-document View Transitions animate the same unified card when the
+   user moves between Log In and Create Account (supported browsers). */
+@view-transition {
+    navigation: auto;
+}
+
+.auth-page .auth-shell {
+    view-transition-name: auth-shell;
+}
+
+::view-transition-old(auth-shell),
+::view-transition-new(auth-shell) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+::view-transition-old(auth-shell) {
+    animation-name: auth-shell-out;
+}
+
+::view-transition-new(auth-shell) {
+    animation-name: auth-shell-in;
+}
+
+@keyframes auth-shell-in {
+    from { opacity: .72; transform: translateY(12px) scale(.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes auth-shell-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: .72; transform: translateY(-8px) scale(.994); }
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+    body.auth-page { padding: 18px; }
+    .auth-page .auth-shell {
+        min-height: calc(100dvh - 36px);
+        grid-template-columns: minmax(270px, 40%) minmax(0, 1fr);
+        border-radius: 22px;
+    }
+    .auth-page .auth-hero { padding: 28px; }
+    .auth-page .auth-workspace { padding-inline: 24px; }
+}
+
+@media (max-width: 700px) {
+    body.auth-page {
+        padding: 0;
+        background: #fff;
+    }
+    .auth-page .auth-shell {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .auth-page .auth-hero {
+        min-height: 0;
+        border-radius: 0;
+        padding: 18px 22px;
+    }
+    .auth-page .auth-workspace {
+        min-height: 0;
+        padding: 22px 20px 24px;
+    }
+    .auth-page .auth-form-panel {
+        border-radius: 16px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(auth-shell),
+    ::view-transition-new(auth-shell) {
+        animation-duration: 1ms;
+    }
+}
+
+
+/* Modern split-screen SaaS authentication layout.
+   The form is intentionally unboxed: it belongs to the workspace itself,
+   not a second card nested inside it. */
+.auth-page .auth-workspace {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 88% 8%, #e2ebff 0, transparent 35%),
+        radial-gradient(ellipse at 8% 94%, #e8f1ff 0, transparent 38%),
+        linear-gradient(145deg, #f8faff 0%, #f2f6fc 100%);
+}
+
+.auth-page .auth-workspace::before,
+.auth-page .auth-workspace::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    border: 1px solid #8eafe51f;
+}
+
+.auth-page .auth-workspace::before {
+    width: 420px;
+    height: 420px;
+    top: -245px;
+    right: -190px;
+    box-shadow: 0 0 0 34px #8eafe50a, 0 0 0 72px #8eafe508;
+}
+
+.auth-page .auth-workspace::after {
+    width: 300px;
+    height: 300px;
+    bottom: -210px;
+    left: -170px;
+    box-shadow: 0 0 0 30px #8eafe50a, 0 0 0 64px #8eafe508;
+}
+
+.auth-page .auth-workspace-top,
+.auth-page .auth-workspace-content,
+.auth-page .auth-workspace-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-page .auth-workspace-top {
+    max-width: 560px;
+}
+
+.auth-page .auth-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid #dce5f2;
+    border-radius: 999px;
+    background: #ffffffa8;
+    color: #536783;
+    transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.auth-page .auth-home-link i { margin: 0; }
+.auth-page .auth-home-link:hover {
+    color: #1d4ed8;
+    border-color: #b9cdf2;
+    background: #fff;
+    transform: translateX(-2px);
+}
+
+.auth-page .auth-workspace-content {
+    width: min(100%, 520px);
+    max-width: 520px;
+    margin: auto;
+    padding: clamp(12px, 2vw, 24px) 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.auth-page .auth-workspace-content .auth-form-heading {
+    margin: 0 0 30px !important;
+}
+
+.auth-page .auth-workspace-content .auth-form-heading h1 {
+    margin: 0 0 9px;
+    color: #142541;
+    font-size: clamp(2rem, 2.7vw, 2.55rem) !important;
+    font-weight: 700;
+    letter-spacing: -.055em;
+    line-height: 1.12;
+}
+
+.auth-page .auth-workspace-content .auth-form-heading p {
+    max-width: 440px;
+    color: #71819a;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.auth-page .auth-field {
+    margin-bottom: 19px !important;
+}
+
+.auth-page .auth-workspace-content .form-label {
+    margin-bottom: 8px !important;
+    color: #334663;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.auth-page .auth-workspace-content .form-control,
+.auth-page .auth-workspace-content .form-select {
+    min-height: 52px !important;
+    padding: 12px 15px !important;
+    border: 1px solid #d9e2ef;
+    border-radius: 12px;
+    background-color: #fff;
+    color: #1d2d48;
+    box-shadow: 0 2px 5px #243b5a08;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.auth-page .auth-workspace-content .form-control:hover,
+.auth-page .auth-workspace-content .form-select:hover {
+    border-color: #bdcce1;
+}
+
+.auth-page .auth-workspace-content .form-control:focus,
+.auth-page .auth-workspace-content .form-select:focus {
+    border-color: #7098ed;
+    background: #fff;
+    box-shadow: 0 0 0 4px #3975e817, 0 3px 10px #243b5a08;
+}
+
+.auth-page .auth-workspace-content .input-group .form-control {
+    border-radius: 12px 0 0 12px;
+}
+
+.auth-page .auth-workspace-content .input-group .btn {
+    min-height: 52px !important;
+    border: 1px solid #d9e2ef;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    background: #fff;
+    color: #526783;
+}
+
+.auth-page .auth-workspace-content .input-group .btn:hover {
+    background: #f2f6ff;
+    color: #2457bd;
+}
+
+.auth-page .auth-workspace-content .form-text {
+    margin-top: 7px;
+    color: #7889a1;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.auth-page .auth-remember {
+    margin: 2px 0 22px !important;
+}
+
+.auth-page .auth-workspace-content .form-check-label {
+    color: #60718a;
+    font-size: 13px;
+}
+
+.auth-page .auth-workspace-content .auth-submit {
+    min-height: 54px !important;
+    border: 1px solid #2458c6;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3474e8 0%, #2456c4 100%);
+    box-shadow: 0 8px 18px #2458c62b, inset 0 1px 0 #ffffff24;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: .01em;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.auth-page .auth-workspace-content .auth-submit:hover {
+    transform: translateY(-1px);
+    filter: saturate(1.08);
+    box-shadow: 0 11px 22px #2458c638, inset 0 1px 0 #ffffff24;
+}
+
+.auth-page .auth-workspace-content .auth-submit:active {
+    transform: translateY(0);
+}
+
+.auth-page .auth-workspace-content .auth-switch {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    margin: 26px 0 0 !important;
+    padding: 22px 0 0;
+    border-top: 1px solid #dfe7f2;
+    color: #71819a;
+    font-size: 14px;
+}
+
+.auth-page .auth-workspace-content .auth-switch a {
+    color: #245bc9;
+    font-weight: 700;
+}
+
+.auth-page .auth-workspace-content .auth-switch a:hover {
+    color: #1746a7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-page .auth-validation.validation-summary-errors {
+    border-radius: 12px;
+}
+
+.auth-page .auth-workspace-footer {
+    color: #8a98ad;
+    font-size: 11px;
+}
+
+@media (min-width: 701px) {
+    .auth-page .auth-workspace {
+        padding: clamp(28px, 4vh, 48px) clamp(34px, 4.5vw, 68px) 24px;
+    }
+    .auth-register-page .auth-workspace-content {
+        padding-block: 8px;
+    }
+    .auth-register-page .auth-workspace-content .auth-form-heading {
+        margin-bottom: 22px !important;
+    }
+    .auth-register-page .auth-field {
+        margin-bottom: 14px !important;
+    }
+    .auth-register-page .auth-workspace-content .form-control,
+    .auth-register-page .auth-workspace-content .form-select,
+    .auth-register-page .auth-workspace-content .input-group .btn {
+        min-height: 47px !important;
+    }
+    .auth-register-page .auth-workspace-content .auth-submit {
+        min-height: 50px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-workspace {
+        background:
+            radial-gradient(ellipse at 90% 0%, #e8efff 0, transparent 38%),
+            linear-gradient(145deg, #f8faff, #f2f6fc);
+    }
+    .auth-page .auth-workspace-content {
+        width: min(100%, 520px);
+        padding: 18px 0 24px;
+    }
+    .auth-page .auth-workspace-content .auth-form-heading {
+        margin-bottom: 25px !important;
+    }
+    .auth-page .auth-workspace-content .auth-form-heading h1 {
+        font-size: 2rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-home-link,
+    .auth-page .auth-workspace-content .form-control,
+    .auth-page .auth-workspace-content .form-select,
+    .auth-page .auth-workspace-content .auth-submit {
+        transition: none;
+    }
+}
+
+
+/* Keep the authentication viewport fixed; scrolling belongs to the
+   workspace column only. The hero remains stationary on every screen size. */
+html:has(body.auth-page) {
+    height: 100%;
+    overflow: hidden;
+}
+
+body.auth-page {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.auth-page .auth-shell {
+    height: min(860px, calc(100dvh - 56px));
+    min-height: 0;
+    max-height: calc(100dvh - 56px);
+    overflow: hidden;
+}
+
+.auth-page .auth-hero {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.auth-page .auth-workspace {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-shell {
+        height: 100dvh;
+        min-height: 0;
+        max-height: 100dvh;
+    }
+
+    .auth-page .auth-hero {
+        height: auto;
+        flex: 0 0 auto;
+    }
+
+    .auth-page .auth-workspace {
+        height: 0;
+        min-height: 0;
+        max-height: none;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+}
+
+
+/* Keep the Home link at the left edge of the auth workspace header. */
+.auth-page .auth-workspace-top {
+    width: 100%;
+    max-width: none;
+    justify-content: flex-start;
+    margin-inline: 0;
+    flex: 0 0 auto;
+}
+
+.auth-page .auth-home-link {
+    min-height: 38px;
+    padding: 8px 12px;
+    border-color: transparent;
+    background: #ffffff80;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px #1e3a5f0a;
+}
+
+.auth-page .auth-home-link:hover {
+    border-color: #d5e1f3;
+    background: #fff;
+    color: #2457bd;
+    box-shadow: 0 4px 12px #1e3a5f12;
+}
+
+@media (max-width: 700px) {
+    .auth-page .auth-workspace-top {
+        justify-content: flex-start;
+    }
+}
+
+/* Reduce the oversized blank area before the form on wide screens.
+   Align the form to a deliberate left-side content rail while preserving
+   enough right-side breathing room for a balanced workspace composition. */
+@media (min-width: 901px) {
+    .auth-page .auth-workspace {
+        padding-left: clamp(34px, 3.2vw, 54px);
+        padding-right: clamp(42px, 5vw, 76px);
+    }
+
+    .auth-page .auth-workspace-content {
+        width: min(100%, 600px);
+        max-width: 600px;
+        margin-left: clamp(0px, 1.2vw, 20px);
+        margin-right: auto;
+        padding-top: clamp(12px, 2vh, 24px);
+        padding-bottom: clamp(12px, 2vh, 24px);
+    }
+
+    .auth-page .auth-workspace-content .auth-form-heading p {
+        max-width: 500px;
+    }
+
+    .auth-page .auth-workspace-footer {
+        /* Same left rail as the Back to Home link in the header row. */
+        margin-left: 0;
+        margin-right: auto;
+        text-align: left;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .auth-page .auth-workspace {
+        padding-left: 28px;
+        padding-right: 30px;
+    }
+
+    .auth-page .auth-workspace-content {
+        margin-left: 0;
+    }
+
+    .auth-page .auth-workspace-footer {
+        margin-left: 0;
+    }
+}
+
+/* Login is a single-screen form: prevent a second, unnecessary scrollbar.
+   The workspace uses border-box sizing so its padding is included in the
+   available shell height rather than extending beyond the viewport. */
+@media (min-width: 701px) {
+    .auth-login-page .auth-workspace {
+        box-sizing: border-box;
+        overflow-y: hidden;
+        overflow-x: hidden;
+        scrollbar-gutter: auto;
+    }
+
+    .auth-login-page .auth-workspace-content {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+/* Keep the login form compact on shorter desktop/laptop viewports so every
+   control remains visible without scrolling. Registration keeps its own
+   natural workspace scrolling because it contains more fields. */
+@media (min-width: 701px) and (max-height: 820px) {
+    .auth-login-page .auth-workspace {
+        gap: 12px;
+        padding-top: 22px;
+        padding-bottom: 16px;
+    }
+
+    .auth-login-page .auth-workspace-content .auth-form-heading {
+        margin-bottom: 20px !important;
+    }
+
+    .auth-login-page .auth-field {
+        margin-bottom: 13px !important;
+    }
+
+    .auth-login-page .auth-workspace-content .form-label {
+        margin-bottom: 5px !important;
+    }
+
+    .auth-login-page .auth-workspace-content .form-control,
+    .auth-login-page .auth-workspace-content .input-group .btn {
+        min-height: 46px !important;
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
+    }
+
+    .auth-login-page .auth-remember {
+        margin: 0 0 15px !important;
+    }
+
+    .auth-login-page .auth-workspace-content .auth-submit {
+        min-height: 48px !important;
+    }
+
+    .auth-login-page .auth-workspace-content .auth-switch {
+        margin-top: 18px !important;
+        padding-top: 15px;
+    }
+}
+
+/* Smooth cross-document navigation between Login and Register.
+   The shared shell morphs gently while the page content fades in/out. */
+@view-transition {
+    navigation: auto;
+}
+
+.auth-page .auth-shell {
+    view-transition-name: auth-shell;
+}
+
+::view-transition-group(auth-shell) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+::view-transition-old(auth-shell) {
+    animation: auth-page-out 220ms ease-in both;
+}
+
+::view-transition-new(auth-shell) {
+    animation: auth-page-in 480ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes auth-page-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.995);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes auth-page-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (max-width: 700px) {
+    .auth-login-page .auth-workspace {
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(auth-shell),
+    ::view-transition-old(auth-shell),
+    ::view-transition-new(auth-shell) {
+        animation-duration: 1ms !important;
+    }
+}
+
+
+/* Registration contains a taller form than Login. Let its content occupy
+   its natural grid row so the footer is laid out after the form instead of
+   sharing a constrained row and visually colliding with it. The workspace
+   itself remains the only scrollable column. */
+@media (min-width: 701px) {
+    .auth-register-page .auth-workspace {
+        grid-template-rows: auto auto auto;
+        align-content: start;
+        overflow-y: auto;
+    }
+
+    .auth-register-page .auth-workspace-content {
+        margin: 0 auto;
+    }
+
+    .auth-register-page .auth-workspace-footer {
+        margin-top: 12px;
+        padding-bottom: 4px;
+    }
+}
+
+@media (min-width: 901px) {
+    .auth-register-page .auth-workspace-content {
+        margin-left: clamp(0px, 1.2vw, 20px);
+        margin-right: auto;
+    }
+
+    .auth-register-page .auth-workspace-footer {
+        margin-left: 0;
+        margin-right: auto;
+    }
+}
+
+
+/* HelpDesk brand logo asset */
+.auth-hero-logo {
+    overflow: visible;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.auth-hero-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

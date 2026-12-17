@@ -39,8 +39,6 @@ public class HomeController : Controller
 
     public IActionResult About() => Redirect($"{Url.Action(nameof(Index))}#about");
 
-    public IActionResult Privacy() => View();
-
     [ResponseCache(Duration = 0,
         Location = ResponseCacheLocation.None,
         NoStore = true)]

@@ -1,4 +1,4 @@
-﻿using HelpDesk.Data;
+using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -39,11 +39,24 @@ public class CategoryService : ICategoryService
             })
             .FirstOrDefaultAsync();
 
+    private static string NormalizeName(string name) =>
+        string.Join(" ", name.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    private async Task<bool> NameExistsAsync(string name, int? excludeId = null)
+    {
+        var names = await _db.TicketCategories.AsNoTracking()
+            .Where(c => excludeId == null || c.CategoryId != excludeId.Value)
+            .Select(c => c.Name).ToListAsync();
+        return names.Any(existing => string.Equals(NormalizeName(existing), name, StringComparison.OrdinalIgnoreCase));
+    }
+
     public async Task<ServiceResult> CreateAsync(CategoryFormViewModel model)
     {
-        var name = model.Name.Trim();
+        var name = NormalizeName(model.Name ?? string.Empty);
+        if (name.Length == 0 || name.Length > 100)
+            return ServiceResult.Fail("Category name must contain 1 to 100 characters.");
 
-        if (await _db.TicketCategories.AnyAsync(c => c.Name == name))
+        if (await NameExistsAsync(name))
         {
             return ServiceResult.Fail("A category with this name already exists.");
         }
@@ -77,9 +90,11 @@ public class CategoryService : ICategoryService
             return ServiceResult.Fail("Category not found.");
         }
 
-        var name = model.Name.Trim();
+        var name = NormalizeName(model.Name ?? string.Empty);
+        if (name.Length == 0 || name.Length > 100)
+            return ServiceResult.Fail("Category name must contain 1 to 100 characters.");
 
-        if (await _db.TicketCategories.AnyAsync(c => c.CategoryId != category.CategoryId && c.Name == name))
+        if (await NameExistsAsync(name, category.CategoryId))
         {
             return ServiceResult.Fail("A category with this name already exists.");
         }

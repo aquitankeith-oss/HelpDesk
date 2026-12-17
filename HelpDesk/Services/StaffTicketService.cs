@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.ViewModels;
@@ -25,6 +25,8 @@ public class StaffTicketService : IStaffTicketService
         int userId, bool isAdmin, StaffTicketFilter filter)
     {
         var query = _db.SupportTickets.AsNoTracking().Where(t => !t.IsDeleted);
+
+        if (!isAdmin) query = query.Where(t => t.RequesterId != userId);
 
         // Only administrators may see every ticket.
         if (filter.View == StaffListView.All && !isAdmin)
@@ -62,6 +64,15 @@ public class StaffTicketService : IStaffTicketService
         if (filter.StatusId is int statusId)
         {
             query = query.Where(t => t.StatusId == statusId);
+        }
+
+        if (!isAdmin && filter.OverdueOnly)
+        {
+            var now = DateTime.UtcNow;
+            query = query.Where(t =>
+                (t.StatusId == TicketStatusIds.New || t.StatusId == TicketStatusIds.InProgress ||
+                 t.StatusId == TicketStatusIds.WaitingForUser) &&
+                t.CreatedAt.AddHours(t.Priority.ResolutionTargetHours) < now);
         }
 
         if (filter.CategoryId is int categoryId)
@@ -103,9 +114,12 @@ public class StaffTicketService : IStaffTicketService
                 PriorityName = t.Priority.Name,
                 PriorityLevel = t.Priority.Level,
                 StatusId = t.StatusId,
-                StatusName = t.Status.Name,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 TechnicianName = t.Assignments
-                    .Where(a => a.UnassignedAt == null)
+                    .Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
                     .Select(a => a.Technician.User.FullName)
                     .FirstOrDefault(),
                 CreatedAt = t.CreatedAt,
@@ -119,11 +133,11 @@ public class StaffTicketService : IStaffTicketService
     public async Task<(int Queue, int Mine)> GetCountsAsync(int userId)
     {
         var queue = await _db.SupportTickets.CountAsync(t =>
-            !t.IsDeleted && t.StatusId == TicketStatusIds.New &&
+            !t.IsDeleted && t.RequesterId != userId && t.StatusId == TicketStatusIds.New &&
             !t.Assignments.Any(a => a.UnassignedAt == null));
 
         var mine = await _db.SupportTickets.CountAsync(t =>
-            !t.IsDeleted &&
+            !t.IsDeleted && t.RequesterId != userId &&
             t.Assignments.Any(a => a.UnassignedAt == null && a.TechnicianId == userId));
 
         return (queue, mine);
@@ -133,7 +147,7 @@ public class StaffTicketService : IStaffTicketService
     {
         // Everything shown is scoped to tickets currently assigned to THIS technician.
         var rows = await _db.SupportTickets.AsNoTracking()
-            .Where(t => !t.IsDeleted &&
+            .Where(t => !t.IsDeleted && t.RequesterId != userId &&
                         t.Assignments.Any(a => a.UnassignedAt == null && a.TechnicianId == userId))
             .Select(t => new StaffDashboardTicketViewModel
             {
@@ -143,9 +157,17 @@ public class StaffTicketService : IStaffTicketService
                 PriorityName = t.Priority.Name,
                 PriorityLevel = t.Priority.Level,
                 StatusId = t.StatusId,
-                StatusName = t.Status.Name,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 CreatedAt = t.CreatedAt,
                 LastActivityAt = t.UpdatedAt ?? t.CreatedAt,
+                InformationResponseAt = t.Updates
+                    .Where(u => u.AuthorId == t.RequesterId && u.UpdateType == TicketUpdateType.Comment
+                        && u.OldStatusId == TicketStatusIds.WaitingForUser
+                        && u.NewStatusId == TicketStatusIds.InProgress
+                        && !t.Updates.Any(later => later.AuthorId != t.RequesterId
+                            && later.UpdateId > u.UpdateId))
+                    .OrderByDescending(u => u.UpdateId)
+                    .Select(u => (DateTime?)u.CreatedAt).FirstOrDefault(),
                 ResolutionTargetHours = t.Priority.ResolutionTargetHours
             })
             .ToListAsync();
@@ -153,7 +175,7 @@ public class StaffTicketService : IStaffTicketService
         var open = rows.Where(r => TicketRules.IsOpenForWork(r.StatusId)).ToList();
 
         var queuePreview = await _db.SupportTickets.AsNoTracking()
-            .Where(t => !t.IsDeleted && t.StatusId == TicketStatusIds.New &&
+            .Where(t => !t.IsDeleted && t.RequesterId != userId && t.StatusId == TicketStatusIds.New &&
                         !t.Assignments.Any(a => a.UnassignedAt == null))
             .OrderBy(t => t.Priority.Level).ThenBy(t => t.CreatedAt)
             .Take(5)
@@ -165,7 +187,7 @@ public class StaffTicketService : IStaffTicketService
                 PriorityName = t.Priority.Name,
                 PriorityLevel = t.Priority.Level,
                 StatusId = t.StatusId,
-                StatusName = t.Status.Name,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 CreatedAt = t.CreatedAt,
                 LastActivityAt = t.UpdatedAt ?? t.CreatedAt,
                 ResolutionTargetHours = t.Priority.ResolutionTargetHours
@@ -198,6 +220,8 @@ public class StaffTicketService : IStaffTicketService
             HighPriorityCount = open.Count(r => r.PriorityLevel <= 2),
             OverdueCount = open.Count(r => r.IsOverdue),
             ResolvedByMeLast30Days = resolvedByMe,
+            InformationResponses = open.Where(r => r.StatusId == TicketStatusIds.InProgress && r.InformationResponseAt.HasValue)
+                .OrderByDescending(r => r.InformationResponseAt).ToList(),
             PriorityTickets = open.OrderBy(r => r.PriorityLevel).ThenBy(r => r.CreatedAt).Take(5).ToList(),
             RecentAssignments = rows.OrderByDescending(r => r.LastActivityAt).Take(5).ToList(),
             QueuePreview = queuePreview
@@ -211,6 +235,7 @@ public class StaffTicketService : IStaffTicketService
             .Select(x => new
             {
                 x.TicketId,
+                x.RequesterId,
                 x.Title,
                 x.Description,
                 x.CategoryId,
@@ -220,7 +245,7 @@ public class StaffTicketService : IStaffTicketService
                 PriorityLevel = x.Priority.Level,
                 x.Priority.ResolutionTargetHours,
                 x.StatusId,
-                StatusName = x.Status.Name,
+                StatusName = x.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : x.Status.Name,
                 x.CreatedAt,
                 x.UpdatedAt,
                 x.ResolvedAt,
@@ -232,7 +257,7 @@ public class StaffTicketService : IStaffTicketService
             })
             .FirstOrDefaultAsync();
 
-        if (t is null)
+        if (t is null || (!isAdmin && t.RequesterId == userId))
         {
             return null;
         }
@@ -273,8 +298,8 @@ public class StaffTicketService : IStaffTicketService
                 UpdateType = u.UpdateType,
                 AuthorName = u.Author.FullName,
                 Message = u.Message,
-                OldStatus = u.OldStatus != null ? u.OldStatus.Name : null,
-                NewStatus = u.NewStatus != null ? u.NewStatus.Name : null,
+                OldStatus = u.OldStatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : u.OldStatus != null ? u.OldStatus.Name : null,
+                NewStatus = u.NewStatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : u.NewStatus != null ? u.NewStatus.Name : null,
                 CreatedAt = u.CreatedAt,
                 TroubleshootingSteps = u.ResolutionDetail != null ? u.ResolutionDetail.TroubleshootingSteps : null,
                 RootCause = u.ResolutionDetail != null ? u.ResolutionDetail.RootCause : null
@@ -317,14 +342,15 @@ public class StaffTicketService : IStaffTicketService
             ResolvedAt = t.ResolvedAt,
             ClosedAt = t.ClosedAt,
             ResolutionTargetHours = t.ResolutionTargetHours,
-            ActiveTechnicianName = active?.TechnicianName,
+            ActiveTechnicianName = (active ?? (t.StatusId == TicketStatusIds.Closed ? assignments.LastOrDefault() : null))?.TechnicianName,
             IsAssignedToMe = assignedToMe,
+            Assign = new AssignViewModel { TechnicianId = active?.TechnicianId ?? 0 },
 
             CanClaim = canClaim,
             CanAssign = isAdmin && open,
             CanWork = canWork,
-            CanResolve = canWork && t.StatusId == TicketStatusIds.InProgress,
-            CanSetWaiting = canWork && t.StatusId == TicketStatusIds.InProgress,
+            CanResolve = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
+            CanSetWaiting = assignedToMe && t.StatusId == TicketStatusIds.InProgress,
             CanResume = canWork && t.StatusId == TicketStatusIds.WaitingForUser,
             CanClose = isAdmin && t.StatusId == TicketStatusIds.Resolved,
             CanDelete = isAdmin,
@@ -336,10 +362,11 @@ public class StaffTicketService : IStaffTicketService
         };
     }
 
-    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync()
+    public async Task<List<SelectListItem>> GetTechnicianOptionsAsync(int? selectedTechnicianId = null)
     {
+        // Keep the current assignee in the list even if they are unavailable for new assignments.
         var rows = await _db.TechnicianProfiles.AsNoTracking()
-            .Where(p => p.IsAvailable && p.User.IsActive)
+            .Where(p => (p.IsAvailable && p.User.IsActive) || p.UserId == selectedTechnicianId)
             .OrderBy(p => p.User.FullName)
             .Select(p => new { p.UserId, p.User.FullName })
             .ToListAsync();
@@ -383,6 +410,7 @@ public class StaffTicketService : IStaffTicketService
             TechnicianId = userId,
             AssignedById = userId,
             AssignedAt = now,
+            UnassignedAt = null,
             Note = "Self-claimed from queue"
         });
 
@@ -424,6 +452,9 @@ public class StaffTicketService : IStaffTicketService
 
         var (ticket, active) = loaded.Value;
 
+        if (ticket.RequesterId == technicianId)
+            return ServiceResult.Fail("A technician cannot be assigned their own request.");
+
         if (!TicketRules.IsOpenForWork(ticket.StatusId))
         {
             return ServiceResult.Fail("Only open tickets can be assigned.");
@@ -464,25 +495,38 @@ public class StaffTicketService : IStaffTicketService
             await _db.SaveChangesAsync();
         }
 
+        AddAssignment(
+            ticket, technicianId, adminId,
+            string.IsNullOrWhiteSpace(note) ? null : note.Trim(), message, now);
+
+        await _db.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        return ServiceResult.Ok(ticket.TicketId);
+    }
+
+    private void AddAssignment(
+        SupportTicket ticket, int technicianId, int assignedById, string? note, string message, DateTime now)
+    {
         _db.TicketAssignments.Add(new TicketAssignment
         {
             TicketId = ticket.TicketId,
             TechnicianId = technicianId,
-            AssignedById = adminId,
+            AssignedById = assignedById,
             AssignedAt = now,
-            Note = string.IsNullOrWhiteSpace(note) ? null : note.Trim()
+            UnassignedAt = null,
+            Note = note
         });
 
         var update = new TicketUpdate
         {
             TicketId = ticket.TicketId,
-            AuthorId = adminId,
+            AuthorId = assignedById,
             UpdateType = TicketUpdateType.Assignment,
             Message = message,
             CreatedAt = now
         };
 
-        // Assigning a brand-new ticket starts the work.
         if (ticket.StatusId == TicketStatusIds.New)
         {
             update.OldStatusId = TicketStatusIds.New;
@@ -492,17 +536,14 @@ public class StaffTicketService : IStaffTicketService
 
         ticket.UpdatedAt = now;
         _db.TicketUpdates.Add(update);
-
-        await _db.SaveChangesAsync();
-        await transaction.CommitAsync();
-
-        return ServiceResult.Ok(ticket.TicketId);
     }
 
     public async Task<ServiceResult> SetStatusAsync(
         int userId, bool isAdmin, int ticketId, int newStatusId, string? explanation)
     {
         var note = explanation?.Trim();
+        if (newStatusId == TicketStatusIds.WaitingForUser && string.IsNullOrWhiteSpace(note))
+            return ServiceResult.Fail("Explain what information you need from the requester.");
         if (note is { Length: > 1000 })
         {
             return ServiceResult.Fail("The explanation cannot exceed 1000 characters.");
@@ -515,6 +556,14 @@ public class StaffTicketService : IStaffTicketService
         }
 
         var (ticket, active) = loaded.Value;
+
+        // Only the currently assigned technician may request information from the requester.
+        // Administrators may still resume work or perform other permitted ticket-management actions.
+        if (newStatusId == TicketStatusIds.WaitingForUser &&
+            (active is null || active.TechnicianId != userId))
+        {
+            return ServiceResult.Fail("Only the technician currently assigned to this ticket can request information.");
+        }
 
         var error = CheckCanWork(ticket, active, userId, isAdmin);
         if (error is not null)
@@ -529,7 +578,7 @@ public class StaffTicketService : IStaffTicketService
 
         var names = await _db.TicketStatuses.AsNoTracking()
             .Where(s => s.StatusId == ticket.StatusId || s.StatusId == newStatusId)
-            .ToDictionaryAsync(s => s.StatusId, s => s.Name);
+            .ToDictionaryAsync(s => s.StatusId, s => s.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : s.Name);
 
         var now = DateTime.UtcNow;
         var message = $"Status changed from {names[ticket.StatusId]} to {names[newStatusId]}.";
@@ -633,10 +682,22 @@ public class StaffTicketService : IStaffTicketService
 
         var (ticket, active) = loaded.Value;
 
-        var error = CheckCanWork(ticket, active, userId, isAdmin);
-        if (error is not null)
+        // Only the currently assigned technician may submit a resolution.
+        // Administrators can assign/reassign tickets and close resolved tickets, but
+        // cannot record a resolution on behalf of the assigned technician.
+        if (active is null)
         {
-            return ServiceResult.Fail(error);
+            return ServiceResult.Fail("This ticket must be assigned before it can be resolved.");
+        }
+
+        if (active.TechnicianId != userId)
+        {
+            return ServiceResult.Fail("Only the technician currently assigned to this ticket can resolve it.");
+        }
+
+        if (!TicketRules.IsOpenForWork(ticket.StatusId))
+        {
+            return ServiceResult.Fail("This ticket is no longer open for work.");
         }
 
         if (ticket.StatusId != TicketStatusIds.InProgress)
@@ -815,11 +876,40 @@ public class StaffTicketService : IStaffTicketService
                 TicketId = t.TicketId,
                 Title = t.Title,
                 RequesterName = t.Requester.FullName,
-                StatusName = t.Status.Name,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
                 DeletedAt = t.DeletedAt,
                 DeletedByName = t.DeletedBy != null ? t.DeletedBy.FullName : null
             })
             .ToListAsync();
+
+    public Task<DeletedTicketDetailsViewModel?> GetDeletedTicketAsync(int ticketId) =>
+        _db.SupportTickets.AsNoTracking()
+            .Where(t => t.TicketId == ticketId && t.IsDeleted)
+            .Select(t => new DeletedTicketDetailsViewModel
+            {
+                TicketId = t.TicketId,
+                Title = t.Title,
+                Description = t.Description,
+                RequesterName = t.Requester.FullName,
+                CategoryName = t.Category.Name,
+                PriorityName = t.Priority.Name,
+                PriorityLevel = t.Priority.Level,
+                StatusName = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                CreatedAt = t.CreatedAt,
+                DeletedAt = t.DeletedAt,
+                DeletedByName = t.DeletedBy != null ? t.DeletedBy.FullName : null,
+                Updates = t.Updates
+                    .OrderBy(u => u.CreatedAt).ThenBy(u => u.UpdateId)
+                    .Select(u => new DeletedTicketUpdateViewModel
+                    {
+                        UpdateType = u.UpdateType,
+                        AuthorName = u.Author.FullName,
+                        Message = u.Message,
+                        CreatedAt = u.CreatedAt
+                    })
+                    .ToList()
+            })
+            .FirstOrDefaultAsync();
 
     // ---------- Helpers ----------
 
@@ -828,7 +918,7 @@ public class StaffTicketService : IStaffTicketService
         int ticketId, int userId, bool isAdmin)
     {
         var ticket = await _db.SupportTickets.FirstOrDefaultAsync(t => t.TicketId == ticketId && !t.IsDeleted);
-        if (ticket is null)
+        if (ticket is null || (!isAdmin && ticket.RequesterId == userId))
         {
             return null;
         }

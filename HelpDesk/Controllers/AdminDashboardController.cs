@@ -1,6 +1,7 @@
 using HelpDesk.Data;
 using HelpDesk.Models;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -19,12 +20,28 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
     public async Task<IActionResult> Index(int days = 30)
     {
         days = Period(days);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        ViewBag.AdminName = int.TryParse(userId, out int parsedUserId)
+            ? await db.Users.AsNoTracking()
+                .Where(u => u.Id == parsedUserId)
+                .Select(u => u.FullName)
+                .FirstOrDefaultAsync() ?? "Administrator"
+            : "Administrator";
+
         var today = LocalDay;
         var start = today.AddDays(1 - days).AddHours(-8);
         var end = today.AddDays(1).AddHours(-8);
         var rows = await Tickets.Where(t => t.CreatedAt >= start && t.CreatedAt < end)
             .Select(t => new { t.TicketId, t.Title, t.CreatedAt, t.ResolvedAt, t.StatusId,
-                Status = t.Status.Name, Category = t.Category.Name, Priority = t.Priority.Name,
+                Status = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name,
+                Category = t.Category.Name, Priority = t.Priority.Name, PriorityLevel = t.Priority.Level,
+                RequesterName = t.Requester.FullName, DepartmentName = t.Requester.Department.Name,
+                TechnicianName = t.Assignments.Where(a => a.UnassignedAt == null || t.StatusId == TicketStatusIds.Closed)
+                    .OrderByDescending(a => a.UnassignedAt == null)
+                    .ThenByDescending(a => a.AssignedAt)
+                    .ThenByDescending(a => a.AssignmentId)
+                    .Select(a => a.Technician.User.FullName).FirstOrDefault(),
                 Assigned = t.Assignments.Any(a => a.UnassignedAt == null) }).ToListAsync();
         var resolved = rows.Where(t => t.StatusId is TicketStatusIds.Resolved or TicketStatusIds.Closed).ToList();
         var timed = resolved.Where(t => t.ResolvedAt.HasValue).ToList();
@@ -48,7 +65,11 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
         var technicians = await db.TechnicianProfiles.AsNoTracking().Select(t => new { t.UserId, t.User.FullName }).ToListAsync();
         var active = await db.TicketAssignments.AsNoTracking().Where(a => a.UnassignedAt == null && !a.Ticket.IsDeleted && a.Ticket.StatusId != TicketStatusIds.Resolved && a.Ticket.StatusId != TicketStatusIds.Closed && a.Ticket.StatusId != TicketStatusIds.Cancelled).Select(a => a.TechnicianId).ToListAsync();
         ViewBag.Workload = technicians.Select(t => new[] { t.FullName, active.Count(id => id == t.UserId).ToString() }).OrderByDescending(t => int.Parse(t[1])).ToList();
-        ViewBag.Recent = rows.OrderByDescending(t => t.CreatedAt).Take(8).Select(t => new[] { $"HD-{t.TicketId:D6}", t.Title, t.Category, t.Status, t.CreatedAt.AddHours(8).ToString("MMM d, yyyy") }).ToList();
+        ViewBag.Recent = rows.OrderByDescending(t => t.CreatedAt).Take(8).Select(t => new
+        {
+            t.TicketId, TicketNumber = $"HD-{t.TicketId:D6}", t.Title, t.RequesterName, t.DepartmentName,
+            t.Category, t.Priority, t.PriorityLevel, t.StatusId, t.Status, t.TechnicianName, t.CreatedAt
+        }).ToList();
         return View();
     }
 
@@ -59,7 +80,7 @@ public class AdminDashboardController(ApplicationDbContext db) : Controller
         var end = LocalDay.AddDays(1).AddHours(-8);
         var start = end.AddDays(-days);
         var rows = await Tickets.Where(t => t.CreatedAt >= start && t.CreatedAt < end).OrderByDescending(t => t.CreatedAt)
-            .Select(t => new { t.TicketId, t.Title, Category = t.Category.Name, Status = t.Status.Name, t.CreatedAt, t.ResolvedAt }).ToListAsync();
+            .Select(t => new { t.TicketId, t.Title, Category = t.Category.Name, Status = t.StatusId == TicketStatusIds.WaitingForUser ? "Awaiting User Response" : t.Status.Name, t.CreatedAt, t.ResolvedAt }).ToListAsync();
         var csv = new StringBuilder("Ticket,Title,Category,Status,Created (PHT),Resolved (PHT)\r\n");
         foreach (var t in rows)
             csv.AppendLine(string.Join(",", Cell($"HD-{t.TicketId:D6}"), Cell(t.Title), Cell(t.Category), Cell(t.Status), Cell(t.CreatedAt.AddHours(8).ToString("yyyy-MM-dd HH:mm")), Cell(t.ResolvedAt?.AddHours(8).ToString("yyyy-MM-dd HH:mm") ?? "")));

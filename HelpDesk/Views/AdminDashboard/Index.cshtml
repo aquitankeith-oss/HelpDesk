@@ -2,46 +2,186 @@
 @{
     ViewData["Title"] = "Dashboard";
     int days = ViewBag.Days;
-    var stats = new (string Label, string Value, string Icon)[] {
-        ("Total Tickets", Convert.ToString(ViewBag.TotalTickets)!, "ticket-perforated"),
-        ("Unassigned", Convert.ToString(ViewBag.UnassignedTickets)!, "inbox"),
-        ("In Progress", Convert.ToString(ViewBag.InProgressTickets)!, "clock"),
-        ("Resolved / Closed", Convert.ToString(ViewBag.ResolvedTickets)!, "check-circle"),
-        ("Resolution Rate", Convert.ToString(ViewBag.ResolutionRate)!, "graph-up"),
-        ("Avg. Resolution Time", Convert.ToString(ViewBag.AverageHours)!, "stopwatch")
+    var stats = new (string Label, string Value, string Icon, string Description)[] {
+        ("Total tickets", Convert.ToString(ViewBag.TotalTickets)!, "ticket-perforated", "Created in this period"),
+        ("Unassigned", Convert.ToString(ViewBag.UnassignedTickets)!, "inbox", "New tickets awaiting assignment"),
+        ("In progress", Convert.ToString(ViewBag.InProgressTickets)!, "clock-history", "Currently being worked on"),
+        ("Resolved / closed", Convert.ToString(ViewBag.ResolvedTickets)!, "check-circle", "Completed in this period")
     };
 }
 <link rel="stylesheet" href="~/css/admin-analytics.css" asp-append-version="true" />
-<div class="analytics">
-    <div class="analytics-toolbar">
-        <div><strong>System overview</strong><p>Ticket performance and support operations.</p></div>
-        <form id="analyticsFilter" method="get" asp-action="Index" class="analytics-filter">
-            <label for="days" class="visually-hidden">Reporting period</label>
-            <select id="days" name="days" class="form-select form-select-sm" onchange="document.forms.namedItem('analyticsFilter')?.requestSubmit()">
+
+<div class="admin-dashboard">
+    <section class="employee-dashboard-hero admin-dashboard-hero" aria-labelledby="admin-welcome-title">
+        <div class="employee-dashboard-hero-copy">
+            <span class="employee-dashboard-eyebrow"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> ADMIN WORKSPACE</span>
+            <h1 id="admin-welcome-title">Welcome back, @ViewBag.AdminName</h1>
+            <p>Manage your IT support operations and keep track of system activity.</p>
+        </div>
+        <div class="employee-dashboard-hero-mark" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+    </section>
+
+    <section class="dashboard-heading" aria-labelledby="dashboard-title">
+        <div>
+            <p class="dashboard-eyebrow">ADMINISTRATION</p>
+            <h2 id="dashboard-title">System overview</h2>
+            <p class="dashboard-subtitle">A clear snapshot of support activity and ticket progress.</p>
+        </div>
+        <form id="analyticsFilter" method="get" asp-action="Index" class="dashboard-controls">
+            <label for="days">Reporting period</label>
+            <select id="days" name="days" class="form-select" onchange="this.form.requestSubmit()">
                 @foreach (var n in new[] { 7, 30, 90 })
                 {
                     <option value="@n" selected="@(days == n)">Last @n days</option>
                 }
             </select>
-            <a asp-action="Export" asp-route-days="@days" class="btn btn-primary btn-sm"><i class="bi bi-download"></i> Export CSV</a>
+            <a asp-action="Export" asp-route-days="@days" class="btn btn-outline-primary">
+                <i class="bi bi-download" aria-hidden="true"></i>
+                Export report
+            </a>
         </form>
-    </div>
-    <div class="analytics-stats">
-        @foreach (var stat in stats) {
-            <div class="analytics-panel analytics-stat"><div><span>@stat.Label</span><strong>@stat.Value</strong></div><i class="bi bi-@stat.Icon"></i></div>
-        }
-    </div>
-    <p class="analytics-note">Summary cards show tickets created in the selected period. Resolved includes closed tickets. Dates use Philippine time.</p>
-    <div class="analytics-top"><section class="analytics-panel chart-panel"><h2>Ticket submission trend</h2><div class="chart-body"><div class="analytics-chart"><canvas id="activityChart" role="img" aria-label="Ticket submission trend"></canvas></div><p>Submitted and recorded resolutions per day (Philippine time).</p></div></section><section class="analytics-panel chart-panel"><h2>Tickets by status</h2><div class="chart-body"><div class="analytics-chart"><canvas id="statusChart" role="img" aria-label="Tickets by status"></canvas></div><p>Current status of tickets created in the selected period.</p></div></section></div>
-<div class="analytics-bottom"><section class="analytics-panel chart-panel"><h2>Tickets by priority</h2><div class="chart-body"><div class="analytics-chart"><canvas id="priorityChart" role="img" aria-label="Tickets by priority"></canvas></div><p>Tickets created in the selected period.</p></div></section><section class="analytics-panel chart-panel"><h2>Tickets by category</h2><div class="chart-body"><div class="analytics-chart"><canvas id="categoryChart" role="img" aria-label="Tickets by category"></canvas></div><p>Tickets created in the selected period.</p></div></section><section class="analytics-panel chart-panel"><h2>Technician workload</h2><div class="chart-body"><div class="analytics-chart"><canvas id="workloadChart" role="img" aria-label="Technician workload"></canvas></div><p>Current active assignments across all dates.</p></div></section></div>
-    <section class="analytics-panel"><div class="analytics-toolbar"><h2>Recent tickets</h2><a asp-controller="Staff" asp-action="Index" asp-route-View="All">View all tickets</a></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Ticket</th><th>Subject</th><th>Category</th><th>Status</th><th>Created</th></tr></thead><tbody>
-        @foreach (string[] row in ViewBag.Recent) { <tr>@foreach (var cell in row) { <td>@cell</td> }</tr> }
-        @if (ViewBag.Recent.Count == 0) { <tr><td colspan="5">No tickets in this period.</td></tr> }
-    </tbody></table></div></section>
-    <p id="analytics-chart-error" hidden>Charts could not load. Summary cards and reports remain available.</p>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="ticket-summary-title">
+        <div class="section-heading">
+            <div>
+                <h3 id="ticket-summary-title">Ticket summary</h3>
+                <p>Tickets created during the selected reporting period.</p>
+            </div>
+        </div>
+        <div class="dashboard-stats">
+            @foreach (var stat in stats)
+            {
+                <article class="dashboard-card stat-card">
+                    <div class="stat-icon" aria-hidden="true"><i class="bi bi-@stat.Icon"></i></div>
+                    <div class="stat-content">
+                        <p>@stat.Label</p>
+                        <strong>@stat.Value</strong>
+                        <span>@stat.Description</span>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="activity-title">
+        <div class="section-heading">
+            <div>
+                <h3 id="activity-title">Support activity</h3>
+                <p>See how ticket submissions and resolutions change over time.</p>
+            </div>
+        </div>
+        <div class="dashboard-charts">
+            <article class="dashboard-card chart-card">
+                <div class="card-heading">
+                    <div>
+                        <h4>Ticket activity</h4>
+                        <p>Daily submissions compared with recorded resolutions.</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="activityChart" role="img" aria-label="Line chart showing daily submitted and resolved tickets"></canvas>
+                </div>
+            </article>
+            <article class="dashboard-card chart-card">
+                <div class="card-heading">
+                    <div>
+                        <h4>Tickets by status</h4>
+                        <p>Current status of tickets created in this period.</p>
+                    </div>
+                </div>
+                <div class="chart-container status-chart-container">
+                    <canvas id="statusChart" role="img" aria-label="Doughnut chart showing ticket counts by status"></canvas>
+                </div>
+            </article>
+        </div>
+        <p class="dashboard-footnote">All reporting dates use Philippine time. Resolved / closed includes both completed statuses.</p>
+    </section>
+
+    <section class="dashboard-section dashboard-card recent-card" aria-labelledby="recent-tickets-title">
+        <div class="recent-heading">
+            <div>
+                <h3 id="recent-tickets-title">Recent tickets</h3>
+                <p>Latest requests received in the selected reporting period.</p>
+            </div>
+            <a asp-controller="Staff" asp-action="Index" asp-route-View="All" class="dashboard-text-link hd-view-tickets">
+                View all tickets <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="recent-table-wrap hd-table-wrap employee-dashboard-table-wrap" tabindex="0" role="region" aria-label="Recent ticket list">
+            <table class="hd-table employee-dashboard-table employee-dashboard-table--wide">
+                <thead>
+                    <tr>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Request</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Assigned to</th>
+                        <th scope="col">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in ViewBag.Recent)
+                    {
+                        <tr class="employee-dashboard-clickable-row">
+                            <td>
+                                <a class="employee-dashboard-table-ticket" asp-controller="Staff" asp-action="Details" asp-route-id="@ticket.TicketId" asp-route-View="All">@ticket.TicketNumber</a>
+                            </td>
+                            <td>
+                                <span class="employee-dashboard-table-title">@ticket.Title</span>
+                                <span class="employee-dashboard-table-sub">@ticket.RequesterName · @ticket.DepartmentName</span>
+                            </td>
+                            <td>@ticket.Category</td>
+                            <td><span class="badge employee-dashboard-status hd-priority-label @BadgeStyles.Priority(ticket.PriorityLevel)">@ticket.Priority</span></td>
+                            <td><span class="badge employee-dashboard-status @BadgeStyles.Status(ticket.StatusId)">@ticket.Status</span></td>
+                            <td>
+                                @if (string.IsNullOrWhiteSpace((string)ticket.TechnicianName))
+                                {
+                                    <span class="employee-dashboard-unassigned"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Unassigned</span>
+                                }
+                                else
+                                {
+                                    <span class="employee-dashboard-assignee"><span class="employee-dashboard-assignee-avatar"><i class="bi bi-person-fill" aria-hidden="true"></i></span>@ticket.TechnicianName</span>
+                                }
+                            </td>
+                            <td class="employee-dashboard-date">@(((DateTime)ticket.CreatedAt).AddHours(8).ToString("MMM d, yyyy"))</td>
+                        </tr>
+                    }
+                    @if (ViewBag.Recent.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <div class="recent-empty-state">
+                                    <span class="recent-empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+                                    <strong>No recent tickets</strong>
+                                    <span>There are no tickets in this reporting period.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <script>
+            (() => {
+                const table = document.currentScript.previousElementSibling;
+                table.addEventListener('click', event => {
+                    if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+                        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                        event.target.closest('a, button, input, select, textarea') || window.getSelection()?.toString()) return;
+                    const link = event.target.closest('.employee-dashboard-clickable-row')?.querySelector('.employee-dashboard-table-ticket');
+                    if (link) window.location.assign(link.href);
+                });
+            })();
+        </script>
+    </section>
+
+    <p id="analytics-chart-error" class="dashboard-chart-error" hidden>Charts are temporarily unavailable. Your ticket summary and recent tickets are still available.</p>
 </div>
+
 @section Scripts {
-    <script id="workload-data" type="application/json">@Html.Raw(JsonSerializer.Serialize((object)ViewBag.Workload))</script>
     <script id="analytics-data" type="application/json">@Html.Raw(JsonSerializer.Serialize((object)ViewBag.ChartData))</script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
     <script src="~/js/admin-dashboard.js" asp-append-version="true"></script>

@@ -64,7 +64,7 @@ public class F03_RequesterTicketManagementTests : BaseTest
         await staff.MarkWaitingForUserAsync("Please send a screenshot.");
 
         await TicketDetailsPage.NavigateAsync(id);
-        await Expect(TicketDetailsPage.Status).ToHaveTextAsync("Waiting for User");
+        await Expect(TicketDetailsPage.Status).ToHaveTextAsync("Awaiting User Response");
         var reply = $"Here is the screenshot {TestData.Token()}";
         await TicketDetailsPage.CommentInput.FillAsync(reply);
         await TicketDetailsPage.PostCommentButton.ClickAsync();

@@ -19,20 +19,71 @@
 
     <div class="col-md-6 mb-3">
         <label asp-for="PriorityId" class="form-label"></label>
-        <select asp-for="PriorityId" asp-items="Model.Priorities" class="form-select"></select>
+        @if (ViewData["IsNewTicketForm"] is true)
+        {
+            var priorityOptions = Model.Priorities.Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+            {
+                Value = item.Value,
+                Text = item.Value switch
+                {
+                    "1" => "Critical — Department unable to work",
+                    "2" => "High — Employee unable to work",
+                    "3" => "Medium — Workaround available",
+                    "4" => "Low — Minor issue or question",
+                    _ => item.Text
+                },
+                Disabled = item.Disabled,
+                Group = item.Group
+            });
+            <select asp-for="PriorityId" asp-items="priorityOptions" class="form-select">
+                <option value="0">Select priority</option>
+            </select>
+        }
+        else
+        {
+            <select asp-for="PriorityId" asp-items="Model.Priorities" class="form-select"></select>
+        }
         <span asp-validation-for="PriorityId" class="text-danger"></span>
     </div>
 </div>
 
-<div class="form-text mb-3">
-    <strong>Critical:</strong> a whole department cannot work.
-    <strong>High:</strong> one person is blocked from doing their job.
-    <strong>Medium:</strong> a problem with a workaround.
-    <strong>Low:</strong> a question or minor request.
-</div>
+@if (ViewData["IsNewTicketForm"] is not true)
+{
+    <div class="form-text mb-3">
+        <strong>Critical</strong> department blocked · <strong>High</strong> person blocked · <strong>Medium</strong> workaround available · <strong>Low</strong> minor issue or question.
+    </div>
+}
 
 <div class="mb-3">
     <label asp-for="Description" class="form-label"></label>
     <textarea asp-for="Description" class="form-control" rows="6" maxlength="4000"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
+
+@if (ViewData["IsNewTicketForm"] is true)
+{
+    <section class="ai-assistant-panel mb-4" aria-labelledby="employee-ai-heading">
+        <div class="ai-assistant-heading">
+            <div>
+                <h2 id="employee-ai-heading">AI assistance</h2>
+                <p>Optional suggestions to help describe and classify your issue.</p>
+            </div>
+            <span class="ai-assistant-label">AI-generated</span>
+        </div>
+        <p class="ai-assistant-disclaimer">Review all recommendations. AI does not submit your ticket or change its priority automatically. Do not include passwords, verification codes, or confidential information.</p>
+        <div class="ai-assistant-actions">
+            <button type="button" class="btn btn-outline-primary" data-ai-request="description" data-ai-endpoint="@Url.Action("AiImproveDescription", "Tickets")">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i> Improve my description
+            </button>
+            <button type="button" class="btn btn-outline-primary" data-ai-request="classification" data-ai-endpoint="@Url.Action("AiClassify", "Tickets")">
+                <i class="bi bi-tags" aria-hidden="true"></i> Suggest category and priority
+            </button>
+            <button type="button" class="btn btn-outline-secondary" data-ai-request="troubleshooting" data-ai-endpoint="@Url.Action("AiTroubleshooting", "Tickets")">
+                <i class="bi bi-lightbulb" aria-hidden="true"></i> Get troubleshooting tips
+            </button>
+        </div>
+        <div class="ai-assistant-results" data-ai-results="description" aria-live="polite"></div>
+        <div class="ai-assistant-results" data-ai-results="classification" aria-live="polite"></div>
+        <div class="ai-assistant-results" data-ai-results="troubleshooting" aria-live="polite"></div>
+    </section>
+}
